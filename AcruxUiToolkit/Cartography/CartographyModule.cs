@@ -71,8 +71,20 @@ namespace Acrux.Cartography
             public CartographyResult Result;
             public Exception WorkerError;
             public RuntimePlanetMetadataRegistration RuntimePlanetMetadata;
+            public ApiProvider VoxelCubemapApi;
+            public string PlanetGeneratorSubtype;
             public PlanetWaterSnapshot Water;
         }
+
+        // A planet the Voxel Cubemap API had no runtime metadata for. Asking costs the API a full serialize and inflate
+        // of the planet's storage, so the answer is kept and only re-checked (in the background) after a while.
+        struct NoRuntimeMetadata
+        {
+            public string PlanetGeneratorSubtype;
+            public long CheckedTicks;
+        }
+
+        static readonly long NoRuntimeMetadataRecheckTicks = TimeSpan.TicksPerSecond * 30;
 
         struct ColorCubemapCacheKey : IEquatable<ColorCubemapCacheKey>
         {
@@ -162,6 +174,8 @@ namespace Acrux.Cartography
             new Dictionary<FailedPlanetTypeCacheKey, string>();
         readonly Dictionary<long, RuntimePlanetMetadataRegistration> _runtimePlanetMetadata =
             new Dictionary<long, RuntimePlanetMetadataRegistration>();
+        readonly Dictionary<long, NoRuntimeMetadata> _noRuntimeMetadata = new Dictionary<long, NoRuntimeMetadata>();
+        readonly HashSet<long> _runtimeMetadataLoading = new HashSet<long>();
         PendingJob _running;
         long _nextId;
         bool _unloaded;
@@ -194,7 +208,7 @@ namespace Acrux.Cartography
                 return false;
 
             string planetType = ResolvePlanetType(request);
-            EnsureRuntimePlanetMetadata(request, planetType);
+            PrefetchRuntimePlanetMetadata(request.PlanetEntityId, planetType);
             PlanetWaterSnapshot water = CartographySnapshotBuilder.BuildWater(request);
             ColorCubemapCacheKey key = CreateColorCubemapCacheKey(
                 request,
@@ -243,12 +257,11 @@ namespace Acrux.Cartography
             if (request == null)
                 throw new ArgumentNullException(nameof(request));
 
-            // Copy caller-owned options, resolve engine-owned definitions, and
-            // acquire any immutable runtime-map snapshot on the game thread.
+            // Copy caller-owned options and resolve engine-owned definitions on the game thread. The runtime-map
+            // snapshot is acquired by the worker: the API serializes and inflates planet data to make it.
             CartographyRequest workRequest = CopyRequest(request);
             string requestedPlanetType = ResolvePlanetType(workRequest);
-            RuntimePlanetMetadataRegistration runtimePlanetMetadata =
-                EnsureRuntimePlanetMetadata(workRequest, requestedPlanetType);
+            ApiProvider voxelCubemapApi = ResolveVoxelCubemapApi();
             PlanetWaterSnapshot water = CartographySnapshotBuilder.BuildWater(workRequest);
             string cachedFailure;
             lock (_sync)
@@ -305,7 +318,8 @@ namespace Acrux.Cartography
                     Request = workRequest,
                     Planet = planet,
                     FarColors = farColors,
-                    RuntimePlanetMetadata = runtimePlanetMetadata,
+                    VoxelCubemapApi = voxelCubemapApi,
+                    PlanetGeneratorSubtype = requestedPlanetType,
                     Water = water,
                     Cancellation = new CartographyCancellation(),
                     Completed = completed
@@ -384,18 +398,83 @@ namespace Acrux.Cartography
             return planet.Generator.Id.SubtypeName;
         }
 
-        RuntimePlanetMetadataRegistration EnsureRuntimePlanetMetadata(
-            CartographyRequest request,
-            string planetGeneratorSubtype)
+        // Game thread: starts acquiring the planet's runtime metadata in the background unless it is known, known to
+        // be absent (recently), or already being acquired.
+        void PrefetchRuntimePlanetMetadata(long planetEntityId, string planetGeneratorSubtype)
         {
-            if (request == null || request.PlanetEntityId == 0L)
+            if (planetEntityId == 0L)
+                return;
+            lock (_sync)
+            {
+                if (_unloaded || _runtimeMetadataLoading.Contains(planetEntityId) ||
+                    HasRuntimeMetadataAnswerNoLock(planetEntityId, planetGeneratorSubtype))
+                    return;
+            }
+
+            ApiProvider api = ResolveVoxelCubemapApi();
+            if (api == null)
+                return;
+            lock (_sync)
+            {
+                if (_unloaded || !_runtimeMetadataLoading.Add(planetEntityId))
+                    return;
+            }
+
+            try
+            {
+                MyAPIGateway.Parallel.StartBackground(
+                    delegate
+                    {
+                        try
+                        {
+                            EnsureRuntimePlanetMetadata(planetEntityId, planetGeneratorSubtype, api);
+                        }
+                        catch
+                        {
+                            // Retried by the next request; a map is built without the runtime metadata meanwhile.
+                        }
+                    },
+                    delegate
+                    {
+                        lock (_sync)
+                            _runtimeMetadataLoading.Remove(planetEntityId);
+                    });
+            }
+            catch
+            {
+                lock (_sync)
+                    _runtimeMetadataLoading.Remove(planetEntityId);
+            }
+        }
+
+        bool HasRuntimeMetadataAnswerNoLock(long planetEntityId, string planetGeneratorSubtype)
+        {
+            RuntimePlanetMetadataRegistration existing;
+            if (_runtimePlanetMetadata.TryGetValue(planetEntityId, out existing) &&
+                string.Equals(existing.PlanetGeneratorSubtype, planetGeneratorSubtype,
+                    StringComparison.OrdinalIgnoreCase))
+                return true;
+            NoRuntimeMetadata absent;
+            return _noRuntimeMetadata.TryGetValue(planetEntityId, out absent) &&
+                   string.Equals(absent.PlanetGeneratorSubtype, planetGeneratorSubtype,
+                       StringComparison.OrdinalIgnoreCase) &&
+                   DateTime.UtcNow.Ticks - absent.CheckedTicks < NoRuntimeMetadataRecheckTicks;
+        }
+
+        // Worker threads only. The API locks its own state, and the planet storage it serializes locks itself.
+        RuntimePlanetMetadataRegistration EnsureRuntimePlanetMetadata(
+            long planetEntityId,
+            string planetGeneratorSubtype,
+            ApiProvider api)
+        {
+            if (planetEntityId == 0L || api == null)
                 return null;
 
             lock (_sync)
             {
                 RuntimePlanetMetadataRegistration existing;
                 if (_runtimePlanetMetadata.TryGetValue(
-                        request.PlanetEntityId,
+                        planetEntityId,
                         out existing) &&
                     string.Equals(
                         existing.PlanetGeneratorSubtype,
@@ -404,25 +483,34 @@ namespace Acrux.Cartography
                 {
                     return existing;
                 }
+                if (HasRuntimeMetadataAnswerNoLock(planetEntityId, planetGeneratorSubtype))
+                    return null;
             }
 
-            ApiProvider api = ResolveVoxelCubemapApi();
-            if (api == null)
-                return null;
-
             PlanetMetadataProvider provider =
-                api.GetPlanetMetadata(request.PlanetEntityId, false);
+                api.GetPlanetMetadata(planetEntityId, false);
             if (provider == null)
+            {
+                lock (_sync)
+                {
+                    if (!_unloaded)
+                        _noRuntimeMetadata[planetEntityId] = new NoRuntimeMetadata
+                        {
+                            PlanetGeneratorSubtype = planetGeneratorSubtype,
+                            CheckedTicks = DateTime.UtcNow.Ticks
+                        };
+                }
                 return null;
+            }
 
             RuntimePlanetMetadataRegistration registration = null;
-            Action<long, string> changed = delegate(long planetEntityId, string newSubtype)
+            Action<long, string> changed = delegate(long changedPlanetEntityId, string newSubtype)
             {
-                OnRuntimePlanetChanged(registration, planetEntityId, newSubtype);
+                OnRuntimePlanetChanged(registration, changedPlanetEntityId, newSubtype);
             };
             registration = new RuntimePlanetMetadataRegistration
             {
-                PlanetEntityId = request.PlanetEntityId,
+                PlanetEntityId = planetEntityId,
                 PlanetGeneratorSubtype = planetGeneratorSubtype,
                 Provider = provider,
                 Changed = changed
@@ -447,7 +535,7 @@ namespace Acrux.Cartography
                 {
                     RuntimePlanetMetadataRegistration existing;
                     if (_runtimePlanetMetadata.TryGetValue(
-                            request.PlanetEntityId,
+                            planetEntityId,
                             out existing))
                     {
                         if (string.Equals(
@@ -460,18 +548,19 @@ namespace Acrux.Cartography
                         else
                         {
                             stale = existing;
-                            _runtimePlanetMetadata[request.PlanetEntityId] = registration;
+                            _runtimePlanetMetadata[planetEntityId] = registration;
                             InvalidatePlanetNoLock(
-                                request.PlanetEntityId,
+                                planetEntityId,
                                 existing.PlanetGeneratorSubtype);
                         }
                     }
                     else
                     {
                         _runtimePlanetMetadata.Add(
-                            request.PlanetEntityId,
+                            planetEntityId,
                             registration);
                     }
+                    _noRuntimeMetadata.Remove(planetEntityId);
                 }
             }
 
@@ -492,37 +581,84 @@ namespace Acrux.Cartography
         /// <summary>
         /// Built roads (material-layer lines) on a planet, read from the Voxel
         /// Cubemap API for display only. Cached until the API's runtime-planet
-        /// change notification invalidates the planet.
+        /// change notification invalidates the planet. The listing is read in the
+        /// background: until it arrives (and while a refresh is read) this returns
+        /// the last known roads, or none.
         /// </summary>
         public IReadOnlyList<PlanetRoadLine> GetPlanetRoads(Sandbox.Game.Entities.MyPlanet planet)
         {
             if (planet == null || planet.MarkedForClose)
                 return NoRoads;
+            long planetEntityId = planet.EntityId;
             List<PlanetRoadLine> cached;
             lock (_sync)
             {
-                if (_planetRoads.TryGetValue(planet.EntityId, out cached))
+                if (_planetRoads.TryGetValue(planetEntityId, out cached))
                     return cached;
+                if (_unloaded || _roadsLoading.Contains(planetEntityId))
+                    return LastRoadsNoLock(planetEntityId);
             }
 
-            List<PlanetRoadLine> lines = NoRoads;
             ApiProvider api = ResolveVoxelCubemapApi();
-            if (api != null)
+            if (api == null)
             {
-                try
-                {
-                    lines = PlanetRoadLineParser.ParseListing(api.GetPlanetModificationsXml(planet.EntityId));
-                }
-                catch
-                {
-                    // Optional overlay: an unreadable listing just shows no roads.
-                    lines = NoRoads;
-                }
+                lock (_sync)
+                    _planetRoads[planetEntityId] = NoRoads;
+                return NoRoads;
             }
 
             lock (_sync)
-                _planetRoads[planet.EntityId] = lines;
-            return lines;
+            {
+                if (_unloaded || !_roadsLoading.Add(planetEntityId))
+                    return LastRoadsNoLock(planetEntityId);
+            }
+
+            List<PlanetRoadLine> lines = null;
+            try
+            {
+                MyAPIGateway.Parallel.StartBackground(
+                    delegate
+                    {
+                        try
+                        {
+                            lines = PlanetRoadLineParser.ParseListing(api.GetPlanetModificationsXml(planetEntityId));
+                        }
+                        catch
+                        {
+                            // Optional overlay: an unreadable listing just shows no roads.
+                            lines = NoRoads;
+                        }
+                    },
+                    delegate
+                    {
+                        lock (_sync)
+                        {
+                            _roadsLoading.Remove(planetEntityId);
+                            if (!_unloaded && lines != null)
+                            {
+                                _planetRoads[planetEntityId] = lines;
+                                _lastRoads[planetEntityId] = lines;
+                            }
+                        }
+                    });
+            }
+            catch
+            {
+                lock (_sync)
+                    _roadsLoading.Remove(planetEntityId);
+            }
+            lock (_sync)
+                return LastRoadsNoLock(planetEntityId);
+        }
+
+        // Kept across an invalidation, so a refresh does not blink the roads off while it is read.
+        readonly Dictionary<long, List<PlanetRoadLine>> _lastRoads = new Dictionary<long, List<PlanetRoadLine>>();
+        readonly HashSet<long> _roadsLoading = new HashSet<long>();
+
+        List<PlanetRoadLine> LastRoadsNoLock(long planetEntityId)
+        {
+            List<PlanetRoadLine> last;
+            return _lastRoads.TryGetValue(planetEntityId, out last) ? last : NoRoads;
         }
 
         ApiProvider ResolveVoxelCubemapApi()
@@ -631,6 +767,7 @@ namespace Acrux.Cartography
         void InvalidatePlanetNoLock(long planetEntityId, string oldPlanetGeneratorSubtype)
         {
             _planetRoads.Remove(planetEntityId);
+            _noRuntimeMetadata.Remove(planetEntityId);
 
             var colorKeys = new List<ColorCubemapCacheKey>();
             foreach (ColorCubemapCacheKey key in _colorCubemapCache.Keys)
@@ -858,6 +995,11 @@ namespace Acrux.Cartography
                 _failedPlanetTypeCache.Clear();
                 runtimeMetadata = _runtimePlanetMetadata.Values.ToList();
                 _runtimePlanetMetadata.Clear();
+                _noRuntimeMetadata.Clear();
+                _runtimeMetadataLoading.Clear();
+                _planetRoads.Clear();
+                _lastRoads.Clear();
+                _roadsLoading.Clear();
                 _voxelCubemapApi = null;
             }
 
@@ -916,8 +1058,30 @@ namespace Acrux.Cartography
 
             // Decoding takes up to seconds: a background thread, not the game's worker pool the simulation shares.
             MyAPIGateway.Parallel.StartBackground(
-                delegate { Execute(job); },
+                delegate
+                {
+                    AcquireRuntimePlanetMetadata(job);
+                    Execute(job);
+                },
                 delegate { Complete(job); });
+        }
+
+        void AcquireRuntimePlanetMetadata(PendingJob job)
+        {
+            if (job.Result != null || job.Cancellation.IsCancelled)
+                return;
+            try
+            {
+                job.RuntimePlanetMetadata = EnsureRuntimePlanetMetadata(
+                    job.Request.PlanetEntityId,
+                    job.PlanetGeneratorSubtype,
+                    job.VoxelCubemapApi);
+            }
+            catch
+            {
+                // As without the API: the map is built from the planet's static definition.
+                job.RuntimePlanetMetadata = null;
+            }
         }
 
         static void Execute(PendingJob job)

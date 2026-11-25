@@ -17,6 +17,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Styling\GradientBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Markup\GradientBrushMarkup.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rendering\GradientTexture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Rendering\GradientBake.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rendering\SharedTextureStores.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rendering\SharedTextureTable.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\RelativeRect.cs" />

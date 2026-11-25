@@ -45,6 +45,12 @@ namespace Acrux.Rendering
                 Array.Copy(_pixels, 0, _pixels, filled, Math.Min(filled, length - filled));
         }
 
+        // A buffer painted elsewhere in this canvas's layout (premultiplied RGBA rows, same size).
+        internal void CopyFrom(byte[] source)
+        {
+            Array.Copy(source, _pixels, Math.Min(source.Length, _pixels.Length));
+        }
+
         public void FillRectangle(int x, int y, int width, int height, Color color)
         {
             int left = Math.Max(0, x);

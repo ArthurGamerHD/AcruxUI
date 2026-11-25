@@ -164,27 +164,35 @@ namespace Acrux.Rendering
         // bounds is in layout units; the canvas is stretched over it. cornerRadius is in texels.
         internal static void PaintFill(PixelCanvas canvas, GradientBrush brush, Vector2 bounds, Vector4 cornerRadius)
         {
+            PrepareFill(brush, bounds, cornerRadius)(canvas, 0, canvas.Height);
+        }
+
+        internal static GradientRowPainter PrepareFill(GradientBrush brush, Vector2 bounds, Vector4 cornerRadius)
+        {
             var sampler = new GradientSampler(brush);
             var area = new RectangleF(0f, 0f, bounds.X, bounds.Y);
-            float toLayoutX = bounds.X / canvas.Width;
-            float toLayoutY = bounds.Y / canvas.Height;
             bool rounded = Math.Max(Math.Max(cornerRadius.X, cornerRadius.Y), Math.Max(cornerRadius.Z, cornerRadius.W)) > 0f;
-            for (int y = 0; y < canvas.Height; y++)
-            for (int x = 0; x < canvas.Width; x++)
+            return (canvas, top, bottom) =>
             {
-                float coverage = rounded
-                    ? BorderTextureCache.RoundedRectCoverage(x + .5f, y + .5f, 0f, 0f, canvas.Width, canvas.Height,
-                        cornerRadius)
-                    : 1f;
-                if (coverage <= 0f)
+                float toLayoutX = bounds.X / canvas.Width;
+                float toLayoutY = bounds.Y / canvas.Height;
+                for (int y = top; y < bottom; y++)
+                for (int x = 0; x < canvas.Width; x++)
                 {
-                    canvas.SetPixel(x, y, Color.Transparent);
-                    continue;
+                    float coverage = rounded
+                        ? BorderTextureCache.RoundedRectCoverage(x + .5f, y + .5f, 0f, 0f, canvas.Width, canvas.Height,
+                            cornerRadius)
+                        : 1f;
+                    if (coverage <= 0f)
+                    {
+                        canvas.SetPixel(x, y, Color.Transparent);
+                        continue;
+                    }
+                    Vector4 color = sampler.Sample(new Vector2((x + .5f) * toLayoutX, (y + .5f) * toLayoutY), area);
+                    color.W *= coverage;
+                    canvas.SetPixelDithered(x, y, color);
                 }
-                Vector4 color = sampler.Sample(new Vector2((x + .5f) * toLayoutX, (y + .5f) * toLayoutY), area);
-                color.W *= coverage;
-                canvas.SetPixelDithered(x, y, color);
-            }
+            };
         }
 
         // The mask covers maskBounds and the gradient spans bounds, both in layout units.
@@ -195,36 +203,48 @@ namespace Acrux.Rendering
             RectangleF maskBounds,
             TexturePixels mask)
         {
+            PrepareMasked(brush, bounds, maskBounds, mask)(canvas, 0, canvas.Height);
+        }
+
+        internal static GradientRowPainter PrepareMasked(
+            GradientBrush brush,
+            RectangleF bounds,
+            RectangleF maskBounds,
+            TexturePixels mask)
+        {
             var sampler = new GradientSampler(brush);
             var area = new RectangleF(0f, 0f, bounds.Width, bounds.Height);
             Vector2 offset = maskBounds.Position - bounds.Position;
             byte[] pixels = mask.Rgba;
-            for (int y = 0; y < canvas.Height; y++)
+            return (canvas, top, bottom) =>
             {
-                float v = (y + .5f) / canvas.Height;
-                int row = Math.Min(mask.Height - 1, (int)(v * mask.Height)) * mask.Width;
-                for (int x = 0; x < canvas.Width; x++)
+                for (int y = top; y < bottom; y++)
                 {
-                    float u = (x + .5f) / canvas.Width;
-                    int index = (row + Math.Min(mask.Width - 1, (int)(u * mask.Width))) * 4;
-                    byte alpha = pixels[index + 3];
-                    if (alpha == 0)
+                    float v = (y + .5f) / canvas.Height;
+                    int row = Math.Min(mask.Height - 1, (int)(v * mask.Height)) * mask.Width;
+                    for (int x = 0; x < canvas.Width; x++)
                     {
-                        canvas.SetPixel(x, y, Color.Transparent);
-                        continue;
+                        float u = (x + .5f) / canvas.Width;
+                        int index = (row + Math.Min(mask.Width - 1, (int)(u * mask.Width))) * 4;
+                        byte alpha = pixels[index + 3];
+                        if (alpha == 0)
+                        {
+                            canvas.SetPixel(x, y, Color.Transparent);
+                            continue;
+                        }
+                        // As a solid background tints the mask, but per texel. The canvas premultiplies, so the texel
+                        // goes back to straight alpha first; the clamp keeps a straight-alpha white texture white.
+                        Vector4 color = sampler.Sample(
+                            offset + new Vector2(u * maskBounds.Width, v * maskBounds.Height), area);
+                        float straight = 1f / alpha;
+                        color.X *= Math.Min(1f, pixels[index] * straight);
+                        color.Y *= Math.Min(1f, pixels[index + 1] * straight);
+                        color.Z *= Math.Min(1f, pixels[index + 2] * straight);
+                        color.W *= alpha / 255f;
+                        canvas.SetPixelDithered(x, y, color);
                     }
-                    // As a solid background tints the mask, but per texel. The canvas premultiplies, so the texel goes
-                    // back to straight alpha first; the clamp keeps a straight-alpha white texture white.
-                    Vector4 color = sampler.Sample(
-                        offset + new Vector2(u * maskBounds.Width, v * maskBounds.Height), area);
-                    float straight = 1f / alpha;
-                    color.X *= Math.Min(1f, pixels[index] * straight);
-                    color.Y *= Math.Min(1f, pixels[index + 1] * straight);
-                    color.Z *= Math.Min(1f, pixels[index + 2] * straight);
-                    color.W *= alpha / 255f;
-                    canvas.SetPixelDithered(x, y, color);
                 }
-            }
+            };
         }
     }
 
@@ -285,7 +305,26 @@ namespace Acrux.Rendering
 
             internal Key CacheKey { get; }
             internal GradientTextureCache Owner { get; }
-            internal IDynamicTexture Texture => _disposed ? null : _entry.Texture;
+            // Null until the bake is uploaded.
+            internal IDynamicTexture Texture
+            {
+                get
+                {
+                    if (_disposed)
+                        return null;
+                    var bake = _entry.Texture as GradientBake;
+                    return bake == null || bake.TryComplete() ? _entry.Texture : null;
+                }
+            }
+
+            internal bool Pending
+            {
+                get
+                {
+                    var bake = _entry.Texture as GradientBake;
+                    return !_disposed && bake != null && bake.IsPending;
+                }
+            }
 
             public void Dispose()
             {
@@ -296,8 +335,9 @@ namespace Acrux.Rendering
             }
         }
 
-        // Null when the texture cannot be made (no generated textures, or the budget is spent).
-        internal Lease Acquire(IDynamicTextureFactory textures, Key key, Action<PixelCanvas, GradientBrush> paint)
+        // Null when the texture cannot be made (no generated textures, or the budget is spent). prepare runs here, on
+        // the render thread; the painter it returns runs on worker threads, see GradientBake.
+        internal Lease Acquire(IDynamicTextureFactory textures, Key key, Func<GradientBrush, GradientRowPainter> prepare)
         {
             if (key.Size.X <= 0 || key.Size.Y <= 0 || key.Brush == null)
                 return null;
@@ -317,12 +357,21 @@ namespace Acrux.Rendering
                         "AcruxGradient_" + System.Threading.Interlocked.Increment(ref _nextName), key.Size);
                     if (texture == null)
                         return null;
-                    if (!texture.IsAvailable || !texture.Update(canvas => paint(canvas, snapshot)))
+                    GradientRowPainter painter = null;
+                    try
+                    {
+                        if (texture.IsAvailable)
+                            painter = prepare(snapshot);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                    if (painter == null)
                     {
                         texture.Dispose();
                         return null;
                     }
-                    return texture;
+                    return GradientBake.Start(texture, painter);
                 },
                 out created);
             return entry == null ? null : new Lease(this, (Key)entry.StoredKey, entry);

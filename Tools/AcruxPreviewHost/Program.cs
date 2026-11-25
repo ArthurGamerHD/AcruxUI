@@ -255,8 +255,11 @@ static class Program
         int width, height;
         // As on the LCD, a generated texture created while drawing shows from the next frame on.
         byte[] pixels = renderer.Draw(1f, out width, out height);
-        for (int i = 0; i < 4 && renderer.NeedsRender; i++)
+        // Gradients and masks finish on worker threads: past the first frames, give them time to land.
+        for (int i = 0; i < 100 && renderer.NeedsRender; i++)
         {
+            if (i >= 4)
+                System.Threading.Thread.Sleep(20);
             frame++;
             AcruxPreview.PreviewGame.Frame = frame;
             pixels = renderer.Draw(1f, out width, out height);

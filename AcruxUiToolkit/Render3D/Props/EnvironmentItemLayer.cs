@@ -20,86 +20,163 @@ namespace Acrux.Render3D.Props
     /// </summary>
     internal abstract class EnvironmentItemLayer : PropLayer
     {
+        // A sector's live item list, expanded into props on the paint coordinator: a planet region holds thousands
+        // of items, too many to place on the game thread every frame.
+        struct SectorItems
+        {
+            public IReadOnlyList<ItemInfo> Items;
+            public Vector3D Center;
+            public MeshAsset[] Models;
+        }
+
+        // An owner's models by id. The game only appends to its model list (ids are dense), so new ids show up at
+        // the end; a model stays null while it is loading, or for good when this layer does not draw it.
+        sealed class OwnerModels
+        {
+            public readonly List<MyPhysicalModelDefinition> Definitions = new List<MyPhysicalModelDefinition>();
+            public readonly List<MeshAsset> Models = new List<MeshAsset>();
+            public MeshAsset[] Snapshot;
+        }
+
         readonly List<IMyEntity> _entities = new List<IMyEntity>();
         readonly List<MyEntity> _sectors = new List<MyEntity>();
         // By model definition: whether this layer draws it (asked once per definition).
         readonly Dictionary<MyPhysicalModelDefinition, bool> _accepted =
             new Dictionary<MyPhysicalModelDefinition, bool>();
+        readonly Dictionary<IMyEnvironmentOwner, OwnerModels> _owners =
+            new Dictionary<IMyEnvironmentOwner, OwnerModels>();
+        readonly List<SectorItems> _sectorItems = new List<SectorItems>();
+        BoundingSphereD _sphere;
+        MatrixD _worldToScene;
+        bool _expanded;
 
         // Whether this layer draws items of this model.
         protected abstract bool Accepts(MyPhysicalModelDefinition model);
 
         protected abstract int TriangleBudget { get; }
 
-        // Game thread. The items of every planet within the region.
+        public override bool HasContent
+        {
+            get { return _sectorItems.Count > 0 || base.HasContent; }
+        }
+
+        // Game thread. The sectors of every planet within the region, and the models their items use.
         public void Capture(ref SceneCapture capture)
         {
             BeginCapture(ref capture, TriangleBudget);
-            var sphere = new BoundingSphereD(capture.CenterWorld, capture.Radius);
-            _entities.AddRange(MyAPIGateway.Entities.GetTopMostEntitiesInSphere(ref sphere));
+            _sectorItems.Clear();
+            _expanded = false;
+            foreach (OwnerModels models in _owners.Values)
+                models.Snapshot = null;
+            _sphere = new BoundingSphereD(capture.CenterWorld, capture.Radius);
+            _worldToScene = capture.WorldToScene;
+            _entities.AddRange(MyAPIGateway.Entities.GetTopMostEntitiesInSphere(ref _sphere));
             for (int e = 0; e < _entities.Count; e++)
             {
                 var planet = _entities[e] as MyPlanet;
                 if (planet != null && !planet.MarkedForClose && planet.Hierarchy != null)
-                    AddPlanet(planet, ref capture, ref sphere);
+                    AddPlanet(planet);
             }
             _entities.Clear();
             EndCapture();
         }
 
-        void AddPlanet(MyPlanet planet, ref SceneCapture capture, ref BoundingSphereD sphere)
+        void AddPlanet(MyPlanet planet)
         {
             _sectors.Clear();
-            planet.Hierarchy.QuerySphere(ref sphere, _sectors);
-            double radiusSquared = sphere.Radius * sphere.Radius;
+            planet.Hierarchy.QuerySphere(ref _sphere, _sectors);
             for (int s = 0; s < _sectors.Count; s++)
             {
                 var sector = _sectors[s] as MyEnvironmentSector;
                 if (sector == null || sector.IsClosed || sector.MarkedForClose)
                     continue;
-                try
+                MyEnvironmentDataView view = sector.DataView;
+                IMyEnvironmentOwner owner = sector.Owner;
+                IReadOnlyList<ItemInfo> items = view == null ? null : view.Items;
+                if (owner == null || items == null || items.Count == 0)
+                    continue;
+                _sectorItems.Add(new SectorItems
                 {
-                    AddSector(sector, ref capture, ref sphere, radiusSquared);
-                }
-                catch (Exception)
-                {
-                    // A sector switching its detail on the game's worker swaps its data view under us: it is
-                    // read again whole next frame.
-                }
+                    Items = items,
+                    Center = sector.SectorCenter,
+                    Models = ModelsOf(owner)
+                });
             }
             _sectors.Clear();
         }
 
-        void AddSector(MyEnvironmentSector sector, ref SceneCapture capture, ref BoundingSphereD sphere,
-            double radiusSquared)
+        // Game thread: MeshAssets loads and caches only there.
+        MeshAsset[] ModelsOf(IMyEnvironmentOwner owner)
         {
-            MyEnvironmentDataView view = sector.DataView;
-            IMyEnvironmentOwner owner = sector.Owner;
-            if (view == null || owner == null)
+            OwnerModels models;
+            if (!_owners.TryGetValue(owner, out models))
+            {
+                models = new OwnerModels();
+                _owners[owner] = models;
+            }
+            if (models.Snapshot != null)
+                return models.Snapshot;
+
+            while (models.Definitions.Count <= short.MaxValue)
+            {
+                MyPhysicalModelDefinition next = owner.GetModelForId((short)models.Definitions.Count);
+                if (next == null)
+                    break;
+                models.Definitions.Add(next);
+                models.Models.Add(null);
+            }
+            for (int id = 0; id < models.Definitions.Count; id++)
+            {
+                if (models.Models[id] != null)
+                    continue;
+                MyPhysicalModelDefinition definition = models.Definitions[id];
+                if (IsAccepted(definition))
+                    models.Models[id] = Resolve(definition.Model);
+            }
+            models.Snapshot = models.Models.ToArray();
+            return models.Snapshot;
+        }
+
+        // Paint coordinator, before the props are selected.
+        protected override void Expand()
+        {
+            if (_expanded)
                 return;
-            IReadOnlyList<ItemInfo> items = view.Items;
-            if (items == null)
-                return;
-            Vector3D sectorCenter = sector.SectorCenter;
-            MatrixD worldToScene = capture.WorldToScene;
+            _expanded = true;
+            double radiusSquared = _sphere.Radius * _sphere.Radius;
+            for (int s = 0; s < _sectorItems.Count; s++)
+            {
+                try
+                {
+                    AddSector(_sectorItems[s], radiusSquared);
+                }
+                catch (Exception)
+                {
+                    // A sector switching its detail on the game's workers swaps or refills its item list under
+                    // us: what was placed stays, the rest is read again next frame.
+                }
+            }
+        }
+
+        void AddSector(SectorItems sector, double radiusSquared)
+        {
+            IReadOnlyList<ItemInfo> items = sector.Items;
+            MeshAsset[] models = sector.Models;
             int count = items.Count;
             for (int i = 0; i < count; i++)
             {
                 ItemInfo item = items[i];
-                if (item.ModelIndex < 0)
+                if (item.ModelIndex < 0 || item.ModelIndex >= models.Length)
                     continue;
-                Vector3D world = sectorCenter + item.Position;
-                if (Vector3D.DistanceSquared(world, sphere.Center) > radiusSquared)
-                    continue;
-                MyPhysicalModelDefinition definition = owner.GetModelForId(item.ModelIndex);
-                if (definition == null || !IsAccepted(definition))
-                    continue;
-                MeshAsset model = Resolve(definition.Model);
+                MeshAsset model = models[item.ModelIndex];
                 if (model == null)
+                    continue;
+                Vector3D world = sector.Center + item.Position;
+                if (Vector3D.DistanceSquared(world, _sphere.Center) > radiusSquared)
                     continue;
                 MatrixD itemToWorld = MatrixD.CreateFromQuaternion(item.Rotation);
                 itemToWorld.Translation = world;
-                MatrixD toScene = itemToWorld * worldToScene;
+                MatrixD toScene = itemToWorld * _worldToScene;
                 Add(model, ref toScene, Vector3.One, PropTint.Textured);
             }
         }

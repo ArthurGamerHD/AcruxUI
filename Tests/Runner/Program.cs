@@ -1115,10 +1115,12 @@ static class Program
         public Vector2I Size { get; }
         public bool Disposed;
         public int Paints;
+        public byte[] Pixels;
         public bool Update(Action<toolkit::Acrux.Rendering.PixelCanvas> paint)
         {
             Paints++;
-            paint(new toolkit::Acrux.Rendering.PixelCanvas(new byte[Size.X * Size.Y * 4], Size.X, Size.Y));
+            Pixels = new byte[Size.X * Size.Y * 4];
+            paint(new toolkit::Acrux.Rendering.PixelCanvas(Pixels, Size.X, Size.Y));
             return true;
         }
         public void Dispose() { Disposed = true; }
@@ -1141,14 +1143,19 @@ static class Program
         Assembly assembly = typeof(toolkit::Acrux.Rendering.PixelCanvas).Assembly;
         Type cacheType = assembly.GetType("Acrux.Rendering.GradientTextureCache");
         Type keyType = cacheType.GetNestedType("Key", BindingFlags.NonPublic | BindingFlags.Public);
-        Type paintType = typeof(Action<,>).MakeGenericType(typeof(toolkit::Acrux.Rendering.PixelCanvas),
-            assembly.GetType("Acrux.Styling.GradientBrush"));
+        Type brushType = assembly.GetType("Acrux.Styling.GradientBrush");
+        Type painterType = assembly.GetType("Acrux.Rendering.GradientRowPainter");
+        Type prepareType = typeof(Func<,>).MakeGenericType(brushType, painterType);
         var textures = new FakeTextures();
         object cache = Activator.CreateInstance(cacheType, true);
         MethodInfo acquire = cacheType.GetMethod("Acquire", BindingFlags.Instance | BindingFlags.NonPublic);
-        Delegate paint = System.Linq.Expressions.Expression.Lambda(paintType, System.Linq.Expressions.Expression.Empty(),
-            System.Linq.Expressions.Expression.Parameter(typeof(toolkit::Acrux.Rendering.PixelCanvas)),
-            System.Linq.Expressions.Expression.Parameter(assembly.GetType("Acrux.Styling.GradientBrush"))).Compile();
+        var brushParameter = System.Linq.Expressions.Expression.Parameter(brushType);
+        Delegate paint = System.Linq.Expressions.Expression.Lambda(prepareType,
+            System.Linq.Expressions.Expression.Lambda(painterType, System.Linq.Expressions.Expression.Empty(),
+                System.Linq.Expressions.Expression.Parameter(typeof(toolkit::Acrux.Rendering.PixelCanvas)),
+                System.Linq.Expressions.Expression.Parameter(typeof(int)),
+                System.Linq.Expressions.Expression.Parameter(typeof(int))),
+            brushParameter).Compile();
         Func<Color, object> lease = top =>
         {
             var brush = new toolkit::Acrux.Styling.LinearGradientBrush();
@@ -1170,6 +1177,55 @@ static class Program
         ((IDisposable)second).Dispose();
         ((IDisposable)third).Dispose();
         Check(!textures.Created[0].Disposed, "a released gradient texture is kept a while for reuse");
+
+        // With a background runner the bake is split into row bands painted off the render thread; the lease has no
+        // texture (and is pending) until the render thread next asks, which uploads the finished buffer once.
+        Type interop = assembly.GetType("Acrux.Toolkit.Server.ExternalInterop");
+        FieldInfo backgroundField = interop.GetField("RunInBackground", BindingFlags.Static | BindingFlags.NonPublic);
+        object previousBackground = backgroundField.GetValue(null);
+        var queued = new List<Action>();
+        backgroundField.SetValue(null, (Action<Action>)queued.Add);
+        try
+        {
+            MethodInfo prepareFill = assembly.GetType("Acrux.Rendering.GradientTexture")
+                .GetMethod("PrepareFill", BindingFlags.Static | BindingFlags.NonPublic);
+            Delegate fill = System.Linq.Expressions.Expression.Lambda(prepareType,
+                System.Linq.Expressions.Expression.Call(prepareFill, brushParameter,
+                    System.Linq.Expressions.Expression.Constant(new Vector2(256f, 256f)),
+                    System.Linq.Expressions.Expression.Constant(Vector4.Zero)),
+                brushParameter).Compile();
+            var ramp = new toolkit::Acrux.Styling.LinearGradientBrush
+            {
+                EndPoint = new toolkit::Acrux.Styling.RelativePoint(1f, 0f, toolkit::Acrux.Styling.RelativeUnit.Relative)
+            };
+            ramp.GradientStops.Add(new Color(255, 0, 0), 0f);
+            ramp.GradientStops.Add(new Color(0, 0, 255), 1f);
+            object rampKey = Activator.CreateInstance(keyType);
+            keyType.GetField("Brush").SetValue(rampKey, ramp);
+            keyType.GetField("Size").SetValue(rampKey, new Vector2I(256, 256));
+            keyType.GetField("Layout").SetValue(rampKey, new Vector2(256f, 256f));
+            object baking = acquire.Invoke(cache, new[] { textures, rampKey, fill });
+            Type leaseType = baking.GetType();
+            PropertyInfo leaseTexture = leaseType.GetProperty("Texture", BindingFlags.Instance | BindingFlags.NonPublic);
+            PropertyInfo leasePending = leaseType.GetProperty("Pending", BindingFlags.Instance | BindingFlags.NonPublic);
+            FakeTexture baked = textures.Created[textures.Created.Count - 1];
+            bool waiting = leaseTexture.GetValue(baking) == null && (bool)leasePending.GetValue(baking) && baked.Paints == 0;
+            int bands = queued.Count;
+            foreach (Action band in queued.ToArray())
+                band();
+            object ready = leaseTexture.GetValue(baking);
+            leaseTexture.GetValue(baking);
+            byte[] texels = baked.Pixels;
+            int last = (255 * 256 + 255) * 4;
+            Check(waiting && bands > 1 && ready != null && !(bool)leasePending.GetValue(baking) && baked.Paints == 1 &&
+                  texels != null && texels[0] > 220 && texels[2] < 35 && texels[last] < 35 && texels[last + 2] > 220,
+                "a gradient bake is painted in " + bands + " background bands and uploaded once on the next draw");
+            ((IDisposable)baking).Dispose();
+        }
+        finally
+        {
+            backgroundField.SetValue(null, previousBackground);
+        }
 
         // Across surfaces: two LCDs' factories (the toolkit's own budget) resolve the same stores; a factory that
         // cannot share gets none.

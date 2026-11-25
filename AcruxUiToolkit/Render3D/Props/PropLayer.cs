@@ -84,7 +84,7 @@ namespace Acrux.Render3D.Props
         public string PendingWork { get; private set; }
 
         /// <summary>True when the last capture placed anything: the layer is worth adding to the frame.</summary>
-        public bool HasContent
+        public virtual bool HasContent
         {
             get { return _props.Count > 0; }
         }
@@ -117,7 +117,7 @@ namespace Acrux.Render3D.Props
             return model;
         }
 
-        // Game thread. Model space to scene space in toScene.
+        // Game thread, or the paint coordinator from Expand. Model space to scene space in toScene.
         protected void Add(MeshAsset model, ref MatrixD toScene, Vector3 paint, PropTint tint)
         {
             if (model == null || model.TriangleCount == 0)
@@ -131,8 +131,14 @@ namespace Acrux.Render3D.Props
             PendingWork = _waiting ? PendingDescription : null;
         }
 
+        // Paint coordinator: a layer that captured references only turns them into props here.
+        protected virtual void Expand()
+        {
+        }
+
         public void Build()
         {
+            Expand();
             Select();
             BuildTriangles();
         }

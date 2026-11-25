@@ -35,6 +35,8 @@ namespace Acrux.Controls
         string _generatedTextureName;
         bool _textureDirty = true;
         GradientTextureCache.Lease _gradientTexture;
+        // The last drawn gradient, kept on screen while its replacement is still being painted.
+        GradientTextureCache.Lease _staleGradient;
         // A key whose texture could not be made: not retried every frame, only once something about it changes.
         GradientTextureCache.Key _gradientFailed;
         bool _hasGradientFailed;
@@ -262,9 +264,9 @@ namespace Acrux.Controls
             var gradientBounds = new RectangleF(Vector2.Zero, Bounds.Size);
             var relative = new RectangleF(maskBounds.Position - Bounds.Position, maskBounds.Size);
             IDynamicTexture texture = EnsureGradientTexture(context, size, gradient, Vector4.Zero, source, relative,
-                (canvas, brush) => GradientTexture.PaintMasked(canvas, brush, gradientBounds, relative, pixels));
+                brush => GradientTexture.PrepareMasked(brush, gradientBounds, relative, pixels));
             if (texture == null || !texture.IsAvailable)
-                return false;
+                return _gradientTexture != null && _gradientTexture.Pending;
             context.DrawTexture(texture.Source, maskBounds, Color.White, rotation);
             return true;
         }
@@ -304,7 +306,7 @@ namespace Acrux.Controls
 
             Vector2 layout = Bounds.Size;
             IDynamicTexture texture = EnsureGradientTexture(context, supported, gradient, radius, null, default(RectangleF),
-                (canvas, brush) => GradientTexture.PaintFill(canvas, brush, layout, radius));
+                brush => GradientTexture.PrepareFill(brush, layout, radius));
             if (texture != null && texture.IsAvailable)
                 context.DrawTexture(texture.Source, Bounds, Color.White);
             else
@@ -316,6 +318,8 @@ namespace Acrux.Controls
                 DrawStroke(context, border);
         }
 
+        // The texture to draw now: the baked one, or while it is still being painted the previous gradient (or null, for
+        // the fallback color). A pending bake keeps the frame volatile, so the surface redraws until it is ready.
         IDynamicTexture EnsureGradientTexture(
             RenderContext context,
             Vector2I size,
@@ -323,7 +327,7 @@ namespace Acrux.Controls
             Vector4 radius,
             string mask,
             RectangleF maskBounds,
-            Action<PixelCanvas, GradientBrush> paint)
+            Func<GradientBrush, GradientRowPainter> prepare)
         {
             GradientTextureCache cache = context.BorderTextures.Gradients;
             var key = new GradientTextureCache.Key
@@ -341,22 +345,51 @@ namespace Acrux.Controls
                 if (_hasGradientFailed && _gradientFailed.Equals(key))
                     return null;
                 // Acquired before the old lease is released, so a texture this Border shares is not dropped in between.
-                GradientTextureCache.Lease next = cache.Acquire(context.DynamicTextures, key, paint);
-                DisposeGradientTexture();
+                GradientTextureCache.Lease next = cache.Acquire(context.DynamicTextures, key, prepare);
+                GradientTextureCache.Lease previous = _gradientTexture;
                 _gradientTexture = next;
-                _hasGradientFailed = next == null;
-                if (next == null)
-                    _gradientFailed = new GradientTextureCache.Key
+                if (previous != null)
+                {
+                    if (next != null && next.Pending && ReferenceEquals(previous.Owner, cache) && previous.Texture != null)
                     {
-                        Brush = GradientBrushes.Clone(gradient),
-                        Size = size,
-                        Radius = radius,
-                        Layout = Bounds.Size,
-                        Mask = mask,
-                        MaskBounds = maskBounds
-                    };
+                        DisposeStaleGradient();
+                        _staleGradient = previous;
+                    }
+                    else
+                        previous.Dispose();
+                }
+                if (next == null)
+                    RememberGradientFailure(key);
+                else
+                    _hasGradientFailed = false;
             }
-            return _gradientTexture == null ? null : _gradientTexture.Texture;
+            if (_gradientTexture == null)
+            {
+                DisposeStaleGradient();
+                return null;
+            }
+
+            IDynamicTexture ready = _gradientTexture.Texture;
+            if (ready != null)
+            {
+                DisposeStaleGradient();
+                return ready;
+            }
+            if (!_gradientTexture.Pending)
+            {
+                RememberGradientFailure(key);
+                DisposeGradientTexture();
+                return null;
+            }
+            context.MarkVolatile(this);
+            return _staleGradient == null ? null : _staleGradient.Texture;
+        }
+
+        void RememberGradientFailure(GradientTextureCache.Key key)
+        {
+            _hasGradientFailed = true;
+            key.Brush = GradientBrushes.Clone(key.Brush);
+            _gradientFailed = key;
         }
 
         void DisposeGradientTexture()
@@ -364,6 +397,14 @@ namespace Acrux.Controls
             if (_gradientTexture != null)
                 _gradientTexture.Dispose();
             _gradientTexture = null;
+            DisposeStaleGradient();
+        }
+
+        void DisposeStaleGradient()
+        {
+            if (_staleGradient != null)
+                _staleGradient.Dispose();
+            _staleGradient = null;
         }
 
         bool TryDrawOpaquePill(RenderContext context, Color background, Color border)

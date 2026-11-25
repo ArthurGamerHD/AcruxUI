@@ -72,8 +72,7 @@ namespace Acrux.Cartography
 
             CartographyRequest workRequest = CopyRequest(request);
             string requestedPlanetType = ResolvePlanetType(workRequest);
-            RuntimePlanetMetadataRegistration runtimePlanetMetadata =
-                EnsureRuntimePlanetMetadata(workRequest, requestedPlanetType);
+            ApiProvider voxelCubemapApi = ResolveVoxelCubemapApi();
             PlanetDefinitionSnapshot planet = CartographySnapshotBuilder.BuildPlanet(workRequest);
             PlanetOreCatalogSnapshot catalog = CartographySnapshotBuilder.BuildOreCatalog(workRequest);
             var cancellation = new CartographyCancellation();
@@ -93,6 +92,16 @@ namespace Acrux.Cartography
                     try
                     {
                         cancellation.ThrowIfCancelled();
+                        RuntimePlanetMetadataRegistration runtimePlanetMetadata = null;
+                        try
+                        {
+                            runtimePlanetMetadata = EnsureRuntimePlanetMetadata(
+                                workRequest.PlanetEntityId, requestedPlanetType, voxelCubemapApi);
+                        }
+                        catch
+                        {
+                            // As without the API: the survey reads the planet's static definition.
+                        }
                         result = PlanetOreScanner.Scan(
                             workRequest,
                             planet,

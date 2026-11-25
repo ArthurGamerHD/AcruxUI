@@ -3254,6 +3254,7 @@ member Acrux.Rendering.IUiRenderer.get_TextMetrics : System.Func<object, object>
 member Acrux.Rendering.IUiRenderer.get_Textures : System.Func<object, object>
 member Acrux.Rendering.PixelCanvas.BlendPixel`0(int,int,global::VRageMath.Color,float) : System.Action<object, int, int, VRageMath.Color, float>
 member Acrux.Rendering.PixelCanvas.Clear`0(global::VRageMath.Color) : System.Action<object, VRageMath.Color>
+member Acrux.Rendering.PixelCanvas.CopyFrom`0(byte[]) : System.Action<object, byte[]>
 member Acrux.Rendering.PixelCanvas.DrawCircle`0(int,int,int,global::VRageMath.Color,int) : System.Action<object, int, int, int, VRageMath.Color, int>
 member Acrux.Rendering.PixelCanvas.DrawLine`0(int,int,int,int,global::VRageMath.Color,int) : System.Action<object, int, int, int, int, VRageMath.Color, int>
 member Acrux.Rendering.PixelCanvas.FillCircle`0(int,int,int,global::VRageMath.Color) : System.Action<object, int, int, int, VRageMath.Color>

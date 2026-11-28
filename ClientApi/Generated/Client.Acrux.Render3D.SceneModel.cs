@@ -13,10 +13,12 @@ namespace Acrux.Render3D
         public int TriangleCount { get { return __UiBridge_Acrux_Render3D_SceneModel.m10(Native); } }
         public bool SetMesh(global::VRageMath.Vector3[] @vertices, int[] @indices)  { return __UiBridge_Acrux_Render3D_SceneModel.m11(Native, @vertices, @indices); }
         public bool SetMesh(global::VRageMath.Vector3[] @vertices, int[] @indices, global::VRageMath.Color[] @triangleColors)  { return __UiBridge_Acrux_Render3D_SceneModel.m12(Native, @vertices, @indices, @triangleColors); }
-        public void ClearMesh()  { __UiBridge_Acrux_Render3D_SceneModel.m13(Native); }
+        public bool SetModel(string @modelAsset, int @lod)  { return __UiBridge_Acrux_Render3D_SceneModel.m13(Native, @modelAsset, @lod); }
+        public bool SetModel(byte[] @mwm)  { return __UiBridge_Acrux_Render3D_SceneModel.m14(Native, @mwm); }
+        public void ClearMesh()  { __UiBridge_Acrux_Render3D_SceneModel.m15(Native); }
         public SceneModel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Render3D_SceneModel.m14());
+            __AttachNative(__UiBridge_Acrux_Render3D_SceneModel.m16());
         }
     }
     internal static class __UiBridge_Acrux_Render3D_SceneModel
@@ -34,8 +36,10 @@ namespace Acrux.Render3D
         internal static global::System.Func<object, int> m10;
         internal static global::System.Func<object, global::VRageMath.Vector3[], int[], bool> m11;
         internal static global::System.Func<object, global::VRageMath.Vector3[], int[], global::VRageMath.Color[], bool> m12;
-        internal static global::System.Action<object> m13;
-        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object, string, int, bool> m13;
+        internal static global::System.Func<object, byte[], bool> m14;
+        internal static global::System.Action<object> m15;
+        internal static global::System.Func<object> m16;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.MatrixD>>(api, "Acrux.Render3D.SceneModel.get_WorldMatrix");
@@ -51,8 +55,10 @@ namespace Acrux.Render3D
             m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Render3D.SceneModel.get_TriangleCount");
             m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector3[], int[], bool>>(api, "Acrux.Render3D.SceneModel.SetMesh`0(global::VRageMath.Vector3[],int[])");
             m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector3[], int[], global::VRageMath.Color[], bool>>(api, "Acrux.Render3D.SceneModel.SetMesh`0(global::VRageMath.Vector3[],int[],global::VRageMath.Color[])");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.SceneModel.ClearMesh`0()");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Render3D.SceneModel.ctor()");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, int, bool>>(api, "Acrux.Render3D.SceneModel.SetModel`0(string,int)");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte[], bool>>(api, "Acrux.Render3D.SceneModel.SetModel`0(byte[])");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.SceneModel.ClearMesh`0()");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Render3D.SceneModel.ctor()");
         }
     }
 }

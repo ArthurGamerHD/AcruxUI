@@ -114,6 +114,66 @@ namespace Acrux.Render3D
             return true;
         }
 
+        /// <summary>
+        /// Replaces the mesh with a model from the game's or a mod's content (a .mwm path such as
+        /// <c>Models\Cubes\large\FloorPlanMaintenance.mwm</c>, or a model's AssetName) at one of its LODs: 0 is the
+        /// model itself, n the n-th LOD the model lists, and a negative or past-the-end <paramref name="lod"/> the
+        /// coarsest. A model without LODs is drawn as it is. Each triangle takes the average color of its material's
+        /// texture, as the grid scenes draw blocks, and glass is left out. Reads the files on the calling thread.
+        /// False, leaving the mesh as it was, when the model cannot be read or has more than
+        /// <see cref="MAXIMUM_TRIANGLES"/> triangles.
+        /// </summary>
+        public bool SetModel(string modelAsset, int lod)
+        {
+            if (string.IsNullOrWhiteSpace(modelAsset))
+                return false;
+            return SetFromMwm(Models.MeshAssets.ReadLod(Models.ContentFiles.ToModelPath(modelAsset), lod));
+        }
+
+        /// <summary>
+        /// As <see cref="SetModel(string, int)"/>, for a model the client built itself: <paramref name="mwm"/> holds
+        /// a whole .mwm file. The toolkit cannot read a client's local storage, so a model generated at run time is
+        /// passed as its bytes. Its LOD list is ignored; material textures the toolkit cannot open draw white.
+        /// Game thread.
+        /// </summary>
+        public bool SetModel(byte[] mwm)
+        {
+            if (mwm == null || mwm.Length == 0)
+                return false;
+            // MemoryStream is not whitelisted and the reader seeks: a file in the toolkit's own storage gives it a
+            // seekable stream over the bytes.
+            var utilities = Sandbox.ModAPI.MyAPIGateway.Utilities;
+            if (utilities == null)
+                return false;
+            Models.MinimalMwmMesh mesh;
+            try
+            {
+                using (System.IO.BinaryWriter writer = utilities.WriteBinaryFileInLocalStorage(SCRATCH_FILE, typeof(SceneModel)))
+                    writer.Write(mwm);
+                using (System.IO.BinaryReader reader = utilities.ReadBinaryFileInLocalStorage(SCRATCH_FILE, typeof(SceneModel)))
+                {
+                    if (reader == null || !Models.MinimalMwmReader.TryReadMesh(reader, out mesh))
+                        return false;
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+            return SetFromMwm(mesh);
+        }
+
+        const string SCRATCH_FILE = "SceneModel_ClientMwm.tmp";
+
+        bool SetFromMwm(Models.MinimalMwmMesh mesh)
+        {
+            Vector3[] vertices;
+            int[] indices;
+            Color[] colors;
+            return Models.MeshAssets.Flatten(mesh, out vertices, out indices, out colors) &&
+                   SetMesh(vertices, indices, colors);
+        }
+
         /// <summary>Removes the mesh; the model draws nothing until the next <see cref="SetMesh(Vector3[], int[])"/>.</summary>
         public void ClearMesh()
         {

@@ -145,6 +145,70 @@ namespace Acrux.Render3D.Models
             return ReadMesh(modelPath);
         }
 
+        // Game thread. One LOD of a content model: 0 the model itself, n the n-th entry of its LOD list, a negative or
+        // past-the-end lod the coarsest. A LOD file that cannot be read falls back to the next finer one.
+        public static MinimalMwmMesh ReadLod(string modelPath, int lod)
+        {
+            if (string.IsNullOrWhiteSpace(modelPath))
+                return null;
+            List<string> lodPaths = null;
+            using (BinaryReader reader = ContentFiles.Open(modelPath))
+            {
+                if (reader == null)
+                    return null;
+                if (lod != 0)
+                {
+                    MinimalMwmReader.TryReadLodPaths(reader, out lodPaths);
+                    reader.BaseStream.Position = 0;
+                }
+                MinimalMwmMesh mesh;
+                if (lodPaths == null || lodPaths.Count == 0)
+                    return MinimalMwmReader.TryReadMesh(reader, out mesh) ? mesh : null;
+            }
+            int first = lod < 0 || lod > lodPaths.Count ? lodPaths.Count : lod;
+            for (int i = first; i >= 1; i--)
+            {
+                MinimalMwmMesh mesh = ReadMesh(ContentFiles.ToModelPath(lodPaths[i - 1] + ".mwm"));
+                if (mesh != null)
+                    return mesh;
+            }
+            return ReadMesh(modelPath);
+        }
+
+        // Game thread. A read model as one triangle list for a SceneModel: glass left out, as the block layer does,
+        // and each triangle in its material's texture tint. False when nothing is left to draw.
+        public static bool Flatten(MinimalMwmMesh mesh, out Vector3[] vertices, out int[] indices, out Color[] colors)
+        {
+            vertices = null;
+            indices = null;
+            colors = null;
+            if (mesh == null || mesh.Vertices == null || mesh.Vertices.Length == 0)
+                return false;
+            int count = 0;
+            for (int i = 0; i < mesh.Parts.Count; i++)
+                if (!IsGlass(mesh.Parts[i]) && mesh.Parts[i].Indices != null)
+                    count += mesh.Parts[i].Indices.Length / 3 * 3;
+            if (count == 0)
+                return false;
+            indices = new int[count];
+            colors = new Color[count / 3];
+            int at = 0;
+            for (int i = 0; i < mesh.Parts.Count; i++)
+            {
+                MinimalMwmMeshPart part = mesh.Parts[i];
+                if (IsGlass(part) || part.Indices == null)
+                    continue;
+                var tint = new Color(ResolveTextureTint(part.ColorMetalTexture));
+                int length = part.Indices.Length / 3 * 3;
+                Array.Copy(part.Indices, 0, indices, at, length);
+                for (int t = 0; t < length / 3; t++)
+                    colors[at / 3 + t] = tint;
+                at += length;
+            }
+            vertices = mesh.Vertices;
+            return true;
+        }
+
         static MinimalMwmMesh ReadMesh(string path)
         {
             if (string.IsNullOrWhiteSpace(path))

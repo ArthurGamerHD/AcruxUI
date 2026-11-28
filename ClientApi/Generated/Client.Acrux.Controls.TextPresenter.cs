@@ -10,12 +10,14 @@ namespace Acrux.Controls
         public bool ShowCaret { get { return __UiBridge_Acrux_Controls_TextPresenter.m6(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m7(Native, value); } }
         public int CaretIndex { get { return __UiBridge_Acrux_Controls_TextPresenter.m8(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m9(Native, value); } }
         public float CaretWidth { get { return __UiBridge_Acrux_Controls_TextPresenter.m10(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m11(Native, value); } }
-        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m12(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m13(Native, value); } }
-        public float GetCaretOffset()  { return __UiBridge_Acrux_Controls_TextPresenter.m14(Native); }
-        public int GetCaretIndexAt(float @contentX)  { return __UiBridge_Acrux_Controls_TextPresenter.m15(Native, @contentX); }
+        public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_TextPresenter.m12(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m13(Native, (int)(value)); } }
+        public float AlignmentWidth { get { return __UiBridge_Acrux_Controls_TextPresenter.m14(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m15(Native, value); } }
+        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m16(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m17(Native, value); } }
+        public float GetCaretOffset()  { return __UiBridge_Acrux_Controls_TextPresenter.m18(Native); }
+        public int GetCaretIndexAt(float @contentX)  { return __UiBridge_Acrux_Controls_TextPresenter.m19(Native, @contentX); }
         public TextPresenter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m16());
+            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m20());
         }
     }
     internal static class __UiBridge_Acrux_Controls_TextPresenter
@@ -32,11 +34,15 @@ namespace Acrux.Controls
         internal static global::System.Action<object, int> m9;
         internal static global::System.Func<object, float> m10;
         internal static global::System.Action<object, float> m11;
-        internal static global::System.Func<object, bool> m12;
-        internal static global::System.Action<object, bool> m13;
+        internal static global::System.Func<object, int> m12;
+        internal static global::System.Action<object, int> m13;
         internal static global::System.Func<object, float> m14;
-        internal static global::System.Func<object, float, int> m15;
-        internal static global::System.Func<object> m16;
+        internal static global::System.Action<object, float> m15;
+        internal static global::System.Func<object, bool> m16;
+        internal static global::System.Action<object, bool> m17;
+        internal static global::System.Func<object, float> m18;
+        internal static global::System.Func<object, float, int> m19;
+        internal static global::System.Func<object> m20;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextPresenter.get_Text");
@@ -51,11 +57,15 @@ namespace Acrux.Controls
             m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_CaretIndex");
             m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_CaretWidth");
             m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_CaretWidth");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.GetCaretOffset`0()");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, int>>(api, "Acrux.Controls.TextPresenter.GetCaretIndexAt`0(float)");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_TextAlignment");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_TextAlignment");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_AlignmentWidth");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_AlignmentWidth");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.GetCaretOffset`0()");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, int>>(api, "Acrux.Controls.TextPresenter.GetCaretIndexAt`0(float)");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
         }
     }
 }

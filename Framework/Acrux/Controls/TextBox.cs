@@ -49,6 +49,17 @@ namespace Acrux.Controls
             StyledProperty.Register<TextBox, Vector4>(nameof(CornerRadius), new Vector4(6f));
         public static readonly StyledProperty<Vector4> BorderThicknessProperty =
             StyledProperty.Register<TextBox, Vector4>(nameof(BorderThickness), new Vector4(1f));
+        /// <summary>The text's size (Avalonia's TemplatedControl.FontSize), in Acrux text scale units.</summary>
+        public static readonly StyledProperty<float> FontSizeProperty =
+            StyledProperty.Register<TextBox, float>(nameof(FontSize), 0.72f, UiInvalidation.Measure);
+        /// <summary>
+        /// Where the text sits when it is narrower than the box (Avalonia's TextBox.TextAlignment); longer text
+        /// scrolls as before.
+        /// </summary>
+        public static readonly StyledProperty<HorizontalAlignment> TextAlignmentProperty =
+            StyledProperty.Register<TextBox, HorizontalAlignment>(
+                nameof(TextAlignment), HorizontalAlignment.Left, UiInvalidation.Measure);
+        /// <summary>The former name of <see cref="FontSizeProperty"/>, kept for existing callers; not styleable.</summary>
         public static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<TextBox, float>(nameof(TextScale), 0.72f, UiInvalidation.Measure);
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
@@ -123,10 +134,23 @@ namespace Acrux.Controls
             set { SetValue(BorderThicknessProperty, value); }
         }
 
+        public float FontSize
+        {
+            get { return GetValue(FontSizeProperty); }
+            set { SetValue(FontSizeProperty, value); }
+        }
+
+        public HorizontalAlignment TextAlignment
+        {
+            get { return GetValue(TextAlignmentProperty); }
+            set { SetValue(TextAlignmentProperty, value); }
+        }
+
+        /// <summary>The same as <see cref="FontSize"/> (its former name).</summary>
         public float TextScale
         {
-            get { return GetValue(TextScaleProperty); }
-            set { SetValue(TextScaleProperty, value); }
+            get { return FontSize; }
+            set { FontSize = value; }
         }
 
         public BackgroundBrush Background
@@ -287,7 +311,9 @@ namespace Acrux.Controls
                 return;
             bool showPlaceholder = Text.Length == 0 && !IsFocused;
             _presenter.Text = showPlaceholder ? PlaceholderText : Text;
-            _presenter.Scale = TextScale;
+            _presenter.Scale = FontSize;
+            _presenter.TextAlignment = TextAlignment;
+            _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
             _presenter.Color = showPlaceholder ? PlaceholderForeground : Foreground;
             _presenter.ShowCaret = IsFocused;
             _presenter.ShowCapsLock = IsFocused && _capsLockShown;
@@ -306,6 +332,8 @@ namespace Acrux.Controls
                 return;
             _presenter.Text = Text;
             _presenter.CaretIndex = _caretIndex;
+            _presenter.TextAlignment = TextAlignment;
+            _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
             _scroller.RefreshContentLayout();
             float contentX = point.X - _scroller.ViewportBounds.X + _scroller.HorizontalOffset;
             _caretIndex = _presenter.GetCaretIndexAt(contentX);

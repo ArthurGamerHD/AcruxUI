@@ -34,9 +34,15 @@ namespace Acrux.Render3D
         public void Pan(global::Acrux.Render3D.GridSceneState @state, global::VRageMath.Vector2 @delta, float @canvasShortSide)  { __UiBridge_Acrux_Render3D_GridSceneRenderer.m18(Native, global::Acrux.Toolkit.Ui.Native(@state), @delta, @canvasShortSide); }
         public float GetFitZoom(global::Acrux.Render3D.GridSceneState @state)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m19(Native, global::Acrux.Toolkit.Ui.Native(@state)); }
         public bool Scroll(global::Acrux.Render3D.GridSceneState @state, int @delta)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m20(Native, global::Acrux.Toolkit.Ui.Native(@state), @delta); }
-        public void Dispose()  { __UiBridge_Acrux_Render3D_GridSceneRenderer.m21(Native); }
-        public string GetCommonBlock(global::Acrux.Render3D.GridBlockCategory @category)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m22(Native, (byte)(@category)); }
-        public int CountOf(global::Acrux.Render3D.GridBlockCategory @category)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m23(Native, (byte)(@category)); }
+        public int ModelCount { get { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m21(Native); } }
+        public void AddModel(global::Acrux.Render3D.SceneModel @model)  { __UiBridge_Acrux_Render3D_GridSceneRenderer.m22(Native, global::Acrux.Toolkit.Ui.Native(@model)); }
+        public bool RemoveModel(global::Acrux.Render3D.SceneModel @model)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m23(Native, global::Acrux.Toolkit.Ui.Native(@model)); }
+        public void ClearModels()  { __UiBridge_Acrux_Render3D_GridSceneRenderer.m24(Native); }
+        public bool TryProject(global::Acrux.Render3D.GridSceneState @state, global::VRageMath.Vector2 @canvasSize, global::VRageMath.Vector3D @world, out global::VRageMath.Vector2 @pixel) { var __res = __UiBridge_Acrux_Render3D_GridSceneRenderer.m25(Native, global::Acrux.Toolkit.Ui.Native(@state), @canvasSize, @world); @pixel = ((global::VRageMath.Vector2)__res[1]); return ((bool)__res[0]); }
+        public bool TryGetViewRay(global::Acrux.Render3D.GridSceneState @state, global::VRageMath.Vector2 @canvasSize, global::VRageMath.Vector2 @pixel, out global::VRageMath.RayD @ray) { var __res = __UiBridge_Acrux_Render3D_GridSceneRenderer.m26(Native, global::Acrux.Toolkit.Ui.Native(@state), @canvasSize, @pixel); @ray = ((global::VRageMath.RayD)__res[1]); return ((bool)__res[0]); }
+        public void Dispose()  { __UiBridge_Acrux_Render3D_GridSceneRenderer.m27(Native); }
+        public string GetCommonBlock(global::Acrux.Render3D.GridBlockCategory @category)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m28(Native, (byte)(@category)); }
+        public int CountOf(global::Acrux.Render3D.GridBlockCategory @category)  { return __UiBridge_Acrux_Render3D_GridSceneRenderer.m29(Native, (byte)(@category)); }
     }
     internal static class __UiBridge_Acrux_Render3D_GridSceneRenderer
     {
@@ -61,9 +67,15 @@ namespace Acrux.Render3D
         internal static global::System.Action<object, object, global::VRageMath.Vector2, float> m18;
         internal static global::System.Func<object, object, float> m19;
         internal static global::System.Func<object, object, int, bool> m20;
-        internal static global::System.Action<object> m21;
-        internal static global::System.Func<object, byte, string> m22;
-        internal static global::System.Func<object, byte, int> m23;
+        internal static global::System.Func<object, int> m21;
+        internal static global::System.Action<object, object> m22;
+        internal static global::System.Func<object, object, bool> m23;
+        internal static global::System.Action<object> m24;
+        internal static global::System.Func<object, object, global::VRageMath.Vector2, global::VRageMath.Vector3D, object[]> m25;
+        internal static global::System.Func<object, object, global::VRageMath.Vector2, global::VRageMath.Vector2, object[]> m26;
+        internal static global::System.Action<object> m27;
+        internal static global::System.Func<object, byte, string> m28;
+        internal static global::System.Func<object, byte, int> m29;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Render3D.GridSceneRenderer.ctor()");
@@ -87,9 +99,15 @@ namespace Acrux.Render3D
             m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.Vector2, float>>(api, "Acrux.Render3D.GridSceneRenderer.Pan`0(object,global::VRageMath.Vector2,float)");
             m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, float>>(api, "Acrux.Render3D.GridSceneRenderer.GetFitZoom`0(object)");
             m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, int, bool>>(api, "Acrux.Render3D.GridSceneRenderer.Scroll`0(object,int)");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneRenderer.Dispose`0()");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, string>>(api, "Acrux.Render3D.GridSceneRenderer.GetCommonBlock`0(byte)");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, int>>(api, "Acrux.Render3D.GridSceneRenderer.CountOf`0(byte)");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Render3D.GridSceneRenderer.get_ModelCount");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Render3D.GridSceneRenderer.AddModel`0(object)");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Render3D.GridSceneRenderer.RemoveModel`0(object)");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneRenderer.ClearModels`0()");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2, global::VRageMath.Vector3D, object[]>>(api, "Acrux.Render3D.GridSceneRenderer.TryProject#out(object,global::VRageMath.Vector2,global::VRageMath.Vector3D,out global::VRageMath.Vector2)");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2, global::VRageMath.Vector2, object[]>>(api, "Acrux.Render3D.GridSceneRenderer.TryGetViewRay#out(object,global::VRageMath.Vector2,global::VRageMath.Vector2,out global::VRageMath.RayD)");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneRenderer.Dispose`0()");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, string>>(api, "Acrux.Render3D.GridSceneRenderer.GetCommonBlock`0(byte)");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, int>>(api, "Acrux.Render3D.GridSceneRenderer.CountOf`0(byte)");
         }
     }
 }

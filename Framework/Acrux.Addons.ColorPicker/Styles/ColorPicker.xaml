@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ColorView (Components tab of Avalonia's ColorView) and ColorSlider; include from your stylesheet:
+     <StyleInclude Source="/Data/Gui/Styles/Acrux/Addons/ColorPicker.xaml" /> -->
+<Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:addons="using:Acrux.Addons">
+  <Style Selector="addons|ColorView">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="6">
+          <!-- [1][2]...[8]: the samples (PaletteColors), added by the view. -->
+          <UniformGrid Name="PART_Palette" Columns="8" MinHeight="36" />
+          <!-- [RGB|HSV] [hex] -->
+          <Grid ColumnDefinitions="Auto,Auto,*">
+            <ToggleButton Name="PART_RgbButton" Classes="color-model">
+              <TextBlock Classes="color-model-text" Text="RGB" />
+            </ToggleButton>
+            <ToggleButton Name="PART_HsvButton" Grid.Column="1" Classes="color-model">
+              <TextBlock Classes="color-model-text" Text="HSV" />
+            </ToggleButton>
+            <TextBox Name="PART_HexTextBox" Grid.Column="2" Classes="color-hex-input" />
+          </Grid>
+          <!-- [slider H/R] [box] ... : each track the gradient of its component, the others held. -->
+          <Grid ColumnDefinitions="22,*,Auto">
+            <TextBlock Name="PART_Component1Label" Classes="color-component-label" />
+            <addons:ColorSlider Name="PART_Component1Slider" Grid.Column="1" />
+            <TextBox Name="PART_Component1TextBox" Grid.Column="2" Classes="color-component-input" />
+          </Grid>
+          <Grid ColumnDefinitions="22,*,Auto">
+            <TextBlock Name="PART_Component2Label" Classes="color-component-label" />
+            <addons:ColorSlider Name="PART_Component2Slider" Grid.Column="1" />
+            <TextBox Name="PART_Component2TextBox" Grid.Column="2" Classes="color-component-input" />
+          </Grid>
+          <Grid ColumnDefinitions="22,*,Auto">
+            <TextBlock Name="PART_Component3Label" Classes="color-component-label" />
+            <addons:ColorSlider Name="PART_Component3Slider" Grid.Column="1" />
+            <TextBox Name="PART_Component3TextBox" Grid.Column="2" Classes="color-component-input" />
+          </Grid>
+          <Grid Name="PART_AlphaRow" ColumnDefinitions="22,*,Auto">
+            <TextBlock Classes="color-component-label" Text="A" />
+            <addons:ColorSlider Name="PART_AlphaSlider" Grid.Column="1" />
+            <TextBox Name="PART_AlphaTextBox" Grid.Column="2" Classes="color-component-input" />
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Width" Value="320" />
+  </Style>
+
+  <Style Selector="Button.color-swatch">
+    <Setter Property="Margin" Value="2" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.color-model">
+    <Setter Property="Width" Value="52" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="TextBlock.color-model-text">
+    <Setter Property="FontSize" Value="0.56" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.color-hex-input">
+    <Setter Property="Width" Value="NaN" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Margin" Value="8 0 0 0" />
+    <Setter Property="FontSize" Value="0.56" />
+  </Style>
+  <Style Selector="TextBlock.color-component-label">
+    <Setter Property="FontSize" Value="0.56" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.color-component-input">
+    <Setter Property="Width" Value="56" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Padding" Value="4 0 6 0" />
+    <Setter Property="FontSize" Value="0.56" />
+    <Setter Property="TextAlignment" Value="Right" />
+  </Style>
+  <Style Selector="addons|ColorSlider">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Thumb" Classes="color-slider-thumb" />
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Margin" Value="0 0 6 0" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Border.color-slider-thumb">
+    <Setter Property="BorderBrush" Value="{DynamicResource onSurfaceColor}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="9" />
+  </Style>
+  <Style Selector="Button.color-swatch">
+    <Setter Property="BorderBrush" Value="{DynamicResource borderVariantColor}" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="ToggleButton.color-model:checked">
+    <Setter Property="Background" Value="{DynamicResource accentColor}" />
+  </Style>
+</Styles>

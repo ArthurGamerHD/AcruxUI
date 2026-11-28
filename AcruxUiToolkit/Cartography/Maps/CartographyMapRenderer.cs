@@ -261,6 +261,7 @@ namespace Acrux.Cartography.Maps
             public readonly List<AtmosphereScene> AtmosphereScenes = new List<AtmosphereScene>();
             public Acrux.Render3D.Blocks.BlockLayer Blocks;
             public Acrux.Render3D.Voxels.VoxelLayer Voxels;
+            public Acrux.Render3D.Voxels.PlanetEditLayer PlanetEdits;
             public Acrux.Render3D.Models.ModelLayer Models;
             public Acrux.Render3D.Props.VegetationLayer Vegetation;
             public Acrux.Render3D.Props.ForageableLayer Forageables;

@@ -30,6 +30,12 @@ namespace Acrux.Render3D.Blocks
         public bool HasTint;
         public Vector3 Tint;
         public GridHighlightStyle HighlightStyle;
+        // Blocks left out by position (GridSceneState.HideBlock): a client draws its own version of them.
+        public HashSet<Vector3I> Hidden;
+        // Only the block at Only draws (GridSceneState.IsolateBlock); with OnlyNone, no block of this grid does.
+        public bool HasOnly;
+        public bool OnlyNone;
+        public Vector3I Only;
         // Draws this snapshot instead of Grid: its blocks in the snapshot's cells, placed by SnapshotToWorld (the
         // snapshot's metres to world). Highlights then key the snapshot's positions.
         public GridSnapshot Snapshot;
@@ -208,6 +214,10 @@ namespace Acrux.Render3D.Blocks
             public bool HasTint;
             public Vector3 Tint;
             public GridHighlightStyle HighlightStyle;
+            public HashSet<Vector3I> Hidden;
+            public bool HasOnly;
+            public bool OnlyNone;
+            public Vector3I Only;
         }
 
         struct FrameSubpart
@@ -366,7 +376,11 @@ namespace Acrux.Render3D.Blocks
                 HighlightedOnly = view.HighlightedOnly,
                 HasTint = view.HasTint,
                 Tint = view.Tint,
-                HighlightStyle = view.HighlightStyle
+                HighlightStyle = view.HighlightStyle,
+                Hidden = view.Hidden != null && view.Hidden.Count > 0 ? view.Hidden : null,
+                HasOnly = view.HasOnly,
+                OnlyNone = view.OnlyNone,
+                Only = view.Only
             };
             int index = _frameGrids.Count;
             if (snapshot != null)
@@ -1431,6 +1445,10 @@ namespace Acrux.Render3D.Blocks
                 if (!camera.MayBeOnScreen(ref vertex, block.Radius, out pixels) || pixels < minimumPixels)
                     continue;
                 if (grid.HighlightedOnly && (grid.Highlights == null || !grid.Highlights.ContainsKey(block.Position)))
+                    continue;
+                if (grid.Hidden != null && grid.Hidden.Contains(block.Position))
+                    continue;
+                if (grid.HasOnly && (grid.OnlyNone || block.Position != grid.Only))
                     continue;
                 if (cut.Enabled && !cut.Contains(center))
                     continue;

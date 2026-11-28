@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>7b6700dc-7b0a-4e65-8b3f-754ebe339d85</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)ColorModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HsvColor.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ColorSlider.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ColorView.cs" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)Styles\**\*.xaml" Link="Content\Data\Gui\Styles\Acrux\Addons\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+</Project>

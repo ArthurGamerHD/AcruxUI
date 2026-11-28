@@ -41,6 +41,7 @@
     <Import Project="..\Framework\Acrux.Lcd\Acrux.Lcd.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux.ScreenSpace\Acrux.ScreenSpace.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux.Addons.KeySelector\Acrux.Addons.KeySelector.projitems" Label="Shared" />
+    <Import Project="..\Framework\Acrux.Addons.ColorPicker\Acrux.Addons.ColorPicker.projitems" Label="Shared" />
     <Import Project="..\External\Adk\Adk.Utils\Adk.Utils.projitems" Label="Shared" />
     <Import Project="..\External\Adk\Adk.Compression\Adk.Compression.projitems" Label="Shared" />
     <Import Project="..\External\Adk\Adk.Image\Adk.Image.projitems" Label="Shared" />

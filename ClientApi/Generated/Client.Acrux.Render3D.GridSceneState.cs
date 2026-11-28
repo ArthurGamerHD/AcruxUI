@@ -38,11 +38,20 @@ namespace Acrux.Render3D
         public global::Acrux.Render3D.GridHighlightStyle BlockHighlightStyle { get { return (global::Acrux.Render3D.GridHighlightStyle)(__UiBridge_Acrux_Render3D_GridSceneState.m59(Native)); } set { __UiBridge_Acrux_Render3D_GridSceneState.m60(Native, (byte)(value)); } }
         public void HighlightBlock(long @gridId, global::VRageMath.Vector3I @position, global::VRageMath.Color @color)  { __UiBridge_Acrux_Render3D_GridSceneState.m61(Native, @gridId, @position, @color); }
         public void ClearBlockHighlights()  { __UiBridge_Acrux_Render3D_GridSceneState.m62(Native); }
-        public void AddMarker(global::VRageMath.Vector3D @position, global::VRageMath.Vector3 @velocity, global::VRageMath.Color @color)  { __UiBridge_Acrux_Render3D_GridSceneState.m63(Native, @position, @velocity, @color); }
-        public void ClearMarkers()  { __UiBridge_Acrux_Render3D_GridSceneState.m64(Native); }
+        internal global::System.Collections.Generic.Dictionary<long, global::System.Collections.Generic.HashSet<global::VRageMath.Vector3I>> HiddenBlocks { get { return __UiBridge_Acrux_Render3D_GridSceneState.m63(Native); } set { __UiBridge_Acrux_Render3D_GridSceneState.m64(Native, value); } }
+        public void HideBlock(long @gridId, global::VRageMath.Vector3I @position)  { __UiBridge_Acrux_Render3D_GridSceneState.m65(Native, @gridId, @position); }
+        public bool ShowBlock(long @gridId, global::VRageMath.Vector3I @position)  { return __UiBridge_Acrux_Render3D_GridSceneState.m66(Native, @gridId, @position); }
+        public void ClearHiddenBlocks()  { __UiBridge_Acrux_Render3D_GridSceneState.m67(Native); }
+        internal bool HasIsolation { get { return __UiBridge_Acrux_Render3D_GridSceneState.m68(Native); } set { __UiBridge_Acrux_Render3D_GridSceneState.m69(Native, value); } }
+        internal long IsolatedGridId { get { return __UiBridge_Acrux_Render3D_GridSceneState.m70(Native); } set { __UiBridge_Acrux_Render3D_GridSceneState.m71(Native, value); } }
+        internal global::VRageMath.Vector3I IsolatedPosition { get { return __UiBridge_Acrux_Render3D_GridSceneState.m72(Native); } set { __UiBridge_Acrux_Render3D_GridSceneState.m73(Native, value); } }
+        public void IsolateBlock(long @gridId, global::VRageMath.Vector3I @position)  { __UiBridge_Acrux_Render3D_GridSceneState.m74(Native, @gridId, @position); }
+        public void ClearIsolation()  { __UiBridge_Acrux_Render3D_GridSceneState.m75(Native); }
+        public void AddMarker(global::VRageMath.Vector3D @position, global::VRageMath.Vector3 @velocity, global::VRageMath.Color @color)  { __UiBridge_Acrux_Render3D_GridSceneState.m76(Native, @position, @velocity, @color); }
+        public void ClearMarkers()  { __UiBridge_Acrux_Render3D_GridSceneState.m77(Native); }
         public GridSceneState() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Render3D_GridSceneState.m65());
+            __AttachNative(__UiBridge_Acrux_Render3D_GridSceneState.m78());
         }
     }
     internal static class __UiBridge_Acrux_Render3D_GridSceneState
@@ -110,9 +119,22 @@ namespace Acrux.Render3D
         internal static global::System.Action<object, byte> m60;
         internal static global::System.Action<object, long, global::VRageMath.Vector3I, global::VRageMath.Color> m61;
         internal static global::System.Action<object> m62;
-        internal static global::System.Action<object, global::VRageMath.Vector3D, global::VRageMath.Vector3, global::VRageMath.Color> m63;
-        internal static global::System.Action<object> m64;
-        internal static global::System.Func<object> m65;
+        internal static global::System.Func<object, global::System.Collections.Generic.Dictionary<long, global::System.Collections.Generic.HashSet<global::VRageMath.Vector3I>>> m63;
+        internal static global::System.Action<object, global::System.Collections.Generic.Dictionary<long, global::System.Collections.Generic.HashSet<global::VRageMath.Vector3I>>> m64;
+        internal static global::System.Action<object, long, global::VRageMath.Vector3I> m65;
+        internal static global::System.Func<object, long, global::VRageMath.Vector3I, bool> m66;
+        internal static global::System.Action<object> m67;
+        internal static global::System.Func<object, bool> m68;
+        internal static global::System.Action<object, bool> m69;
+        internal static global::System.Func<object, long> m70;
+        internal static global::System.Action<object, long> m71;
+        internal static global::System.Func<object, global::VRageMath.Vector3I> m72;
+        internal static global::System.Action<object, global::VRageMath.Vector3I> m73;
+        internal static global::System.Action<object, long, global::VRageMath.Vector3I> m74;
+        internal static global::System.Action<object> m75;
+        internal static global::System.Action<object, global::VRageMath.Vector3D, global::VRageMath.Vector3, global::VRageMath.Color> m76;
+        internal static global::System.Action<object> m77;
+        internal static global::System.Func<object> m78;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, long>>(api, "Acrux.Render3D.GridSceneState.field_GridId");
@@ -178,9 +200,22 @@ namespace Acrux.Render3D
             m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, byte>>(api, "Acrux.Render3D.GridSceneState.setfield_BlockHighlightStyle");
             m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, long, global::VRageMath.Vector3I, global::VRageMath.Color>>(api, "Acrux.Render3D.GridSceneState.HighlightBlock`0(long,global::VRageMath.Vector3I,global::VRageMath.Color)");
             m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneState.ClearBlockHighlights`0()");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector3D, global::VRageMath.Vector3, global::VRageMath.Color>>(api, "Acrux.Render3D.GridSceneState.AddMarker`0(global::VRageMath.Vector3D,global::VRageMath.Vector3,global::VRageMath.Color)");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneState.ClearMarkers`0()");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Render3D.GridSceneState.ctor()");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.Dictionary<long, global::System.Collections.Generic.HashSet<global::VRageMath.Vector3I>>>>(api, "Acrux.Render3D.GridSceneState.field_HiddenBlocks");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Collections.Generic.Dictionary<long, global::System.Collections.Generic.HashSet<global::VRageMath.Vector3I>>>>(api, "Acrux.Render3D.GridSceneState.setfield_HiddenBlocks");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, long, global::VRageMath.Vector3I>>(api, "Acrux.Render3D.GridSceneState.HideBlock`0(long,global::VRageMath.Vector3I)");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, long, global::VRageMath.Vector3I, bool>>(api, "Acrux.Render3D.GridSceneState.ShowBlock`0(long,global::VRageMath.Vector3I)");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneState.ClearHiddenBlocks`0()");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Render3D.GridSceneState.field_HasIsolation");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Render3D.GridSceneState.setfield_HasIsolation");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, long>>(api, "Acrux.Render3D.GridSceneState.field_IsolatedGridId");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, long>>(api, "Acrux.Render3D.GridSceneState.setfield_IsolatedGridId");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector3I>>(api, "Acrux.Render3D.GridSceneState.field_IsolatedPosition");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector3I>>(api, "Acrux.Render3D.GridSceneState.setfield_IsolatedPosition");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, long, global::VRageMath.Vector3I>>(api, "Acrux.Render3D.GridSceneState.IsolateBlock`0(long,global::VRageMath.Vector3I)");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneState.ClearIsolation`0()");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector3D, global::VRageMath.Vector3, global::VRageMath.Color>>(api, "Acrux.Render3D.GridSceneState.AddMarker`0(global::VRageMath.Vector3D,global::VRageMath.Vector3,global::VRageMath.Color)");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Render3D.GridSceneState.ClearMarkers`0()");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Render3D.GridSceneState.ctor()");
         }
     }
 }

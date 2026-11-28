@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Acrux.Render3D.Blocks;
 using Acrux.Render3D.Missiles;
+using Acrux.Render3D.Models;
 using Acrux.Rendering;
 using Sandbox.ModAPI;
 using VRage.Game.ModAPI;
@@ -35,11 +36,13 @@ namespace Acrux.Render3D
             public float[] DepthBuffer;
             public readonly BlockLayer Blocks = new BlockLayer();
             public readonly BlockLayer XRay = new BlockLayer();
+            public ModelLayer Models;
         }
 
         readonly SceneFramePipeline<FrameSlot> _pipeline = new SceneFramePipeline<FrameSlot>(() => new FrameSlot());
         readonly GridInspection _inspection = new GridInspection();
         readonly List<BlockGridView> _views = new List<BlockGridView>();
+        readonly List<SceneModel> _models = new List<SceneModel>();
         BlockLayer _lastLayer;
         BlockLayer _lastXRay;
         bool _disposed;
@@ -289,6 +292,120 @@ namespace Acrux.Render3D
             return true;
         }
 
+        /// <summary>The models added with <see cref="AddModel"/>.</summary>
+        public int ModelCount
+        {
+            get { return _models.Count; }
+        }
+
+        /// <summary>
+        /// Draws a client mesh in this renderer's scene, depth-tested against the grid's blocks. Its
+        /// <see cref="SceneModel.WorldMatrix"/> places it in the world, so a model built in a block's local metres
+        /// takes that block's world matrix. With <see cref="GridSceneState.HideBlock"/> it replaces a block (a block
+        /// being edited). Adding the same model twice keeps one. Caller's thread; the next frame shows it. Models are
+        /// not drawn over a memory snapshot of a grid that is no longer near.
+        /// </summary>
+        public void AddModel(SceneModel model)
+        {
+            if (model != null && !_models.Contains(model))
+                _models.Add(model);
+        }
+
+        /// <summary>Stops drawing a model. False when it was not added.</summary>
+        public bool RemoveModel(SceneModel model)
+        {
+            return model != null && _models.Remove(model);
+        }
+
+        /// <summary>Stops drawing every model.</summary>
+        public void ClearModels()
+        {
+            _models.Clear();
+        }
+
+        /// <summary>
+        /// Where a point in the world shows on a canvas of <paramref name="canvasSize"/> pixels with the state's
+        /// camera, as the frames draw it: for placing a client's own overlay (handles, labels) over the picture.
+        /// False when the grid is unknown or the point is behind the camera.
+        /// </summary>
+        public bool TryProject(GridSceneState state, Vector2 canvasSize, Vector3D world, out Vector2 pixel)
+        {
+            pixel = Vector2.Zero;
+            SceneCamera camera;
+            MatrixD worldToScene;
+            if (!TryGetSceneCamera(state, canvasSize, out camera, out worldToScene))
+                return false;
+            double depth;
+            return camera.TryProject(Vector3D.Transform(world, worldToScene), out pixel, out depth);
+        }
+
+        /// <summary>
+        /// The ray in the world through a pixel of a canvas of <paramref name="canvasSize"/> pixels, from the state's
+        /// camera: for picking what the pointer is over (a block, a face of a client's model). False when the grid is
+        /// unknown.
+        /// </summary>
+        public bool TryGetViewRay(GridSceneState state, Vector2 canvasSize, Vector2 pixel, out RayD ray)
+        {
+            ray = default(RayD);
+            SceneCamera camera;
+            MatrixD worldToScene;
+            if (!TryGetSceneCamera(state, canvasSize, out camera, out worldToScene))
+                return false;
+            MatrixD sceneToWorld = MatrixD.Invert(worldToScene);
+            Vector3D direction = Vector3D.TransformNormal(camera.GetRay(pixel), sceneToWorld);
+            direction.Normalize();
+            ray = new RayD(Vector3D.Transform(camera.Position, sceneToWorld), direction);
+            return true;
+        }
+
+        // The camera and scene frame PrepareFrame builds for a canvas of this size.
+        static bool TryGetSceneCamera(GridSceneState state, Vector2 canvasSize, out SceneCamera camera,
+            out MatrixD worldToScene)
+        {
+            camera = default(SceneCamera);
+            worldToScene = MatrixD.Identity;
+            int width = (int)canvasSize.X;
+            int height = (int)canvasSize.Y;
+            Subject subject;
+            if (width <= 0 || height <= 0 || !TryGetSubject(state, out subject))
+                return false;
+            worldToScene = MatrixD.Invert(subject.DisplayToWorld) * MatrixD.CreateTranslation(-subject.Box.Center);
+            camera = BuildCamera(state, subject.Radius, width, height);
+            return true;
+        }
+
+        // IsolateBlock: the isolated grid draws only that block (enclosed or not: its neighbors are gone), every
+        // other grid nothing.
+        static void ApplyIsolation(GridSceneState state, ref BlockGridView view, long gridId)
+        {
+            view.HasOnly = state.HasIsolation;
+            if (!state.HasIsolation)
+                return;
+            view.OnlyNone = gridId != state.IsolatedGridId;
+            view.Only = state.IsolatedPosition;
+            view.IncludeEnclosed = true;
+        }
+
+                static HashSet<Vector3I> HiddenOf(GridSceneState state, long gridId)
+        {
+            HashSet<Vector3I> hidden;
+            return state.HiddenBlocks.TryGetValue(gridId, out hidden) ? hidden : null;
+        }
+
+        // The client meshes, after the blocks so a blended model lies over them.
+        void AddModelLayer(FrameSlot slot, SceneFrame frame, ref SceneCapture capture)
+        {
+            if (_models.Count == 0)
+                return;
+            if (slot.Models == null)
+                slot.Models = new ModelLayer();
+            ModelLayer models = slot.Models;
+            if (!models.Capture(ref capture, _models))
+                return;
+            frame.Builds.Add(models.Build);
+            frame.Commands.Add((target, first, end) => models.Draw(target, frame.DepthBuffer, first, end));
+        }
+
         SceneFrame PrepareFrame(FrameSlot slot, PixelCanvas canvas, GridSceneState state)
         {
             var frame = new SceneFrame();
@@ -323,6 +440,8 @@ namespace Acrux.Render3D
             for (int p = 0; p < _pieces.Count; p++)
             {
                 Piece piece = _pieces[p];
+                piece.View.Hidden = HiddenOf(state, piece.Id);
+                ApplyIsolation(state, ref piece.View, piece.Id);
                 Dictionary<Vector3I, Vector3> damage = damaged ? DamageColorsOf(piece.Id) : null;
                 if (xRay && damage != null)
                     damage = XRayDamageOf(piece.Id, damage, state).Hull;
@@ -377,6 +496,7 @@ namespace Acrux.Render3D
             frame.Initialize = () => frame.DepthBuffer = SceneFrame.ClearDepth(ref slot.DepthBuffer, width, height);
             frame.Builds.Add(layer.Build);
             frame.Commands.Add((target, first, end) => layer.Draw(target, frame.DepthBuffer, first, end));
+            AddModelLayer(slot, frame, ref capture);
             if (xRay)
             {
                 for (int p = 0; p < _pieces.Count; p++)
@@ -389,6 +509,8 @@ namespace Acrux.Render3D
                     if (damage != null)
                         colors = XRayDamageOf(_pieces[p].Id, damage, state).Category;
                     BlockGridView view = _pieces[p].View;
+                    view.Hidden = HiddenOf(state, _pieces[p].Id);
+                    ApplyIsolation(state, ref view, _pieces[p].Id);
                     view.Highlights = colors;
                     view.HighlightedOnly = true;
                     view.IncludeEnclosed = true;
@@ -876,6 +998,7 @@ namespace Acrux.Render3D
             _disposed = true;
             _pipeline.Dispose();
             _inspection.Reset();
+            _models.Clear();
             _damageColors = null;
             _missingColors = null;
             _xRayColors = null;

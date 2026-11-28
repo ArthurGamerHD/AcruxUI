@@ -1,5 +1,6 @@
 using System;
 using Acrux.Render3D;
+using Acrux.Render3D.Voxels;
 using Acrux.Rendering;
 using Sandbox.ModAPI;
 using VRageMath;
@@ -51,6 +52,8 @@ namespace Acrux.Cartography.Maps.Planet3D
         public double SpherizeEnd;
         // 0..1, for a view fading in from the flat globe.
         public float ReliefScale = 1f;
+        // Ground another layer draws from the planet's edited voxels; null when none.
+        public TerrainCut Cut;
 
         readonly SceneTriangleList _triangles = new SceneTriangleList();
         readonly float[] _cosine = new float[SEGMENTS];
@@ -65,6 +68,11 @@ namespace Acrux.Cartography.Maps.Planet3D
         const double CELL_HYSTERESIS = 0.35d;
         Vector3 _light;
         double _inverseFocal;
+        // The cut's screen rectangle, inclusive; empty when nothing is cut.
+        int _cutMinX;
+        int _cutMinY;
+        int _cutMaxX = -1;
+        int _cutMaxY = -1;
 
         public TerrainScene()
         {
@@ -89,8 +97,11 @@ namespace Acrux.Cartography.Maps.Planet3D
         public void Build()
         {
             _triangles.Clear();
+            _cutMaxX = -1;
+            _cutMaxY = -1;
             if (Heights == null)
                 return;
+            PrepareCut();
             _pixels.Prepare(Camera.Width * Camera.Height);
             _lattices.Prepare(Camera.Height);
             _inverseFocal = 1d / Math.Max(1e-6, Camera.FocalLengthPixels);
@@ -364,7 +375,75 @@ namespace Acrux.Cartography.Maps.Planet3D
                 return;
             TerrainRasterizer.RasterizeTerrain(canvas.Width, canvas.Height, depthBuffer, _triangles, _pixels,
                 firstRow, endRow);
+            ApplyCut(canvas.Width, depthBuffer, firstRow, endRow);
             Resolve(canvas, depthBuffer, firstRow, endRow);
+        }
+
+        // Where the cut's box can be on screen; a box reaching behind the camera may be anywhere.
+        void PrepareCut()
+        {
+            TerrainCut cut = Cut;
+            if (cut == null)
+                return;
+            SceneCamera camera = Camera;
+            double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+            BoundingBoxD bounds = cut.Bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                var corner = new Vector3D((i & 1) == 0 ? bounds.Min.X : bounds.Max.X,
+                    (i & 2) == 0 ? bounds.Min.Y : bounds.Max.Y, (i & 4) == 0 ? bounds.Min.Z : bounds.Max.Z);
+                SceneVertex view;
+                camera.ToCameraSpace(ref corner, out view);
+                if (!(view.Z > camera.NearDepth))
+                {
+                    minX = minY = 0d;
+                    maxX = camera.Width;
+                    maxY = camera.Height;
+                    break;
+                }
+                double x = camera.CenterX + camera.FocalLengthPixels * view.X / view.Z;
+                double y = camera.CenterY - camera.FocalLengthPixels * view.Y / view.Z;
+                minX = Math.Min(minX, x);
+                minY = Math.Min(minY, y);
+                maxX = Math.Max(maxX, x);
+                maxY = Math.Max(maxY, y);
+            }
+            _cutMinX = (int)Math.Max(0d, Math.Floor(minX));
+            _cutMinY = (int)Math.Max(0d, Math.Floor(minY));
+            _cutMaxX = (int)Math.Min(camera.Width - 1d, Math.Ceiling(maxX));
+            _cutMaxY = (int)Math.Min(camera.Height - 1d, Math.Ceiling(maxY));
+        }
+
+        // Between rasterizing and shading, on this band: terrain pixels whose ground lies in a cut cell are given
+        // back (no depth, not shaded), for the edited voxels drawn after the terrain, or the sky behind it.
+        void ApplyCut(int width, float[] depthBuffer, int firstRow, int endRow)
+        {
+            TerrainCut cut = Cut;
+            if (cut == null || _cutMaxX < _cutMinX)
+                return;
+            int[] stamps = _pixels.Stamps;
+            int stamp = _pixels.Stamp;
+            SceneCamera camera = Camera;
+            int last = Math.Min(endRow - 1, _cutMaxY);
+            for (int y = Math.Max(firstRow, _cutMinY); y <= last; y++)
+            {
+                int row = y * width;
+                for (int x = _cutMinX; x <= _cutMaxX; x++)
+                {
+                    int index = row + x;
+                    if (stamps[index] != stamp)
+                        continue;
+                    Vector3D ray = camera.GetRay(new Vector2(x + 0.5f, y + 0.5f));
+                    double along = Vector3D.Dot(ray, camera.Forward);
+                    if (along <= 1e-6)
+                        continue;
+                    Vector3D ground = camera.Position + ray * (-depthBuffer[index] / along);
+                    if (!cut.Covers(ground))
+                        continue;
+                    stamps[index] = stamp - 1;
+                    depthBuffer[index] = float.NegativeInfinity;
+                }
+            }
         }
 
         // Second half of the terrain pass, on this band only: every pixel the terrain won is shaded once.

@@ -52,6 +52,8 @@ namespace Acrux.Render3D
         {
             Blocks.BlockLayer.ReleaseShared();
             Voxels.VoxelLayer.ReleaseShared();
+            Voxels.PlanetEditLayer.ReleaseShared();
+            Voxels.PlanetVoxelEdits.ReleaseShared();
             Models.MeshAssets.Release();
         }
     }

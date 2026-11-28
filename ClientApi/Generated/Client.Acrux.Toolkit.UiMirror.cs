@@ -5,6 +5,8 @@ namespace Acrux.Toolkit
     {
         internal static void LoadGenerated(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
+            global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorSlider.Load(api);
+            global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorView.Load(api);
             global::Acrux.Addons.__UiBridge_Acrux_Addons_KeySelector.Load(api);
             global::Acrux.Animation.__UiBridge_Acrux_Animation_ActionKeyframe.Load(api);
             global::Acrux.Animation.__UiBridge_Acrux_Animation_AnimationController.Load(api);
@@ -223,6 +225,8 @@ namespace Acrux.Toolkit
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TextureBrush.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_Transform.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TranslateTransform.Load(api);
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorSlider", native => { var w = new global::Acrux.Addons.ColorSlider(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorView", native => { var w = new global::Acrux.Addons.ColorView(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.KeySelector", native => { var w = new global::Acrux.Addons.KeySelector(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.ActionKeyframe", native => { var w = new global::Acrux.Animation.ActionKeyframe(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.AnimationController", native => { var w = new global::Acrux.Animation.AnimationController(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -426,6 +430,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("byte", typeof(byte), __v => (object)(((byte)__v)), __w => (object)(((byte)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("double", typeof(double), __v => (object)(((double)__v)), __w => (object)(((double)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("float", typeof(float), __v => (object)(((float)__v)), __w => (object)(((float)__w)));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Addons.ColorComponent", typeof(global::Acrux.Addons.ColorComponent), __v => (object)((int)(((global::Acrux.Addons.ColorComponent)__v))), __w => (object)((global::Acrux.Addons.ColorComponent)(((int)__w))));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Addons.ColorModel", typeof(global::Acrux.Addons.ColorModel), __v => (object)((int)(((global::Acrux.Addons.ColorModel)__v))), __w => (object)((global::Acrux.Addons.ColorModel)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Animation.PageSlide", typeof(global::Acrux.Animation.PageSlide), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Animation.PageSlide)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Animation.PageSlide>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.ButtonShape", typeof(global::Acrux.Controls.ButtonShape), __v => (object)((int)(((global::Acrux.Controls.ButtonShape)__v))), __w => (object)((global::Acrux.Controls.ButtonShape)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.ContextMenu", typeof(global::Acrux.Controls.ContextMenu), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Controls.ContextMenu)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ContextMenu>(((object)__w))));
@@ -462,6 +468,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.StretchDirection", typeof(global::Acrux.Styling.StretchDirection), __v => (object)((int)(((global::Acrux.Styling.StretchDirection)__v))), __w => (object)((global::Acrux.Styling.StretchDirection)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.Transform", typeof(global::Acrux.Styling.Transform), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Styling.Transform)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::System.Collections.Generic.IList<float>", typeof(global::System.Collections.Generic.IList<float>), __v => (object)(((global::System.Collections.Generic.IList<float>)__v)), __w => (object)(((global::System.Collections.Generic.IList<float>)__w)));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::System.Collections.Generic.IList<global::VRageMath.Color>", typeof(global::System.Collections.Generic.IList<global::VRageMath.Color>), __v => (object)(((global::System.Collections.Generic.IList<global::VRageMath.Color>)__v)), __w => (object)(((global::System.Collections.Generic.IList<global::VRageMath.Color>)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::System.Collections.IEnumerable", typeof(global::System.Collections.IEnumerable), __v => (object)(global::Acrux.Toolkit.Ui.ItemsToWire(((global::System.Collections.IEnumerable)__v))), __w => (object)(global::Acrux.Toolkit.Ui.ItemsFromWire(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::System.TimeSpan", typeof(global::System.TimeSpan), __v => (object)(((global::System.TimeSpan)__v)), __w => (object)(((global::System.TimeSpan)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::VRageMath.Color", typeof(global::VRageMath.Color), __v => (object)(((global::VRageMath.Color)__v)), __w => (object)(((global::VRageMath.Color)__w)));
@@ -533,6 +540,10 @@ namespace Acrux.Toolkit
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, object, bool>>>(api, "Acrux.Layout.Decorator.hook.IsAuxiliaryChild(object)"); if (__hook != null) __hook(new global::System.Func<object, object, bool>((__peer, __w_child) => ((global::Acrux.Layout.Decorator)__peer).__Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_202(__w_child))); }
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, global::VRageMath.Vector4>>>(api, "Acrux.Layout.Decorator.hook.GetLayoutPadding()"); if (__hook != null) __hook(new global::System.Func<object, global::VRageMath.Vector4>((__peer) => ((global::Acrux.Layout.Decorator)__peer).__Hook_Acrux_Layout_Decorator_GetLayoutPadding_203())); }
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, object, bool>>>(api, "Acrux.Styling.BackgroundBrush.hook.EqualsCore(object)"); if (__hook != null) __hook(new global::System.Func<object, object, bool>((__peer, __w_other) => ((global::Acrux.Styling.BackgroundBrush)__peer).__Hook_Acrux_Styling_BackgroundBrush_EqualsCore_222(__w_other))); }
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorComponent", typeof(global::Acrux.Addons.ColorComponent));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorModel", typeof(global::Acrux.Addons.ColorModel));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorSlider", typeof(global::Acrux.Addons.ColorSlider));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorView", typeof(global::Acrux.Addons.ColorView));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.KeySelector", typeof(global::Acrux.Addons.KeySelector));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.ActionKeyframe", typeof(global::Acrux.Animation.ActionKeyframe));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.AnimationConflict", typeof(global::Acrux.Animation.AnimationConflict));
@@ -810,6 +821,10 @@ namespace Acrux.Toolkit
                 case "VRageMath.Color": { global::VRageMath.Color v; return p.TryGetResource<global::VRageMath.Color>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "VRageMath.Vector2": { global::VRageMath.Vector2 v; return p.TryGetResource<global::VRageMath.Vector2>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "VRageMath.Vector4": { global::VRageMath.Vector4 v; return p.TryGetResource<global::VRageMath.Vector4>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Addons.ColorComponent": { global::Acrux.Addons.ColorComponent v; return p.TryGetResource<global::Acrux.Addons.ColorComponent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Addons.ColorModel": { global::Acrux.Addons.ColorModel v; return p.TryGetResource<global::Acrux.Addons.ColorModel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Addons.ColorSlider": { global::Acrux.Addons.ColorSlider v; return p.TryGetResource<global::Acrux.Addons.ColorSlider>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Addons.ColorView": { global::Acrux.Addons.ColorView v; return p.TryGetResource<global::Acrux.Addons.ColorView>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Addons.KeySelector": { global::Acrux.Addons.KeySelector v; return p.TryGetResource<global::Acrux.Addons.KeySelector>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Animation.ActionKeyframe": { global::Acrux.Animation.ActionKeyframe v; return p.TryGetResource<global::Acrux.Animation.ActionKeyframe>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Animation.AnimationConflict": { global::Acrux.Animation.AnimationConflict v; return p.TryGetResource<global::Acrux.Animation.AnimationConflict>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

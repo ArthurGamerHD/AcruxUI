@@ -448,6 +448,7 @@ namespace Acrux.Cartography.Maps
             frame.Initialize = () => frame.DepthBuffer = PrepareStarDepthBuffer(slot, width, height);
             AddLayer(frame, scene);
             Vector3 light = TerrainScene.GetMapLight(surface.TargetDirection, PlanetLocalNorth);
+            AddPlanetEditLayer(frame, scene, camera, planet, light);
             if (state.BlocksVisible)
                 AddBlockLayer(frame, camera, planet, surface.Target, Math.Max(250d, distance * 2d), light, null);
             if (state.VoxelMapsVisible)
@@ -527,6 +528,8 @@ namespace Acrux.Cartography.Maps
             AddLayer(frame, scene);
             // One set of entity layers per frame: the camera is inside one planet at a time.
             Vector3 light = TerrainScene.GetMapLight(nadir, PlanetLocalNorth);
+            if (firstTerrain)
+                AddPlanetEditLayer(frame, scene, sceneCamera, entity, light);
             if (state.VoxelMapsVisible && firstTerrain)
                 AddVoxelLayer(frame, sceneCamera, entity, position, Math.Max(2000d, altitude * 4d), light);
             // Every grid, the screen's own included; only the screen block itself is left out.
@@ -832,6 +835,21 @@ namespace Acrux.Cartography.Maps
             AddLayer(frame, _slot.Voxels);
         }
 
+        // The planet's edited voxels (craters, mines) around the camera, over the terrain, which leaves out the
+        // heightmap ground they replace. Drawn whenever the terrain is: they are the terrain.
+        void AddPlanetEditLayer(SceneFrame frame, TerrainScene terrain, SceneCamera camera, MyPlanet planet,
+            Vector3 light)
+        {
+            if (_slot.PlanetEdits == null)
+                _slot.PlanetEdits = new PlanetEditLayer(VoxelMaterialPalette.Shared);
+            PlanetEditLayer layer = _slot.PlanetEdits;
+            SceneCapture capture = PlanetCapture(camera, planet, camera.Position, 0d, light, null);
+            layer.Capture(ref capture, planet);
+            terrain.Cut = layer.Cut;
+            if (layer.HasContent || layer.PendingWork != null)
+                AddLayer(frame, layer);
+        }
+
         // The game's own limit when its gravity component is readable, else its formula over the generator's gravity.
         static double GetGravityWellAltitude(MyPlanet planet)
         {
@@ -869,6 +887,7 @@ namespace Acrux.Cartography.Maps
             scene.SpherizeStart = well * SPHERIZE_START_FRACTION;
             scene.SpherizeEnd = well;
             scene.ReliefScale = 1f;
+            scene.Cut = null;
             scene.Heights = heights;
             scene.Colors = colors;
             scene.Surface = colors == null ? null : colors.Surface;

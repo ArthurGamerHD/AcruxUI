@@ -209,6 +209,73 @@ namespace Acrux.Render3D
             BlockHighlightsVersion++;
         }
 
+        // By grid (zero: the drawn grid), then block position; replaced whole on change, so frames keep their copy.
+        internal Dictionary<long, HashSet<Vector3I>> HiddenBlocks = new Dictionary<long, HashSet<Vector3I>>();
+
+        /// <summary>
+        /// Leaves one block out of the scene, so a client can draw its own version of it with a
+        /// <see cref="SceneModel"/> (<see cref="GridSceneRenderer.AddModel"/>): a block being edited, a preview of a
+        /// change. <paramref name="gridId"/> and the position are as for <see cref="HighlightBlock"/>.
+        /// </summary>
+        public void HideBlock(long gridId, Vector3I position)
+        {
+            HashSet<Vector3I> blocks;
+            if (HiddenBlocks.TryGetValue(gridId, out blocks) && blocks.Contains(position))
+                return;
+            var hidden = new Dictionary<long, HashSet<Vector3I>>(HiddenBlocks);
+            blocks = blocks == null ? new HashSet<Vector3I>() : new HashSet<Vector3I>(blocks);
+            blocks.Add(position);
+            hidden[gridId] = blocks;
+            HiddenBlocks = hidden;
+        }
+
+        /// <summary>Draws a block <see cref="HideBlock"/> left out again. False when it was not hidden.</summary>
+        public bool ShowBlock(long gridId, Vector3I position)
+        {
+            HashSet<Vector3I> blocks;
+            if (!HiddenBlocks.TryGetValue(gridId, out blocks) || !blocks.Contains(position))
+                return false;
+            var hidden = new Dictionary<long, HashSet<Vector3I>>(HiddenBlocks);
+            blocks = new HashSet<Vector3I>(blocks);
+            blocks.Remove(position);
+            if (blocks.Count == 0)
+                hidden.Remove(gridId);
+            else
+                hidden[gridId] = blocks;
+            HiddenBlocks = hidden;
+            return true;
+        }
+
+        /// <summary>Draws every block <see cref="HideBlock"/> left out again.</summary>
+        public void ClearHiddenBlocks()
+        {
+            if (HiddenBlocks.Count != 0)
+                HiddenBlocks = new Dictionary<long, HashSet<Vector3I>>();
+        }
+
+        // The one block drawn (IsolateBlock), by grid (zero: the drawn grid) and position.
+        internal bool HasIsolation;
+        internal long IsolatedGridId;
+        internal Vector3I IsolatedPosition;
+
+        /// <summary>
+        /// Draws only one block of the scene, every other block and subgrid left out: an editor showing the block it
+        /// edits on its own. <paramref name="gridId"/> and the position are as for <see cref="HighlightBlock"/>.
+        /// Client models (<see cref="GridSceneRenderer.AddModel"/>) still draw.
+        /// </summary>
+        public void IsolateBlock(long gridId, Vector3I position)
+        {
+            HasIsolation = true;
+            IsolatedGridId = gridId;
+            IsolatedPosition = position;
+        }
+
+        /// <summary>Draws every block again after <see cref="IsolateBlock"/>.</summary>
+        public void ClearIsolation()
+        {
+            HasIsolation = false;
+        }
+
         /// <summary>
         /// Marks a point in the world (an incoming missile) with a small diamond seen through everything, and a line
         /// along its velocity (metres per second) showing where it goes in the next second. Only drawn with the live

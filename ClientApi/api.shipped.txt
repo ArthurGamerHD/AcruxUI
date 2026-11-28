@@ -1,3 +1,11 @@
+enum Acrux.Addons.ColorComponent : int
+enum Acrux.Addons.ColorComponent.Alpha = 0
+enum Acrux.Addons.ColorComponent.Component1 = 1
+enum Acrux.Addons.ColorComponent.Component2 = 2
+enum Acrux.Addons.ColorComponent.Component3 = 3
+enum Acrux.Addons.ColorModel : int
+enum Acrux.Addons.ColorModel.Hsva = 0
+enum Acrux.Addons.ColorModel.Rgba = 1
 enum Acrux.Animation.AnimationConflict : int
 enum Acrux.Animation.AnimationConflict.Allow = 0
 enum Acrux.Animation.AnimationConflict.Ignore = 2
@@ -504,6 +512,61 @@ handshake BroadcastChannel = 4702692962412611842
 handshake ProtocolVersion = 1
 handshake RequestChannel = 0x4143525558554901
 handshake RequestChannel = 4702692962412611841
+member Acrux.Addons.ColorSlider.ctor() : System.Func<object>
+member Acrux.Addons.ColorSlider.field_ColorComponentProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_ColorModelProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_ColorProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_IsPerceptiveProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_ThumbSizeProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_TrackHeightProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.field_TrackInsetProperty : System.Func<object>
+member Acrux.Addons.ColorSlider.get_Color : System.Func<object, VRageMath.Color>
+member Acrux.Addons.ColorSlider.get_ColorChanged : System.Func<object, System.Action<VRageMath.Color>>
+member Acrux.Addons.ColorSlider.get_ColorComponent : System.Func<object, int>
+member Acrux.Addons.ColorSlider.get_ColorModel : System.Func<object, int>
+member Acrux.Addons.ColorSlider.get_IsPerceptive : System.Func<object, bool>
+member Acrux.Addons.ColorSlider.get_ThumbSize : System.Func<object, float>
+member Acrux.Addons.ColorSlider.get_TrackHeight : System.Func<object, float>
+member Acrux.Addons.ColorSlider.get_TrackInset : System.Func<object, float>
+member Acrux.Addons.ColorSlider.set_Color : System.Action<object, VRageMath.Color>
+member Acrux.Addons.ColorSlider.set_ColorChanged : System.Action<object, System.Action<VRageMath.Color>>
+member Acrux.Addons.ColorSlider.set_ColorComponent : System.Action<object, int>
+member Acrux.Addons.ColorSlider.set_ColorModel : System.Action<object, int>
+member Acrux.Addons.ColorSlider.set_IsPerceptive : System.Action<object, bool>
+member Acrux.Addons.ColorSlider.set_ThumbSize : System.Action<object, float>
+member Acrux.Addons.ColorSlider.set_TrackHeight : System.Action<object, float>
+member Acrux.Addons.ColorSlider.set_TrackInset : System.Action<object, float>
+member Acrux.Addons.ColorView.ToHex`0(global::VRageMath.Color,bool)s : System.Func<VRageMath.Color, bool, string>
+member Acrux.Addons.ColorView.TryParseHex#out(string,byte,out global::VRageMath.Color)s : System.Func<string, byte, object[]>
+member Acrux.Addons.ColorView.ctor() : System.Func<object>
+member Acrux.Addons.ColorView.field_ColorModelProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_ColorProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_DefaultPalette : System.Func<System.Collections.Generic.IList<VRageMath.Color>>
+member Acrux.Addons.ColorView.field_IsAlphaVisibleProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_IsColorModelVisibleProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_IsColorPaletteVisibleProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_IsComponentTextInputVisibleProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_IsHexInputVisibleProperty : System.Func<object>
+member Acrux.Addons.ColorView.field_PaletteColorsProperty : System.Func<object>
+member Acrux.Addons.ColorView.get_Color : System.Func<object, VRageMath.Color>
+member Acrux.Addons.ColorView.get_ColorChanged : System.Func<object, System.Action<VRageMath.Color>>
+member Acrux.Addons.ColorView.get_ColorModel : System.Func<object, int>
+member Acrux.Addons.ColorView.get_HexText : System.Func<object, string>
+member Acrux.Addons.ColorView.get_IsAlphaVisible : System.Func<object, bool>
+member Acrux.Addons.ColorView.get_IsColorModelVisible : System.Func<object, bool>
+member Acrux.Addons.ColorView.get_IsColorPaletteVisible : System.Func<object, bool>
+member Acrux.Addons.ColorView.get_IsComponentTextInputVisible : System.Func<object, bool>
+member Acrux.Addons.ColorView.get_IsHexInputVisible : System.Func<object, bool>
+member Acrux.Addons.ColorView.get_PaletteColors : System.Func<object, System.Collections.Generic.IList<VRageMath.Color>>
+member Acrux.Addons.ColorView.set_Color : System.Action<object, VRageMath.Color>
+member Acrux.Addons.ColorView.set_ColorChanged : System.Action<object, System.Action<VRageMath.Color>>
+member Acrux.Addons.ColorView.set_ColorModel : System.Action<object, int>
+member Acrux.Addons.ColorView.set_IsAlphaVisible : System.Action<object, bool>
+member Acrux.Addons.ColorView.set_IsColorModelVisible : System.Action<object, bool>
+member Acrux.Addons.ColorView.set_IsColorPaletteVisible : System.Action<object, bool>
+member Acrux.Addons.ColorView.set_IsComponentTextInputVisible : System.Action<object, bool>
+member Acrux.Addons.ColorView.set_IsHexInputVisible : System.Action<object, bool>
+member Acrux.Addons.ColorView.set_PaletteColors : System.Action<object, System.Collections.Generic.IList<VRageMath.Color>>
 member Acrux.Addons.KeySelector.CloseSelector`0() : System.Action<object>
 member Acrux.Addons.KeySelector.Close`0() : System.Action<object>
 member Acrux.Addons.KeySelector.Configure`0(global::VRageMath.RectangleF,float) : System.Action<object, VRageMath.RectangleF, float>
@@ -1987,6 +2050,7 @@ member Acrux.Controls.TextBox.field_BackgroundProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_BorderBrushProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_BorderThicknessProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_CornerRadiusProperty : System.Func<object>
+member Acrux.Controls.TextBox.field_FontSizeProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_ForegroundProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_InnerLeftContentProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_InnerRightContentProperty : System.Func<object>
@@ -1994,6 +2058,7 @@ member Acrux.Controls.TextBox.field_MaxLengthProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_PaddingProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_PlaceholderForegroundProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_PlaceholderTextProperty : System.Func<object>
+member Acrux.Controls.TextBox.field_TextAlignmentProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_TextProperty : System.Func<object>
 member Acrux.Controls.TextBox.field_TextScaleProperty : System.Func<object>
 member Acrux.Controls.TextBox.get_Background : System.Func<object, object>
@@ -2001,6 +2066,7 @@ member Acrux.Controls.TextBox.get_BorderBrush : System.Func<object, VRageMath.Co
 member Acrux.Controls.TextBox.get_BorderThickness : System.Func<object, VRageMath.Vector4>
 member Acrux.Controls.TextBox.get_CapsLockShown : System.Func<object, bool>
 member Acrux.Controls.TextBox.get_CornerRadius : System.Func<object, VRageMath.Vector4>
+member Acrux.Controls.TextBox.get_FontSize : System.Func<object, float>
 member Acrux.Controls.TextBox.get_Foreground : System.Func<object, VRageMath.Color>
 member Acrux.Controls.TextBox.get_HorizontalOffset : System.Func<object, float>
 member Acrux.Controls.TextBox.get_InnerLeftContent : System.Func<object, object>
@@ -2010,6 +2076,7 @@ member Acrux.Controls.TextBox.get_Padding : System.Func<object, VRageMath.Vector
 member Acrux.Controls.TextBox.get_PlaceholderForeground : System.Func<object, VRageMath.Color>
 member Acrux.Controls.TextBox.get_PlaceholderText : System.Func<object, string>
 member Acrux.Controls.TextBox.get_Text : System.Func<object, string>
+member Acrux.Controls.TextBox.get_TextAlignment : System.Func<object, int>
 member Acrux.Controls.TextBox.get_TextChanged : System.Func<object, System.Action<string>>
 member Acrux.Controls.TextBox.get_TextScale : System.Func<object, float>
 member Acrux.Controls.TextBox.get_Value : System.Func<object, string>
@@ -2019,6 +2086,7 @@ member Acrux.Controls.TextBox.set_BorderBrush : System.Action<object, VRageMath.
 member Acrux.Controls.TextBox.set_BorderThickness : System.Action<object, VRageMath.Vector4>
 member Acrux.Controls.TextBox.set_CapsLockShown : System.Action<object, bool>
 member Acrux.Controls.TextBox.set_CornerRadius : System.Action<object, VRageMath.Vector4>
+member Acrux.Controls.TextBox.set_FontSize : System.Action<object, float>
 member Acrux.Controls.TextBox.set_Foreground : System.Action<object, VRageMath.Color>
 member Acrux.Controls.TextBox.set_InnerLeftContent : System.Action<object, object>
 member Acrux.Controls.TextBox.set_InnerRightContent : System.Action<object, object>
@@ -2027,6 +2095,7 @@ member Acrux.Controls.TextBox.set_Padding : System.Action<object, VRageMath.Vect
 member Acrux.Controls.TextBox.set_PlaceholderForeground : System.Action<object, VRageMath.Color>
 member Acrux.Controls.TextBox.set_PlaceholderText : System.Action<object, string>
 member Acrux.Controls.TextBox.set_Text : System.Action<object, string>
+member Acrux.Controls.TextBox.set_TextAlignment : System.Action<object, int>
 member Acrux.Controls.TextBox.set_TextChanged : System.Action<object, System.Action<string>>
 member Acrux.Controls.TextBox.set_TextScale : System.Action<object, float>
 member Acrux.Controls.TextBox.set_Value : System.Action<object, string>
@@ -2038,6 +2107,7 @@ member Acrux.Controls.TextOptions.field_DropShadowProperty : System.Func<object>
 member Acrux.Controls.TextPresenter.GetCaretIndexAt`0(float) : System.Func<object, float, int>
 member Acrux.Controls.TextPresenter.GetCaretOffset`0() : System.Func<object, float>
 member Acrux.Controls.TextPresenter.ctor() : System.Func<object>
+member Acrux.Controls.TextPresenter.get_AlignmentWidth : System.Func<object, float>
 member Acrux.Controls.TextPresenter.get_CaretIndex : System.Func<object, int>
 member Acrux.Controls.TextPresenter.get_CaretWidth : System.Func<object, float>
 member Acrux.Controls.TextPresenter.get_Color : System.Func<object, VRageMath.Color>
@@ -2045,6 +2115,8 @@ member Acrux.Controls.TextPresenter.get_Scale : System.Func<object, float>
 member Acrux.Controls.TextPresenter.get_ShowCapsLock : System.Func<object, bool>
 member Acrux.Controls.TextPresenter.get_ShowCaret : System.Func<object, bool>
 member Acrux.Controls.TextPresenter.get_Text : System.Func<object, string>
+member Acrux.Controls.TextPresenter.get_TextAlignment : System.Func<object, int>
+member Acrux.Controls.TextPresenter.set_AlignmentWidth : System.Action<object, float>
 member Acrux.Controls.TextPresenter.set_CaretIndex : System.Action<object, int>
 member Acrux.Controls.TextPresenter.set_CaretWidth : System.Action<object, float>
 member Acrux.Controls.TextPresenter.set_Color : System.Action<object, VRageMath.Color>
@@ -2052,6 +2124,7 @@ member Acrux.Controls.TextPresenter.set_Scale : System.Action<object, float>
 member Acrux.Controls.TextPresenter.set_ShowCapsLock : System.Action<object, bool>
 member Acrux.Controls.TextPresenter.set_ShowCaret : System.Action<object, bool>
 member Acrux.Controls.TextPresenter.set_Text : System.Action<object, string>
+member Acrux.Controls.TextPresenter.set_TextAlignment : System.Action<object, int>
 member Acrux.Controls.ToggleSwitch.SetValue`0(bool,bool) : System.Action<object, bool, bool>
 member Acrux.Controls.ToggleSwitch.ctor() : System.Func<object>
 member Acrux.Controls.ToggleSwitch.ctor(global::System.Func<bool>,global::System.Action<bool>) : System.Func<System.Func<bool>, System.Action<bool>, object>
@@ -3046,6 +3119,8 @@ member Acrux.Markup.PropertyConverter.ctor() : System.Func<object>
 member Acrux.Media.Geometry.Parse`0(string)s : System.Func<string, object>
 member Acrux.Media.Geometry.get_Points : System.Func<object, VRageMath.Vector2[]>
 member Acrux.Media.StreamGeometry.Parse`0(string)s : System.Func<string, object>
+member Acrux.Render3D.GridSceneRenderer.AddModel`0(object) : System.Action<object, object>
+member Acrux.Render3D.GridSceneRenderer.ClearModels`0() : System.Action<object>
 member Acrux.Render3D.GridSceneRenderer.CompleteFinishedRender`0() : System.Func<object, bool>
 member Acrux.Render3D.GridSceneRenderer.CountOf`0(byte) : System.Func<object, byte, int>
 member Acrux.Render3D.GridSceneRenderer.Dispose`0() : System.Action<object>
@@ -3055,9 +3130,12 @@ member Acrux.Render3D.GridSceneRenderer.GetLastHits`0() : System.Func<object, lo
 member Acrux.Render3D.GridSceneRenderer.GetMapCells`0() : System.Func<object, int[]>
 member Acrux.Render3D.GridSceneRenderer.Orbit`0(object,global::VRageMath.Vector2) : System.Action<object, object, VRageMath.Vector2>
 member Acrux.Render3D.GridSceneRenderer.Pan`0(object,global::VRageMath.Vector2,float) : System.Action<object, object, VRageMath.Vector2, float>
+member Acrux.Render3D.GridSceneRenderer.RemoveModel`0(object) : System.Func<object, object, bool>
 member Acrux.Render3D.GridSceneRenderer.Render`0(object,object) : System.Action<object, object, object>
 member Acrux.Render3D.GridSceneRenderer.RequestRender`0(object,object,global::System.Action<global::System.Exception>) : System.Func<object, object, object, System.Action<System.Exception>, bool>
 member Acrux.Render3D.GridSceneRenderer.Scroll`0(object,int) : System.Func<object, object, int, bool>
+member Acrux.Render3D.GridSceneRenderer.TryGetViewRay#out(object,global::VRageMath.Vector2,global::VRageMath.Vector2,out global::VRageMath.RayD) : System.Func<object, object, VRageMath.Vector2, VRageMath.Vector2, object[]>
+member Acrux.Render3D.GridSceneRenderer.TryProject#out(object,global::VRageMath.Vector2,global::VRageMath.Vector3D,out global::VRageMath.Vector2) : System.Func<object, object, VRageMath.Vector2, VRageMath.Vector3D, object[]>
 member Acrux.Render3D.GridSceneRenderer.UpdateMissiles`0(object) : System.Func<object, object, bool>
 member Acrux.Render3D.GridSceneRenderer.Update`0(object) : System.Func<object, object, bool>
 member Acrux.Render3D.GridSceneRenderer.ctor() : System.Func<object>
@@ -3068,15 +3146,21 @@ member Acrux.Render3D.GridSceneRenderer.get_IsSceneLoading : System.Func<object,
 member Acrux.Render3D.GridSceneRenderer.get_IsShowingMemory : System.Func<object, bool>
 member Acrux.Render3D.GridSceneRenderer.get_MissileCount : System.Func<object, int>
 member Acrux.Render3D.GridSceneRenderer.get_MissingCount : System.Func<object, int>
+member Acrux.Render3D.GridSceneRenderer.get_ModelCount : System.Func<object, int>
 member Acrux.Render3D.GridSceneRenderer.get_ReferenceMismatch : System.Func<object, bool>
 member Acrux.Render3D.GridSceneRenderer.get_ScanVersion : System.Func<object, int>
 member Acrux.Render3D.GridSceneState.AddMarker`0(global::VRageMath.Vector3D,global::VRageMath.Vector3,global::VRageMath.Color) : System.Action<object, VRageMath.Vector3D, VRageMath.Vector3, VRageMath.Color>
 member Acrux.Render3D.GridSceneState.CategoryBit`0(byte)s : System.Func<byte, int>
 member Acrux.Render3D.GridSceneState.ClearBlockHighlights`0() : System.Action<object>
+member Acrux.Render3D.GridSceneState.ClearHiddenBlocks`0() : System.Action<object>
+member Acrux.Render3D.GridSceneState.ClearIsolation`0() : System.Action<object>
 member Acrux.Render3D.GridSceneState.ClearMarkers`0() : System.Action<object>
 member Acrux.Render3D.GridSceneState.GetXRayColor`0(byte) : System.Func<object, byte, VRageMath.Color>
+member Acrux.Render3D.GridSceneState.HideBlock`0(long,global::VRageMath.Vector3I) : System.Action<object, long, VRageMath.Vector3I>
 member Acrux.Render3D.GridSceneState.HighlightBlock`0(long,global::VRageMath.Vector3I,global::VRageMath.Color) : System.Action<object, long, VRageMath.Vector3I, VRageMath.Color>
+member Acrux.Render3D.GridSceneState.IsolateBlock`0(long,global::VRageMath.Vector3I) : System.Action<object, long, VRageMath.Vector3I>
 member Acrux.Render3D.GridSceneState.SetXRayColor`0(byte,global::VRageMath.Color) : System.Action<object, byte, VRageMath.Color>
+member Acrux.Render3D.GridSceneState.ShowBlock`0(long,global::VRageMath.Vector3I) : System.Func<object, long, VRageMath.Vector3I, bool>
 member Acrux.Render3D.GridSceneState.ctor() : System.Func<object>
 member Acrux.Render3D.GridSceneState.field_BlockHighlightStyle : System.Func<object, byte>
 member Acrux.Render3D.GridSceneState.field_BlockHighlights : System.Func<object, System.Collections.Generic.Dictionary<long, System.Collections.Generic.Dictionary<VRageMath.Vector3I, VRageMath.Vector3>>>
@@ -3086,9 +3170,13 @@ member Acrux.Render3D.GridSceneState.field_CutMinimum : System.Func<object, VRag
 member Acrux.Render3D.GridSceneState.field_DamagedColor : System.Func<object, VRageMath.Color>
 member Acrux.Render3D.GridSceneState.field_DamagedStyle : System.Func<object, byte>
 member Acrux.Render3D.GridSceneState.field_GridId : System.Func<object, long>
+member Acrux.Render3D.GridSceneState.field_HasIsolation : System.Func<object, bool>
+member Acrux.Render3D.GridSceneState.field_HiddenBlocks : System.Func<object, System.Collections.Generic.Dictionary<long, System.Collections.Generic.HashSet<VRageMath.Vector3I>>>
 member Acrux.Render3D.GridSceneState.field_HideDamaged : System.Func<object, bool>
 member Acrux.Render3D.GridSceneState.field_HighlightDamaged : System.Func<object, bool>
 member Acrux.Render3D.GridSceneState.field_HighlightMissing : System.Func<object, bool>
+member Acrux.Render3D.GridSceneState.field_IsolatedGridId : System.Func<object, long>
+member Acrux.Render3D.GridSceneState.field_IsolatedPosition : System.Func<object, VRageMath.Vector3I>
 member Acrux.Render3D.GridSceneState.field_MemorySnapshot : System.Func<object, object>
 member Acrux.Render3D.GridSceneState.field_MissingColor : System.Func<object, VRageMath.Color>
 member Acrux.Render3D.GridSceneState.field_MissingStyle : System.Func<object, byte>
@@ -3115,9 +3203,13 @@ member Acrux.Render3D.GridSceneState.setfield_CutMinimum : System.Action<object,
 member Acrux.Render3D.GridSceneState.setfield_DamagedColor : System.Action<object, VRageMath.Color>
 member Acrux.Render3D.GridSceneState.setfield_DamagedStyle : System.Action<object, byte>
 member Acrux.Render3D.GridSceneState.setfield_GridId : System.Action<object, long>
+member Acrux.Render3D.GridSceneState.setfield_HasIsolation : System.Action<object, bool>
+member Acrux.Render3D.GridSceneState.setfield_HiddenBlocks : System.Action<object, System.Collections.Generic.Dictionary<long, System.Collections.Generic.HashSet<VRageMath.Vector3I>>>
 member Acrux.Render3D.GridSceneState.setfield_HideDamaged : System.Action<object, bool>
 member Acrux.Render3D.GridSceneState.setfield_HighlightDamaged : System.Action<object, bool>
 member Acrux.Render3D.GridSceneState.setfield_HighlightMissing : System.Action<object, bool>
+member Acrux.Render3D.GridSceneState.setfield_IsolatedGridId : System.Action<object, long>
+member Acrux.Render3D.GridSceneState.setfield_IsolatedPosition : System.Action<object, VRageMath.Vector3I>
 member Acrux.Render3D.GridSceneState.setfield_MemorySnapshot : System.Action<object, object>
 member Acrux.Render3D.GridSceneState.setfield_MissingColor : System.Action<object, VRageMath.Color>
 member Acrux.Render3D.GridSceneState.setfield_MissingStyle : System.Action<object, byte>
@@ -3215,6 +3307,8 @@ member Acrux.Render3D.Render3DSettings.setfield_VoxelTriangles : System.Action<o
 member Acrux.Render3D.SceneModel.ClearMesh`0() : System.Action<object>
 member Acrux.Render3D.SceneModel.SetMesh`0(global::VRageMath.Vector3[],int[]) : System.Func<object, VRageMath.Vector3[], int[], bool>
 member Acrux.Render3D.SceneModel.SetMesh`0(global::VRageMath.Vector3[],int[],global::VRageMath.Color[]) : System.Func<object, VRageMath.Vector3[], int[], VRageMath.Color[], bool>
+member Acrux.Render3D.SceneModel.SetModel`0(byte[]) : System.Func<object, byte[], bool>
+member Acrux.Render3D.SceneModel.SetModel`0(string,int) : System.Func<object, string, int, bool>
 member Acrux.Render3D.SceneModel.ctor() : System.Func<object>
 member Acrux.Render3D.SceneModel.get_Color : System.Func<object, VRageMath.Color>
 member Acrux.Render3D.SceneModel.get_Opacity : System.Func<object, float>

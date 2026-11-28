@@ -16,6 +16,10 @@ namespace Acrux.Controls
         public bool ShowCaret { get; set; }
         public int CaretIndex { get; set; }
         public float CaretWidth { get; set; } = 1f;
+        /// <summary>Where the text sits when it is narrower than <see cref="AlignmentWidth"/>.</summary>
+        public HorizontalAlignment TextAlignment { get; set; } = HorizontalAlignment.Left;
+        /// <summary>The width the text is aligned in (the box's viewport); 0 leaves it at the left.</summary>
+        public float AlignmentWidth { get; set; }
 
         // Shows an up-chevron beside the caret while a host-side caps lock is on.
         internal bool ShowCapsLock { get; set; }
@@ -23,8 +27,10 @@ namespace Acrux.Controls
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             Vector2 measured = MeasureText(Text);
-            float width = Math.Max(1f, measured.X + (ShowCaret ? Math.Max(1f, CaretWidth) : 0f) +
-                                       (ShowCaret && ShowCapsLock ? CaretHeight() * .5f : 0f));
+            float width = Math.Max(1f, ContentWidth(measured.X));
+            // Aligned text fills the viewport, so it can sit at its center or right; longer text scrolls as before.
+            if (TextAlignment != HorizontalAlignment.Left && AlignmentWidth > width)
+                width = AlignmentWidth;
             float height = Math.Max(1f, measured.Y);
             return new Vector2(
                 Math.Min(availableSize.X, width),
@@ -37,7 +43,7 @@ namespace Acrux.Controls
             {
                 context.Text(
                     Text,
-                    new Vector2(Bounds.X, Bounds.Center.Y),
+                    new Vector2(Bounds.X + LeadOffset(), Bounds.Center.Y),
                     Scale,
                     Color,
                     HorizontalAlignment.Left,
@@ -65,17 +71,39 @@ namespace Acrux.Controls
             return Math.Max(4f, MeasureText("M").Y * 0.82f);
         }
 
+        // The text, its caret and the caps lock chevron, unaligned.
+        float ContentWidth(float textWidth)
+        {
+            return textWidth + (ShowCaret ? Math.Max(1f, CaretWidth) : 0f) +
+                   (ShowCaret && ShowCapsLock ? CaretHeight() * .5f : 0f);
+        }
+
+        // How far the text starts from the presenter's left edge: the free width, all of it (right) or half (center).
+        float LeadOffset()
+        {
+            if (TextAlignment != HorizontalAlignment.Center && TextAlignment != HorizontalAlignment.Right)
+                return 0f;
+            float free = Bounds.Width - ContentWidth(MeasureText(Text ?? string.Empty).X);
+            if (free <= 0f)
+                return 0f;
+            return TextAlignment == HorizontalAlignment.Right ? free : free * 0.5f;
+        }
+
+        /// <summary>The caret's distance from the presenter's left edge (alignment included).</summary>
         public float GetCaretOffset()
         {
             string text = Text ?? string.Empty;
             int index = Math.Max(0, Math.Min(CaretIndex, text.Length));
+            float lead = LeadOffset();
             if (index == 0)
-                return 0f;
-            return MeasureText(text.Substring(0, index)).X;
+                return lead;
+            return lead + MeasureText(text.Substring(0, index)).X;
         }
 
+        /// <summary>The caret index nearest a distance from the presenter's left edge (alignment included).</summary>
         public int GetCaretIndexAt(float contentX)
         {
+            contentX -= LeadOffset();
             string text = Text ?? string.Empty;
             if (text.Length == 0 || contentX <= 0f)
                 return 0;

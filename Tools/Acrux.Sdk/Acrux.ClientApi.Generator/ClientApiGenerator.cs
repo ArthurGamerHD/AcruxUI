@@ -34,8 +34,9 @@ namespace Acrux.ClientApi.Generator
                 using (Stream stream = assembly.GetManifestResourceStream(name))
                 using (var reader = new StreamReader(stream, Encoding.UTF8))
                     text = reader.ReadToEnd();
-                // Flat hint names: MDK writes each one as MdkGenerated/<hint name>.
-                string hint = "Acrux." + name.Substring(0, name.Length - 3).Replace('/', '.') + ".g.cs";
+                // The hint name keeps ClientApi's folder per namespace: MDK writes each file as MdkGenerated/<hint name>,
+                // so the packed mod has MdkGenerated/ClientApi/Optional/Acrux/Render3D/... and an optional module stays one folder.
+                string hint = name;
                 context.AddSource(hint, SourceText.From(text, Encoding.UTF8));
             }
         }

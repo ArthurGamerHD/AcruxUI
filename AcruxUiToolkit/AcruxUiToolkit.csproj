@@ -56,20 +56,61 @@
         <Compile Include="..\Framework\Acrux.Toolkit\Server\**\*.cs" Link="AcruxToolkit\Server\%(RecursiveDir)%(Filename)%(Extension)" />
     </ItemGroup>
 
-    <UsingTask TaskName="StripClientGuard" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <!-- Writes ClientApi one folder per namespace: generated files at their hint path (Client/<namespace path>/, guard
+         stripped), hand-written ones (runtime, shared, eye tracking) in the folder of the namespace they declare (the
+         common prefix when a file declares several). An optional module is then exactly one folder under Optional/ a client may delete. -->
+    <UsingTask TaskName="ExportClientApi" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
         <ParameterGroup>
-            <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+            <GeneratedRoot ParameterType="System.String" Required="true" />
+            <Generated ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+            <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
             <Destination ParameterType="System.String" Required="true" />
+            <Optional ParameterType="System.String" />
         </ParameterGroup>
         <Task>
             <Using Namespace="System.IO" />
+            <Using Namespace="System.Linq" />
+            <Using Namespace="System.Text.RegularExpressions" />
             <Code Type="Fragment" Language="cs"><![CDATA[
-                Directory.CreateDirectory(Destination);
-                foreach (var item in Files)
+                foreach (var old in Directory.GetFiles(Destination, "*.cs", SearchOption.AllDirectories))
+                    File.Delete(old);
+                foreach (var dir in Directory.GetDirectories(Destination, "*", SearchOption.AllDirectories).OrderByDescending(d => d.Length))
+                    if (!Directory.EnumerateFileSystemEntries(dir).Any())
+                        Directory.Delete(dir);
+                var written = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+                string root = Path.GetFullPath(GeneratedRoot).TrimEnd('/', '\\') + Path.DirectorySeparatorChar;
+                foreach (var item in Generated)
                 {
-                    var lines = new System.Collections.Generic.List<string>(File.ReadAllLines(item.ItemSpec));
+                    string full = Path.GetFullPath(item.ItemSpec);
+                    string target = Path.Combine(Destination, full.Substring(root.Length));
+                    var lines = new System.Collections.Generic.List<string>(File.ReadAllLines(full));
                     lines.RemoveAll(l => l.StartsWith("#if ACRUX_UI_TOOLKIT_CLIENT") || l.StartsWith("#endif // ACRUX_UI_TOOLKIT_CLIENT"));
-                    File.WriteAllLines(Path.Combine(Destination, Path.GetFileName(item.ItemSpec)), lines);
+                    if (!written.Add(target)) { Log.LogError("ClientApi: two files at " + target); continue; }
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    File.WriteAllLines(target, lines);
+                }
+                var nsDecl = new Regex("^\\s*namespace\\s+([\\w.]+)", RegexOptions.Multiline);
+                foreach (var item in Sources)
+                {
+                    string text = File.ReadAllText(item.ItemSpec);
+                    var names = nsDecl.Matches(text).Cast<Match>().Select(m => m.Groups[1].Value.Split('.')).ToList();
+                    var common = new System.Collections.Generic.List<string>();
+                    if (names.Count > 0)
+                        for (int i = 0; names.All(n => n.Length > i && n[i] == names[0][i]); i++)
+                            common.Add(names[0][i]);
+                    // An optional module's namespaces (and their children) go under Optional/, as the generator puts them.
+                    string ns = string.Join(".", common);
+                    bool optional = (Optional ?? "").Split(';').Select(o => o.Trim()).Where(o => o.Length > 0)
+                        .Any(o => ns == o || ns.StartsWith(o + "."));
+                    string target = Path.Combine(Destination, optional ? "Optional" : "", Path.Combine(common.ToArray()), Path.GetFileName(item.ItemSpec));
+                    // "// ClientApi folder: <path>" on the first line places a file that goes with another folder than
+                    // its namespace's (a partial of a core class carried by an optional folder).
+                    var folder = Regex.Match(text, "^// ClientApi folder: (\\S+)");
+                    if (folder.Success)
+                        target = Path.Combine(Destination, folder.Groups[1].Value.Replace('/', Path.DirectorySeparatorChar), Path.GetFileName(item.ItemSpec));
+                    if (!written.Add(target)) { Log.LogError("ClientApi: two files at " + target); continue; }
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    File.Copy(item.ItemSpec, target, true);
                 }
             ]]></Code>
         </Task>
@@ -87,23 +128,22 @@
             <_AdkGenDir>$(CompilerGeneratedFilesOutputPath)\Adk.Analyzer</_AdkGenDir>
         </PropertyGroup>
         <ItemGroup>
-            <_OldClientApi Include="$(ClientApiOutputPath)\Generated\**\*.cs" />
-            <_NewClientApi Include="$(_UiGenDir)\Acrux.Generator.AcruxUiToolkitMirrorGenerator\Client.*.cs" />
+            <_NewClientApi Include="$(_UiGenDir)\Acrux.Generator.AcruxUiToolkitMirrorGenerator\Client\**\*.cs" />
             <_EyeTrackingApi Include="$(_AdkGenDir)\Adk.Analyzer.ApiProviderGenerator\*.cs" Exclude="$(_AdkGenDir)\Adk.Analyzer.ApiProviderGenerator\*.g.cs" />
         </ItemGroup>
         <ReadLinesFromFile File="acrux-ui-toolkit-shared.txt">
             <Output TaskParameter="Lines" ItemName="_SharedLine" />
         </ReadLinesFromFile>
         <ItemGroup>
-            <_SharedSource Include="@(_SharedLine->'..\Framework\%(Identity)')" Condition="!$([System.String]::Copy('%(Identity)').StartsWith('#')) And !$([System.String]::Copy('%(Identity)').StartsWith('./')) And !$([System.String]::Copy('%(Identity)').StartsWith('mirror:'))" />
+            <_SharedSource Include="@(_SharedLine->'..\Framework\%(Identity)')" Condition="!$([System.String]::Copy('%(Identity)').StartsWith('#')) And !$([System.String]::Copy('%(Identity)').StartsWith('./')) And !$([System.String]::Copy('%(Identity)').StartsWith('mirror:')) And !$([System.String]::Copy('%(Identity)').StartsWith('optional:')) And !$([System.String]::Copy('%(Identity)').StartsWith('replaceable:'))" />
             <_SharedSource Include="@(_SharedLine)" Condition="$([System.String]::Copy('%(Identity)').StartsWith('./'))" />
             <_ClientRuntime Include="..\Framework\Acrux.Toolkit\Client\**\*.cs" />
-            <_OldShared Include="$(ClientApiOutputPath)\Shared\**\*.cs;$(ClientApiOutputPath)\Runtime\**\*.cs" />
+            <!-- "optional: Acrux.Cartography requires Acrux.Render3D" -> Acrux.Cartography -->
+            <_OptionalModule Include="$([System.String]::Copy('%(_SharedLine.Identity)').Substring(9).Trim().Split(' ')[0])" Condition="$([System.String]::Copy('%(_SharedLine.Identity)').StartsWith('optional:'))" />
+            <!-- "replaceable: Adk.Mvvm" -> Adk.Mvvm: also under Optional/ -->
+            <_OptionalModule Include="$([System.String]::Copy('%(_SharedLine.Identity)').Substring(12).Trim())" Condition="$([System.String]::Copy('%(_SharedLine.Identity)').StartsWith('replaceable:'))" />
         </ItemGroup>
-        <Delete Files="@(_OldClientApi);@(_OldShared)" Condition="'@(_NewClientApi)' != ''" />
-        <StripClientGuard Files="@(_NewClientApi)" Destination="$(ClientApiOutputPath)\Generated" Condition="'@(_NewClientApi)' != ''" />
-        <Copy SourceFiles="@(_SharedSource)" DestinationFiles="@(_SharedSource->'$(ClientApiOutputPath)\Shared\%(Filename)%(Extension)')" Condition="'@(_NewClientApi)' != ''" />
-        <Copy SourceFiles="@(_EyeTrackingApi)" DestinationFolder="$(ClientApiOutputPath)\EyeTracking" Condition="'@(_EyeTrackingApi)' != ''" />
-        <Copy SourceFiles="@(_ClientRuntime)" DestinationFolder="$(ClientApiOutputPath)\Runtime" Condition="'@(_NewClientApi)' != ''" />
+        <ExportClientApi GeneratedRoot="$(_UiGenDir)\Acrux.Generator.AcruxUiToolkitMirrorGenerator\Client" Generated="@(_NewClientApi)"
+                         Sources="@(_SharedSource);@(_ClientRuntime);@(_EyeTrackingApi)" Destination="$(ClientApiOutputPath)" Optional="@(_OptionalModule)" Condition="'@(_NewClientApi)' != ''" />
     </Target>
 </Project>

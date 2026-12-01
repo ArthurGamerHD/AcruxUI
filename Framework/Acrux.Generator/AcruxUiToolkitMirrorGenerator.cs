@@ -44,6 +44,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 return;
             var sharedFiles = new List<string>();
             var mirrorRoots = new List<string> { "Acrux" };
+            var optional = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             foreach (var text in input.Right)
                 foreach (var raw in text.Split('\n'))
                 {
@@ -51,11 +52,29 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     // "mirror: Namespace" adds a toolkit-owned namespace (outside Acrux) to the client API.
                     if (line.StartsWith("mirror:", StringComparison.Ordinal))
                         mirrorRoots.Add(line.Substring("mirror:".Length).Trim());
+                    // "optional: Namespace [requires Namespace, ...]" makes a namespace (and its children) a module a
+                    // client may delete: it registers itself, and nothing outside it (or the modules requiring it) names it.
+                    // "replaceable: Namespace" only places another library's copied files under Optional/ (the export
+                    // reads it); the core may name them, so they are no module.
+                    else if (line.StartsWith("replaceable:", StringComparison.Ordinal))
+                        continue;
+                    else if (line.StartsWith("optional:", StringComparison.Ordinal))
+                    {
+                        var spec = line.Substring("optional:".Length).Trim();
+                        int at = spec.IndexOf(" requires ", StringComparison.Ordinal);
+                        var requires = new List<string>();
+                        if (at >= 0)
+                        {
+                            requires.AddRange(spec.Substring(at + " requires ".Length).Split(',').Select(r => r.Trim()).Where(r => r.Length > 0));
+                            spec = spec.Substring(0, at).Trim();
+                        }
+                        optional[spec] = requires;
+                    }
                     else if (line.Length > 0 && !line.StartsWith("#", StringComparison.Ordinal))
                         // "./" marks a file of the toolkit project itself; others are relative to Framework/.
                         sharedFiles.Add(line.Replace('\\', '/').TrimStart('.', '/'));
                 }
-            new Emitter(compilation, sharedFiles, mirrorRoots, output).Run();
+            new Emitter(compilation, sharedFiles, mirrorRoots, optional, output).Run();
         });
     }
 
@@ -99,9 +118,11 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         readonly HashSet<string> _manual = new HashSet<string>(StringComparer.Ordinal);
         readonly StringBuilder _report = new StringBuilder();
         readonly List<string> _serverRegistrations = new List<string>();
-        readonly List<string> _clientLoads = new List<string>();
-        readonly List<string> _factories = new List<string>();
-        readonly List<string> _propertyCodecRegistrations = new List<string>();
+        // Client registrations per module: "" is the core, always present; an optional module's are emitted into its
+        // own folder (see ModuleOf).
+        readonly Dictionary<string, ModuleRegistrations> _modules = new Dictionary<string, ModuleRegistrations>(StringComparer.Ordinal);
+        readonly Dictionary<string, List<string>> _optional;
+        string _currentModule = "";
         // Toolkit-only enums with an explicit underlying type, published under that integer's codec key.
         readonly List<KeyValuePair<string, string>> _enumCodecAliases = new List<KeyValuePair<string, string>>();
 
@@ -114,13 +135,168 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             DiagnosticSeverity.Warning,
             true);
 
+        static readonly DiagnosticDescriptor ModuleDependency = new DiagnosticDescriptor(
+            "ACRUX010",
+            "Client API member crosses optional modules",
+            "'{0}' (module '{1}') names module(s) {2}, which it does not require; a client deleting one of them would no " +
+            "longer compile. Add the module to its 'requires' in acrux-ui-toolkit-shared.txt, or keep the member out of the client API.",
+            "Acrux.Generator",
+            DiagnosticSeverity.Error,
+            true);
+
+        sealed class DivertedMembers
+        {
+            public string Bridge;
+            public readonly StringBuilder Client = new StringBuilder();
+            public readonly StringBuilder Hooks = new StringBuilder();
+            public readonly StringBuilder Fields = new StringBuilder();
+            public readonly StringBuilder Load = new StringBuilder();
+        }
+
+        sealed class ModuleRegistrations
+        {
+            public readonly List<string> Loads = new List<string>();
+            public readonly List<string> Factories = new List<string>();
+            public readonly List<string> Codecs = new List<string>();
+            public readonly List<string> Hooks = new List<string>();
+            public readonly List<INamedTypeSymbol> ValueTypes = new List<INamedTypeSymbol>();
+            public readonly StringBuilder StandIns = new StringBuilder();
+        }
+
+        ModuleRegistrations Registrations(string module)
+        {
+            ModuleRegistrations r;
+            if (!_modules.TryGetValue(module, out r))
+                _modules[module] = r = new ModuleRegistrations();
+            return r;
+        }
+
+        /// <summary>The optional module (its longest "optional:" root) a namespace belongs to, or "" for the core.</summary>
+        string ModuleOf(string ns)
+        {
+            string best = "";
+            foreach (string root in _optional.Keys)
+                if ((ns == root || ns.StartsWith(root + ".", StringComparison.Ordinal)) && root.Length > best.Length)
+                    best = root;
+            return best;
+        }
+
+        string ModuleOf(ITypeSymbol type) => type.ContainingNamespace == null ? "" : ModuleOf(type.ContainingNamespace.ToDisplayString());
+
+        /// <summary>The modules code of <paramref name="module"/> may name: the core, itself and what it requires.</summary>
+        HashSet<string> Visible(string module)
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal) { "" };
+            var stack = new Stack<string>();
+            stack.Push(module);
+            while (stack.Count > 0)
+            {
+                string m = stack.Pop();
+                List<string> requires;
+                if (!seen.Add(m) || !_optional.TryGetValue(m, out requires))
+                    continue;
+                foreach (string r in requires)
+                    stack.Push(ModuleOf(r));
+            }
+            return seen;
+        }
+
+        void CollectModules(ITypeSymbol type, HashSet<string> into, HashSet<ITypeSymbol> seen)
+        {
+            if (type == null || !seen.Add(type))
+                return;
+            switch (type)
+            {
+                case IArrayTypeSymbol a:
+                    CollectModules(a.ElementType, into, seen);
+                    break;
+                case IPointerTypeSymbol ptr:
+                    CollectModules(ptr.PointedAtType, into, seen);
+                    break;
+                case ITypeParameterSymbol tp:
+                    foreach (var c in tp.ConstraintTypes)
+                        CollectModules(c, into, seen);
+                    break;
+                case INamedTypeSymbol named:
+                    into.Add(ModuleOf(named));
+                    foreach (var arg in named.TypeArguments)
+                        CollectModules(arg, into, seen);
+                    break;
+            }
+        }
+
+        /// <summary>The modules a member's client signature names.</summary>
+        HashSet<string> ModulesOf(ISymbol member)
+        {
+            var into = new HashSet<string>(StringComparer.Ordinal);
+            var seen = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
+            switch (member)
+            {
+                case IMethodSymbol m:
+                    CollectModules(m.ReturnType, into, seen);
+                    foreach (var p in m.Parameters)
+                        CollectModules(p.Type, into, seen);
+                    foreach (var tp in m.TypeParameters)
+                        CollectModules(tp, into, seen);
+                    break;
+                case IPropertySymbol p:
+                    CollectModules(p.Type, into, seen);
+                    foreach (var ip in p.Parameters)
+                        CollectModules(ip.Type, into, seen);
+                    break;
+                case IFieldSymbol f:
+                    CollectModules(f.Type, into, seen);
+                    break;
+                case IEventSymbol e:
+                    CollectModules(e.Type, into, seen);
+                    break;
+            }
+            return into;
+        }
+
+        /// <summary>
+        /// Where a member of a <paramref name="typeModule"/> type goes: its type's module when that module may name
+        /// everything the member does, else the one optional module it names that may name the rest (the member then
+        /// lives in that module's folder, as a partial of its type), else null.
+        /// </summary>
+        string TargetModule(string typeModule, HashSet<string> used)
+        {
+            var visible = Visible(typeModule);
+            var foreign = used.Where(m => !visible.Contains(m)).OrderBy(m => m, StringComparer.Ordinal).ToList();
+            if (foreign.Count == 0)
+                return typeModule;
+            foreach (string f in foreign)
+            {
+                var v = Visible(f);
+                if (v.Contains(typeModule) && used.All(v.Contains))
+                    return f;
+            }
+            return null;
+        }
+
+        void ReportModuleDependency(string what, string module, IEnumerable<string> used)
+        {
+            var visible = Visible(module);
+            _output.ReportDiagnostic(Diagnostic.Create(ModuleDependency, Location.None, what, module.Length == 0 ? "core" : module,
+                string.Join(", ", used.Where(m => !visible.Contains(m)).Select(m => "'" + m + "'"))));
+        }
+
+        /// <summary>
+        /// Hint name of a client file: its folder follows the namespace, so ClientApi is laid out one folder per
+        /// namespace, and an optional module's namespaces sit under Optional/, where each module is exactly one folder.
+        /// </summary>
+        string ClientHint(string folderNamespace, string fileName) =>
+            "Client/" + (ModuleOf(folderNamespace).Length > 0 ? "Optional/" : "") + folderNamespace.Replace('.', '/') + "/" + fileName + ".g.cs";
+
+        static string ClientFileName(INamedTypeSymbol type) =>
+            type.ToDisplayString().Substring(type.ContainingNamespace.ToDisplayString().Length + 1).Replace('<', '_').Replace('>', '_').Replace(", ", "_");
+
         sealed class PropertyCodec
         {
             public string Key;
             public ITypeSymbol Type;
             public TypeMap Map;
         }
-        readonly List<string> _hookRegistrations = new List<string>();
         readonly StringBuilder _serverHooks = new StringBuilder();
         readonly StringBuilder _serverHookBindings = new StringBuilder();
         readonly StringBuilder _serverHookUnbindings = new StringBuilder();
@@ -128,11 +304,13 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         readonly HashSet<string> _declaredInterfaces = new HashSet<string>(StringComparer.Ordinal);
         int _lambda;
 
-        public Emitter(Compilation compilation, List<string> sharedFiles, List<string> mirrorRoots, SourceProductionContext output)
+        public Emitter(Compilation compilation, List<string> sharedFiles, List<string> mirrorRoots, Dictionary<string, List<string>> optional,
+            SourceProductionContext output)
         {
             _compilation = compilation;
             _sharedFiles = sharedFiles;
             _mirrorRoots = mirrorRoots;
+            _optional = optional;
             _output = output;
 
             _codecs["Acrux.Layout.GridLength"] = new Codec
@@ -851,6 +1029,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             string key = Sanitize(fullName);
             string bridge = "__UiBridge_" + key;
             string ns = type.ContainingNamespace.ToDisplayString();
+            string typeModule = ModuleOf(ns);
+            _currentModule = typeModule;
             var generics = new GenericContext();
             foreach (var tp in type.TypeParameters)
                 MapTypeParameter(tp, generics);
@@ -877,6 +1057,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             var client = new StringBuilder();
             var clientBridgeFields = new StringBuilder();
             var clientBridgeLoad = new StringBuilder();
+            // Members naming an optional module this type's module may not name: emitted into that module's folder.
+            var diverted = new SortedDictionary<string, DivertedMembers>(StringComparer.Ordinal);
             var server = new StringBuilder();
             var remote = new StringBuilder();
             var remoteInterfaces = new List<string>();
@@ -938,6 +1120,20 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
 
             string constraints = string.Join(" ", type.TypeParameters.Select(ConstraintClause).Where(c => c.Length > 0));
 
+            // The type itself (base, interfaces, constraints) must stay inside what its module may name.
+            {
+                var used = new HashSet<string>(StringComparer.Ordinal);
+                var seenTypes = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
+                if (mirroredBase != null)
+                    CollectModules(mirroredBase, used, seenTypes);
+                foreach (var iface in type.Interfaces.Where(i => _mirrored.Contains(i.OriginalDefinition)))
+                    CollectModules(iface, used, seenTypes);
+                foreach (var tp in type.TypeParameters)
+                    CollectModules(tp, used, seenTypes);
+                if (!used.All(Visible(typeModule).Contains))
+                    ReportModuleDependency(fullName, typeModule, used);
+            }
+
             // ---- members
             var emittedSignatures = new HashSet<string>(StringComparer.Ordinal);
             bool hasDeferredCtor = false;
@@ -955,6 +1151,30 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 }
                 if (member.GetAttributes().Any(a => a.AttributeClass?.Name == "ObsoleteAttribute"))
                     continue;
+                var memberModules = ModulesOf(member);
+                string target = TargetModule(typeModule, memberModules);
+                if (target == null || (target != typeModule && isInterface))
+                {
+                    ReportModuleDependency(member.ToDisplayString(), typeModule, memberModules);
+                    continue;
+                }
+                var keepClient = client;
+                var keepHooks = clientHooks;
+                var keepFields = clientBridgeFields;
+                var keepLoad = clientBridgeLoad;
+                string keepBridge = bridge;
+                if (target != typeModule)
+                {
+                    DivertedMembers d;
+                    if (!diverted.TryGetValue(target, out d))
+                        diverted[target] = d = new DivertedMembers { Bridge = bridge + "__" + Sanitize(target) };
+                    client = d.Client;
+                    clientHooks = d.Hooks;
+                    clientBridgeFields = d.Fields;
+                    clientBridgeLoad = d.Load;
+                    bridge = d.Bridge;
+                }
+                _currentModule = target;
                 try
                 {
                     switch (member)
@@ -985,6 +1205,15 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 catch (SkipException skip)
                 {
                     _report.AppendLine("// skipped " + member.ToDisplayString() + ": " + skip.Message);
+                }
+                finally
+                {
+                    client = keepClient;
+                    clientHooks = keepHooks;
+                    clientBridgeFields = keepFields;
+                    clientBridgeLoad = keepLoad;
+                    bridge = keepBridge;
+                    _currentModule = typeModule;
                 }
             }
 
@@ -1060,17 +1289,45 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             sb.AppendLine("        }");
             sb.AppendLine("    }");
             sb.AppendLine("}");
-            _output.AddSource("Client." + fullName.Replace('<', '_').Replace('>', '_').Replace(", ", "_") + ".cs", ClientGuard(sb.ToString()));
+            _output.AddSource(ClientHint(ns, ClientFileName(type)), ClientGuard(sb.ToString()));
+            var registrations = Registrations(typeModule);
+            registrations.Loads.Add("global::" + ns + "." + bridge + ".Load(api);");
 
-            _clientLoads.Add("global::" + ns + "." + bridge + ".Load(api);");
+            // Members a module carries for this type: a partial of it, with its own bridge class, in the module's folder.
+            foreach (var pair in diverted)
+            {
+                var d = pair.Value;
+                var ds = new StringBuilder();
+                ds.AppendLine("// <auto-generated/>");
+                ds.Append("// Members of ").Append(fullName).Append(" that name ").Append(pair.Key).AppendLine(": they go with this folder.");
+                ds.Append("namespace ").AppendLine(ns);
+                ds.AppendLine("{");
+                string modifiers = isStatic ? "static " : type.IsAbstract ? "abstract " : type.IsSealed ? "sealed " : "";
+                ds.Append("    public ").Append(modifiers).Append("partial class ").Append(clientTypeName).Append(' ').AppendLine(constraints);
+                ds.AppendLine("    {");
+                ds.Append(d.Client);
+                ds.Append(d.Hooks);
+                ds.AppendLine("    }");
+                ds.Append("    internal static class ").AppendLine(d.Bridge);
+                ds.AppendLine("    {");
+                ds.Append(d.Fields);
+                ds.AppendLine("        internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)");
+                ds.AppendLine("        {");
+                ds.Append(d.Load);
+                ds.AppendLine("        }");
+                ds.AppendLine("    }");
+                ds.AppendLine("}");
+                _output.AddSource(ClientHint(pair.Key, ns + "." + ClientFileName(type)), ClientGuard(ds.ToString()));
+                Registrations(pair.Key).Loads.Add("global::" + ns + "." + d.Bridge + ".Load(api);");
+            }
 
             // factory for toolkit objects whose nearest mirrored type is this one
             string factoryClient = typeParamNames.Count == 0 ? clientSelf : "global::" + ns + "." + type.Name + "<" + string.Join(", ", placeholderArgs) + ">";
             if (isInterface)
-                _factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => new global::" + ns + ".__Proxy_" + key +
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => new global::" + ns + ".__Proxy_" + key +
                                (typeParamNames.Count > 0 ? "<" + string.Join(", ", placeholderArgs) + ">" : "") + "(native));");
             else if (!isStatic && !type.IsAbstract)
-                _factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => { var w = new " + factoryClient + "(" + ClientRuntime +
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => { var w = new " + factoryClient + "(" + ClientRuntime +
                                ".Deferred.Value); w.__AttachNative(native); return w; });");
 
             // ---- assemble server
@@ -1445,7 +1702,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     .Append(isVoid ? virtualCall + ";" : "return " + ret.C2W(virtualCall) + ";").AppendLine(" }");
                 string lambdaParams = string.Join(", ", new[] { "__peer" }.Concat(ps.Select(p => p.WireName)));
                 // Null-safe: a toolkit build without this type (older toolkit, test host) simply has no hook.
-                _hookRegistrations.Add("{ var __hook = " + ClientRuntime + ".Ui.Get<global::System.Action<" + del + ">>(api, " + Literal(hookId) + "); if (__hook != null) __hook(new " + del + "((" + lambdaParams +
+                Registrations(_currentModule).Hooks.Add("{ var __hook = " + ClientRuntime + ".Ui.Get<global::System.Action<" + del + ">>(api, " + Literal(hookId) + "); if (__hook != null) __hook(new " + del + "((" + lambdaParams +
                                        ") => " + "((" + clientSelf.Split('<')[0] + (typeParamNames.Count > 0 ? "<" + string.Join(", ", placeholderArgs) + ">" : "") +
                                        ")__peer)." + clientHookMethod + "(" + string.Join(", ", ps.Select(p => p.WireName)) + "))); }");
             }
@@ -2111,9 +2368,19 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         {
             var propertyCodecs = CollectPropertyCodecs();
             foreach (var codec in propertyCodecs)
-                _propertyCodecRegistrations.Add(ClientRuntime + ".Ui.RegisterPropertyCodec(" + Literal(codec.Key) + ", typeof(" + codec.Map.Client +
+            {
+                var used = new HashSet<string>(StringComparer.Ordinal);
+                CollectModules(codec.Type, used, new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default));
+                string module = TargetModule("", used);
+                if (module == null)
+                {
+                    ReportModuleDependency("property codec " + codec.Key, "", used);
+                    continue;
+                }
+                Registrations(module).Codecs.Add(ClientRuntime + ".Ui.RegisterPropertyCodec(" + Literal(codec.Key) + ", typeof(" + codec.Map.Client +
                     "), __v => (object)(" + codec.Map.C2W("((" + codec.Map.Client + ")__v)") + "), __w => (object)(" +
                     codec.Map.W2C("((" + codec.Map.Wire + ")__w)") + "));");
+            }
 
             // Remote classes: implement every base/protected interface of the class and its ancestors,
             // and override every hookable member.
@@ -2410,7 +2677,6 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
 
             // A toolkit object whose most derived mirrored type is abstract (an internal or unmirrored control deriving
             // from VisualElement, Decorator, ...) is wrapped as that base through a concrete stand-in, instead of null.
-            var standIns = new StringBuilder();
             foreach (var t in _mirrored.Where(x => x.TypeKind == TypeKind.Class && x.IsAbstract && !x.IsStatic && x.TypeParameters.Length == 0)
                          .OrderBy(x => x.ToDisplayString(), StringComparer.Ordinal))
             {
@@ -2419,16 +2685,29 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     hasAbstract = _clientAbstractMembers.Contains(b.OriginalDefinition);
                 if (hasAbstract)
                     continue;
+                var registrations = Registrations(ModuleOf(t));
                 string standIn = "__Base_" + Sanitize(t.ToDisplayString());
-                standIns.Append("    /// <summary>Stands for a toolkit object whose nearest mirrored type is the abstract ").Append(t.Name).AppendLine(".</summary>");
-                standIns.Append("    internal sealed class ").Append(standIn).Append(" : ").AppendLine(Fq(t));
-                standIns.AppendLine("    {");
-                standIns.Append("        internal ").Append(standIn).Append("(").Append(ClientRuntime).AppendLine(".Deferred deferred) : base(deferred) { }");
-                standIns.AppendLine("    }");
-                _factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(t.ToDisplayString()) + ", native => { var w = new " + ClientRuntime + "." + standIn +
-                               "(" + ClientRuntime + ".Deferred.Value); w.__AttachNative(native); return w; });");
+                registrations.StandIns.Append("    /// <summary>Stands for a toolkit object whose nearest mirrored type is the abstract ").Append(t.Name).AppendLine(".</summary>");
+                registrations.StandIns.Append("    internal sealed class ").Append(standIn).Append(" : ").AppendLine(Fq(t));
+                registrations.StandIns.AppendLine("    {");
+                registrations.StandIns.Append("        internal ").Append(standIn).Append("(").Append(ClientRuntime).AppendLine(".Deferred deferred) : base(deferred) { }");
+                registrations.StandIns.AppendLine("    }");
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(t.ToDisplayString()) + ", native => { var w = new " + ClientRuntime + "." + standIn +
+                                            "(" + ClientRuntime + ".Deferred.Value); w.__AttachNative(native); return w; });");
             }
 
+            var valueTypes = _mirrored.Concat(_shared)
+                .Where(t => t.TypeParameters.Length == 0 && !t.IsStatic && t.TypeKind != TypeKind.Delegate &&
+                            (t.DeclaredAccessibility == Accessibility.Public || InternalMirrors.Contains(t.ToDisplayString())))
+                .OrderBy(t => t.ToDisplayString(), StringComparer.Ordinal).ToList();
+            foreach (var t in valueTypes)
+                Registrations(ModuleOf(t)).ValueTypes.Add(t);
+
+            // The core registers itself, then asks each optional module through a partial method. A module's folder
+            // holds the implementation: a client that deletes the folder deletes it, and the compiler drops the call.
+            var core = Registrations("");
+            // A module that registers nothing (one whose files the generator does not emit) needs no hook.
+            var optionalModules = _modules.Keys.Where(m => m.Length > 0).OrderBy(m => m, StringComparer.Ordinal).ToList();
             var client = new StringBuilder();
             client.AppendLine("// <auto-generated/>");
             client.AppendLine("namespace Acrux.Toolkit");
@@ -2437,30 +2716,98 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             client.AppendLine("    {");
             client.AppendLine("        internal static void LoadGenerated(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)");
             client.AppendLine("        {");
-            foreach (var l in _clientLoads)
-                client.Append("            ").AppendLine(l);
-            foreach (var f in _factories)
-                client.Append("            ").AppendLine(f);
-            foreach (var c in _propertyCodecRegistrations)
-                client.Append("            ").AppendLine(c);
-            foreach (var h in _hookRegistrations)
-                client.Append("            ").AppendLine(h);
-            var valueTypes = _mirrored.Concat(_shared)
-                .Where(t => t.TypeParameters.Length == 0 && !t.IsStatic && t.TypeKind != TypeKind.Delegate &&
-                            (t.DeclaredAccessibility == Accessibility.Public || InternalMirrors.Contains(t.ToDisplayString())))
-                .OrderBy(t => t.ToDisplayString(), StringComparer.Ordinal).ToList();
-            foreach (var t in valueTypes)
-                client.Append("            ").Append(ClientRuntime).Append(".Ui.RegisterClientType(").Append(Literal(t.ToDisplayString())).Append(", typeof(").Append(Fq(t)).AppendLine("));");
+            AppendLoad(client, core);
+            foreach (string m in optionalModules)
+                client.Append("            Load_").Append(Sanitize(m)).AppendLine("(api);");
             client.AppendLine("        }");
+            client.AppendLine();
+            foreach (string m in optionalModules)
+            {
+                client.Append("        /// <summary>Registers the optional module ").Append(m).Append(" (Optional/").Append(m.Replace('.', '/'))
+                    .AppendLine("/), when the client kept it.</summary>");
+                client.Append("        static partial void Load_").Append(Sanitize(m)).AppendLine("(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);");
+                client.Append("        static partial void TryGetTypedResource_").Append(Sanitize(m))
+                    .AppendLine("(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);");
+            }
             client.AppendLine();
             client.AppendLine("        /// <summary>Typed lookup on a client resource provider: the toolkit asks by type name.</summary>");
             client.AppendLine("        internal static object[] TryGetTypedResource(global::Acrux.Styling.IResourceProvider p, string typeName, string key)");
             client.AppendLine("        {");
+            if (optionalModules.Count > 0)
+            {
+                client.AppendLine("            bool handled = false;");
+                client.AppendLine("            object[] result = null;");
+                foreach (string m in optionalModules)
+                {
+                    client.Append("            TryGetTypedResource_").Append(Sanitize(m)).AppendLine("(p, typeName, key, ref handled, ref result);");
+                    client.AppendLine("            if (handled) return result;");
+                }
+            }
             client.AppendLine("            switch (typeName)");
             client.AppendLine("            {");
             var caseTypes = new List<string> { "System.Boolean:bool", "System.Int32:int", "System.Int64:long", "System.Single:float", "System.Double:double", "System.String:string",
                 "VRageMath.Color:global::VRageMath.Color", "VRageMath.Vector2:global::VRageMath.Vector2", "VRageMath.Vector4:global::VRageMath.Vector4" };
-            caseTypes.AddRange(valueTypes.Select(t => t.ToDisplayString() + ":" + Fq(t)));
+            caseTypes.AddRange(core.ValueTypes.Select(t => t.ToDisplayString() + ":" + Fq(t)));
+            AppendResourceCases(client, caseTypes, "return");
+            client.Append("                default: { object v; return p.TryGetResource<object>(key, out v) ? new object[] { ").Append(ClientRuntime).AppendLine(".Ui.ToWire(v) } : null; }");
+            client.AppendLine("            }");
+            client.AppendLine("        }");
+            client.AppendLine("    }");
+            client.Append(core.StandIns);
+            client.AppendLine("}");
+            _output.AddSource(ClientHint("Acrux.Toolkit", "UiMirror"), ClientGuard(client.ToString()));
+
+            foreach (string m in optionalModules)
+            {
+                var r = Registrations(m);
+                var mc = new StringBuilder();
+                mc.AppendLine("// <auto-generated/>");
+                mc.Append("// Registration of the optional module ").Append(m).AppendLine(": delete this folder to leave the module out of the mod.");
+                mc.AppendLine("namespace Acrux.Toolkit");
+                mc.AppendLine("{");
+                mc.AppendLine("    static partial class UiMirror");
+                mc.AppendLine("    {");
+                mc.Append("        static partial void Load_").Append(Sanitize(m)).AppendLine("(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)");
+                mc.AppendLine("        {");
+                AppendLoad(mc, r);
+                mc.AppendLine("        }");
+                mc.AppendLine();
+                mc.Append("        static partial void TryGetTypedResource_").Append(Sanitize(m))
+                    .AppendLine("(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result)");
+                mc.AppendLine("        {");
+                if (r.ValueTypes.Count > 0)
+                {
+                    mc.AppendLine("            switch (typeName)");
+                    mc.AppendLine("            {");
+                    AppendResourceCases(mc, r.ValueTypes.Select(t => t.ToDisplayString() + ":" + Fq(t)), "handled = true; result =");
+                    mc.AppendLine("            }");
+                }
+                mc.AppendLine("        }");
+                mc.AppendLine("    }");
+                mc.Append(r.StandIns);
+                mc.AppendLine("}");
+                _output.AddSource(ClientHint(m, "UiMirror." + m), ClientGuard(mc.ToString()));
+            }
+        }
+
+        static void AppendLoad(StringBuilder sb, ModuleRegistrations r)
+        {
+            foreach (var l in r.Loads)
+                sb.Append("            ").AppendLine(l);
+            foreach (var f in r.Factories)
+                sb.Append("            ").AppendLine(f);
+            foreach (var c in r.Codecs)
+                sb.Append("            ").AppendLine(c);
+            foreach (var h in r.Hooks)
+                sb.Append("            ").AppendLine(h);
+            foreach (var t in r.ValueTypes)
+                sb.Append("            ").Append(ClientRuntime).Append(".Ui.RegisterClientType(").Append(Literal(t.ToDisplayString())).Append(", typeof(").Append(Fq(t)).AppendLine("));");
+        }
+
+        /// <summary>One typed-resource case per type; <paramref name="yield"/> is "return" or an assignment prefix.</summary>
+        static void AppendResourceCases(StringBuilder sb, IEnumerable<string> caseTypes, string yield)
+        {
+            bool assign = yield != "return";
             var seenCases = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in caseTypes)
             {
@@ -2468,16 +2815,9 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 string name = entry.Substring(0, split), type = entry.Substring(split + 1);
                 if (!seenCases.Add(name))
                     continue;
-                client.Append("                case ").Append(Literal(name)).Append(": { ").Append(type).Append(" v; return p.TryGetResource<").Append(type)
-                    .Append(">(key, out v) ? new object[] { ").Append(ClientRuntime).AppendLine(".Ui.ToWire(v) } : null; }");
+                sb.Append("                case ").Append(Literal(name)).Append(": { ").Append(type).Append(" v; ").Append(yield).Append(" p.TryGetResource<").Append(type)
+                    .Append(">(key, out v) ? new object[] { ").Append(ClientRuntime).Append(".Ui.ToWire(v) } : null; ").Append(assign ? "return; " : "").AppendLine("}");
             }
-            client.Append("                default: { object v; return p.TryGetResource<object>(key, out v) ? new object[] { ").Append(ClientRuntime).AppendLine(".Ui.ToWire(v) } : null; }");
-            client.AppendLine("            }");
-            client.AppendLine("        }");
-            client.AppendLine("    }");
-            client.Append(standIns);
-            client.AppendLine("}");
-            _output.AddSource("Client.Acrux.Toolkit.UiMirror.cs", ClientGuard(client.ToString()));
         }
 
         static bool InheritsFrom(INamedTypeSymbol t, INamedTypeSymbol baseType)
@@ -2545,7 +2885,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 .Append(type.TypeParameters.Length > 0 ? "<" + string.Join(", ", type.TypeParameters.Select(t => t.Name)) + ">" : "")
                 .Append('(').Append(string.Join(", ", ps)).AppendLine(");");
             sb.AppendLine("}");
-            _output.AddSource("Client." + type.ToDisplayString().Replace('<', '_').Replace('>', '_') + ".cs", ClientGuard(sb.ToString()));
+            var used = ModulesOf(invoke);
+            if (!used.All(Visible(ModuleOf(type)).Contains))
+                ReportModuleDependency(type.ToDisplayString(), ModuleOf(type), used);
+            _output.AddSource(ClientHint(type.ContainingNamespace.ToDisplayString(), ClientFileName(type)), ClientGuard(sb.ToString()));
         }
 
         void EmitEnum(INamedTypeSymbol type)
@@ -2562,7 +2905,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 sb.Append("        ").Append(f.Name).Append(" = ").Append(Convert.ToString(f.ConstantValue, System.Globalization.CultureInfo.InvariantCulture)).AppendLine(",");
             sb.AppendLine("    }");
             sb.AppendLine("}");
-            _output.AddSource("Client." + type.ToDisplayString() + ".cs", ClientGuard(sb.ToString()));
+            _output.AddSource(ClientHint(type.ContainingNamespace.ToDisplayString(), ClientFileName(type)), ClientGuard(sb.ToString()));
         }
     }
 }

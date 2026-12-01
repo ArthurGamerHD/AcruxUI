@@ -3,9 +3,10 @@
      client of the shared gaze/click tracker (LcdEyeTracking.Api, generated from the toolkit's [ApiProvider]). -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)Generated\*.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Runtime\*.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Shared\*.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)EyeTracking\*.cs" />
+    <!-- One folder per namespace. Optional/ holds the optional modules (Optional/Acrux/Addons, Lcd, ScreenSpace, Render3D,
+         Cartography and Optional/LcdEyeTracking): a mod that does not use one may delete its folder (Cartography needs Render3D). Optional/Adk/Mvvm is ADK's MVVM:
+         delete it when the mod compiles ADK's Adk.Mvvm itself, or Optional/Adk as a whole to drop MVVM (items sources are
+         then snapshots: Optional/Adk/Ui.Mvvm.cs is what follows an observable one). -->
+    <Compile Include="$(MSBuildThisFileDirectory)**\*.cs" />
   </ItemGroup>
 </Project>

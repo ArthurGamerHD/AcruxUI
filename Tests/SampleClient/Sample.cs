@@ -18,7 +18,7 @@ namespace Sample
 
     public enum GaugeMode { Off, Low, High }
 
-    /// <summary>A view model on ADK's ObservableObject, which the client compiles from ClientApi/Shared.</summary>
+    /// <summary>A view model on ADK's ObservableObject, which the client compiles from ClientApi/Adk/Mvvm.</summary>
     public sealed class TitleViewModel : Adk.Mvvm.ObservableObject
     {
         string _title;

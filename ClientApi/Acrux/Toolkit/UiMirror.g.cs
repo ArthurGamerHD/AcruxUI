@@ -5,9 +5,6 @@ namespace Acrux.Toolkit
     {
         internal static void LoadGenerated(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorSlider.Load(api);
-            global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorView.Load(api);
-            global::Acrux.Addons.__UiBridge_Acrux_Addons_KeySelector.Load(api);
             global::Acrux.Animation.__UiBridge_Acrux_Animation_ActionKeyframe.Load(api);
             global::Acrux.Animation.__UiBridge_Acrux_Animation_AnimationController.Load(api);
             global::Acrux.Animation.__UiBridge_Acrux_Animation_AnimationHandle.Load(api);
@@ -23,29 +20,6 @@ namespace Acrux.Toolkit
             global::Acrux.Animation.__UiBridge_Acrux_Animation_VisualElementAnimationExtensions.Load(api);
             global::Acrux.Bridge.__UiBridge_Acrux_Bridge_AcruxSettings.Load(api);
             global::Acrux.Bridge.__UiBridge_Acrux_Bridge_AcruxUiToolkitSession.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyColorCubemapCachedEvent.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyModule.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyPlanetInvalidatedEvent.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyRequest.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyResult.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_CartographyTicket.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_CartographyMapRenderer.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_MapData.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_MapViewState.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_PlanetSnapshot.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_PlanetSurfaceDrag.Load(api);
-            global::Acrux.Cartography.Maps.__UiBridge_Acrux_Cartography_Maps_StarMapLabel.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetAtmosphereData.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetColorCubemap.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetColorMip.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetModificationInfo.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetModificationListing.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetOreDistributionEntry.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_PlanetOreDistributionResult.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_RuntimeProceduralLineOperation.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_VoxelMaterialColorData.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_VoxelMaterialTextureSetData.Load(api);
-            global::Acrux.Cartography.__UiBridge_Acrux_Cartography_VoxelMaterialTilingData.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_Border.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_Button.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_Carousel.Load(api);
@@ -151,29 +125,9 @@ namespace Acrux.Toolkit
             global::Acrux.Layout.__UiBridge_Acrux_Layout_VirtualizingCarouselPanel.Load(api);
             global::Acrux.Layout.__UiBridge_Acrux_Layout_VirtualizingStackPanel.Load(api);
             global::Acrux.Layout.__UiBridge_Acrux_Layout_WrapPanel.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdCursor.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdDynamicTexture.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdDynamicTextureFactory.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdGuiHost.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdInputSource.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdRenderer.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdSpriteCanvas.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdSurfaceLayers.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdTextMetrics.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdTextureResolver.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdWindowPlatform.Load(api);
-            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdWindowSessionComponent.Load(api);
             global::Acrux.Markup.__UiBridge_Acrux_Markup_PropertyConverter.Load(api);
             global::Acrux.Media.__UiBridge_Acrux_Media_Geometry.Load(api);
             global::Acrux.Media.__UiBridge_Acrux_Media_StreamGeometry.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_GridSceneRenderer.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_GridSceneState.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_GridSnapshot.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_GridSnapshotCapture.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_RelationPalette.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_Render3DSettings.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_SceneModel.Load(api);
-            global::Acrux.Render3D.__UiBridge_Acrux_Render3D_SceneVisibility.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_BorderTextureCache.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_IDynamicTexture.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_IDynamicTextureFactory.Load(api);
@@ -182,15 +136,6 @@ namespace Acrux.Toolkit
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_IUiRenderer.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_PixelCanvas.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_RenderContext.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_DynamicMapTexture.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_GuiAnimationSessionComponent.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_KeyboardCapture.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceDynamicTextureFactory.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceRenderer.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceTextMetrics.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceTextureResolver.Load(api);
-            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceWindowPlatform.Load(api);
             global::Acrux.Sprites.__UiBridge_Acrux_Sprites_BlockSprites.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_BackgroundBrush.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_CompositeTextureBrush.Load(api);
@@ -225,9 +170,6 @@ namespace Acrux.Toolkit
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TextureBrush.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_Transform.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TranslateTransform.Load(api);
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorSlider", native => { var w = new global::Acrux.Addons.ColorSlider(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorView", native => { var w = new global::Acrux.Addons.ColorView(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.KeySelector", native => { var w = new global::Acrux.Addons.KeySelector(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.ActionKeyframe", native => { var w = new global::Acrux.Animation.ActionKeyframe(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.AnimationController", native => { var w = new global::Acrux.Animation.AnimationController(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.AnimationHandle", native => { var w = new global::Acrux.Animation.AnimationHandle(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -239,29 +181,6 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Animation.ScaleTransform", native => { var w = new global::Acrux.Animation.ScaleTransform(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Bridge.AcruxSettings", native => { var w = new global::Acrux.Bridge.AcruxSettings(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Bridge.AcruxUiToolkitSession", native => { var w = new global::Acrux.Bridge.AcruxUiToolkitSession(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyColorCubemapCachedEvent", native => { var w = new global::Acrux.Cartography.CartographyColorCubemapCachedEvent(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyModule", native => { var w = new global::Acrux.Cartography.CartographyModule(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyPlanetInvalidatedEvent", native => { var w = new global::Acrux.Cartography.CartographyPlanetInvalidatedEvent(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyRequest", native => { var w = new global::Acrux.Cartography.CartographyRequest(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyResult", native => { var w = new global::Acrux.Cartography.CartographyResult(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.CartographyTicket", native => { var w = new global::Acrux.Cartography.CartographyTicket(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.CartographyMapRenderer", native => { var w = new global::Acrux.Cartography.Maps.CartographyMapRenderer(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.MapData", native => { var w = new global::Acrux.Cartography.Maps.MapData(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.MapViewState", native => { var w = new global::Acrux.Cartography.Maps.MapViewState(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.PlanetSnapshot", native => { var w = new global::Acrux.Cartography.Maps.PlanetSnapshot(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.PlanetSurfaceDrag", native => { var w = new global::Acrux.Cartography.Maps.PlanetSurfaceDrag(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.Maps.StarMapLabel", native => { var w = new global::Acrux.Cartography.Maps.StarMapLabel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetAtmosphereData", native => { var w = new global::Acrux.Cartography.PlanetAtmosphereData(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetColorCubemap", native => { var w = new global::Acrux.Cartography.PlanetColorCubemap(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetColorMip", native => { var w = new global::Acrux.Cartography.PlanetColorMip(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetModificationInfo", native => { var w = new global::Acrux.Cartography.PlanetModificationInfo(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetModificationListing", native => { var w = new global::Acrux.Cartography.PlanetModificationListing(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetOreDistributionEntry", native => { var w = new global::Acrux.Cartography.PlanetOreDistributionEntry(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.PlanetOreDistributionResult", native => { var w = new global::Acrux.Cartography.PlanetOreDistributionResult(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.RuntimeProceduralLineOperation", native => { var w = new global::Acrux.Cartography.RuntimeProceduralLineOperation(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.VoxelMaterialColorData", native => { var w = new global::Acrux.Cartography.VoxelMaterialColorData(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.VoxelMaterialTextureSetData", native => { var w = new global::Acrux.Cartography.VoxelMaterialTextureSetData(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Cartography.VoxelMaterialTilingData", native => { var w = new global::Acrux.Cartography.VoxelMaterialTilingData(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Border", native => { var w = new global::Acrux.Controls.Border(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Button", native => { var w = new global::Acrux.Controls.Button(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Carousel", native => { var w = new global::Acrux.Controls.Carousel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -349,25 +268,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Layout.VirtualizingCarouselPanel", native => { var w = new global::Acrux.Layout.VirtualizingCarouselPanel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Layout.VirtualizingStackPanel", native => { var w = new global::Acrux.Layout.VirtualizingStackPanel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Layout.WrapPanel", native => { var w = new global::Acrux.Layout.WrapPanel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdDynamicTexture", native => { var w = new global::Acrux.Lcd.LcdDynamicTexture(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdDynamicTextureFactory", native => { var w = new global::Acrux.Lcd.LcdDynamicTextureFactory(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdGuiHost", native => { var w = new global::Acrux.Lcd.LcdGuiHost(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdInputSource", native => { var w = new global::Acrux.Lcd.LcdInputSource(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdRenderer", native => { var w = new global::Acrux.Lcd.LcdRenderer(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdSpriteCanvas", native => { var w = new global::Acrux.Lcd.LcdSpriteCanvas(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdSurfaceLayers", native => { var w = new global::Acrux.Lcd.LcdSurfaceLayers(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdTextMetrics", native => { var w = new global::Acrux.Lcd.LcdTextMetrics(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdTextureResolver", native => { var w = new global::Acrux.Lcd.LcdTextureResolver(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdWindowPlatform", native => { var w = new global::Acrux.Lcd.LcdWindowPlatform(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdWindowSessionComponent", native => { var w = new global::Acrux.Lcd.LcdWindowSessionComponent(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Markup.PropertyConverter", native => { var w = new global::Acrux.Markup.PropertyConverter(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Media.StreamGeometry", native => { var w = new global::Acrux.Media.StreamGeometry(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.GridSceneRenderer", native => { var w = new global::Acrux.Render3D.GridSceneRenderer(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.GridSceneState", native => { var w = new global::Acrux.Render3D.GridSceneState(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.GridSnapshot", native => { var w = new global::Acrux.Render3D.GridSnapshot(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.GridSnapshotCapture", native => { var w = new global::Acrux.Render3D.GridSnapshotCapture(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.Render3DSettings", native => { var w = new global::Acrux.Render3D.Render3DSettings(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Render3D.SceneModel", native => { var w = new global::Acrux.Render3D.SceneModel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.BorderTextureCache", native => { var w = new global::Acrux.Rendering.BorderTextureCache(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.IDynamicTexture", native => new global::Acrux.Rendering.__Proxy_Acrux_Rendering_IDynamicTexture(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.IDynamicTextureFactory", native => new global::Acrux.Rendering.__Proxy_Acrux_Rendering_IDynamicTextureFactory(native));
@@ -376,14 +278,6 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.IUiRenderer", native => new global::Acrux.Rendering.__Proxy_Acrux_Rendering_IUiRenderer(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.PixelCanvas", native => { var w = new global::Acrux.Rendering.PixelCanvas(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.RenderContext", native => { var w = new global::Acrux.Rendering.RenderContext(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.DynamicMapTexture", native => { var w = new global::Acrux.ScreenSpace.DynamicMapTexture(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.GuiAnimationSessionComponent", native => { var w = new global::Acrux.ScreenSpace.GuiAnimationSessionComponent(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceInputSource", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceInputSource(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceRenderer", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceRenderer(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceTextMetrics", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceTextMetrics(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceTextureResolver", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceTextureResolver(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.ScreenSpace.ScreenSpaceWindowPlatform", native => { var w = new global::Acrux.ScreenSpace.ScreenSpaceWindowPlatform(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.CompositeTextureBrush", native => { var w = new global::Acrux.Styling.CompositeTextureBrush(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.ConicGradientBrush", native => { var w = new global::Acrux.Styling.ConicGradientBrush(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.ControlTemplate", native => { var w = new global::Acrux.Styling.ControlTemplate(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -430,8 +324,6 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("byte", typeof(byte), __v => (object)(((byte)__v)), __w => (object)(((byte)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("double", typeof(double), __v => (object)(((double)__v)), __w => (object)(((double)__w)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("float", typeof(float), __v => (object)(((float)__v)), __w => (object)(((float)__w)));
-            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Addons.ColorComponent", typeof(global::Acrux.Addons.ColorComponent), __v => (object)((int)(((global::Acrux.Addons.ColorComponent)__v))), __w => (object)((global::Acrux.Addons.ColorComponent)(((int)__w))));
-            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Addons.ColorModel", typeof(global::Acrux.Addons.ColorModel), __v => (object)((int)(((global::Acrux.Addons.ColorModel)__v))), __w => (object)((global::Acrux.Addons.ColorModel)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Animation.PageSlide", typeof(global::Acrux.Animation.PageSlide), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Animation.PageSlide)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Animation.PageSlide>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.ButtonShape", typeof(global::Acrux.Controls.ButtonShape), __v => (object)((int)(((global::Acrux.Controls.ButtonShape)__v))), __w => (object)((global::Acrux.Controls.ButtonShape)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.ContextMenu", typeof(global::Acrux.Controls.ContextMenu), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Controls.ContextMenu)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ContextMenu>(((object)__w))));
@@ -540,11 +432,6 @@ namespace Acrux.Toolkit
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, object, bool>>>(api, "Acrux.Layout.Decorator.hook.IsAuxiliaryChild(object)"); if (__hook != null) __hook(new global::System.Func<object, object, bool>((__peer, __w_child) => ((global::Acrux.Layout.Decorator)__peer).__Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_202(__w_child))); }
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, global::VRageMath.Vector4>>>(api, "Acrux.Layout.Decorator.hook.GetLayoutPadding()"); if (__hook != null) __hook(new global::System.Func<object, global::VRageMath.Vector4>((__peer) => ((global::Acrux.Layout.Decorator)__peer).__Hook_Acrux_Layout_Decorator_GetLayoutPadding_203())); }
             { var __hook = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Func<object, object, bool>>>(api, "Acrux.Styling.BackgroundBrush.hook.EqualsCore(object)"); if (__hook != null) __hook(new global::System.Func<object, object, bool>((__peer, __w_other) => ((global::Acrux.Styling.BackgroundBrush)__peer).__Hook_Acrux_Styling_BackgroundBrush_EqualsCore_222(__w_other))); }
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorComponent", typeof(global::Acrux.Addons.ColorComponent));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorModel", typeof(global::Acrux.Addons.ColorModel));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorSlider", typeof(global::Acrux.Addons.ColorSlider));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.ColorView", typeof(global::Acrux.Addons.ColorView));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Addons.KeySelector", typeof(global::Acrux.Addons.KeySelector));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.ActionKeyframe", typeof(global::Acrux.Animation.ActionKeyframe));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.AnimationConflict", typeof(global::Acrux.Animation.AnimationConflict));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.AnimationController", typeof(global::Acrux.Animation.AnimationController));
@@ -560,35 +447,6 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Animation.SlideAxis", typeof(global::Acrux.Animation.SlideAxis));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Bridge.AcruxSettings", typeof(global::Acrux.Bridge.AcruxSettings));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Bridge.AcruxUiToolkitSession", typeof(global::Acrux.Bridge.AcruxUiToolkitSession));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyColorCubemapCachedEvent", typeof(global::Acrux.Cartography.CartographyColorCubemapCachedEvent));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyLayer", typeof(global::Acrux.Cartography.CartographyLayer));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyModule", typeof(global::Acrux.Cartography.CartographyModule));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyPlanetInvalidatedEvent", typeof(global::Acrux.Cartography.CartographyPlanetInvalidatedEvent));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyProjection", typeof(global::Acrux.Cartography.CartographyProjection));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyRequest", typeof(global::Acrux.Cartography.CartographyRequest));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyResult", typeof(global::Acrux.Cartography.CartographyResult));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.CartographyTicket", typeof(global::Acrux.Cartography.CartographyTicket));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.CartographyMapRenderer", typeof(global::Acrux.Cartography.Maps.CartographyMapRenderer));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.MapData", typeof(global::Acrux.Cartography.Maps.MapData));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.MapMode", typeof(global::Acrux.Cartography.Maps.MapMode));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.MapViewState", typeof(global::Acrux.Cartography.Maps.MapViewState));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.PlanetOrientationMode", typeof(global::Acrux.Cartography.Maps.PlanetOrientationMode));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.PlanetSnapshot", typeof(global::Acrux.Cartography.Maps.PlanetSnapshot));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.PlanetSurfaceDrag", typeof(global::Acrux.Cartography.Maps.PlanetSurfaceDrag));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.Maps.StarMapLabel", typeof(global::Acrux.Cartography.Maps.StarMapLabel));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetAtmosphereData", typeof(global::Acrux.Cartography.PlanetAtmosphereData));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetColorCubemap", typeof(global::Acrux.Cartography.PlanetColorCubemap));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetColorMip", typeof(global::Acrux.Cartography.PlanetColorMip));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetCubeFace", typeof(global::Acrux.Cartography.PlanetCubeFace));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetModificationInfo", typeof(global::Acrux.Cartography.PlanetModificationInfo));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetModificationListing", typeof(global::Acrux.Cartography.PlanetModificationListing));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetOreDistributionEntry", typeof(global::Acrux.Cartography.PlanetOreDistributionEntry));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetOreDistributionResult", typeof(global::Acrux.Cartography.PlanetOreDistributionResult));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.PlanetRoadLine", typeof(global::Acrux.Cartography.PlanetRoadLine));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.RuntimeProceduralLineOperation", typeof(global::Acrux.Cartography.RuntimeProceduralLineOperation));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.VoxelMaterialColorData", typeof(global::Acrux.Cartography.VoxelMaterialColorData));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.VoxelMaterialTextureSetData", typeof(global::Acrux.Cartography.VoxelMaterialTextureSetData));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Cartography.VoxelMaterialTilingData", typeof(global::Acrux.Cartography.VoxelMaterialTilingData));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Border", typeof(global::Acrux.Controls.Border));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Button", typeof(global::Acrux.Controls.Button));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ButtonShape", typeof(global::Acrux.Controls.ButtonShape));
@@ -725,29 +583,9 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Layout.VirtualizingStackPanel", typeof(global::Acrux.Layout.VirtualizingStackPanel));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Layout.WrapPanel", typeof(global::Acrux.Layout.WrapPanel));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Layout.WrapPanelItemsAlignment", typeof(global::Acrux.Layout.WrapPanelItemsAlignment));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdDynamicTexture", typeof(global::Acrux.Lcd.LcdDynamicTexture));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdDynamicTextureFactory", typeof(global::Acrux.Lcd.LcdDynamicTextureFactory));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdGuiHost", typeof(global::Acrux.Lcd.LcdGuiHost));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdInputSource", typeof(global::Acrux.Lcd.LcdInputSource));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdRenderer", typeof(global::Acrux.Lcd.LcdRenderer));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdSpriteCanvas", typeof(global::Acrux.Lcd.LcdSpriteCanvas));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdSurfaceLayers", typeof(global::Acrux.Lcd.LcdSurfaceLayers));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdTextMetrics", typeof(global::Acrux.Lcd.LcdTextMetrics));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdTextureResolver", typeof(global::Acrux.Lcd.LcdTextureResolver));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdWindowPlatform", typeof(global::Acrux.Lcd.LcdWindowPlatform));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdWindowSessionComponent", typeof(global::Acrux.Lcd.LcdWindowSessionComponent));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Markup.PropertyConverter", typeof(global::Acrux.Markup.PropertyConverter));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.Geometry", typeof(global::Acrux.Media.Geometry));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.StreamGeometry", typeof(global::Acrux.Media.StreamGeometry));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridBlockCategory", typeof(global::Acrux.Render3D.GridBlockCategory));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridHighlightStyle", typeof(global::Acrux.Render3D.GridHighlightStyle));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridSceneRenderer", typeof(global::Acrux.Render3D.GridSceneRenderer));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridSceneState", typeof(global::Acrux.Render3D.GridSceneState));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridSnapshot", typeof(global::Acrux.Render3D.GridSnapshot));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.GridSnapshotCapture", typeof(global::Acrux.Render3D.GridSnapshotCapture));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.Render3DSettings", typeof(global::Acrux.Render3D.Render3DSettings));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.SceneCullingMode", typeof(global::Acrux.Render3D.SceneCullingMode));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Render3D.SceneModel", typeof(global::Acrux.Render3D.SceneModel));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.BorderTextureCache", typeof(global::Acrux.Rendering.BorderTextureCache));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.DrawCommandKind", typeof(global::Acrux.Rendering.DrawCommandKind));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.IDynamicTexture", typeof(global::Acrux.Rendering.IDynamicTexture));
@@ -758,14 +596,6 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.PixelCanvas", typeof(global::Acrux.Rendering.PixelCanvas));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.RenderContext", typeof(global::Acrux.Rendering.RenderContext));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.TextureSource", typeof(global::Acrux.Rendering.TextureSource));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.DynamicMapTexture", typeof(global::Acrux.ScreenSpace.DynamicMapTexture));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.GuiAnimationSessionComponent", typeof(global::Acrux.ScreenSpace.GuiAnimationSessionComponent));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory", typeof(global::Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceInputSource", typeof(global::Acrux.ScreenSpace.ScreenSpaceInputSource));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceRenderer", typeof(global::Acrux.ScreenSpace.ScreenSpaceRenderer));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceTextMetrics", typeof(global::Acrux.ScreenSpace.ScreenSpaceTextMetrics));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceTextureResolver", typeof(global::Acrux.ScreenSpace.ScreenSpaceTextureResolver));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.ScreenSpace.ScreenSpaceWindowPlatform", typeof(global::Acrux.ScreenSpace.ScreenSpaceWindowPlatform));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.BackgroundBrush", typeof(global::Acrux.Styling.BackgroundBrush));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.CompositeBrushOrientation", typeof(global::Acrux.Styling.CompositeBrushOrientation));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.CompositeTextureBrush", typeof(global::Acrux.Styling.CompositeTextureBrush));
@@ -805,11 +635,44 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.TileMode", typeof(global::Acrux.Styling.TileMode));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.Transform", typeof(global::Acrux.Styling.Transform));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.TranslateTransform", typeof(global::Acrux.Styling.TranslateTransform));
+            Load_Acrux_Addons(api);
+            Load_Acrux_Cartography(api);
+            Load_Acrux_Lcd(api);
+            Load_Acrux_Render3D(api);
+            Load_Acrux_ScreenSpace(api);
         }
+
+        /// <summary>Registers the optional module Acrux.Addons (Optional/Acrux/Addons/), when the client kept it.</summary>
+        static partial void Load_Acrux_Addons(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);
+        static partial void TryGetTypedResource_Acrux_Addons(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);
+        /// <summary>Registers the optional module Acrux.Cartography (Optional/Acrux/Cartography/), when the client kept it.</summary>
+        static partial void Load_Acrux_Cartography(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);
+        static partial void TryGetTypedResource_Acrux_Cartography(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);
+        /// <summary>Registers the optional module Acrux.Lcd (Optional/Acrux/Lcd/), when the client kept it.</summary>
+        static partial void Load_Acrux_Lcd(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);
+        static partial void TryGetTypedResource_Acrux_Lcd(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);
+        /// <summary>Registers the optional module Acrux.Render3D (Optional/Acrux/Render3D/), when the client kept it.</summary>
+        static partial void Load_Acrux_Render3D(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);
+        static partial void TryGetTypedResource_Acrux_Render3D(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);
+        /// <summary>Registers the optional module Acrux.ScreenSpace (Optional/Acrux/ScreenSpace/), when the client kept it.</summary>
+        static partial void Load_Acrux_ScreenSpace(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api);
+        static partial void TryGetTypedResource_Acrux_ScreenSpace(global::Acrux.Styling.IResourceProvider p, string typeName, string key, ref bool handled, ref object[] result);
 
         /// <summary>Typed lookup on a client resource provider: the toolkit asks by type name.</summary>
         internal static object[] TryGetTypedResource(global::Acrux.Styling.IResourceProvider p, string typeName, string key)
         {
+            bool handled = false;
+            object[] result = null;
+            TryGetTypedResource_Acrux_Addons(p, typeName, key, ref handled, ref result);
+            if (handled) return result;
+            TryGetTypedResource_Acrux_Cartography(p, typeName, key, ref handled, ref result);
+            if (handled) return result;
+            TryGetTypedResource_Acrux_Lcd(p, typeName, key, ref handled, ref result);
+            if (handled) return result;
+            TryGetTypedResource_Acrux_Render3D(p, typeName, key, ref handled, ref result);
+            if (handled) return result;
+            TryGetTypedResource_Acrux_ScreenSpace(p, typeName, key, ref handled, ref result);
+            if (handled) return result;
             switch (typeName)
             {
                 case "System.Boolean": { bool v; return p.TryGetResource<bool>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -821,11 +684,6 @@ namespace Acrux.Toolkit
                 case "VRageMath.Color": { global::VRageMath.Color v; return p.TryGetResource<global::VRageMath.Color>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "VRageMath.Vector2": { global::VRageMath.Vector2 v; return p.TryGetResource<global::VRageMath.Vector2>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "VRageMath.Vector4": { global::VRageMath.Vector4 v; return p.TryGetResource<global::VRageMath.Vector4>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Addons.ColorComponent": { global::Acrux.Addons.ColorComponent v; return p.TryGetResource<global::Acrux.Addons.ColorComponent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Addons.ColorModel": { global::Acrux.Addons.ColorModel v; return p.TryGetResource<global::Acrux.Addons.ColorModel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Addons.ColorSlider": { global::Acrux.Addons.ColorSlider v; return p.TryGetResource<global::Acrux.Addons.ColorSlider>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Addons.ColorView": { global::Acrux.Addons.ColorView v; return p.TryGetResource<global::Acrux.Addons.ColorView>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Addons.KeySelector": { global::Acrux.Addons.KeySelector v; return p.TryGetResource<global::Acrux.Addons.KeySelector>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Animation.ActionKeyframe": { global::Acrux.Animation.ActionKeyframe v; return p.TryGetResource<global::Acrux.Animation.ActionKeyframe>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Animation.AnimationConflict": { global::Acrux.Animation.AnimationConflict v; return p.TryGetResource<global::Acrux.Animation.AnimationConflict>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Animation.AnimationController": { global::Acrux.Animation.AnimationController v; return p.TryGetResource<global::Acrux.Animation.AnimationController>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -841,35 +699,6 @@ namespace Acrux.Toolkit
                 case "Acrux.Animation.SlideAxis": { global::Acrux.Animation.SlideAxis v; return p.TryGetResource<global::Acrux.Animation.SlideAxis>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Bridge.AcruxSettings": { global::Acrux.Bridge.AcruxSettings v; return p.TryGetResource<global::Acrux.Bridge.AcruxSettings>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Bridge.AcruxUiToolkitSession": { global::Acrux.Bridge.AcruxUiToolkitSession v; return p.TryGetResource<global::Acrux.Bridge.AcruxUiToolkitSession>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyColorCubemapCachedEvent": { global::Acrux.Cartography.CartographyColorCubemapCachedEvent v; return p.TryGetResource<global::Acrux.Cartography.CartographyColorCubemapCachedEvent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyLayer": { global::Acrux.Cartography.CartographyLayer v; return p.TryGetResource<global::Acrux.Cartography.CartographyLayer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyModule": { global::Acrux.Cartography.CartographyModule v; return p.TryGetResource<global::Acrux.Cartography.CartographyModule>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyPlanetInvalidatedEvent": { global::Acrux.Cartography.CartographyPlanetInvalidatedEvent v; return p.TryGetResource<global::Acrux.Cartography.CartographyPlanetInvalidatedEvent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyProjection": { global::Acrux.Cartography.CartographyProjection v; return p.TryGetResource<global::Acrux.Cartography.CartographyProjection>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyRequest": { global::Acrux.Cartography.CartographyRequest v; return p.TryGetResource<global::Acrux.Cartography.CartographyRequest>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyResult": { global::Acrux.Cartography.CartographyResult v; return p.TryGetResource<global::Acrux.Cartography.CartographyResult>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.CartographyTicket": { global::Acrux.Cartography.CartographyTicket v; return p.TryGetResource<global::Acrux.Cartography.CartographyTicket>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.CartographyMapRenderer": { global::Acrux.Cartography.Maps.CartographyMapRenderer v; return p.TryGetResource<global::Acrux.Cartography.Maps.CartographyMapRenderer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.MapData": { global::Acrux.Cartography.Maps.MapData v; return p.TryGetResource<global::Acrux.Cartography.Maps.MapData>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.MapMode": { global::Acrux.Cartography.Maps.MapMode v; return p.TryGetResource<global::Acrux.Cartography.Maps.MapMode>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.MapViewState": { global::Acrux.Cartography.Maps.MapViewState v; return p.TryGetResource<global::Acrux.Cartography.Maps.MapViewState>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.PlanetOrientationMode": { global::Acrux.Cartography.Maps.PlanetOrientationMode v; return p.TryGetResource<global::Acrux.Cartography.Maps.PlanetOrientationMode>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.PlanetSnapshot": { global::Acrux.Cartography.Maps.PlanetSnapshot v; return p.TryGetResource<global::Acrux.Cartography.Maps.PlanetSnapshot>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.PlanetSurfaceDrag": { global::Acrux.Cartography.Maps.PlanetSurfaceDrag v; return p.TryGetResource<global::Acrux.Cartography.Maps.PlanetSurfaceDrag>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.Maps.StarMapLabel": { global::Acrux.Cartography.Maps.StarMapLabel v; return p.TryGetResource<global::Acrux.Cartography.Maps.StarMapLabel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetAtmosphereData": { global::Acrux.Cartography.PlanetAtmosphereData v; return p.TryGetResource<global::Acrux.Cartography.PlanetAtmosphereData>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetColorCubemap": { global::Acrux.Cartography.PlanetColorCubemap v; return p.TryGetResource<global::Acrux.Cartography.PlanetColorCubemap>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetColorMip": { global::Acrux.Cartography.PlanetColorMip v; return p.TryGetResource<global::Acrux.Cartography.PlanetColorMip>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetCubeFace": { global::Acrux.Cartography.PlanetCubeFace v; return p.TryGetResource<global::Acrux.Cartography.PlanetCubeFace>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetModificationInfo": { global::Acrux.Cartography.PlanetModificationInfo v; return p.TryGetResource<global::Acrux.Cartography.PlanetModificationInfo>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetModificationListing": { global::Acrux.Cartography.PlanetModificationListing v; return p.TryGetResource<global::Acrux.Cartography.PlanetModificationListing>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetOreDistributionEntry": { global::Acrux.Cartography.PlanetOreDistributionEntry v; return p.TryGetResource<global::Acrux.Cartography.PlanetOreDistributionEntry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetOreDistributionResult": { global::Acrux.Cartography.PlanetOreDistributionResult v; return p.TryGetResource<global::Acrux.Cartography.PlanetOreDistributionResult>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.PlanetRoadLine": { global::Acrux.Cartography.PlanetRoadLine v; return p.TryGetResource<global::Acrux.Cartography.PlanetRoadLine>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.RuntimeProceduralLineOperation": { global::Acrux.Cartography.RuntimeProceduralLineOperation v; return p.TryGetResource<global::Acrux.Cartography.RuntimeProceduralLineOperation>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.VoxelMaterialColorData": { global::Acrux.Cartography.VoxelMaterialColorData v; return p.TryGetResource<global::Acrux.Cartography.VoxelMaterialColorData>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.VoxelMaterialTextureSetData": { global::Acrux.Cartography.VoxelMaterialTextureSetData v; return p.TryGetResource<global::Acrux.Cartography.VoxelMaterialTextureSetData>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Cartography.VoxelMaterialTilingData": { global::Acrux.Cartography.VoxelMaterialTilingData v; return p.TryGetResource<global::Acrux.Cartography.VoxelMaterialTilingData>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Border": { global::Acrux.Controls.Border v; return p.TryGetResource<global::Acrux.Controls.Border>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Button": { global::Acrux.Controls.Button v; return p.TryGetResource<global::Acrux.Controls.Button>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ButtonShape": { global::Acrux.Controls.ButtonShape v; return p.TryGetResource<global::Acrux.Controls.ButtonShape>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -1006,29 +835,9 @@ namespace Acrux.Toolkit
                 case "Acrux.Layout.VirtualizingStackPanel": { global::Acrux.Layout.VirtualizingStackPanel v; return p.TryGetResource<global::Acrux.Layout.VirtualizingStackPanel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Layout.WrapPanel": { global::Acrux.Layout.WrapPanel v; return p.TryGetResource<global::Acrux.Layout.WrapPanel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Layout.WrapPanelItemsAlignment": { global::Acrux.Layout.WrapPanelItemsAlignment v; return p.TryGetResource<global::Acrux.Layout.WrapPanelItemsAlignment>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdDynamicTexture": { global::Acrux.Lcd.LcdDynamicTexture v; return p.TryGetResource<global::Acrux.Lcd.LcdDynamicTexture>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdDynamicTextureFactory": { global::Acrux.Lcd.LcdDynamicTextureFactory v; return p.TryGetResource<global::Acrux.Lcd.LcdDynamicTextureFactory>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdGuiHost": { global::Acrux.Lcd.LcdGuiHost v; return p.TryGetResource<global::Acrux.Lcd.LcdGuiHost>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdInputSource": { global::Acrux.Lcd.LcdInputSource v; return p.TryGetResource<global::Acrux.Lcd.LcdInputSource>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdRenderer": { global::Acrux.Lcd.LcdRenderer v; return p.TryGetResource<global::Acrux.Lcd.LcdRenderer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdSpriteCanvas": { global::Acrux.Lcd.LcdSpriteCanvas v; return p.TryGetResource<global::Acrux.Lcd.LcdSpriteCanvas>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdSurfaceLayers": { global::Acrux.Lcd.LcdSurfaceLayers v; return p.TryGetResource<global::Acrux.Lcd.LcdSurfaceLayers>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdTextMetrics": { global::Acrux.Lcd.LcdTextMetrics v; return p.TryGetResource<global::Acrux.Lcd.LcdTextMetrics>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdTextureResolver": { global::Acrux.Lcd.LcdTextureResolver v; return p.TryGetResource<global::Acrux.Lcd.LcdTextureResolver>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdWindowPlatform": { global::Acrux.Lcd.LcdWindowPlatform v; return p.TryGetResource<global::Acrux.Lcd.LcdWindowPlatform>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Lcd.LcdWindowSessionComponent": { global::Acrux.Lcd.LcdWindowSessionComponent v; return p.TryGetResource<global::Acrux.Lcd.LcdWindowSessionComponent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Markup.PropertyConverter": { global::Acrux.Markup.PropertyConverter v; return p.TryGetResource<global::Acrux.Markup.PropertyConverter>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Media.Geometry": { global::Acrux.Media.Geometry v; return p.TryGetResource<global::Acrux.Media.Geometry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Media.StreamGeometry": { global::Acrux.Media.StreamGeometry v; return p.TryGetResource<global::Acrux.Media.StreamGeometry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridBlockCategory": { global::Acrux.Render3D.GridBlockCategory v; return p.TryGetResource<global::Acrux.Render3D.GridBlockCategory>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridHighlightStyle": { global::Acrux.Render3D.GridHighlightStyle v; return p.TryGetResource<global::Acrux.Render3D.GridHighlightStyle>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridSceneRenderer": { global::Acrux.Render3D.GridSceneRenderer v; return p.TryGetResource<global::Acrux.Render3D.GridSceneRenderer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridSceneState": { global::Acrux.Render3D.GridSceneState v; return p.TryGetResource<global::Acrux.Render3D.GridSceneState>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridSnapshot": { global::Acrux.Render3D.GridSnapshot v; return p.TryGetResource<global::Acrux.Render3D.GridSnapshot>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.GridSnapshotCapture": { global::Acrux.Render3D.GridSnapshotCapture v; return p.TryGetResource<global::Acrux.Render3D.GridSnapshotCapture>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.Render3DSettings": { global::Acrux.Render3D.Render3DSettings v; return p.TryGetResource<global::Acrux.Render3D.Render3DSettings>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.SceneCullingMode": { global::Acrux.Render3D.SceneCullingMode v; return p.TryGetResource<global::Acrux.Render3D.SceneCullingMode>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Render3D.SceneModel": { global::Acrux.Render3D.SceneModel v; return p.TryGetResource<global::Acrux.Render3D.SceneModel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.BorderTextureCache": { global::Acrux.Rendering.BorderTextureCache v; return p.TryGetResource<global::Acrux.Rendering.BorderTextureCache>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.DrawCommandKind": { global::Acrux.Rendering.DrawCommandKind v; return p.TryGetResource<global::Acrux.Rendering.DrawCommandKind>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.IDynamicTexture": { global::Acrux.Rendering.IDynamicTexture v; return p.TryGetResource<global::Acrux.Rendering.IDynamicTexture>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -1039,14 +848,6 @@ namespace Acrux.Toolkit
                 case "Acrux.Rendering.PixelCanvas": { global::Acrux.Rendering.PixelCanvas v; return p.TryGetResource<global::Acrux.Rendering.PixelCanvas>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.RenderContext": { global::Acrux.Rendering.RenderContext v; return p.TryGetResource<global::Acrux.Rendering.RenderContext>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.TextureSource": { global::Acrux.Rendering.TextureSource v; return p.TryGetResource<global::Acrux.Rendering.TextureSource>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.DynamicMapTexture": { global::Acrux.ScreenSpace.DynamicMapTexture v; return p.TryGetResource<global::Acrux.ScreenSpace.DynamicMapTexture>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.GuiAnimationSessionComponent": { global::Acrux.ScreenSpace.GuiAnimationSessionComponent v; return p.TryGetResource<global::Acrux.ScreenSpace.GuiAnimationSessionComponent>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory": { global::Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceInputSource": { global::Acrux.ScreenSpace.ScreenSpaceInputSource v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceInputSource>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceRenderer": { global::Acrux.ScreenSpace.ScreenSpaceRenderer v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceRenderer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceTextMetrics": { global::Acrux.ScreenSpace.ScreenSpaceTextMetrics v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceTextMetrics>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceTextureResolver": { global::Acrux.ScreenSpace.ScreenSpaceTextureResolver v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceTextureResolver>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.ScreenSpace.ScreenSpaceWindowPlatform": { global::Acrux.ScreenSpace.ScreenSpaceWindowPlatform v; return p.TryGetResource<global::Acrux.ScreenSpace.ScreenSpaceWindowPlatform>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.BackgroundBrush": { global::Acrux.Styling.BackgroundBrush v; return p.TryGetResource<global::Acrux.Styling.BackgroundBrush>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.CompositeBrushOrientation": { global::Acrux.Styling.CompositeBrushOrientation v; return p.TryGetResource<global::Acrux.Styling.CompositeBrushOrientation>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.CompositeTextureBrush": { global::Acrux.Styling.CompositeTextureBrush v; return p.TryGetResource<global::Acrux.Styling.CompositeTextureBrush>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

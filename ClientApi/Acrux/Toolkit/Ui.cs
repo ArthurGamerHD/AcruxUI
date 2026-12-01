@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Adk.Mvvm;
 using Acrux.Core.Input;
 using Acrux.Layout;
 using Acrux.Rendering;
@@ -647,19 +646,8 @@ namespace Acrux.Toolkit
         {
             if (items == null)
                 return null;
-            var observable = items as INotifyCollectionChanged;
             Func<Action<int, IList, IList, int, int>, Action> subscribe = null;
-            if (observable != null)
-            {
-                subscribe = callback =>
-                {
-                    NotifyCollectionChangedEventHandler handler = (sender, args) =>
-                        callback((int)args.Action, UnwrapList(args.NewItems), UnwrapList(args.OldItems),
-                            args.NewStartingIndex, args.OldStartingIndex);
-                    observable.CollectionChanged += handler;
-                    return () => observable.CollectionChanged -= handler;
-                };
-            }
+            SubscribeObservable(items, ref subscribe);
             return new object[] { ItemsTag, items, subscribe, new Func<object, object>(ToWire) };
         }
 
@@ -678,6 +666,12 @@ namespace Acrux.Toolkit
                 list.Add(FromWire(item));
             return list;
         }
+
+        /// <summary>
+        /// Sets <paramref name="subscribe"/> when <paramref name="items"/> announces its changes. Implemented next to the
+        /// MVVM types (Optional/Adk/Ui.Mvvm.cs): without them an items source is a snapshot.
+        /// </summary>
+        static partial void SubscribeObservable(IEnumerable items, ref Func<Action<int, IList, IList, int, int>, Action> subscribe);
 
         static IList UnwrapList(IList items)
         {

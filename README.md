@@ -25,8 +25,12 @@ IMyTextSurface + LcdGuiHost.Draw(list) -->  renders sprites into the client's li
   shared gaze/click tracker (same API and port as the former LcdEyeTrackingApi mod).
 - `ClientApi/` — **generated on every toolkit build; do not edit.** Import
   `ClientApi/ClientApi.projitems` into a client mod instead of `Acrux*.projitems`.
-  - `Generated/` thin wrappers (same namespaces/names as Acrux), `Runtime/` the bridge runtime,
-    `Shared/` Acrux value types compiled verbatim (`acrux-ui-toolkit-shared.txt`), `EyeTracking/` the tracker's client mirror.
+  One folder per namespace (`Acrux/Controls/`, `Acrux/Toolkit/`, `Adk/Mvvm/`, ...): the thin
+  wrappers (`*.g.cs`, same namespaces/names as Acrux), the bridge runtime (`Acrux/Toolkit/`), the Acrux value types
+  compiled verbatim (`acrux-ui-toolkit-shared.txt`) and the tracker's client mirror each sit in the folder of their namespace.
+  - **Optional modules** (`optional:` lines in `acrux-ui-toolkit-shared.txt`), under `Optional/`:
+    `Optional/Acrux/Addons/`, `Optional/Acrux/Lcd/`, `Optional/Acrux/ScreenSpace/`, `Optional/Acrux/Render3D/`,
+    `Optional/Acrux/Cartography/` (which requires Render3D) and `Optional/LcdEyeTracking/` (the gaze/click tracker client).
 - `Framework/` — the Acrux UI framework as shared projects: `Acrux` (core, controls, styling, markup, Fluent theme),
   `Acrux.Lcd`, `Acrux.ScreenSpace`, `Acrux.Toolkit/{Client,Server}` (the hand-written bridge runtime),
   `Acrux.Addons.KeySelector`, and `Acrux.Generator` (XAML views, the base-member whitelist check and the client mirror

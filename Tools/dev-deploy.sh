@@ -2,7 +2,7 @@
 # Dev only: builds the Acrux UI toolkit mod and a -dev SDK package, installs that package in the client mods and
 # builds them. Every build deploys through the MDK packager (mdk.local.ini) into the game's Mods folder.
 #
-#   1. AcruxUiToolkit   builds and deploys the toolkit mod; also refreshes ClientApi/Generated
+#   1. AcruxUiToolkit   builds and deploys the toolkit mod; also refreshes ClientApi
 #   2. Acrux.Sdk        packs and signs Acrux.Sdk.<version>-dev.<timestamp> (embeds ClientApi, so it runs after 1)
 #   3. client mods      in parallel: update-acrux.sh <dev version> from Tools/Acrux.Sdk/out, then build + deploy
 #

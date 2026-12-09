@@ -41,28 +41,28 @@ namespace Acrux.Controls
         bool __event_PositionChanged_subscribed;
         public event global::System.Action PositionChanged
         {
-            add { __event_PositionChanged += value; if (!__event_PositionChanged_subscribed && __UiBridge_Acrux_Controls_Window.m42 != null) { __event_PositionChanged_subscribed = true; __UiBridge_Acrux_Controls_Window.m42(Native, new global::System.Action(() => { var __h = __event_PositionChanged; if (__h != null) __h(); })); } }
+            add { __event_PositionChanged += value; if (!__event_PositionChanged_subscribed && __UiBridge_Acrux_Controls_Window.m42 != null) { __event_PositionChanged_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_PositionChanged; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m42(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PositionChanged == null) return; __forward(); })); } }
             remove { __event_PositionChanged -= value; }
         }
         global::System.Action __event_Resized;
         bool __event_Resized_subscribed;
         public event global::System.Action Resized
         {
-            add { __event_Resized += value; if (!__event_Resized_subscribed && __UiBridge_Acrux_Controls_Window.m43 != null) { __event_Resized_subscribed = true; __UiBridge_Acrux_Controls_Window.m43(Native, new global::System.Action(() => { var __h = __event_Resized; if (__h != null) __h(); })); } }
+            add { __event_Resized += value; if (!__event_Resized_subscribed && __UiBridge_Acrux_Controls_Window.m43 != null) { __event_Resized_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Resized; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m43(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Resized == null) return; __forward(); })); } }
             remove { __event_Resized -= value; }
         }
         global::System.Action __event_Activated;
         bool __event_Activated_subscribed;
         public event global::System.Action Activated
         {
-            add { __event_Activated += value; if (!__event_Activated_subscribed && __UiBridge_Acrux_Controls_Window.m44 != null) { __event_Activated_subscribed = true; __UiBridge_Acrux_Controls_Window.m44(Native, new global::System.Action(() => { var __h = __event_Activated; if (__h != null) __h(); })); } }
+            add { __event_Activated += value; if (!__event_Activated_subscribed && __UiBridge_Acrux_Controls_Window.m44 != null) { __event_Activated_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Activated; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m44(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Activated == null) return; __forward(); })); } }
             remove { __event_Activated -= value; }
         }
         global::System.Action __event_Deactivated;
         bool __event_Deactivated_subscribed;
         public event global::System.Action Deactivated
         {
-            add { __event_Deactivated += value; if (!__event_Deactivated_subscribed && __UiBridge_Acrux_Controls_Window.m45 != null) { __event_Deactivated_subscribed = true; __UiBridge_Acrux_Controls_Window.m45(Native, new global::System.Action(() => { var __h = __event_Deactivated; if (__h != null) __h(); })); } }
+            add { __event_Deactivated += value; if (!__event_Deactivated_subscribed && __UiBridge_Acrux_Controls_Window.m45 != null) { __event_Deactivated_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Deactivated; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m45(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Deactivated == null) return; __forward(); })); } }
             remove { __event_Deactivated -= value; }
         }
         public global::Acrux.Controls.SizeToContent SizeToContent { get { return (global::Acrux.Controls.SizeToContent)(__UiBridge_Acrux_Controls_Window.m46(Native)); } set { __UiBridge_Acrux_Controls_Window.m47(Native, (int)(value)); } }
@@ -88,14 +88,14 @@ namespace Acrux.Controls
         bool __event_Opened_subscribed;
         public event global::System.Action Opened
         {
-            add { __event_Opened += value; if (!__event_Opened_subscribed && __UiBridge_Acrux_Controls_Window.m72 != null) { __event_Opened_subscribed = true; __UiBridge_Acrux_Controls_Window.m72(Native, new global::System.Action(() => { var __h = __event_Opened; if (__h != null) __h(); })); } }
+            add { __event_Opened += value; if (!__event_Opened_subscribed && __UiBridge_Acrux_Controls_Window.m72 != null) { __event_Opened_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Opened; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m72(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Opened == null) return; __forward(); })); } }
             remove { __event_Opened -= value; }
         }
         global::System.Action __event_Closed;
         bool __event_Closed_subscribed;
         public event global::System.Action Closed
         {
-            add { __event_Closed += value; if (!__event_Closed_subscribed && __UiBridge_Acrux_Controls_Window.m73 != null) { __event_Closed_subscribed = true; __UiBridge_Acrux_Controls_Window.m73(Native, new global::System.Action(() => { var __h = __event_Closed; if (__h != null) __h(); })); } }
+            add { __event_Closed += value; if (!__event_Closed_subscribed && __UiBridge_Acrux_Controls_Window.m73 != null) { __event_Closed_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Closed; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m73(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Closed == null) return; __forward(); })); } }
             remove { __event_Closed -= value; }
         }
         public global::Acrux.Controls.Window BindOpen(global::Acrux.Core.Input.Key @key)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m74(Native, (byte)(@key))); }

@@ -13,7 +13,7 @@ namespace Acrux.Styling
         bool __event_MetadataChanged_subscribed;
         internal event global::System.Action<string> MetadataChanged
         {
-            add { __event_MetadataChanged += value; if (!__event_MetadataChanged_subscribed && __UiBridge_Acrux_Styling_StylePropertyRegistry.m2 != null) { __event_MetadataChanged_subscribed = true; __UiBridge_Acrux_Styling_StylePropertyRegistry.m2(Native, new global::System.Action<string>((__a0) => { var __h = __event_MetadataChanged; if (__h != null) __h(__a0); })); } }
+            add { __event_MetadataChanged += value; if (!__event_MetadataChanged_subscribed && __UiBridge_Acrux_Styling_StylePropertyRegistry.m2 != null) { __event_MetadataChanged_subscribed = true; var __forward = new global::System.Action<string>((__a0) => { var __h = __event_MetadataChanged; if (__h != null) __h(__a0); }); __UiBridge_Acrux_Styling_StylePropertyRegistry.m2(Native, new global::System.Action<string>((__w0) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_MetadataChanged == null) return; __forward(__w0); })); } }
             remove { __event_MetadataChanged -= value; }
         }
         internal int Generation { get { return __UiBridge_Acrux_Styling_StylePropertyRegistry.m3(Native); } }

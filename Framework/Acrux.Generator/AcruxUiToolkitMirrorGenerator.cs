@@ -1908,11 +1908,27 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 client.Append("        ").Append(AccessText(e)).Append(' ').Append(HidesBase(e)).Append(st).Append("event ").Append(map.Client).Append(' ').Append(e.Name).AppendLine();
                 client.AppendLine("        {");
                 // An older toolkit may not export the event: it then never fires, instead of the subscription throwing.
+                string forward = map.C2W("new " + map.Client + "((" + string.Join(", ", ips) + ") => { var __h = " + handlers +
+                                         "; if (__h != null) __h(" + string.Join(", ", ips) + "); })");
                 client.Append("            add { ").Append(handlers).Append(" += value; if (!").Append(subscribed).Append(" && ").Append(addField)
-                    .Append(" != null) { ").Append(subscribed).Append(" = true; ")
-                    .Append(addField).Append('(').Append(instance ? "Native, " : "")
-                    .Append(map.C2W("new " + map.Client + "((" + string.Join(", ", ips) + ") => { var __h = " + handlers + "; if (__h != null) __h(" + string.Join(", ", ips) + "); })"))
-                    .AppendLine("); } }");
+                    .Append(" != null) { ").Append(subscribed).Append(" = true; ");
+                if (invoke.ReturnsVoid)
+                {
+                    // The toolkit keeps this forwarder for the whole session (removing is not bridged), so the event can
+                    // fire after the client disconnected or dropped its handlers. Converting the arguments then would build
+                    // wrappers with the toolkit unloaded, which reports the toolkit as missing: drop it before converting.
+                    var wps = invoke.Parameters.Select((p, i) => "__w" + i).ToList();
+                    string args = string.Join(", ", wps);
+                    client.Append("var __forward = ").Append(forward).Append("; ")
+                        .Append(addField).Append('(').Append(instance ? "Native, " : "")
+                        .Append("new ").Append(map.Wire).Append("((").Append(args).Append(") => { if (!global::Acrux.Toolkit.Ui.IsLoaded || ")
+                        .Append(handlers).Append(" == null) return; __forward(").Append(args).Append("); })");
+                }
+                else
+                {
+                    client.Append(addField).Append('(').Append(instance ? "Native, " : "").Append(forward);
+                }
+                client.AppendLine("); } }");
                 client.Append("            remove { ").Append(handlers).AppendLine(" -= value; }");
                 client.AppendLine("        }");
             }

@@ -63,6 +63,10 @@ namespace LcdEyeTrackingApi
         }
 
         readonly Dictionary<long, Registration> _registrations = new Dictionary<long, Registration>();
+        // Register/Unregister can come from other threads (a text surface script's first Run() and Dispose() run on
+        // the thread that selected the script, e.g. the entity creation thread); a Dictionary written concurrently
+        // corrupts itself (a null entry Track() then dereferences every frame).
+        readonly object _registrationsLock = new object();
         readonly List<Registration> _iteration = new List<Registration>();
         readonly bool[] _sentButtons = new bool[BUTTON_COUNT];
         readonly bool[] _heldButtons = new bool[BUTTON_COUNT];
@@ -90,7 +94,8 @@ namespace LcdEyeTrackingApi
             _serverHandlerRegistered = false;
             if (_inputBlocked)
                 SetInputBlocked(false);
-            _registrations.Clear();
+            lock (_registrationsLock)
+                _registrations.Clear();
             _hovered = null;
             _capture = null;
         }
@@ -102,7 +107,6 @@ namespace LcdEyeTrackingApi
                 return 0L;
             var registration = new Registration
             {
-                Handle = ++_nextHandle,
                 Block = block,
                 Surface = surface,
                 Moved = moved,
@@ -111,17 +115,24 @@ namespace LcdEyeTrackingApi
                 Scrolled = scrolled,
                 CaptureLost = captureLost
             };
-            registration.CaptureGroup = captureGroup != 0L ? captureGroup : -registration.Handle;
-            _registrations[registration.Handle] = registration;
+            lock (_registrationsLock)
+            {
+                registration.Handle = ++_nextHandle;
+                registration.CaptureGroup = captureGroup != 0L ? captureGroup : -registration.Handle;
+                _registrations[registration.Handle] = registration;
+            }
             return registration.Handle;
         }
 
         public void Unregister(long handle)
         {
             Registration registration;
-            if (!_registrations.TryGetValue(handle, out registration))
-                return;
-            _registrations.Remove(handle);
+            lock (_registrationsLock)
+            {
+                if (!_registrations.TryGetValue(handle, out registration))
+                    return;
+                _registrations.Remove(handle);
+            }
             // Detach without callbacks: the owner is going away.
             if (ReferenceEquals(_hovered, registration))
                 _hovered = null;
@@ -135,14 +146,20 @@ namespace LcdEyeTrackingApi
         public void Heartbeat(long handle)
         {
             Registration registration;
-            if (_registrations.TryGetValue(handle, out registration))
+            bool found;
+            lock (_registrationsLock)
+                found = _registrations.TryGetValue(handle, out registration);
+            if (found)
                 registration.LastHeartbeat = MyAPIGateway.Session.GameplayFrameCounter;
         }
 
         public void SetFlags(long handle, PointerFlags flags)
         {
             Registration registration;
-            if (_registrations.TryGetValue(handle, out registration))
+            bool found;
+            lock (_registrationsLock)
+                found = _registrations.TryGetValue(handle, out registration);
+            if (found)
                 registration.Flags = flags;
         }
 
@@ -188,7 +205,8 @@ namespace LcdEyeTrackingApi
             Vector2 nearestPoint = Vector2.Zero;
             double nearestDistance = double.MaxValue;
             _iteration.Clear();
-            _iteration.AddRange(_registrations.Values);
+            lock (_registrationsLock)
+                _iteration.AddRange(_registrations.Values);
             foreach (Registration registration in _iteration)
             {
                 if (!registration.IsAlive)

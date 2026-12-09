@@ -12,10 +12,20 @@ namespace Acrux.ScreenSpace
     public sealed class ScreenSpaceInputSource : IInputSource
     {
         static readonly char[] EmptyTextInput = Array.Empty<char>();
+        // How long a key-made character waits for SE's native copy of it.
+        const int MatchFrames = 10;
+        // How long after SE last delivered native text it is trusted to deliver the next.
+        const int NativeFrames = 30;
+
         readonly IMyInput _input;
         readonly List<MyKeys> _nativeKeys = new List<MyKeys>();
         readonly List<char> _translatedText = new List<char>();
+        readonly List<char> _frameText = new List<char>();
+        readonly List<char> _pendingChars = new List<char>();
+        readonly List<int> _pendingFrames = new List<int>();
         readonly KeyTextFallback _textFallback = new KeyTextFallback();
+        int _frame;
+        int _lastNativeFrame = int.MinValue / 2;
 
         public ScreenSpaceInputSource(IMyInput input)
         {
@@ -24,13 +34,18 @@ namespace Acrux.ScreenSpace
 
         public bool CapsLockActive => _textFallback.CapsLockActive;
 
+        /// <summary>
+        /// This frame's typed characters. Once <see cref="AdvanceFrame"/> is called they are fixed for the frame:
+        /// SE's native text where it delivers any, else characters made from the held keys, never both for one key.
+        /// </summary>
         public IEnumerable<char> TextInput
         {
             get
             {
                 if (_input == null)
                     return EmptyTextInput;
-                return _input.TextInput.Count > 0 ? _input.TextInput : _translatedText;
+                // Never advanced: native text only, as before the key fallback.
+                return _frame == 0 ? (IEnumerable<char>)_input.TextInput : _frameText;
             }
         }
 
@@ -39,11 +54,58 @@ namespace Acrux.ScreenSpace
         public void AdvanceFrame()
         {
             _translatedText.Clear();
+            _frameText.Clear();
             if (_input == null) return;
+            _frame++;
             _nativeKeys.Clear();
             _input.GetPressedKeys(_nativeKeys);
             _textFallback.Collect(_nativeKeys, _input.IsAnyShiftKeyPressed(),
                 _input.IsAnyCtrlKeyPressed(), _translatedText);
+            MergeText();
+        }
+
+        // SE's native text (window messages; mostly Windows) can arrive a frame after the key went down, so the
+        // fallback types the key-made character on the first frame and the native one would type it again on the
+        // next. A native character matching a recent key-made one is dropped, and while native text is flowing the
+        // fallback stays quiet.
+        void MergeText()
+        {
+            for (int i = _pendingFrames.Count - 1; i >= 0; i--)
+            {
+                if (_frame - _pendingFrames[i] <= MatchFrames)
+                    continue;
+                _pendingFrames.RemoveAt(i);
+                _pendingChars.RemoveAt(i);
+            }
+
+            if (_input.TextInput.Count > 0)
+            {
+                _lastNativeFrame = _frame;
+                foreach (char character in _input.TextInput)
+                {
+                    int match = _pendingChars.IndexOf(character);
+                    if (match >= 0)
+                    {
+                        // The native copy of a character the fallback already typed.
+                        _pendingChars.RemoveAt(match);
+                        _pendingFrames.RemoveAt(match);
+                        continue;
+                    }
+                    _frameText.Add(character);
+                }
+                return;
+            }
+
+            // Native text was delivered recently: its copy of this key is on the way.
+            if (_frame - _lastNativeFrame <= NativeFrames)
+                return;
+            for (int i = 0; i < _translatedText.Count; i++)
+            {
+                char character = _translatedText[i];
+                _frameText.Add(character);
+                _pendingChars.Add(character);
+                _pendingFrames.Add(_frame);
+            }
         }
 
         public bool TryGetPointerPosition(out Vector2 position)

@@ -64,13 +64,22 @@ namespace Acrux.ScreenSpace
             ScreenSpaceWindowManager.Update();
         }
 
+        // Mods' HandleInput runs after the game read gameplay input and before the simulation applies it: the overlay
+        // cursor takes the mouse here.
+        public override void HandleInput()
+        {
+            OverlayCursor.HandleInput();
+        }
+
         public override void Draw()
         {
             ScreenSpaceWindowManager.Draw();
+            OverlayCursor.Draw();
         }
 
         protected override void UnloadData()
         {
+            OverlayCursor.Reset();
             if (ReferenceEquals(AnimationServices.DefaultController, _animations))
                 AnimationServices.DefaultController = null;
 

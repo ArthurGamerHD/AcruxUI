@@ -87,7 +87,7 @@ final class AcruxPreviewEditor extends UserDataHolderBase implements FileEditor 
         JComboBox<String> size = new JComboBox<>(PreviewSettings.SIZES);
         size.setEditable(true);
         size.setSelectedItem(settings.size);
-        size.setToolTipText("LCD surface size (width x height); type a custom size if needed");
+        size.setToolTipText("Surface size (width x height): an LCD, or the 1080p screen for screen-space views; type a custom size if needed");
         size.addActionListener(e -> {
             Object value = size.getSelectedItem();
             if (value != null) {

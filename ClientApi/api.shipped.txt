@@ -1887,12 +1887,15 @@ member Acrux.Controls.Shapes.Path.field_DataProperty : System.Func<object>
 member Acrux.Controls.Shapes.Path.get_Data : System.Func<object, object>
 member Acrux.Controls.Shapes.Path.set_Data : System.Action<object, object>
 member Acrux.Controls.Shapes.Shape.ctor()#remote : System.Func<object, object>
+member Acrux.Controls.Shapes.Shape.field_FillProperty : System.Func<object>
 member Acrux.Controls.Shapes.Shape.field_StrokeLineCapProperty : System.Func<object>
 member Acrux.Controls.Shapes.Shape.field_StrokeProperty : System.Func<object>
 member Acrux.Controls.Shapes.Shape.field_StrokeThicknessProperty : System.Func<object>
+member Acrux.Controls.Shapes.Shape.get_Fill : System.Func<object, object>
 member Acrux.Controls.Shapes.Shape.get_Stroke : System.Func<object, object>
 member Acrux.Controls.Shapes.Shape.get_StrokeLineCap : System.Func<object, int>
 member Acrux.Controls.Shapes.Shape.get_StrokeThickness : System.Func<object, float>
+member Acrux.Controls.Shapes.Shape.set_Fill : System.Action<object, object>
 member Acrux.Controls.Shapes.Shape.set_Stroke : System.Action<object, object>
 member Acrux.Controls.Shapes.Shape.set_StrokeLineCap : System.Action<object, int>
 member Acrux.Controls.Shapes.Shape.set_StrokeThickness : System.Action<object, float>
@@ -2288,6 +2291,7 @@ member Acrux.Core.Control.RegisterLifetime`0(global::System.IDisposable) : Syste
 member Acrux.Core.Control.ResolveStyleSheet`0() : System.Func<object, object>
 member Acrux.Core.Control.RestartStyleAnimations`0() : System.Action<object>
 member Acrux.Core.Control.SetAnimatedValue`1(object,object) : System.Func<object, object, object, bool>
+member Acrux.Core.Control.SetStyleClass`0(string,bool) : System.Action<object, string, bool>
 member Acrux.Core.Control.SetStyleValue`1(object,global::System.Func<object>) : System.Action<object, object, System.Func<object>>
 member Acrux.Core.Control.UpdatePseudoClasses`0() : System.Action<object>
 member Acrux.Core.Control.WatchDynamicResource`0(string,int) : System.Action<object, string, int>
@@ -3048,6 +3052,21 @@ member Acrux.Lcd.LcdInputSource.get_TextInput : System.Func<object, System.Colle
 member Acrux.Lcd.LcdInputSource.get_TextInputOverride : System.Func<object, System.Collections.Generic.IEnumerable<char>>
 member Acrux.Lcd.LcdInputSource.set_KeyboardEnabled : System.Action<object, bool>
 member Acrux.Lcd.LcdInputSource.set_TextInputOverride : System.Action<object, System.Collections.Generic.IEnumerable<char>>
+member Acrux.Lcd.LcdRenderProxy.Configure`0(global::Sandbox.ModAPI.IMyTextPanel,long,int,int,bool)s : System.Func<Sandbox.ModAPI.IMyTextPanel, long, int, int, bool, bool>
+member Acrux.Lcd.LcdRenderProxy.GetAutoAdjust`0(global::Sandbox.ModAPI.IMyTextPanel)s : System.Func<Sandbox.ModAPI.IMyTextPanel, bool>
+member Acrux.Lcd.LcdRenderProxy.GetHost`0(global::Sandbox.ModAPI.IMyTextPanel)s : System.Func<Sandbox.ModAPI.IMyTextPanel, long>
+member Acrux.Lcd.LcdRenderProxy.GetOffsetX`0(global::Sandbox.ModAPI.IMyTextPanel)s : System.Func<Sandbox.ModAPI.IMyTextPanel, int>
+member Acrux.Lcd.LcdRenderProxy.GetOffsetY`0(global::Sandbox.ModAPI.IMyTextPanel)s : System.Func<Sandbox.ModAPI.IMyTextPanel, int>
+member Acrux.Lcd.LcdRenderProxy.get_MaxOffset : System.Func<int>
+member Acrux.Lcd.LcdRenderProxy.get_ScriptId : System.Func<string>
+member Acrux.Lcd.LcdRenderProxyHost.Dispose`0() : System.Action<object>
+member Acrux.Lcd.LcdRenderProxyHost.ExpandViewBox`0(global::VRageMath.RectangleF) : System.Func<object, VRageMath.RectangleF, VRageMath.RectangleF>
+member Acrux.Lcd.LcdRenderProxyHost.Publish`0(global::System.Collections.Generic.List<global::VRage.Game.GUI.TextPanel.MySprite>) : System.Func<object, System.Collections.Generic.List<VRage.Game.GUI.TextPanel.MySprite>, bool>
+member Acrux.Lcd.LcdRenderProxyHost.ctor(global::VRage.Game.ModAPI.IMyCubeBlock,global::Sandbox.ModAPI.Ingame.IMyTextSurface) : System.Func<VRage.Game.ModAPI.IMyCubeBlock, Sandbox.ModAPI.Ingame.IMyTextSurface, object>
+member Acrux.Lcd.LcdRenderProxyHost.get_Changed : System.Func<object, System.Action>
+member Acrux.Lcd.LcdRenderProxyHost.get_HasProxies : System.Func<object, bool>
+member Acrux.Lcd.LcdRenderProxyHost.get_Version : System.Func<object, int>
+member Acrux.Lcd.LcdRenderProxyHost.set_Changed : System.Action<object, System.Action>
 member Acrux.Lcd.LcdRenderer.AppendSprites`0(global::System.Collections.Generic.IEnumerable<global::VRage.Game.GUI.TextPanel.MySprite>,float) : System.Action<object, System.Collections.Generic.IEnumerable<VRage.Game.GUI.TextPanel.MySprite>, float>
 member Acrux.Lcd.LcdRenderer.BeginFrame`0(global::System.Collections.Generic.List<global::VRage.Game.GUI.TextPanel.MySprite>) : System.Func<object, System.Collections.Generic.List<VRage.Game.GUI.TextPanel.MySprite>, System.IDisposable>
 member Acrux.Lcd.LcdRenderer.DrawText`0(string,string,global::VRageMath.Vector2,float,global::VRageMath.Color,int,int) : System.Action<object, string, string, VRageMath.Vector2, float, VRageMath.Color, int, int>
@@ -3409,6 +3428,13 @@ member Acrux.ScreenSpace.KeyboardCapture.Acquire`0(string)s : System.Action<stri
 member Acrux.ScreenSpace.KeyboardCapture.IsCapturedBy`0(string)s : System.Func<string, bool>
 member Acrux.ScreenSpace.KeyboardCapture.Release`0(string)s : System.Action<string>
 member Acrux.ScreenSpace.KeyboardCapture.get_IsCaptured : System.Func<bool>
+member Acrux.ScreenSpace.OverlayCursor.Acquire`0(object)s : System.Action<object>
+member Acrux.ScreenSpace.OverlayCursor.Draw`0()s : System.Action
+member Acrux.ScreenSpace.OverlayCursor.HandleInput`0()s : System.Action
+member Acrux.ScreenSpace.OverlayCursor.Release`0(object)s : System.Action<object>
+member Acrux.ScreenSpace.OverlayCursor.Reset`0()s : System.Action
+member Acrux.ScreenSpace.OverlayCursor.get_IsActive : System.Func<bool>
+member Acrux.ScreenSpace.OverlayCursor.get_Position : System.Func<VRageMath.Vector2>
 member Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory.Create`0(string,global::VRageMath.Vector2I) : System.Func<object, string, VRageMath.Vector2I, object>
 member Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory.FitToSupportedSize`0(global::VRageMath.Vector2I) : System.Func<object, VRageMath.Vector2I, VRageMath.Vector2I>
 member Acrux.ScreenSpace.ScreenSpaceDynamicTextureFactory.ctor() : System.Func<object>

@@ -47,6 +47,9 @@ namespace LcdEyeTrackingApi
             public long CaptureGroup;
             public PointerFlags Flags;
             public int LastHeartbeat = int.MinValue;
+            // A render proxy's registration: tracked only when the surface it mirrors would be (its Alt and
+            // heartbeat requirements), checked every frame as that surface's flags change.
+            public long GateHandle;
             int _surfaceIndex = -1;
 
             public int RotationOrSurfaceIndex
@@ -169,6 +172,81 @@ namespace LcdEyeTrackingApi
             return index >= 0 && index < BUTTON_COUNT && _heldButtons[index];
         }
 
+        // Render proxies hand their pointer input to the registration of the surface they mirror.
+
+        internal long FindHandle(long blockEntityId, int surfaceIndex)
+        {
+            lock (_registrationsLock)
+                foreach (Registration registration in _registrations.Values)
+                    if (registration.IsAlive && registration.Block.EntityId == blockEntityId &&
+                        registration.RotationOrSurfaceIndex == surfaceIndex)
+                        return registration.Handle;
+            return 0L;
+        }
+
+        Registration Find(long handle)
+        {
+            Registration registration;
+            lock (_registrationsLock)
+                return _registrations.TryGetValue(handle, out registration) ? registration : null;
+        }
+
+        internal long GetCaptureGroup(long handle)
+        {
+            Registration registration = Find(handle);
+            return registration == null ? 0L : registration.CaptureGroup;
+        }
+
+        /// <summary>Tracks <paramref name="handle"/> only when <paramref name="gateHandle"/> would be (0: on its own flags).</summary>
+        internal void SetGate(long handle, long gateHandle)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                registration.GateHandle = gateHandle;
+        }
+
+        internal void SetCaptureGroup(long handle, long captureGroup)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                registration.CaptureGroup = captureGroup != 0L ? captureGroup : -registration.Handle;
+        }
+
+        internal void ForwardMoved(long handle, Vector2 point)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                Invoke(registration.Moved, callback => callback(point));
+        }
+
+        internal void ForwardLeft(long handle)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                Invoke(registration.Left, callback => callback());
+        }
+
+        internal void ForwardButton(long handle, int button, bool pressed)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                Invoke(registration.Button, callback => callback(button, pressed));
+        }
+
+        internal void ForwardScrolled(long handle, int delta)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                Invoke(registration.Scrolled, callback => callback(delta));
+        }
+
+        internal void ForwardCaptureLost(long handle)
+        {
+            Registration registration = Find(handle);
+            if (registration != null)
+                Invoke(registration.CaptureLost, callback => callback());
+        }
+
         public void Update()
         {
             if (MyAPIGateway.Session == null || MyAPIGateway.Input == null)
@@ -214,11 +292,21 @@ namespace LcdEyeTrackingApi
                     Unregister(registration.Handle);
                     continue;
                 }
-                if ((registration.Flags & PointerFlags.RequiresAlt) != 0 && !altHeld)
+                Registration gate = registration;
+                if (registration.GateHandle != 0L)
+                {
+                    Registration mirrored;
+                    lock (_registrationsLock)
+                        _registrations.TryGetValue(registration.GateHandle, out mirrored);
+                    if (mirrored == null || !mirrored.IsAlive)
+                        continue;
+                    gate = mirrored;
+                }
+                if ((gate.Flags & PointerFlags.RequiresAlt) != 0 && !altHeld)
                     continue;
-                if ((registration.Flags & PointerFlags.RequiresHeartbeat) != 0 &&
-                    (registration.LastHeartbeat == int.MinValue ||
-                     frame - registration.LastHeartbeat > HEARTBEAT_TIMEOUT_FRAMES))
+                if ((gate.Flags & PointerFlags.RequiresHeartbeat) != 0 &&
+                    (gate.LastHeartbeat == int.MinValue ||
+                     frame - gate.LastHeartbeat > HEARTBEAT_TIMEOUT_FRAMES))
                     continue;
                 if (Vector3D.DistanceSquared(registration.Block.WorldMatrix.Translation, origin) >
                     MAX_TRACKING_DISTANCE_SQ)
@@ -285,7 +373,8 @@ namespace LcdEyeTrackingApi
 
         static bool CanTrack(bool altHeld)
         {
-            if (MyAPIGateway.Gui.IsCursorVisible)
+            // A visible cursor, the game's or the overlay's, points instead of the camera.
+            if (MyAPIGateway.Gui.IsCursorVisible || Acrux.ScreenSpace.OverlayCursor.IsActive)
                 return false;
             var cubeBuilder = MyCubeBuilder.Static;
             if (cubeBuilder != null && cubeBuilder.IsActivated && cubeBuilder.IsBuildToolActive())

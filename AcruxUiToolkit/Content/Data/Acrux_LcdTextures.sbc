@@ -14,6 +14,17 @@
             <SpritePath>Textures/Acrux/Logo_White.dds</SpritePath>
             <Selectable>false</Selectable>
         </LCDTextureDefinition>
+        <!-- Status icons (Render Proxy messages), from Arthur's LCD Mod's Warning and Resolution sprites. -->
+        <LCDTextureDefinition>
+            <Id Type="LCDTextureDefinition" Subtype="Acrux_Warning"/>
+            <SpritePath>Textures/Acrux/Warning.dds</SpritePath>
+            <Selectable>false</Selectable>
+        </LCDTextureDefinition>
+        <LCDTextureDefinition>
+            <Id Type="LCDTextureDefinition" Subtype="Acrux_Resolution"/>
+            <SpritePath>Textures/Acrux/Resolution.dds</SpritePath>
+            <Selectable>false</Selectable>
+        </LCDTextureDefinition>
         <!-- LCD pointer styles (Acrux.Lcd.LcdCursor): one Acrux_Cursor<PointerCursor name> per style. Paths outside
              Textures/Acrux are the game's own files. A style without art of its own is a copy of the arrow; give it
              its own SpritePath to restyle it. AppStarting is the arrow, drawn with the Wait wheel beside it. -->

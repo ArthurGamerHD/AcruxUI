@@ -11,9 +11,12 @@ namespace LcdEyeTrackingApi
         ScreenTracker _tracker;
         EyeTrackingApiServer _api;
 
+        internal static ScreenTracker Tracker { get; private set; }
+
         public override void LoadData()
         {
             _tracker = new ScreenTracker();
+            Tracker = _tracker;
             _api = new EyeTrackingApiServer(_tracker);
             _tracker.Load();
             RegisterApiManager();
@@ -25,6 +28,7 @@ namespace LcdEyeTrackingApi
             if (_tracker != null)
                 _tracker.Unload();
             _tracker = null;
+            Tracker = null;
             _api = null;
         }
 

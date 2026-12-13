@@ -125,6 +125,8 @@ namespace Acrux.Controls
         string _wrappedFont;
         float _wrappedScale = -1f;
         float _wrappedWidth = -1f;
+        float _measureWrapWidth = -1f;
+        float _measuredTextWidth = -1f;
         string _trimmedText;
         string _trimmedSource;
         string _trimmedFont;
@@ -214,9 +216,12 @@ namespace Acrux.Controls
                 return Vector2.Zero;
             text = GetDisplayText(text, availableSize.X);
             Vector2 measured = TextMetrics?.Measure(FontFamily, text, FontSize) ?? Vector2.Zero;
-            return new Vector2(
+            var desired = new Vector2(
                 Math.Min(availableSize.X, Math.Max(0f, measured.X)),
                 Math.Min(availableSize.Y, Math.Max(0f, measured.Y)));
+            _measureWrapWidth = availableSize.X;
+            _measuredTextWidth = desired.X;
+            return desired;
         }
 
         protected override void DrawSelf(RenderContext context)
@@ -227,7 +232,7 @@ namespace Acrux.Controls
                 return;
             }
             string text = TextProvider != null ? TextProvider() : Text;
-            text = GetDisplayText(text, Bounds.Width);
+            text = GetDisplayText(text, DrawWrapWidth());
             HorizontalAlignment horizontal = NormalizeHorizontal(TextAlignment);
             VerticalAlignment vertical = NormalizeVertical(VerticalTextAlignment);
             Vector2 position = ResolveTextPosition(horizontal, vertical);
@@ -241,6 +246,18 @@ namespace Acrux.Controls
                 horizontal,
                 vertical,
                 TextOptions.GetDropShadow(this));
+        }
+
+        // Wrapped text arranged at its own measured width (a tooltip, a left-aligned block) keeps the lines it was
+        // measured with: wrapping again at that width can break one line more by a rounding of the widest line, and
+        // the extra line, centred, spills over the padding.
+        float DrawWrapWidth()
+        {
+            float width = Bounds.Width;
+            if (TextWrapping == TextWrapping.Wrap && _measuredTextWidth >= 0f && width < _measureWrapWidth &&
+                width >= _measuredTextWidth - 1f)
+                return _measureWrapWidth;
+            return width;
         }
 
         string GetDisplayText(string text, float width)

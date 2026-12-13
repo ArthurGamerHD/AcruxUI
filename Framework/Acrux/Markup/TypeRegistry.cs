@@ -222,9 +222,12 @@ namespace Acrux.Markup
 
         static Type GetCommonType(string propertyName)
         {
+            if (ClassToggleName(propertyName) != null)
+                return typeof(bool);
             switch (propertyName)
             {
                 case "Classes": return typeof(string);
+                case "Opacity": return typeof(float);
                 case "IsVisible":
                 case "IsEnabled":
                 case "ClipToBounds": return typeof(bool);
@@ -322,7 +325,7 @@ namespace Acrux.Markup
                     {
                         if (targetType == null)
                             targetType = propertyName == "IsVisible" || propertyName == "IsEnabled" ||
-                                         propertyName == "ClipToBounds"
+                                         propertyName == "ClipToBounds" || ClassToggleName(propertyName) != null
                                 ? typeof(bool)
                                 : FindStyledProperty(control, propertyName).ValueType;
                         object converted = binding.ConvertValue(templatedParent, source, targetType);
@@ -331,10 +334,17 @@ namespace Acrux.Markup
                     });
                 return true;
             }
+            string toggled = ClassToggleName(propertyName);
+            if (toggled != null)
+            {
+                control.SetStyleClass(toggled, (bool)_converter.Convert(value, typeof(bool)));
+                return true;
+            }
             switch (propertyName)
             {
                 case "Name": control.Name = value; return true;
                 case "Classes": control.StyleClass = value; return true;
+                case "Opacity": control.Opacity = (float)_converter.Convert(value, typeof(float)); return true;
                 case "IsVisible": control.Visible = (bool)_converter.Convert(value, typeof(bool)); return true;
                 case "IsEnabled": control.Enabled = (bool)_converter.Convert(value, typeof(bool)); return true;
                 case "Cursor":
@@ -389,12 +399,25 @@ namespace Acrux.Markup
                 throw new FormatException("Handler for '" + name + "' has the wrong signature.");
         }
 
+        // Classes.name (Avalonia's conditional class): the class name, or null for any other property.
+        static string ClassToggleName(string propertyName)
+        {
+            const string prefix = "Classes.";
+            if (!propertyName.StartsWith(prefix, StringComparison.Ordinal) || propertyName.Length == prefix.Length)
+                return null;
+            return propertyName.Substring(prefix.Length);
+        }
+
         static Action<object> GetCommonSetter(Control control, string propertyName)
         {
+            string toggled = ClassToggleName(propertyName);
+            if (toggled != null)
+                return value => control.SetStyleClass(toggled, value is bool && (bool)value);
             switch (propertyName)
             {
                 // As the compiled view: a bound Classes sets the style classes (a space-separated list).
                 case "Classes": return value => control.StyleClass = value as string;
+                case "Opacity": return value => control.Opacity = (float)value;
                 case "IsVisible": return value => control.Visible = (bool)value;
                 case "IsEnabled": return value => control.Enabled = (bool)value;
                 case "Cursor": return value => control.Cursor = (PointerCursor)value;

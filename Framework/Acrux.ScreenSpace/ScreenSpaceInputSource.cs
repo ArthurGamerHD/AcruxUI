@@ -111,7 +111,15 @@ namespace Acrux.ScreenSpace
         public bool TryGetPointerPosition(out Vector2 position)
         {
             position = Vector2.Zero;
-            return _input != null && MyScreenSpace.TryGetCursorPositionPixels(out position);
+            if (_input == null)
+                return false;
+            // During gameplay the overlay cursor, when a mod shows it, is the pointer.
+            if (OverlayCursor.IsActive && !MyAPIGateway.Gui.IsCursorVisible)
+            {
+                position = OverlayCursor.Position;
+                return true;
+            }
+            return MyScreenSpace.TryGetCursorPositionPixels(out position);
         }
 
         public int DeltaMouseScrollWheelValue()

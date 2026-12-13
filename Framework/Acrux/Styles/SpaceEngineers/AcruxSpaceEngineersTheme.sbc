@@ -2,6 +2,17 @@
 <Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xmlns:xsd="http://www.w3.org/2001/XMLSchema">
     <TransparentMaterials>
+        <!-- The game's arrow, for the overlay cursor (screen-space sprites take materials, not file paths). -->
+        <TransparentMaterial>
+            <Id>
+                <TypeId>TransparentMaterialDefinition</TypeId>
+                <SubtypeId>Acrux_OverlayCursor</SubtypeId>
+            </Id>
+            <AlphaMistingEnable>false</AlphaMistingEnable>
+            <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+            <Texture>Textures/GUI/MouseCursor.dds</Texture>
+            <UseAtlas>false</UseAtlas>
+        </TransparentMaterial>
         <TransparentMaterial>
             <Id>
                 <TypeId>TransparentMaterialDefinition</TypeId>

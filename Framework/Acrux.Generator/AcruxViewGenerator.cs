@@ -61,6 +61,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["VirtualizingStackPanel"] = "Acrux.Layout.VirtualizingStackPanel",
             ["Carousel"] = "Acrux.Controls.Carousel",
             ["Arc"] = "Acrux.Controls.Shapes.Arc",
+            ["Path"] = "Acrux.Controls.Shapes.Path",
             ["ScrollViewer"] = "Acrux.Layout.ScrollViewer",
             ["ScrollBar"] = "Acrux.Controls.Primitives.ScrollBar",
             ["Track"] = "Acrux.Controls.Primitives.Track",
@@ -912,6 +913,14 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     continue;
                 }
 
+                // Avalonia's conditional class: Classes.name="{Binding Flag}" (or a literal True/False).
+                if (propertyName.StartsWith("Classes.", StringComparison.Ordinal))
+                {
+                    EmitClassToggle(builder, target, targetType, propertyName.Substring("Classes.".Length),
+                        attribute.Value, dataType, indent);
+                    continue;
+                }
+
                 if (propertyName.IndexOf('.') > 0)
                 {
                     EmitAttachedAttribute(builder, element, target, targetType, propertyName, attribute.Value, dataType, indent);
@@ -965,6 +974,71 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 builder.Append(valueExpression);
                 builder.AppendLine(";");
             }
+        }
+
+        // Classes.name="{Binding Flag}": the control has the class while the bool source is true (Control.SetStyleClass);
+        // a literal True or False sets it once.
+        void EmitClassToggle(
+            StringBuilder builder,
+            string target,
+            INamedTypeSymbol targetType,
+            string className,
+            string value,
+            ITypeSymbol dataType,
+            int indent)
+        {
+            if (string.IsNullOrWhiteSpace(className) || className.IndexOfAny(new[] { ' ', '.', ':' }) >= 0)
+            {
+                Error(UnsupportedMarkup, "Invalid class name in 'Classes." + className + "'.");
+                return;
+            }
+            bool styled = false;
+            for (INamedTypeSymbol type = targetType; type != null && !styled; type = type.BaseType)
+                styled = type.GetMembers("SetStyleClass").OfType<IMethodSymbol>().Any(m => m.Parameters.Length == 2);
+            if (!styled)
+            {
+                Error(UnknownProperty, "'Classes." + className + "' needs a styled control, not '" + targetType.Name + "'.");
+                return;
+            }
+            string name = SymbolDisplay.FormatLiteral(className, true);
+
+            string bindingPath;
+            if (TryParseBinding(value, out bindingPath))
+            {
+                Acrux.Markup.BindingMarkup binding;
+                if (!Acrux.Markup.BindingMarkup.TryParse("{Binding " + bindingPath + "}", "Binding", out binding) ||
+                    binding.ConverterKey != null || !string.IsNullOrWhiteSpace(binding.StringFormat) ||
+                    binding.Path.IndexOf('.') >= 0 || dataType == null)
+                {
+                    Error(UnsupportedMarkup, "Class bindings support one-segment paths only: '" + bindingPath + "'.");
+                    return;
+                }
+                ViewModelMember source = ViewModelMember.Find(dataType as INamedTypeSymbol, binding.Path, _compilation);
+                if (source == null || !source.ReadableByView || source.Type.SpecialType != SpecialType.System_Boolean)
+                {
+                    Error(InvalidBinding, "Cannot bind 'Classes." + className + "' to '" + dataType.Name + "." +
+                                          binding.Path + "': it needs a readable bool.");
+                    return;
+                }
+                string miss = DeclareMiss(builder, indent);
+                AppendIndent(builder, indent);
+                builder.Append(target).Append(".Bind<object, bool>(")
+                    .Append(DesignGetter(dataType, source, source.Type, miss));
+                builder.Append(", delegate(bool value) { if (").Append(miss).Append(") return; ");
+                builder.Append(target).Append(".SetStyleClass(").Append(name).Append(", value); }, ");
+                builder.Append(SymbolDisplay.FormatLiteral(source.Name, true)).AppendLine(");");
+                return;
+            }
+
+            bool literal;
+            if (!bool.TryParse(value, out literal))
+            {
+                Error(UnsupportedMarkup, "'Classes." + className + "' takes a bool binding or True/False.");
+                return;
+            }
+            AppendIndent(builder, indent);
+            builder.Append(target).Append(".SetStyleClass(").Append(name).Append(", ")
+                .Append(literal ? "true" : "false").AppendLine(");");
         }
 
         // attached property syntax, e.g. ToolTip.Tip: calls the owner's static SetTip(target, value).
@@ -2018,6 +2092,9 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
 
             if (fullTypeName == "Acrux.Styling.Transform")
                 return "global::Acrux.Styling.Transform.Parse(" + SymbolDisplay.FormatLiteral(value, true) + ")";
+            // Path data ("M0,0 L10,0 Z"), parsed by the toolkit when the view is built.
+            if (fullTypeName == "Acrux.Media.Geometry")
+                return "global::Acrux.Media.Geometry.Parse(" + SymbolDisplay.FormatLiteral(value, true) + ")";
 
             Error(UnsupportedMarkup,
                 "Literal '" + value + "' cannot be compiled for property type '" +

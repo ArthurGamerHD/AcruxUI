@@ -257,6 +257,36 @@ namespace Acrux.Core
                            UiInvalidation.Arrange | UiInvalidation.Render);
             }
         }
+
+        /// <summary>
+        /// Adds or removes one class of <see cref="StyleClass"/>, keeping the others (Avalonia's
+        /// <c>Classes.Set(name, value)</c>): what XAML's <c>Classes.name="{Binding Flag}"</c> compiles to.
+        /// </summary>
+        public void SetStyleClass(string name, bool enabled)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return;
+            name = name.Trim();
+            var classes = new System.Collections.Generic.List<string>();
+            bool had = false;
+            foreach (string part in (_styleClass ?? string.Empty).Split(' '))
+            {
+                if (part.Length == 0 || part == "default")
+                    continue;
+                if (string.Equals(part, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    had = true;
+                    if (!enabled)
+                        continue;
+                }
+                classes.Add(part);
+            }
+            if (had == enabled)
+                return;
+            if (enabled)
+                classes.Add(name);
+            StyleClass = string.Join(" ", classes);
+        }
         
         public StyleSheet Styles
         {

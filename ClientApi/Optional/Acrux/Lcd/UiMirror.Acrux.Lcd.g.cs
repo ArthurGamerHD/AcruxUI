@@ -11,6 +11,8 @@ namespace Acrux.Toolkit
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdDynamicTextureFactory.Load(api);
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdGuiHost.Load(api);
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdInputSource.Load(api);
+            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdRenderProxy.Load(api);
+            global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdRenderProxyHost.Load(api);
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdRenderer.Load(api);
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdSpriteCanvas.Load(api);
             global::Acrux.Lcd.__UiBridge_Acrux_Lcd_LcdSurfaceLayers.Load(api);
@@ -22,6 +24,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdDynamicTextureFactory", native => { var w = new global::Acrux.Lcd.LcdDynamicTextureFactory(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdGuiHost", native => { var w = new global::Acrux.Lcd.LcdGuiHost(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdInputSource", native => { var w = new global::Acrux.Lcd.LcdInputSource(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdRenderProxyHost", native => { var w = new global::Acrux.Lcd.LcdRenderProxyHost(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdRenderer", native => { var w = new global::Acrux.Lcd.LcdRenderer(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdSpriteCanvas", native => { var w = new global::Acrux.Lcd.LcdSpriteCanvas(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Lcd.LcdSurfaceLayers", native => { var w = new global::Acrux.Lcd.LcdSurfaceLayers(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -33,6 +36,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdDynamicTextureFactory", typeof(global::Acrux.Lcd.LcdDynamicTextureFactory));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdGuiHost", typeof(global::Acrux.Lcd.LcdGuiHost));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdInputSource", typeof(global::Acrux.Lcd.LcdInputSource));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdRenderProxyHost", typeof(global::Acrux.Lcd.LcdRenderProxyHost));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdRenderer", typeof(global::Acrux.Lcd.LcdRenderer));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdSpriteCanvas", typeof(global::Acrux.Lcd.LcdSpriteCanvas));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Lcd.LcdSurfaceLayers", typeof(global::Acrux.Lcd.LcdSurfaceLayers));
@@ -50,6 +54,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Lcd.LcdDynamicTextureFactory": { global::Acrux.Lcd.LcdDynamicTextureFactory v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdDynamicTextureFactory>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
                 case "Acrux.Lcd.LcdGuiHost": { global::Acrux.Lcd.LcdGuiHost v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdGuiHost>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
                 case "Acrux.Lcd.LcdInputSource": { global::Acrux.Lcd.LcdInputSource v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdInputSource>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
+                case "Acrux.Lcd.LcdRenderProxyHost": { global::Acrux.Lcd.LcdRenderProxyHost v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdRenderProxyHost>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
                 case "Acrux.Lcd.LcdRenderer": { global::Acrux.Lcd.LcdRenderer v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdRenderer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
                 case "Acrux.Lcd.LcdSpriteCanvas": { global::Acrux.Lcd.LcdSpriteCanvas v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdSpriteCanvas>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }
                 case "Acrux.Lcd.LcdSurfaceLayers": { global::Acrux.Lcd.LcdSurfaceLayers v; handled = true; result = p.TryGetResource<global::Acrux.Lcd.LcdSurfaceLayers>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; return; }

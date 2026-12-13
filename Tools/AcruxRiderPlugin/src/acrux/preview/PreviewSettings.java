@@ -10,7 +10,7 @@ import java.util.Map;
 final class PreviewSettings {
     static final String MESSAGE_ID = "3D6A0C1E-7B44-4E0F-9A54-ADC0F5E2B101";
 
-    /** Surface sizes of the game's LCDs (texture pixels). */
+    /** Surface sizes of the game's LCDs (texture pixels), and a 1080p screen for screen-space views. */
     static final String[] SIZES = {
             "512x512  LCD panel",
             "1024x512  Wide LCD panel",
@@ -18,6 +18,7 @@ final class PreviewSettings {
             "512x85  Small corner LCD",
             "256x256  Small screen",
             "1024x1024  Large square",
+            "1920x1080  Screen (1080p)",
     };
     static final String[] FONTS = {"(style default)", "White", "Monospace", "Debug"};
 

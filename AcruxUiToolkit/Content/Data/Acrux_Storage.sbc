@@ -9,9 +9,6 @@
             </Id>
             <RegisteredStorageGuids>
                 <guid>0a69f110-99ef-4fe0-9cc7-7dc848f7833f</guid> <!-- Render Proxy settings -->
-                <!-- Also declared by Arthur's LCD Mod and Minimap, so each survives in a world without the mod that owns it. -->
-                <guid>5298e210-8c77-407d-83be-a8a3c2c5fd17</guid> <!-- Arthur's LCD Mod: screen config -->
-                <guid>f74a55c1-c046-4091-8e74-3d45f43dd5f0</guid> <!-- Minimap: map screen settings -->
             </RegisteredStorageGuids>
         </EntityComponent>
     </EntityComponents>

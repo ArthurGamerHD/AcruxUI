@@ -104,6 +104,7 @@ namespace Acrux.Toolkit
             global::Acrux.Dialogs.__UiBridge_Acrux_Dialogs_FileRow.Load(api);
             global::Acrux.Dialogs.__UiBridge_Acrux_Dialogs_FolderModel.Load(api);
             global::Acrux.Dialogs.__UiBridge_Acrux_Dialogs_ModStorage.Load(api);
+            global::Acrux.Dialogs.__UiBridge_Acrux_Dialogs_NativeDialogs.Load(api);
             global::Acrux.Extensions.__UiBridge_Acrux_Extensions_ClickEffect.Load(api);
             global::Acrux.Extensions.__UiBridge_Acrux_Extensions_IClickEffect.Load(api);
             global::Acrux.Extensions.__UiBridge_Acrux_Extensions_IVirtualizingItemsPanel.Load(api);

@@ -2723,6 +2723,8 @@ member Acrux.Dialogs.ModStorage.WriteText`0(string,string) : System.Action<objec
 member Acrux.Dialogs.ModStorage.ctor(string,global::System.Func<string, bool>,global::System.Func<string, string>,global::System.Action<string, string>,global::System.Action<string>) : System.Func<string, System.Func<string, bool>, System.Func<string, string>, System.Action<string, string>, System.Action<string>, object>
 member Acrux.Dialogs.ModStorage.get_Name : System.Func<object, string>
 member Acrux.Dialogs.ModStorage.set_Name : System.Action<object, string>
+member Acrux.Dialogs.NativeDialogs.OpenNativeTextBox`0(string,string,string,global::System.Action<string>,bool)s : System.Action<string, string, string, System.Action<string>, bool>
+member Acrux.Dialogs.NativeDialogs.get_IsNativeTextBoxOpen : System.Func<bool>
 member Acrux.Extensions.ClickEffect.GetIsEnabled`0(object)s : System.Func<object, bool>
 member Acrux.Extensions.ClickEffect.Install`0()s : System.Action
 member Acrux.Extensions.ClickEffect.SetIsEnabled`0(object,bool)s : System.Action<object, bool>

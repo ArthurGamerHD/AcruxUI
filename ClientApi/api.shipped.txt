@@ -3470,6 +3470,7 @@ member Acrux.ScreenSpace.ScreenSpaceRenderer.get_OwnerRoot : System.Func<object,
 member Acrux.ScreenSpace.ScreenSpaceRenderer.get_TextMetrics : System.Func<object, object>
 member Acrux.ScreenSpace.ScreenSpaceRenderer.get_Textures : System.Func<object, object>
 member Acrux.ScreenSpace.ScreenSpaceRenderer.set_OwnerRoot : System.Action<object, object>
+member Acrux.ScreenSpace.ScreenSpaceScale.For`0(global::VRageMath.Vector2)s : System.Func<VRageMath.Vector2, float>
 member Acrux.ScreenSpace.ScreenSpaceTextMetrics.Measure`0(string,string,float) : System.Func<object, string, string, float, VRageMath.Vector2>
 member Acrux.ScreenSpace.ScreenSpaceTextMetrics.ctor() : System.Func<object>
 member Acrux.ScreenSpace.ScreenSpaceTextureResolver.IsAvailable`0(object) : System.Func<object, object, bool>

@@ -13,4 +13,6 @@
   <StyleInclude Source="./Controls/Window.xaml" />
   <StyleInclude Source="./Controls/MessageBox.xaml" />
   <StyleInclude Source="./Controls/NumericUpDown.xaml" />
+  <StyleInclude Source="./Controls/Separator.xaml" />
+  <StyleInclude Source="./Controls/ToolTip.xaml" />
 </Styles>

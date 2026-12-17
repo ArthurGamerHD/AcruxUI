@@ -3,12 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!-- Sizes in pixels at 1080p, as the rest of the theme (MessageBox.xaml): Keen's 1600x1200 reference pixels x 0.9. -->
   <!-- Three-slice Space Engineers frame: native-width caps (authored for the 48 px
-       height) and a stretched center, drawn behind the interactive header. -->
+       height) and a stretched center, drawn behind the interactive header. The caps are as wide as the game draws
+       them at 1080p (MyGuiCompositeTexture truncates 20 and 51 reference pixels to 18 and 45). -->
   <Style Selector="ComboBox">
     <Setter Property="Template">
       <ControlTemplate>
         <Grid>
-          <Grid ColumnDefinitions="18,*,46">
+          <Grid ColumnDefinitions="18,*,45">
             <Border Grid.Column="0" Classes="se-combo-start" />
             <Border Grid.Column="1" Classes="se-combo-center" />
             <Border Grid.Column="2" Classes="se-combo-end" />

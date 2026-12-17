@@ -5,6 +5,7 @@ using System.Linq;
 using Adk.Analyzer;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Acrux.Generator;
 
@@ -18,6 +19,9 @@ namespace Acrux.Generator;
 /// a view model type, or a collection of them). A clone has every bindable member of the original (its public
 /// readable properties and the properties its <c>[ObservableProperty]</c> fields generate) as a settable observable
 /// property of the same name; a view model member becomes its clone, a collection of view models a list of clones.
+/// A member without <c>[PreviewWith]</c> starts from the original's initializer when the clone can repeat it (a
+/// constant, <c>new T(...)</c> of such, or a static member it can reach), so the value is not written twice; such an
+/// initializer also makes the view model a root, like a <c>[PreviewWith]</c>.
 /// </summary>
 internal static class PreviewClones
 {
@@ -61,6 +65,8 @@ internal static class PreviewClones
         // For Model and ModelList: the clone of the (element) view model.
         public Clone Target;
         public ImmutableValues Values;
+        // Without Values: the original's initializer as C# the clone can use, or null.
+        public string Initializer;
 
         // The clone's property type (fully qualified).
         public string CloneTypeName
@@ -153,7 +159,7 @@ internal static class PreviewClones
 
         var queue = new Queue<INamedTypeSymbol>();
         foreach (INamedTypeSymbol type in SourceTypes(compilation.Assembly.GlobalNamespace))
-            if (IsCandidate(type, compilation, design) && HasPreviewValues(type))
+            if (IsCandidate(type, compilation, design) && HasPreviewValues(type, compilation))
                 Enqueue(type, clones, queue);
 
         while (queue.Count > 0)
@@ -169,6 +175,8 @@ internal static class PreviewClones
                     Type = bindable.Value.Type,
                     Values = clone.Overrides.TryGetValue(bindable.Key, out overridden) ? overridden : Values(bindable.Value.Symbol),
                 };
+                if (member.Values.Count == 0)
+                    member.Initializer = Initializer(bindable.Value.Symbol, compilation);
                 INamedTypeSymbol element = ElementType(member.Type);
                 INamedTypeSymbol model = member.Type as INamedTypeSymbol;
                 if (element != null && IsCandidate(element, compilation, design))
@@ -272,7 +280,7 @@ internal static class PreviewClones
             }
     }
 
-    static bool HasPreviewValues(INamedTypeSymbol type)
+    static bool HasPreviewValues(INamedTypeSymbol type, Compilation compilation)
     {
         for (INamedTypeSymbol current = type; current != null && !IsFramework(current); current = current.BaseType)
             if (current.GetAttributes().Any(a => a.AttributeClass?.ToDisplayString() == AttributeName))
@@ -281,7 +289,90 @@ internal static class PreviewClones
             foreach (ISymbol member in current.GetMembers())
                 if ((member is IPropertySymbol || member is IFieldSymbol) && PreviewAttribute(member) != null)
                     return true;
-        return false;
+        return Bindable(type).Any(member => Initializer(member.Value.Symbol, compilation) != null);
+    }
+
+    // ------------------------------------------------------------------ initializers
+
+    // The member's initializer (a field's or an auto-property's) as C# that compiles in the clone, which lives in
+    // another file with other usings: types fully qualified. Null when it has none or the clone cannot repeat it.
+    static string Initializer(ISymbol symbol, Compilation compilation)
+    {
+        foreach (SyntaxReference reference in symbol.DeclaringSyntaxReferences)
+        {
+            SyntaxNode node = reference.GetSyntax();
+            EqualsValueClauseSyntax initializer = node is VariableDeclaratorSyntax variable ? variable.Initializer
+                : node is PropertyDeclarationSyntax property ? property.Initializer
+                : null;
+            if (initializer != null)
+                return Repeat(initializer.Value, compilation.GetSemanticModel(node.SyntaxTree));
+        }
+        return null;
+    }
+
+    static string Repeat(ExpressionSyntax expression, SemanticModel model)
+    {
+        TypeInfo info = model.GetTypeInfo(expression);
+        ITypeSymbol type = info.ConvertedType ?? info.Type;
+        Optional<object> constant = model.GetConstantValue(expression);
+        if (constant.HasValue)
+            return type == null ? null : Constant(constant.Value, type);
+
+        if (expression is ParenthesizedExpressionSyntax parenthesized)
+            return Repeat(parenthesized.Expression, model);
+
+        if (expression is ObjectCreationExpressionSyntax creation && creation.Initializer == null)
+        {
+            ITypeSymbol created = model.GetTypeInfo(creation).Type;
+            if (created == null || created.TypeKind == TypeKind.Error)
+                return null;
+            var arguments = new List<string>();
+            if (creation.ArgumentList != null)
+                foreach (ArgumentSyntax argument in creation.ArgumentList.Arguments)
+                {
+                    if (argument.NameColon != null || !argument.RefKindKeyword.IsKind(SyntaxKind.None))
+                        return null;
+                    string repeated = Repeat(argument.Expression, model);
+                    if (repeated == null)
+                        return null;
+                    arguments.Add(repeated);
+                }
+            return "new " + created.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "(" +
+                   string.Join(", ", arguments) + ")";
+        }
+
+        if (expression is MemberAccessExpressionSyntax || expression is IdentifierNameSyntax)
+        {
+            ISymbol member = model.GetSymbolInfo(expression).Symbol;
+            bool isStatic = member is IFieldSymbol field ? field.IsStatic : member is IPropertySymbol property && property.IsStatic;
+            if (isStatic && Reachable(member))
+                return member.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "." + member.Name;
+        }
+        return null;
+    }
+
+    // The clone is another type in the same assembly: it sees public and internal members of types it sees.
+    static bool Reachable(ISymbol symbol)
+    {
+        for (ISymbol current = symbol; current != null && !(current is INamespaceSymbol); current = current.ContainingSymbol)
+            if (current.DeclaredAccessibility != Accessibility.Public && current.DeclaredAccessibility != Accessibility.Internal)
+                return false;
+        return true;
+    }
+
+    static string Constant(object value, ITypeSymbol type)
+    {
+        string typeName = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        if (value == null)
+            return type.IsValueType ? "default(" + typeName + ")" : "null";
+        if (value is string text)
+            return SymbolDisplay.FormatLiteral(text, true);
+        if (value is bool flag)
+            return flag ? "true" : "false";
+        if ((value is float single && (float.IsNaN(single) || float.IsInfinity(single))) ||
+            (value is double number && (double.IsNaN(number) || double.IsInfinity(number))))
+            return null;
+        return "((" + typeName + ")(" + SymbolDisplay.FormatPrimitive(value, true, false) + Suffix(value) + "))";
     }
 
     static bool IsFramework(INamedTypeSymbol type)

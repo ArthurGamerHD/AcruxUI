@@ -430,10 +430,10 @@ namespace Acrux.Controls
             Vector4 margin = Margin;
             float x = HorizontalAlignment == HorizontalAlignment.Left ? bounds.X + margin.X
                 : HorizontalAlignment == HorizontalAlignment.Right ? bounds.Right - margin.Z - width
-                : bounds.Center.X - width * .5f;
+                : bounds.X + margin.X + (bounds.Width - margin.X - margin.Z - width) * .5f;
             float y = VerticalAlignment == VerticalAlignment.Top ? bounds.Y + margin.Y
                 : VerticalAlignment == VerticalAlignment.Bottom ? bounds.Bottom - margin.W - height
-                : bounds.Center.Y - height * .5f;
+                : bounds.Y + margin.Y + (bounds.Height - margin.Y - margin.W - height) * .5f;
             return new RectangleF(x, y, width, height);
         }
 

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- The game's text: "Blue" (the white font under the (220, 244, 252) mask) at 0.8, as labels and most screen
+       text; se-caption is a screen's caption (AddCaption: ScreenCaption at 0.8, unmasked white). -->
+  <Style Selector="TextBlock.se-text">
+    <Setter Property="FontFamily" Value="White" />
+    <Setter Property="FontSize" Value="0.8" />
+    <Setter Property="Foreground" Value="#FFDCF4FC" />
+  </Style>
+  <Style Selector="TextBlock.se-caption">
+    <Setter Property="FontFamily" Value="White" />
+    <Setter Property="FontSize" Value="0.8" />
+    <Setter Property="Foreground" Value="#FFFFFFFF" />
+  </Style>
   <Style Selector="TextBlock.slider-value">
     <Setter Property="TextAlignment" Value="Right" />
   </Style>

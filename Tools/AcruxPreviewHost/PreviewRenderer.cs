@@ -41,6 +41,7 @@ namespace AcruxPreview
             Acrux.Toolkit.Server.ExternalInterop.LoadTexturePixels = (name, side) => () => GameTextures.Pixels(name, side);
             Acrux.Toolkit.Server.ExternalInterop.RunInBackground = work => System.Threading.Tasks.Task.Run(work);
             PreviewGame.Install();
+            GameTextures.UseToolkit(_toolkitRoot);
             LcdTextureResolver.IsTextureDefined = GameTextures.IsDefined;
             LcdTextureResolver.TextureSize = GameTextures.Size;
         }

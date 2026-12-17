@@ -11,4 +11,11 @@
       <ImageBrush Source="Acrux_SE_Screen_Background" Opacity="{DynamicResource uiBackgroundOpacity}" />
     </Setter>
   </Style>
+  <!-- A game screen: square and frameless, without the window's title bar; its caption and close button are the
+       view's own (se-caption, close-button). -->
+  <Style Selector="Window.se-screen">
+    <Setter Property="WindowDecorations" Value="BorderOnly" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
 </Styles>

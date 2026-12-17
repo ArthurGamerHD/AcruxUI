@@ -18,7 +18,7 @@ namespace Acrux.Core
         public bool HasKeyboardFocus { get { return __UiBridge_Acrux_Core_VisualTree.m5(Native); } }
         public global::Acrux.Core.Input.PointerCursor PointerCursor { get { return (global::Acrux.Core.Input.PointerCursor)(__UiBridge_Acrux_Core_VisualTree.m6(Native)); } }
         public bool OwnsPointer { get { return __UiBridge_Acrux_Core_VisualTree.m7(Native); } }
-        internal void ArrangeViewport(global::VRageMath.RectangleF @bounds, float @scaling)  { __UiBridge_Acrux_Core_VisualTree.m8(Native, @bounds, @scaling); }
+        public void ArrangeViewport(global::VRageMath.RectangleF @bounds, float @scaling)  { __UiBridge_Acrux_Core_VisualTree.m8(Native, @bounds, @scaling); }
         public void Draw(float @transitionAlpha)  { __UiBridge_Acrux_Core_VisualTree.m9(Native, @transitionAlpha); }
         public string DescribeRenderReason()  { return __UiBridge_Acrux_Core_VisualTree.m10(Native); }
         public static string DescribeInvalidation(global::Acrux.Core.VisualElement @root)  { return __UiBridge_Acrux_Core_VisualTree.m11(global::Acrux.Toolkit.Ui.Native(@root)); }

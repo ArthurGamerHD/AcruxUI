@@ -9,14 +9,19 @@ using VRageMath;
 namespace AcruxPreview
 {
     /// <summary>
-    /// The LCD sprites a surface can draw, as the game defines them: the game's and the previewed mod's
+    /// The sprites a view can draw, as the game defines them: the game's and the previewed mod's
     /// LCDTextureDefinitions (a mod's sprite path is looked up in the mod first, then in the game, as the game does),
-    /// the icons of physical items ("MyObjectBuilder_Ore/Ice") and faction icons (named by their path).
+    /// the icons of physical items ("MyObjectBuilder_Ore/Ice") and faction icons (named by their path), and the
+    /// TransparentMaterials screen-space views draw (the game's, the mod's and the toolkit's themes'). An LCD texture
+    /// wins over a material of the same name.
     /// </summary>
     public static class GameTextures
     {
         static readonly object Sync = new object();
         static Dictionary<string, string> _game;
+        static string _toolkit;
+        // Names only a material defines: no LCD sprite, so GetSprites does not list them.
+        static readonly HashSet<string> MaterialOnly = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static Dictionary<string, string> _mod = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         static string _modKey;
         static readonly Dictionary<string, SKImage> Images = new Dictionary<string, SKImage>(StringComparer.OrdinalIgnoreCase);
@@ -27,6 +32,21 @@ namespace AcruxPreview
         {
             "PhysicalItems", "Components", "AmmoMagazines",
         };
+
+        /// <summary>Also uses the definitions of the toolkit at <paramref name="toolkitRoot"/> (its themes' materials).</summary>
+        public static void UseToolkit(string toolkitRoot)
+        {
+            lock (Sync)
+            {
+                if (toolkitRoot == _toolkit)
+                    return;
+                _toolkit = toolkitRoot;
+                _game = null;
+                Images.Clear();
+                lock (Listings)
+                    Listings.Clear();
+            }
+        }
 
         /// <summary>Uses the mod's definitions (its Content folder; null for none); re-read when its .sbc files change.</summary>
         public static void UseMod(string modContent)
@@ -67,6 +87,7 @@ namespace AcruxPreview
                 EnsureGame();
                 var names = new List<string>(_game.Keys);
                 names.AddRange(_mod.Keys.Where(k => !_game.ContainsKey(k)));
+                names.RemoveAll(MaterialOnly.Contains);
                 return names;
             }
         }
@@ -207,9 +228,13 @@ namespace AcruxPreview
             {
                 Program.Log("game textures unavailable: " + error.Message);
             }
+            string styles = string.IsNullOrEmpty(_toolkit) ? null : Path.Combine(_toolkit, "Framework", "Acrux", "Styles");
+            if (styles != null && Directory.Exists(styles))
+                foreach (string file in Directory.EnumerateFiles(styles, "*.sbc", SearchOption.AllDirectories))
+                    ReadDefinitions(file, game, null);
         }
 
-        // LCD textures (both Id forms), physical item icons and faction icons of one .sbc file.
+        // LCD textures (both Id forms), transparent materials, physical item icons and faction icons of one .sbc file.
         static void ReadDefinitions(string file, Dictionary<string, string> into, string modContent)
         {
             string text;
@@ -224,7 +249,8 @@ namespace AcruxPreview
             bool lcd = text.IndexOf("LCDTextureDefinition", StringComparison.Ordinal) >= 0;
             bool items = text.IndexOf("<Icon>", StringComparison.Ordinal) >= 0;
             bool factions = text.IndexOf("FactionIcon", StringComparison.Ordinal) >= 0;
-            if (!lcd && !items && !factions)
+            bool materials = text.IndexOf("TransparentMaterial", StringComparison.Ordinal) >= 0;
+            if (!lcd && !items && !factions && !materials)
                 return;
             XDocument document;
             try
@@ -243,7 +269,15 @@ namespace AcruxPreview
                 {
                     string id = SubtypeId(definition);
                     string sprite = (string)definition.Element("SpritePath") ?? (string)definition.Element("TexturePath");
-                    Add(into, id, sprite, modContent);
+                    if (Add(into, id, sprite, modContent))
+                        MaterialOnly.Remove(id.Trim());
+                }
+                else if (kind == "TransparentMaterial")
+                {
+                    string id = SubtypeId(definition);
+                    if (id != null && !into.ContainsKey(id.Trim()) &&
+                        Add(into, id, (string)definition.Element("Texture"), modContent))
+                        MaterialOnly.Add(id.Trim());
                 }
                 else if (definition.Parent != null && PhysicalItemCollections.Contains(definition.Parent.Name.LocalName))
                 {

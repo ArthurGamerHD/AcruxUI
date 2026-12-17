@@ -168,7 +168,7 @@ public sealed class PreviewCloneGenerator : IIncrementalGenerator
             return clone.PreviewName + "." + member.Name + "Values[index % " + expressions.Count + "]";
         }
 
-        string initial = null;
+        string initial = member.Initializer;
         if (values.Length == 1)
         {
             string error;
@@ -179,7 +179,7 @@ public sealed class PreviewCloneGenerator : IIncrementalGenerator
                 return null;
             }
         }
-        else if (member.Type.SpecialType == SpecialType.System_String)
+        else if (initial == null && member.Type.SpecialType == SpecialType.System_String)
             initial = "string.Empty";
         if (!IsSettableStatic(member.Type))
             return initial;

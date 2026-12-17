@@ -95,9 +95,12 @@ namespace Acrux.Core
         /// <summary>True while the pointer is over a hit-testable element or a popup is open, i.e. the tree consumes it.</summary>
         public bool OwnsPointer => _hovered != null || _overlayOpen;
 
-        // Backend viewport coordinates are physical pixels; layout and input use
-        // logical units. Keep the viewport origin fixed, including padded LCDs.
-        internal void ArrangeViewport(RectangleF bounds, float scaling)
+        /// <summary>
+        /// Lays the tree out over <paramref name="bounds"/>, in physical pixels, at <paramref name="scaling"/> pixels per
+        /// logical unit: the view is laid out in logical units, and drawing and input are scaled to the pixels. A host
+        /// that draws the tree itself (a game screen) calls it when the viewport or the tree's layout changes.
+        /// </summary>
+        public void ArrangeViewport(RectangleF bounds, float scaling)
         {
             if (scaling <= 0f || float.IsNaN(scaling) || float.IsInfinity(scaling))
                 throw new ArgumentException("Render scaling must be finite and positive.", nameof(scaling));

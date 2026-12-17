@@ -13,6 +13,7 @@ namespace Acrux.Toolkit
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceDynamicTextureFactory.Load(api);
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.Load(api);
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceRenderer.Load(api);
+            global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceScale.Load(api);
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceTextMetrics.Load(api);
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceTextureResolver.Load(api);
             global::Acrux.ScreenSpace.__UiBridge_Acrux_ScreenSpace_ScreenSpaceWindowPlatform.Load(api);

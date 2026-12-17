@@ -1199,6 +1199,12 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
         {
             IFieldSymbol styledProperty = FindStyledProperty(
                 targetType, targetProperty.Name, targetProperty.Type);
+            // Control's Width and Height are float? over a StyledProperty<float> (NaN for unset), as Avalonia's are
+            // doubles that take {DynamicResource}: a resource gives the underlying value.
+            var nullable = targetProperty.Type as INamedTypeSymbol;
+            if (styledProperty == null && nullable != null &&
+                nullable.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T)
+                styledProperty = FindStyledProperty(targetType, targetProperty.Name, nullable.TypeArguments[0]);
             if (styledProperty != null)
             {
                 AppendIndent(builder, indent);

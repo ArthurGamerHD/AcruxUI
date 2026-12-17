@@ -13,6 +13,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OverlayCursor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceInputSource.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceRenderer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceScale.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceTextMetrics.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceTextureResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenSpaceWindowPlatform.cs" />

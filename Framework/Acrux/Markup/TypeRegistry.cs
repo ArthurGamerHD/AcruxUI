@@ -245,6 +245,9 @@ namespace Acrux.Markup
                 case "RenderTransform": return typeof(Acrux.Styling.Transform);
                 case "ToolTip.Tip": return typeof(object);
                 case "ToolTip.Placement": return typeof(Acrux.Controls.Primitives.PlacementMode);
+                case "ToolTip.ShowDelay": return typeof(int);
+                case "ToolTip.HorizontalOffset":
+                case "ToolTip.VerticalOffset": return typeof(float);
                 case "HorizontalAlignment": return typeof(HorizontalAlignment);
                 case "VerticalAlignment": return typeof(VerticalAlignment);
                 default: return null;
@@ -367,6 +370,15 @@ namespace Acrux.Markup
                         (Acrux.Controls.Primitives.PlacementMode)_converter.Convert(
                             value, typeof(Acrux.Controls.Primitives.PlacementMode)));
                     return true;
+                case "ToolTip.ShowDelay":
+                    Acrux.Controls.ToolTip.SetShowDelay(control, (int)_converter.Convert(value, typeof(int)));
+                    return true;
+                case "ToolTip.HorizontalOffset":
+                    Acrux.Controls.ToolTip.SetHorizontalOffset(control, (float)_converter.Convert(value, typeof(float)));
+                    return true;
+                case "ToolTip.VerticalOffset":
+                    Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)_converter.Convert(value, typeof(float)));
+                    return true;
                 case "HorizontalAlignment":
                     control.HorizontalAlignment = (HorizontalAlignment)_converter.Convert(
                         value, typeof(HorizontalAlignment));
@@ -437,6 +449,9 @@ namespace Acrux.Markup
                 case "ToolTip.Tip": return value => Acrux.Controls.ToolTip.SetTip(control, value);
                 case "ToolTip.Placement": return value => Acrux.Controls.ToolTip.SetPlacement(control,
                     (Acrux.Controls.Primitives.PlacementMode)value);
+                case "ToolTip.ShowDelay": return value => Acrux.Controls.ToolTip.SetShowDelay(control, (int)value);
+                case "ToolTip.HorizontalOffset": return value => Acrux.Controls.ToolTip.SetHorizontalOffset(control, (float)value);
+                case "ToolTip.VerticalOffset": return value => Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)value);
                 case "HorizontalAlignment":
                     return value => control.HorizontalAlignment = (HorizontalAlignment)value;
                 case "VerticalAlignment":

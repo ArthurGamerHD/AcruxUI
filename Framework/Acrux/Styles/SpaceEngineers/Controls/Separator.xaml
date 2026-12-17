@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The game's separator lines (MyGuiControlSeparatorList): one pixel of THEMED_GUI_LINE_COLOR (77, 99, 113). A
+     Border with se-separator is a horizontal line; its width and place are the view's. -->
+<Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Border.se-separator">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="#FF4D6371" />
+  </Style>
+</Styles>

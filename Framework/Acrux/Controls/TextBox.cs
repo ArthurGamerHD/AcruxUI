@@ -60,7 +60,7 @@ namespace Acrux.Controls
             StyledProperty.Register<TextBox, HorizontalAlignment>(
                 nameof(TextAlignment), HorizontalAlignment.Left, UiInvalidation.Measure);
         /// <summary>The former name of <see cref="FontSizeProperty"/>, kept for existing callers; not styleable.</summary>
-        public static readonly StyledProperty<float> TextScaleProperty =
+        internal static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<TextBox, float>(nameof(TextScale), 0.72f, UiInvalidation.Measure);
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.Register<TextBox, BackgroundBrush>(
@@ -94,7 +94,7 @@ namespace Acrux.Controls
             }
         }
 
-        public string Value
+        internal string Value
         {
             get { return Text; }
             set { Text = value; }
@@ -147,7 +147,7 @@ namespace Acrux.Controls
         }
 
         /// <summary>The same as <see cref="FontSize"/> (its former name).</summary>
-        public float TextScale
+        internal float TextScale
         {
             get { return FontSize; }
             set { FontSize = value; }
@@ -207,7 +207,7 @@ namespace Acrux.Controls
         }
 
         public Action<string> TextChanged { get; set; }
-        public Action<string> ValueChanged
+        internal Action<string> ValueChanged
         {
             get { return TextChanged; }
             set { TextChanged = value; }

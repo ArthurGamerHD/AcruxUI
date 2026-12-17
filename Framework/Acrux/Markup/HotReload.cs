@@ -452,10 +452,35 @@ namespace Acrux.Markup
                 else if (flyout != null)
                     // A flyout's one child is its content, as the compiled view sets it.
                     flyout.Content = built;
-                else
+                else if (!AddMenuItem(element, built))
                     element.AddChild(built);
             }
             return element;
+        }
+
+        // A menu's children are its items, as the compiled view adds them (Items.Add).
+        static bool AddMenuItem(VisualElement parent, VisualElement child)
+        {
+            var item = child as Acrux.Controls.MenuItem;
+            if (item == null)
+                return false;
+            var menu = parent as Acrux.Controls.Menu;
+            if (menu != null)
+            {
+                menu.Items.Add(item);
+                return true;
+            }
+            var contextMenu = parent as Acrux.Controls.ContextMenu;
+            if (contextMenu != null)
+            {
+                contextMenu.Items.Add(item);
+                return true;
+            }
+            var parentItem = parent as Acrux.Controls.MenuItem;
+            if (parentItem == null)
+                return false;
+            parentItem.Items.Add(item);
+            return true;
         }
 
         void ApplyAttribute(VisualElement target, string xmlName, string name, string value, string dataType,

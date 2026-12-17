@@ -6,50 +6,54 @@ namespace Acrux.Controls.Primitives
         protected internal ToggleButton(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool?> IsCheckedProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool?>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_ToggleButton.m0());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsThreeStateProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_ToggleButton.m1());
-        public bool? IsChecked { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m2(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3(Native, value); } }
-        public bool IsThreeState { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m4(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m5(Native, value); } }
-        public global::System.Func<bool?> IsCheckedProvider { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m6(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m7(Native, value); } }
-        public global::System.Action<bool?> CheckedChanged { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m8(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m9(Native, value); } }
-        protected bool? CurrentCheckedValue { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m10(Native); } }
-        protected virtual void Toggle()  { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m11(Native); }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.RoutedEventArgs> __field_IsCheckedChangedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.RoutedEventArgs> IsCheckedChangedEvent { get { return __field_IsCheckedChangedEvent ?? (__field_IsCheckedChangedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.RoutedEventArgs>>(__UiBridge_Acrux_Controls_Primitives_ToggleButton.m2(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.RoutedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> __event_IsCheckedChanged;
+        bool __event_IsCheckedChanged_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> IsCheckedChanged
+        {
+            add { __event_IsCheckedChanged += value; if (!__event_IsCheckedChanged_subscribed && __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3 != null) { __event_IsCheckedChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d125 => __d125 == null ? null : new global::System.Action<object, object>((__p125_0, __p125_1) => __d125(global::Acrux.Toolkit.Ui.FromWire(__p125_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p125_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_IsCheckedChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_IsCheckedChanged == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_IsCheckedChanged -= value; }
+        }
+        public bool? IsChecked { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m4(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m5(Native, value); } }
+        public bool IsThreeState { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m6(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m7(Native, value); } }
+        protected virtual void OnIsCheckedChanged(global::Acrux.Interactivity.RoutedEventArgs @e)  { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m13(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void Toggle()  { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m14(Native); }
         public ToggleButton() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.ToggleButton) ? __UiBridge_Acrux_Controls_Primitives_ToggleButton.m12() : __UiBridge_Acrux_Controls_Primitives_ToggleButton.m13(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.ToggleButton) ? __UiBridge_Acrux_Controls_Primitives_ToggleButton.m15() : __UiBridge_Acrux_Controls_Primitives_ToggleButton.m16(this));
         }
-        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_Toggle_122() { Toggle(); }
+        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_OnIsCheckedChanged_125(object __w_e) { OnIsCheckedChanged(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_Toggle_126() { Toggle(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_ToggleButton
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m1;
-        internal static global::System.Func<object, bool?> m2;
-        internal static global::System.Action<object, bool?> m3;
-        internal static global::System.Func<object, bool> m4;
-        internal static global::System.Action<object, bool> m5;
-        internal static global::System.Func<object, global::System.Func<bool?>> m6;
-        internal static global::System.Action<object, global::System.Func<bool?>> m7;
-        internal static global::System.Func<object, global::System.Action<bool?>> m8;
-        internal static global::System.Action<object, global::System.Action<bool?>> m9;
-        internal static global::System.Func<object, bool?> m10;
-        internal static global::System.Action<object> m11;
-        internal static global::System.Func<object> m12;
-        internal static global::System.Func<object, object> m13;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Action<object, global::System.Action<object, object>> m3;
+        internal static global::System.Func<object, bool?> m4;
+        internal static global::System.Action<object, bool?> m5;
+        internal static global::System.Func<object, bool> m6;
+        internal static global::System.Action<object, bool> m7;
+        internal static global::System.Action<object, object> m13;
+        internal static global::System.Action<object> m14;
+        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object, object> m16;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.ToggleButton.field_IsCheckedProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.ToggleButton.field_IsThreeStateProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool?>>(api, "Acrux.Controls.Primitives.ToggleButton.get_IsChecked");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool?>>(api, "Acrux.Controls.Primitives.ToggleButton.set_IsChecked");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.ToggleButton.get_IsThreeState");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.ToggleButton.set_IsThreeState");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool?>>>(api, "Acrux.Controls.Primitives.ToggleButton.get_IsCheckedProvider");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool?>>>(api, "Acrux.Controls.Primitives.ToggleButton.set_IsCheckedProvider");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<bool?>>>(api, "Acrux.Controls.Primitives.ToggleButton.get_CheckedChanged");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<bool?>>>(api, "Acrux.Controls.Primitives.ToggleButton.set_CheckedChanged");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool?>>(api, "Acrux.Controls.Primitives.ToggleButton.get_CurrentCheckedValue");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.ToggleButton.Toggle`0()");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.ToggleButton.ctor()");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.ToggleButton.ctor()#remote");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.ToggleButton.field_IsCheckedChangedEvent");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Primitives.ToggleButton.add_IsCheckedChanged");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool?>>(api, "Acrux.Controls.Primitives.ToggleButton.get_IsChecked");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool?>>(api, "Acrux.Controls.Primitives.ToggleButton.set_IsChecked");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.ToggleButton.get_IsThreeState");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.ToggleButton.set_IsThreeState");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.ToggleButton.OnIsCheckedChanged`0(object)");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.ToggleButton.Toggle`0()");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.ToggleButton.ctor()");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.ToggleButton.ctor()#remote");
         }
     }
 }

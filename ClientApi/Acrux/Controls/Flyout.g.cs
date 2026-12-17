@@ -6,7 +6,6 @@ namespace Acrux.Controls
         internal Flyout(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         internal const string PRESENTER_CLASS = "flyout-presenter";
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> ContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m0());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FlyoutPresenterClassesProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m1());
         public Flyout() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Controls_Flyout.m2());
@@ -20,7 +19,6 @@ namespace Acrux.Controls
     internal static class __UiBridge_Acrux_Controls_Flyout
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object, object> m3;
         internal static global::System.Action<object, object> m4;
@@ -32,7 +30,6 @@ namespace Acrux.Controls
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_ContentProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_FlyoutPresenterClassesProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.ctor()");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_Content");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.set_Content");

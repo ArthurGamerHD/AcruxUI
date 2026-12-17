@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Menus. The game has no menu bar of its own, so the bar and its drop-downs take the combo box's drop-down (Keen's
+  drop-down fill, its item highlight under the pointer and its focus texture on an open item) and the button's text
+  colours (Blue #DCF4FC, White under the pointer). Sizes in pixels at 1080p.
+-->
+<Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Menu">
+    <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Dropdown_Center" /></Setter>
+  </Style>
+  <Style Selector="MenuItem">
+    <Setter Property="Background" Value="#00000000" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="12 5 12 5" />
+  </Style>
+  <!-- MenuItem derives from Button here; its states replace the button's texture. -->
+  <Style Selector="MenuItem:pointerover">
+    <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Item_Highlight" /></Setter>
+  </Style>
+  <Style Selector="MenuItem:pressed">
+    <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Item_Focus" /></Setter>
+  </Style>
+  <Style Selector="MenuItem:open">
+    <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Item_Focus" /></Setter>
+  </Style>
+  <Style Selector="MenuItem TextBlock.menu-header">
+    <Setter Property="FontFamily" Value="Blue" />
+    <Setter Property="Foreground" Value="#dcf4fc" />
+    <Setter Property="FontSize" Value="0.7" />
+  </Style>
+  <Style Selector="MenuItem:pointerover TextBlock.menu-header">
+    <Setter Property="FontFamily" Value="White" />
+    <Setter Property="Foreground" Value="#ffffff" />
+  </Style>
+  <Style Selector="MenuItem:open TextBlock.menu-header">
+    <Setter Property="FontFamily" Value="White" />
+    <Setter Property="Foreground" Value="#ffffff" />
+  </Style>
+  <Style Selector="MenuItem:disabled TextBlock.menu-header">
+    <Setter Property="Foreground" Value="#676d7b" />
+  </Style>
+  <Style Selector="MenuItem Border.menu-icon-host">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Margin" Value="0 0 8 0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="MenuItem Border.menu-icon">
+    <Setter Property="Background" Value="#dcf4fc" />
+  </Style>
+  <Style Selector="MenuItem Border.menu-arrow">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="10" />
+    <Setter Property="Margin" Value="12 0 0 0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="#dcf4fc" />
+  </Style>
+  <Style Selector="Border.menu-dropdown">
+    <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Dropdown_Center" /></Setter>
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="2" />
+  </Style>
+</Styles>

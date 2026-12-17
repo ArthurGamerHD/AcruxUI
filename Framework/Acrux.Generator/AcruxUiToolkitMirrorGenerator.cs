@@ -36,9 +36,16 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             .Where(static f => string.Equals(Path.GetFileName(f.Path), "acrux-ui-toolkit-shared.txt", StringComparison.OrdinalIgnoreCase))
             .Select(static (f, ct) => f.GetText(ct)?.ToString() ?? string.Empty)
             .Collect();
+        // The API released clients were built against (ClientApi/api.shipped.txt): ids it still has to serve.
+        var shipped = context.AdditionalTextsProvider
+            .Where(static f => string.Equals(Path.GetFileName(f.Path), "api.shipped.txt", StringComparison.OrdinalIgnoreCase))
+            .Select(static (f, ct) => f.GetText(ct)?.ToString() ?? string.Empty)
+            .Collect();
 
-        context.RegisterSourceOutput(context.CompilationProvider.Combine(shared), static (output, input) =>
+        context.RegisterSourceOutput(context.CompilationProvider.Combine(shared).Combine(shipped), static (output, all) =>
         {
+            var input = all.Left;
+            var shippedLines = all.Right.SelectMany(t => t.Split('\n')).ToList();
             var compilation = input.Left;
             if (!compilation.Assembly.GetAttributes().Any(a => a.AttributeClass?.Name == "AcruxUiToolkitExportAttribute"))
                 return;
@@ -74,7 +81,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                         // "./" marks a file of the toolkit project itself; others are relative to Framework/.
                         sharedFiles.Add(line.Replace('\\', '/').TrimStart('.', '/'));
                 }
-            new Emitter(compilation, sharedFiles, mirrorRoots, optional, output).Run();
+            new Emitter(compilation, sharedFiles, mirrorRoots, optional, shippedLines, output).Run();
         });
     }
 
@@ -122,6 +129,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         // own folder (see ModuleOf).
         readonly Dictionary<string, ModuleRegistrations> _modules = new Dictionary<string, ModuleRegistrations>(StringComparer.Ordinal);
         readonly Dictionary<string, List<string>> _optional;
+        const string AdvancedModule = "Advanced";
+        // Obsolete members (old names and their forwarders), for mods still moving to the replacements; a Release build of
+        // a mod leaves the folder out (ClientApi.projitems), so a release cannot ship a call to one.
+        const string ObsoleteModule = "Obsolete";
         string _currentModule = "";
         // Toolkit-only enums with an explicit underlying type, published under that integer's codec key.
         readonly List<KeyValuePair<string, string>> _enumCodecAliases = new List<KeyValuePair<string, string>>();
@@ -136,7 +147,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             true);
 
         static readonly DiagnosticDescriptor ModuleDependency = new DiagnosticDescriptor(
-            "ACRUX010",
+            "ACRUX023",
             "Client API member crosses optional modules",
             "'{0}' (module '{1}') names module(s) {2}, which it does not require; a client deleting one of them would no " +
             "longer compile. Add the module to its 'requires' in acrux-ui-toolkit-shared.txt, or keep the member out of the client API.",
@@ -303,14 +314,22 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         readonly StringBuilder _serverInterfaces = new StringBuilder();
         readonly HashSet<string> _declaredInterfaces = new HashSet<string>(StringComparer.Ordinal);
         int _lambda;
+        readonly List<string> _shipped;
+        // Every id the bridge serves, with its wire delegate and the member behind it.
+        readonly Dictionary<string, (string Wire, ISymbol Member)> _served =
+            new Dictionary<string, (string Wire, ISymbol Member)>(StringComparer.Ordinal);
+        ISymbol _currentMember;
 
         public Emitter(Compilation compilation, List<string> sharedFiles, List<string> mirrorRoots, Dictionary<string, List<string>> optional,
-            SourceProductionContext output)
+            List<string> shipped, SourceProductionContext output)
         {
             _compilation = compilation;
+            _shipped = shipped;
             _sharedFiles = sharedFiles;
             _mirrorRoots = mirrorRoots;
-            _optional = optional;
+            // Advanced is a module no namespace maps to: it holds only the AdvancedMemberWhitelist members of core types,
+            // diverted there as partials (Optional/Advanced/), so a mod that does not drive the framework deletes it.
+            _optional = new Dictionary<string, List<string>>(optional, StringComparer.Ordinal) { [AdvancedModule] = new List<string>(), [ObsoleteModule] = new List<string>() };
             _output = output;
 
             _codecs["Acrux.Layout.GridLength"] = new Codec
@@ -398,7 +417,458 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     _report.AppendLine("// FAILED " + type.ToDisplayString() + ": " + e.Message.Replace("\n", " "));
                 }
             }
+            ResolveLegacy();
+            CheckAvaloniaNames();
             EmitRoots();
+            EmitLegacyList();
+        }
+
+        // ---------------------------------------------------------------- Avalonia names
+
+        static readonly DiagnosticDescriptor NotAvalonia = new DiagnosticDescriptor(
+            "ACRUX022", "Member is not part of Avalonia's API",
+            "'{0}.{1}' is not a member of Avalonia's {0}: rename it to Avalonia's name, or move it to an Acrux.Extensions class (clients built against it keep it through api.shipped.txt); framework internals advanced mods may call go in AdvancedMemberWhitelist",
+            "Acrux.Generator", DiagnosticSeverity.Warning, true);
+
+        static Dictionary<string, HashSet<string>> _avalonia;
+
+        // Every member name Avalonia gives a type, its bases' and extension methods included (AvaloniaMembers).
+        static HashSet<string> AvaloniaMembersOf(string type)
+        {
+            if (_avalonia == null)
+            {
+                var own = new Dictionary<string, string[]>(StringComparer.Ordinal);
+                var bases = new Dictionary<string, string[]>(StringComparer.Ordinal);
+                foreach (string row in AvaloniaMembers.Table)
+                {
+                    string[] parts = row.Split('|');
+                    bases[parts[0]] = parts[1].Length == 0 ? new string[0] : parts[1].Split(',');
+                    own[parts[0]] = parts[2].Length == 0 ? new string[0] : parts[2].Split(',');
+                }
+                var all = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                foreach (string name in own.Keys)
+                {
+                    var names = new HashSet<string>(StringComparer.Ordinal);
+                    var visited = new HashSet<string>(StringComparer.Ordinal);
+                    var queue = new Queue<string>();
+                    queue.Enqueue(name);
+                    while (queue.Count > 0)
+                    {
+                        string current = queue.Dequeue();
+                        if (!visited.Add(current) || !own.ContainsKey(current))
+                            continue;
+                        names.UnionWith(own[current]);
+                        foreach (string b in bases[current])
+                            queue.Enqueue(b);
+                    }
+                    all[name] = names;
+                }
+                _avalonia = all;
+            }
+            HashSet<string> members;
+            return _avalonia.TryGetValue(type, out members) ? members : null;
+        }
+
+        // Members a client sees on a type Avalonia also has must be Avalonia's (or whitelisted): anything else belongs in
+        // an Acrux.Extensions class.
+        // Acrux types that only share a name with an Avalonia type: Avalonia's counterpart is another Acrux type
+        // (Media.ScaleTransform is Acrux.Styling.ScaleTransform; this one is the animation system's render transform).
+        static readonly HashSet<string> NotAvaloniaTypes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Acrux.Animation.ScaleTransform",
+        };
+
+        void CheckAvaloniaNames()
+        {
+            foreach (INamedTypeSymbol type in _mirrored)
+            {
+                HashSet<string> avalonia = AvaloniaMembersOf(type.Name);
+                if (avalonia == null || NotAvaloniaTypes.Contains(type.ToDisplayString()))
+                    continue;
+                bool whitelisted = BaseMemberWhitelist.IsBaseType(type);
+                var reported = new HashSet<string>(StringComparer.Ordinal);
+                foreach (ISymbol member in type.GetMembers())
+                {
+                    if (member.IsImplicitlyDeclared || member is INamedTypeSymbol || member.IsOverride ||
+                        member.DeclaredAccessibility != Accessibility.Public && member.DeclaredAccessibility != Accessibility.Protected &&
+                        member.DeclaredAccessibility != Accessibility.ProtectedOrInternal)
+                        continue;
+                    var method = member as IMethodSymbol;
+                    if (method != null && method.MethodKind != MethodKind.Ordinary)
+                        continue;
+                    string name = member.Name;
+                    // An indexer has no name in Avalonia's table: a list-like type (one with Count) has one there too.
+                    if (member is IPropertySymbol indexer && indexer.IsIndexer && avalonia.Contains("Count"))
+                        continue;
+                    if (name == "Equals" || name == "GetHashCode" || name == "ToString" || avalonia.Contains(name) ||
+                        whitelisted && BaseMemberWhitelist.IsAllowedMember(type, name) ||
+                        AdvancedMemberWhitelist.IsAllowed(type.Name, name) ||
+                        // Kept on the type for released clients (a shipped hook cannot move), under a replaced name.
+                        member.GetAttributes().Any(a => a.AttributeClass?.Name == "ObsoleteAttribute" ||
+                                                        a.AttributeClass?.Name == "ClientObsoleteAttribute") ||
+                        !reported.Add(name))
+                        continue;
+                    Location location = member.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None;
+                    _output.ReportDiagnostic(Diagnostic.Create(NotAvalonia, location, type.Name, name));
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- legacy members
+
+        static readonly DiagnosticDescriptor LegacyMissing = new DiagnosticDescriptor(
+            "ACRUX020", "Shipped member has no replacement",
+            "Shipped member '{0}' is gone from '{1}' and no Acrux.Extensions member replaces it; released clients would lose it",
+            "Acrux.Generator", DiagnosticSeverity.Error, true);
+
+        static readonly DiagnosticDescriptor LegacyAmbiguous = new DiagnosticDescriptor(
+            "ACRUX021", "Shipped member has several replacements",
+            "Shipped member '{0}' matches several Acrux.Extensions members ({1}); keep one",
+            "Acrux.Generator", DiagnosticSeverity.Error, true);
+
+        sealed class LegacyMember
+        {
+            public string OldId;
+            public string NewId;
+            public string Wire;
+            public string OldName;
+            public string NewName;
+            // Still served by the old member itself (now internal, or [ClientObsolete] on the type): released clients
+            // get the same reply, and the first call is logged with Hint, the replacement to use.
+            public bool Direct;
+            public string Hint;
+        }
+
+        readonly List<LegacyMember> _legacy = new List<LegacyMember>();
+        // Hooks of obsolete virtuals: served for older ClientApis, which register them; this ClientApi does not.
+        readonly List<KeyValuePair<string, string>> _serverOnlyHooks = new List<KeyValuePair<string, string>>();
+
+        static string WithoutGlobal(string type) => type.Replace("global::", "");
+
+        // A shipped id the bridge no longer serves, whose member is gone from its type, is served by the one
+        // Acrux.Extensions member that stands in for it: a method of that name taking the type first (an extension
+        // method), GetX / SetX for a property X, or a static field of the field's name. The wire delegate must be the
+        // same, so released clients call it unchanged.
+        void ResolveLegacy()
+        {
+            foreach (string raw in _shipped)
+            {
+                string line = raw.Trim();
+                if (!line.StartsWith("member ", StringComparison.Ordinal))
+                    continue;
+                int colon = line.LastIndexOf(" : ", StringComparison.Ordinal);
+                if (colon < 0)
+                    continue;
+                string id = line.Substring("member ".Length, colon - "member ".Length);
+                string wire = line.Substring(colon + 3);
+                if (wire == "(raw)" || id.Contains(".hook.") || id.Contains(".List."))
+                    continue;
+                bool stillServed = _served.ContainsKey(id);
+                int end = id.IndexOfAny(new[] { '`', '#', '(' });
+                string head = end < 0 ? id : id.Substring(0, end);
+                int dot = head.LastIndexOf('.');
+                if (dot < 0)
+                    continue;
+                string typeName = head.Substring(0, dot);
+                string last = head.Substring(dot + 1);
+                INamedTypeSymbol owner = _compilation.GetTypeByMetadataName(typeName);
+                if (owner == null || !_mirrored.Contains(owner) || last == "ctor")
+                    continue;
+
+                string kind = "method", name = last;
+                foreach (string prefix in new[] { "get_", "set_", "field_", "setfield_", "add_", "remove_" })
+                    if (last.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        kind = prefix.TrimEnd('_');
+                        name = last.Substring(prefix.Length);
+                        break;
+                    }
+                if (stillServed)
+                {
+                    AddDirectLegacy(id, wire, owner, kind, name);
+                    continue;
+                }
+                if (StillDeclared(owner, name))
+                    continue;
+
+                var matches = new List<string>();
+                foreach (var served in _served)
+                    if (WithoutGlobal(served.Value.Wire) == wire && Replaces(served.Value.Member, owner, kind, name))
+                        matches.Add(served.Key);
+                if (matches.Count == 0)
+                {
+                    _output.ReportDiagnostic(Diagnostic.Create(LegacyMissing, Location.None, id, typeName));
+                    continue;
+                }
+                // One on the owner's own extension class wins over one taking a base type.
+                if (matches.Count > 1 && matches.Count(m => ExtendsOwner(_served[m].Member.ContainingType, owner)) == 1)
+                    matches = matches.Where(m => ExtendsOwner(_served[m].Member.ContainingType, owner)).ToList();
+                if (matches.Count > 1)
+                {
+                    _output.ReportDiagnostic(Diagnostic.Create(LegacyAmbiguous, Location.None, id, string.Join(", ", matches)));
+                    continue;
+                }
+                ISymbol member = _served[matches[0]].Member;
+                _legacy.Add(new LegacyMember
+                {
+                    OldId = id,
+                    NewId = matches[0],
+                    Wire = _served[matches[0]].Wire,
+                    OldName = typeName + "." + name,
+                    NewName = member.ContainingType.ToDisplayString() + "." + member.Name,
+                });
+            }
+        }
+
+        // A shipped id still served by its own member, which clients are no longer meant to call: the member went
+        // internal (and is not an Advanced member) with an obsolete Acrux.Extensions forwarder naming its replacement,
+        // or is marked [ClientObsolete] on the type.
+        void AddDirectLegacy(string id, string wire, INamedTypeSymbol owner, string kind, string name)
+        {
+            // A client resolves its static fields when their type initializes, whether the mod uses them or not.
+            if (kind == "field" || kind == "setfield")
+                return;
+            ISymbol member = _served[id].Member;
+            if (member == null || WithoutGlobal(_served[id].Wire) != wire)
+                return;
+            ISymbol declared = (member as IMethodSymbol)?.AssociatedSymbol ?? member;
+            AttributeData obsolete = declared.GetAttributes().Concat(member.GetAttributes())
+                .FirstOrDefault(a => a.AttributeClass?.Name == "ClientObsoleteAttribute");
+            bool hidden = !IsClientVisible(member) || !IsClientVisible(declared);
+            if (obsolete == null && (!hidden || AdvancedMemberWhitelist.IsAllowed(declared.ContainingType.Name, declared.Name)))
+                return;
+
+            string hint = obsolete?.ConstructorArguments.FirstOrDefault().Value as string;
+            if (hint == null)
+            {
+                // The forwarder that replaces it in Acrux.Extensions carries the replacement's name.
+                foreach (var other in _served)
+                {
+                    if (other.Key == id || WithoutGlobal(other.Value.Wire) != wire || !Replaces(other.Value.Member, owner, kind, name))
+                        continue;
+                    ISymbol forwarder = other.Value.Member;
+                    hint = forwarder.GetAttributes().Where(a => a.AttributeClass?.Name == "ClientObsoleteAttribute")
+                               .Select(a => a.ConstructorArguments.FirstOrDefault().Value as string).FirstOrDefault()
+                           ?? "Use " + forwarder.ContainingType.ToDisplayString() + "." + forwarder.Name + ".";
+                    if (ExtendsOwner(forwarder.ContainingType, owner))
+                        break;
+                }
+            }
+            // Members internal without a replacement (most were internal when released, and old client mirrors call
+            // them themselves) are not logged: a client did not choose to use them.
+            if (hint == null)
+                return;
+            _legacy.Add(new LegacyMember
+            {
+                OldId = id,
+                NewId = id,
+                Wire = _served[id].Wire,
+                OldName = owner.ToDisplayString() + "." + name,
+                NewName = owner.ToDisplayString() + "." + name,
+                Direct = true,
+                Hint = hint,
+            });
+        }
+
+        List<INamedTypeSymbol> _extensionClasses;
+
+        // The static classes of Acrux.Extensions and its namespaces.
+        List<INamedTypeSymbol> ExtensionClasses
+        {
+            get
+            {
+                if (_extensionClasses != null)
+                    return _extensionClasses;
+                _extensionClasses = new List<INamedTypeSymbol>();
+                var stack = new Stack<INamespaceSymbol>();
+                stack.Push(_compilation.GlobalNamespace);
+                while (stack.Count > 0)
+                {
+                    INamespaceSymbol ns = stack.Pop();
+                    string name = ns.ToDisplayString();
+                    foreach (INamespaceSymbol child in ns.GetNamespaceMembers())
+                        stack.Push(child);
+                    if (name == "Acrux.Extensions" || name.StartsWith("Acrux.Extensions.", StringComparison.Ordinal))
+                        _extensionClasses.AddRange(ns.GetTypeMembers().Where(t => t.IsStatic));
+                }
+                return _extensionClasses;
+            }
+        }
+
+        // For a member made internal (not an Advanced member): what replaces it, from the Acrux.Extensions forwarder that
+        // serves its old id (its [ClientObsolete] message, or its name); null without one. The same text as the log.
+        string InternalReplacementHint(INamedTypeSymbol owner, ISymbol member)
+        {
+            if (IsClientVisible(member) || AdvancedMemberWhitelist.IsAllowed(owner.Name, member.Name))
+                return null;
+            var candidates = new List<ISymbol>();
+            foreach (INamedTypeSymbol extension in ExtensionClasses)
+            {
+                foreach (ISymbol other in extension.GetMembers())
+                {
+                    if (!other.IsStatic || !IsClientVisible(other))
+                        continue;
+                    bool match;
+                    if (member is IFieldSymbol)
+                        match = other is IFieldSymbol && other.Name == member.Name && ExtendsOwner(extension, owner);
+                    else if (member is IPropertySymbol)
+                        match = Replaces(other, owner, "get", member.Name) || Replaces(other, owner, "set", member.Name);
+                    else if (member is IMethodSymbol)
+                        match = Replaces(other, owner, "method", member.Name);
+                    else
+                        match = false;
+                    if (match)
+                        candidates.Add(other);
+                }
+            }
+            ISymbol forwarder = candidates.FirstOrDefault(c => ExtendsOwner(c.ContainingType, owner)) ?? candidates.FirstOrDefault();
+            if (forwarder == null)
+                return null;
+            string message = forwarder.GetAttributes().Where(a => a.AttributeClass?.Name == "ClientObsoleteAttribute")
+                .Select(a => a.ConstructorArguments.FirstOrDefault().Value as string).FirstOrDefault();
+            return message ?? "Use " + forwarder.ContainingType.ToDisplayString() + "." + forwarder.Name + ".";
+        }
+
+        // An obsolete member of the client mirror throws when called (Ui.Obsolete), except a static field: it resolves when
+        // its type initializes, whether the mod uses it or not, so it is marked [Obsolete] for the compiler only.
+        // (Obsolete virtuals have no client hook, so the toolkit never calls them: see EmitHook.)
+        static bool ThrowsWhenObsolete(ISymbol member) => !(member is IFieldSymbol);
+
+        static bool IsClientVisible(ISymbol s) =>
+            s.DeclaredAccessibility == Accessibility.Public ||
+            s.DeclaredAccessibility == Accessibility.Protected ||
+            s.DeclaredAccessibility == Accessibility.ProtectedOrInternal;
+
+        static bool ImplementsInterfaceMember(INamedTypeSymbol type, ISymbol member) =>
+            type.AllInterfaces.SelectMany(i => i.GetMembers())
+                .Any(m => SymbolEqualityComparer.Default.Equals(type.FindImplementationForInterfaceMember(m), member));
+
+        static bool StillDeclared(INamedTypeSymbol type, string name)
+        {
+            for (INamedTypeSymbol current = type; current != null; current = current.BaseType)
+                if (current.GetMembers(name).Any(IsAccessible))
+                    return true;
+            return false;
+        }
+
+        static bool Replaces(ISymbol member, INamedTypeSymbol owner, string kind, string name)
+        {
+            if (member == null || !member.IsStatic || member.ContainingType == null || !member.ContainingType.IsStatic)
+                return false;
+            string ns = member.ContainingType.ContainingNamespace.ToDisplayString();
+            if (ns != "Acrux.Extensions" && !ns.StartsWith("Acrux.Extensions.", StringComparison.Ordinal))
+                return false;
+            if (kind == "field" || kind == "setfield")
+                return member is IFieldSymbol && member.Name == name && ExtendsOwner(member.ContainingType, owner);
+            var method = member as IMethodSymbol;
+            if (method == null || method.Parameters.Length == 0 || !TakesFirst(method, owner))
+                return false;
+            switch (kind)
+            {
+                case "get": return method.Name == "Get" + name && method.Parameters.Length == 1;
+                case "set": return method.Name == "Set" + name && method.Parameters.Length == 2;
+                case "method": return method.Name == name && method.IsExtensionMethod;
+                default: return false;
+            }
+        }
+
+        // The extension classes of a type: <Type>Extensions (members renamed to Avalonia's names) and
+        // SpaceEngineers<Type> (Space Engineers look and behaviour, in Acrux.Extensions.SpaceEngineers).
+        static bool ExtendsOwner(INamedTypeSymbol extension, INamedTypeSymbol owner) =>
+            extension.Name == owner.Name + "Extensions" || extension.Name == "SpaceEngineers" + owner.Name;
+
+        static bool TakesFirst(IMethodSymbol method, INamedTypeSymbol owner)
+        {
+            ITypeSymbol first = method.Parameters[0].Type;
+            for (INamedTypeSymbol current = owner; current != null; current = current.BaseType)
+                if (SymbolEqualityComparer.Default.Equals(current, first))
+                    return true;
+            return false;
+        }
+
+        // The old ids, served by their replacements: shared in the table, and bound to each client so the first call
+        // a client makes is logged under its name.
+        void EmitLegacyRegistrations(StringBuilder root)
+        {
+            foreach (var legacy in _legacy)
+            {
+                root.Append("            // legacy member ").Append(legacy.OldId).Append(" : ").AppendLine(WithoutGlobal(legacy.Wire));
+                if (legacy.Direct)
+                {
+                    root.Append("            if (api.ContainsKey(").Append(Literal(legacy.OldId)).AppendLine("))");
+                    root.Append("                __legacyTargets[").Append(Literal(legacy.OldId)).Append("] = api[").Append(Literal(legacy.OldId)).AppendLine("];");
+                    continue;
+                }
+                root.Append("            if (api.ContainsKey(").Append(Literal(legacy.NewId)).AppendLine("))");
+                root.Append("                __legacyTargets[").Append(Literal(legacy.OldId)).Append("] = api[").Append(Literal(legacy.OldId)).Append("] = api[")
+                    .Append(Literal(legacy.NewId)).AppendLine("];");
+            }
+        }
+
+        void EmitLegacyBindings(StringBuilder root)
+        {
+            foreach (var legacy in _legacy)
+            {
+                // Field ids are resolved by a client's type initializers, not by the mod's own code: served, not logged.
+                if (legacy.OldId.Contains(".field_") || legacy.OldId.Contains(".setfield_"))
+                    continue;
+                List<string> args;
+                bool returns;
+                if (!SplitDelegate(legacy.Wire, out args, out returns))
+                    continue;
+                int count = returns ? args.Count - 1 : args.Count;
+                string ps = string.Join(", ", Enumerable.Range(0, count).Select(i => "a" + i));
+                string call = "__t(" + ps + ")";
+                root.Append("            if (__legacyTargets.ContainsKey(").Append(Literal(legacy.OldId)).AppendLine("))");
+                root.AppendLine("            {");
+                root.Append("                var __t = (").Append(legacy.Wire).Append(")__legacyTargets[").Append(Literal(legacy.OldId)).AppendLine("];");
+                root.Append("                overrides[").Append(Literal(legacy.OldId)).Append("] = new ").Append(legacy.Wire).Append("((").Append(ps).Append(") => { LegacyUsed(owner, ")
+                    .Append(Literal(legacy.OldName)).Append(", ")
+                    .Append(Literal(legacy.Direct ? legacy.Hint : "Acrux serves it through " + legacy.NewName + ".")).Append("); ")
+                    .Append(returns ? "return " + call + ";" : call + ";").AppendLine(" });");
+                root.AppendLine("            }");
+            }
+        }
+
+        // "global::System.Func<object, float>" -> [object, float], returns. Other delegate types are not wrapped.
+        static bool SplitDelegate(string wire, out List<string> args, out bool returns)
+        {
+            args = new List<string>();
+            returns = wire.StartsWith("global::System.Func", StringComparison.Ordinal);
+            if (!returns && !wire.StartsWith("global::System.Action", StringComparison.Ordinal))
+                return false;
+            int open = wire.IndexOf('<');
+            if (open < 0)
+                return !returns;
+            string inner = wire.Substring(open + 1, wire.Length - open - 2);
+            int depth = 0, start = 0;
+            for (int i = 0; i < inner.Length; i++)
+            {
+                if (inner[i] == '<') depth++;
+                else if (inner[i] == '>') depth--;
+                else if (inner[i] == ',' && depth == 0)
+                {
+                    args.Add(inner.Substring(start, i - start).Trim());
+                    start = i + 1;
+                }
+            }
+            args.Add(inner.Substring(start).Trim());
+            return true;
+        }
+
+        // Lists the old ids in ClientApi (comments only), where the API contract test reads what the bridge serves.
+        void EmitLegacyList()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("// <auto-generated/>");
+            sb.AppendLine("// Members released clients may still ask for, served by the Acrux.Extensions member named after each.");
+            foreach (var legacy in _legacy.OrderBy(l => l.OldId, StringComparer.Ordinal))
+                sb.Append("// legacy member ").Append(legacy.OldId).Append(" : ").Append(WithoutGlobal(legacy.Wire))
+                    .Append(" -> ").AppendLine(legacy.Direct ? "(served directly) " + legacy.Hint : legacy.NewName);
+            foreach (var hook in _serverOnlyHooks.OrderBy(h => h.Key, StringComparer.Ordinal))
+                sb.Append("// legacy member ").Append(hook.Key).Append(" : ").Append(WithoutGlobal(hook.Value))
+                    .AppendLine(" -> (hook of an obsolete virtual, for older ClientApis)");
+            _output.AddSource(ClientHint("Acrux.Toolkit", "LegacyMembers"), ClientGuard(sb.ToString()));
         }
 
         // ---------------------------------------------------------------- classification
@@ -930,6 +1400,28 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
 
         // ---------------------------------------------------------------- per type emission
 
+        // Puts [Obsolete] on each member declared from 'from' on: the lines at member indentation.
+        static void MarkObsolete(StringBuilder client, int from, string message)
+        {
+            string emitted = client.ToString(from, client.Length - from);
+            string attribute = "        [global::System.Obsolete(" + Literal(message ?? "") + ")]" + "\n";
+            var marked = new StringBuilder();
+            int start = 0;
+            while (start < emitted.Length)
+            {
+                int end = emitted.IndexOf('\n', start);
+                end = end < 0 ? emitted.Length : end + 1;
+                string line = emitted.Substring(start, end - start);
+                if (line.Length > 8 && line.StartsWith("        ", StringComparison.Ordinal) &&
+                    "[{} \r\n".IndexOf(line[8]) < 0)
+                    marked.Append(attribute);
+                marked.Append(line);
+                start = end;
+            }
+            client.Length = from;
+            client.Append(marked);
+        }
+
         static string Sanitize(string s)
         {
             var sb = new StringBuilder();
@@ -1067,18 +1559,30 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             var implBody = new StringBuilder();
             var implemented = new HashSet<ISymbol>(SymbolEqualityComparer.Default);
             int index = 0;
+            // The member being emitted when it is [Obsolete]: its name and the attribute's message.
+            string obsoleteName = null;
+            string obsoleteMessage = null;
+            // [ClientObsolete] members also warn through Ui.Obsolete; internal old names are marked for the compiler only
+            // (the toolkit logs their calls for every client, old ClientApi or new).
+            bool obsoleteAtRuntime = false;
 
+            // An obsolete member's calls go through Ui.Obsolete, which warns in the game log the first time a client
+            // uses it.
             string Field(string wireDelegate, string id)
             {
                 string name = "m" + (index++);
                 clientBridgeFields.Append("        internal static ").Append(wireDelegate).Append(' ').Append(name).AppendLine(";");
                 clientBridgeLoad.Append("            ").Append(name).Append(" = ").Append(ClientRuntime)
                     .Append(".Ui.Get<").Append(wireDelegate).Append(">(api, ").Append(Literal(id)).AppendLine(");");
+                if (obsoleteName != null && obsoleteAtRuntime)
+                    return ClientRuntime + ".Ui.Obsolete(" + bridge + "." + name + ", " + Literal(obsoleteName) + ", " +
+                           Literal(obsoleteMessage ?? "") + ")";
                 return bridge + "." + name;
             }
 
             void Server(string id, string wireDelegate, string lambda)
             {
+                _served[id] = (wireDelegate, _currentMember);
                 server.Append("            api[").Append(Literal(id)).Append("] = new ").Append(wireDelegate).Append('(')
                     .Append(lambda).AppendLine(");");
             }
@@ -1151,8 +1655,38 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 }
                 if (member.GetAttributes().Any(a => a.AttributeClass?.Name == "ObsoleteAttribute"))
                     continue;
+                // Kept for old clients under a replaced name: marked [Obsolete] on the client side only.
+                AttributeData obsolete = member.GetAttributes()
+                    .FirstOrDefault(a => a.AttributeClass?.ToDisplayString() == "Acrux.Core.ClientObsoleteAttribute");
+                obsoleteName = obsolete == null ? null : fullName + "." + member.Name;
+                obsoleteAtRuntime = ThrowsWhenObsolete(member);
+                _currentMember = member;
+                obsoleteMessage = obsolete == null || obsolete.ConstructorArguments.Length == 0
+                    ? null
+                    : obsolete.ConstructorArguments[0].Value as string;
+                // An old name made internal, with an obsolete forwarder naming its replacement: the client mirror keeps it
+                // (the ClientApi compiles into each mod), so it is marked [Obsolete] for the compiler to point at its uses.
+                if (obsolete == null)
+                {
+                    string hint = InternalReplacementHint(type, member);
+                    if (hint != null)
+                    {
+                        obsoleteName = fullName + "." + member.Name;
+                        obsoleteMessage = hint;
+                    }
+                    else
+                        obsoleteAtRuntime = false;
+                }
                 var memberModules = ModulesOf(member);
                 string target = TargetModule(typeModule, memberModules);
+                // Framework internals kept for advanced mods go to the Advanced folder, when they name only the core.
+                // A member implementing an interface the core type declares (IDisposable.Dispose) stays with the type.
+                if (target == "" && typeModule == "" && !isInterface && AdvancedMemberWhitelist.IsAllowed(type.Name, member.Name) &&
+                    !ImplementsInterfaceMember(type, member))
+                    target = AdvancedModule;
+                // Obsolete members go to the Obsolete folder, when they name only the core.
+                if (target == "" && typeModule == "" && !isInterface && obsoleteName != null && !ImplementsInterfaceMember(type, member))
+                    target = ObsoleteModule;
                 if (target == null || (target != typeModule && isInterface))
                 {
                     ReportModuleDependency(member.ToDisplayString(), typeModule, memberModules);
@@ -1175,6 +1709,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     bridge = d.Bridge;
                 }
                 _currentModule = target;
+                StringBuilder emittedInto = client;
+                int emittedFrom = client.Length;
                 try
                 {
                     switch (member)
@@ -1208,6 +1744,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 }
                 finally
                 {
+                    if (obsoleteName != null)
+                        MarkObsolete(emittedInto, emittedFrom, obsoleteMessage);
+                    obsoleteName = null;
+                    obsoleteMessage = null;
                     client = keepClient;
                     clientHooks = keepHooks;
                     clientBridgeFields = keepFields;
@@ -1693,6 +2233,15 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     .Append(hookName).AppendLine(".Set(owner, h));");
                 _serverHookUnbindings.Append("            RemoteHooks.").Append(hookName).AppendLine(".Remove(owner);");
                 _overrideSlots[m] = hookName;
+
+                // client: an obsolete virtual has no hook (old ClientApis still register theirs with the slot above), so no
+                // generated code calls it and it can be [Obsolete]: a mod overriding it gets the warning, and the toolkit
+                // no longer calls its override.
+                if (obsoleteName != null)
+                {
+                    _serverOnlyHooks.Add(new KeyValuePair<string, string>(hookId, "global::System.Action<" + del + ">"));
+                    return;
+                }
 
                 // client: hook entry calling the virtual
                 string clientHookMethod = "__Hook_" + hookName;
@@ -2488,6 +3037,14 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             root.AppendLine("        internal static void BindClientHooks(global::Acrux.Toolkit.GeneratedTexturePool owner, global::System.Collections.Generic.IDictionary<string, global::System.Delegate> overrides)");
             root.AppendLine("        {");
             root.Append(_serverHookBindings);
+            EmitLegacyBindings(root);
+            root.AppendLine("        }");
+            root.AppendLine();
+            root.AppendLine("        static readonly global::System.Collections.Generic.Dictionary<string, global::System.Delegate> __legacyTargets = new global::System.Collections.Generic.Dictionary<string, global::System.Delegate>();");
+            root.AppendLine();
+            root.AppendLine("        static void LegacyUsed(global::Acrux.Toolkit.GeneratedTexturePool owner, string member, string replacement)");
+            root.AppendLine("        {");
+            root.AppendLine("            global::Acrux.Toolkit.Server.ExternalInterop.WarnOnce((owner.Owner ?? \"A client\") + \" uses \" + member + \", which is obsolete. \" + replacement);");
             root.AppendLine("        }");
             root.AppendLine();
             root.AppendLine("        internal static void UnbindClientHooks(global::Acrux.Toolkit.GeneratedTexturePool owner)");
@@ -2499,6 +3056,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             root.AppendLine("        {");
             foreach (var r in _serverRegistrations)
                 root.Append("            ").AppendLine(r);
+            EmitLegacyRegistrations(root);
             root.AppendLine("            api[\"Toolkit.TypeName\"] = new global::System.Func<object, string>(MirrorTypeName);");
             root.AppendLine("            api[\"Toolkit.ToolkitTypeName\"] = new global::System.Func<object, string>(o => o == null ? null : o.GetType().FullName);");
             root.AppendLine("            api[\"Toolkit.CustomPropertySchema\"] = new global::System.Func<object, object[]>(CustomPropertySchema);");

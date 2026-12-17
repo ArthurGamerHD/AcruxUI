@@ -32,7 +32,7 @@ namespace Acrux.Controls.Primitives
             StyledProperty.RegisterInternal<Track, float>(nameof(MinimumThumbLength), 8f, UiInvalidation.Arrange);
         public static readonly StyledProperty<Orientation> OrientationProperty =
             StyledProperty.Register<Track, Orientation>(nameof(Orientation), Orientation.Vertical, UiInvalidation.Arrange);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.RegisterInternal<Track, BackgroundBrush>(
                 nameof(Background),
                 new SolidColorBrush(Color.Transparent),
@@ -74,7 +74,7 @@ namespace Acrux.Controls.Primitives
             set { SetValue(OrientationProperty, value); }
         }
 
-        public BackgroundBrush Background
+        internal BackgroundBrush Background
         {
             get { return GetValue(BackgroundProperty); }
             set { SetValue(BackgroundProperty, value); }

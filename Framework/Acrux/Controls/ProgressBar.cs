@@ -34,7 +34,7 @@ namespace Acrux.Controls
         public static readonly StyledProperty<string> ProgressTextFormatProperty =
             StyledProperty.Register<ProgressBar, string>(
                 nameof(ProgressTextFormat), "{1:0}%", UiInvalidation.Measure);
-        public static readonly StyledProperty<bool> IsReversedProperty =
+        internal static readonly StyledProperty<bool> IsReversedProperty =
             StyledProperty.Register<ProgressBar, bool>(
                 nameof(IsReversed), false, UiInvalidation.Arrange);
         public static readonly StyledProperty<Vector4> CornerRadiusProperty =
@@ -111,7 +111,7 @@ namespace Acrux.Controls
             Percentage = Fraction * 100f;
         }
 
-        public bool IsReversed
+        internal bool IsReversed
         {
             get { return GetValue(IsReversedProperty); }
             set { SetValue(IsReversedProperty, value); }
@@ -135,7 +135,7 @@ namespace Acrux.Controls
             set { SetValue(ForegroundProperty, value); }
         }
 
-        public float Fraction
+        float Fraction
         {
             get
             {

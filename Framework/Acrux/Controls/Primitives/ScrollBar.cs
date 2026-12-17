@@ -37,16 +37,16 @@ namespace Acrux.Controls.Primitives
         public static readonly StyledProperty<TimeSpan> ShowDelayProperty =
             StyledProperty.Register<ScrollBar, TimeSpan>(
                 nameof(ShowDelay), TimeSpan.FromSeconds(0.5));
-        public static readonly StyledProperty<float> ThicknessProperty =
+        internal static readonly StyledProperty<float> ThicknessProperty =
             StyledProperty.RegisterInternal<ScrollBar, float>(
                 nameof(Thickness), 10f, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> MinimumThumbLengthProperty =
+        internal static readonly StyledProperty<float> MinimumThumbLengthProperty =
             StyledProperty.RegisterInternal<ScrollBar, float>(
                 nameof(MinimumThumbLength), 8f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<BackgroundBrush> TrackBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> TrackBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollBar, BackgroundBrush>(
                 nameof(TrackBackground), new SolidColorBrush(new Color(82, 98, 107, 127)));
-        public static readonly StyledProperty<BackgroundBrush> ThumbBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> ThumbBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollBar, BackgroundBrush>(
                 nameof(ThumbBackground), new SolidColorBrush(new Color(56, 64, 70, 248)));
 
@@ -86,25 +86,25 @@ namespace Acrux.Controls.Primitives
             set { SetValue(ShowDelayProperty, value); }
         }
 
-        public float Thickness
+        internal float Thickness
         {
             get { return GetValue(ThicknessProperty); }
             set { SetValue(ThicknessProperty, Math.Max(0f, value)); }
         }
 
-        public float MinimumThumbLength
+        internal float MinimumThumbLength
         {
             get { return GetValue(MinimumThumbLengthProperty); }
             set { SetValue(MinimumThumbLengthProperty, Math.Max(1f, value)); }
         }
 
-        public BackgroundBrush TrackBackground
+        internal BackgroundBrush TrackBackground
         {
             get { return GetValue(TrackBackgroundProperty); }
             set { SetValue(TrackBackgroundProperty, value); }
         }
 
-        public BackgroundBrush ThumbBackground
+        internal BackgroundBrush ThumbBackground
         {
             get { return GetValue(ThumbBackgroundProperty); }
             set { SetValue(ThumbBackgroundProperty, value); }

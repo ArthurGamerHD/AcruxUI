@@ -694,6 +694,12 @@ namespace Acrux.Controls
             foreach (var dialog in _ownedWindows) dialog.OnResourceChanged(key);
         }
 
+        /// <summary>Shows the window on its own (Avalonia's Show): the screen it belongs to opens.</summary>
+        public void Show()
+        {
+            Open();
+        }
+
         /// <summary>Show(owner): an owned window drawn above its owner that does not block the owner's input.</summary>
         public void Show(Window owner)
         {
@@ -743,7 +749,7 @@ namespace Acrux.Controls
             }
         }
 
-        public bool IsOpen
+        internal bool IsOpen
         {
             get { return Owner != null || _implementation != null && _implementation.IsOpen; }
         }
@@ -755,7 +761,7 @@ namespace Acrux.Controls
         {
             RenderScaling = scaling;
         }
-        public bool CloseOnEscape { get; set; } = true;
+        internal bool CloseOnEscape { get; set; } = true;
 
         public event Action Opened;
         public event Action Closed;
@@ -784,7 +790,7 @@ namespace Acrux.Controls
             return true;
         }
 
-        public void Open()
+        internal void Open()
         {
             ThrowIfDisposed();
             if (Owner != null) return;

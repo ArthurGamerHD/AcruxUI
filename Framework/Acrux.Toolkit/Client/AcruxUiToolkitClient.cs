@@ -138,6 +138,14 @@ namespace Acrux.Toolkit
         }
 
         /// <summary>Workshop page of the Acrux UI Toolkit mod.</summary>
+        // "Warning: [ClientMod] message", the format of ADK's LogHelper, which a client mod may not include.
+        static void LogWarning(string message)
+        {
+            string scope = MyAPIGateway.Utilities.GamePaths.ModScopeName ?? "";
+            string mod = scope.Substring(scope.LastIndexOf('_') + 1);
+            MyLog.Default.Log(MyLogSeverity.Warning, ("[" + mod + "] " + message).Replace("{", "{{").Replace("}", "}}"));
+        }
+
         public const string ToolkitWorkshopUrl = "https://steamcommunity.com/sharedfiles/filedetails/?id=3841029557";
 
         static IMyModContext _modContext;
@@ -286,7 +294,7 @@ namespace Acrux.Toolkit
             }
             catch (Exception e)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: could not replace the crash dialog text: " + e.Message);
+                LogWarning("Acrux UI could not replace the crash dialog text: " + e.Message);
             }
         }
 

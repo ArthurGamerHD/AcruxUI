@@ -38,7 +38,7 @@ namespace Acrux.Controls
         bool _selected;
         bool _hoverClickInvoked;
 
-        public static readonly StyledProperty<ButtonShape> ShapeProperty =
+        internal static readonly StyledProperty<ButtonShape> ShapeProperty =
             StyledProperty.RegisterInternal<Button, ButtonShape>(
                 nameof(Shape), ButtonShape.Rectangle, UiInvalidation.Arrange);
         public static readonly RoutedEvent<RoutedEventArgs> ClickEvent =
@@ -72,22 +72,22 @@ namespace Acrux.Controls
         public static readonly StyledProperty<Vector4> PaddingProperty =
             StyledProperty.Register<Button, Vector4>(
                 nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector2> ShadowOffsetProperty =
+        internal static readonly StyledProperty<Vector2> ShadowOffsetProperty =
             StyledProperty.RegisterInternal<Button, Vector2>(
                 nameof(ShadowOffset), Vector2.Zero);
-        public static readonly StyledProperty<float> ScaleProperty =
+        internal static readonly StyledProperty<float> ScaleProperty =
             StyledProperty.RegisterInternal<Button, float>(nameof(Scale), 1f);
-        public static readonly StyledProperty<float> IconScaleProperty =
+        internal static readonly StyledProperty<float> IconScaleProperty =
             StyledProperty.RegisterInternal<Button, float>(
                 nameof(IconScale), 0.75f, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> TextScaleProperty =
+        internal static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<Button, float>(
                 nameof(TextScale), 0.72f, UiInvalidation.Measure);
-        public static readonly StyledProperty<bool> UseMissingIconFallbackProperty =
+        internal static readonly StyledProperty<bool> UseMissingIconFallbackProperty =
             StyledProperty.RegisterInternal<Button, bool>(nameof(UseMissingIconFallback), true);
-        public static readonly StyledProperty<float> SeparatorInsetProperty =
+        internal static readonly StyledProperty<float> SeparatorInsetProperty =
             StyledProperty.RegisterInternal<Button, float>(nameof(SeparatorInset), 8f);
-        public static readonly StyledProperty<float> SeparatorThicknessProperty =
+        internal static readonly StyledProperty<float> SeparatorThicknessProperty =
             StyledProperty.RegisterInternal<Button, float>(nameof(SeparatorThickness), 1f);
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.Register<Button, BackgroundBrush>(
@@ -97,12 +97,12 @@ namespace Acrux.Controls
         public static readonly StyledProperty<Color> BorderBrushProperty =
             StyledProperty.Register<Button, Color>(
                 nameof(BorderBrush), new Color(82, 98, 107));
-        public static readonly StyledProperty<Color> ShadowProperty =
+        internal static readonly StyledProperty<Color> ShadowProperty =
             StyledProperty.RegisterInternal<Button, Color>("Shadow", Color.Transparent);
-        public static readonly StyledProperty<Color> SeparatorProperty =
+        internal static readonly StyledProperty<Color> SeparatorProperty =
             StyledProperty.RegisterInternal<Button, Color>(nameof(Separator), Color.Transparent);
 
-        public ButtonShape Shape
+        internal ButtonShape Shape
         {
             get { return GetValue(ShapeProperty); }
             set { SetValue(ShapeProperty, value); }
@@ -180,43 +180,43 @@ namespace Acrux.Controls
             set { SetValue(PaddingProperty, value); }
         }
 
-        public Vector2 ShadowOffset
+        internal Vector2 ShadowOffset
         {
             get { return GetValue(ShadowOffsetProperty); }
             set { SetValue(ShadowOffsetProperty, value); }
         }
 
-        public float Scale
+        internal float Scale
         {
             get { return GetValue(ScaleProperty); }
             set { SetValue(ScaleProperty, value); }
         }
 
-        public float IconScale
+        internal float IconScale
         {
             get { return GetValue(IconScaleProperty); }
             set { SetValue(IconScaleProperty, value); }
         }
 
-        public float TextScale
+        internal float TextScale
         {
             get { return GetValue(TextScaleProperty); }
             set { SetValue(TextScaleProperty, value); }
         }
 
-        public bool UseMissingIconFallback
+        internal bool UseMissingIconFallback
         {
             get { return GetValue(UseMissingIconFallbackProperty); }
             set { SetValue(UseMissingIconFallbackProperty, value); }
         }
 
-        public float SeparatorInset
+        internal float SeparatorInset
         {
             get { return GetValue(SeparatorInsetProperty); }
             set { SetValue(SeparatorInsetProperty, value); }
         }
 
-        public float SeparatorThickness
+        internal float SeparatorThickness
         {
             get { return GetValue(SeparatorThicknessProperty); }
             set { SetValue(SeparatorThicknessProperty, value); }
@@ -240,13 +240,13 @@ namespace Acrux.Controls
             set { SetValue(BorderBrushProperty, value); }
         }
 
-        public Color ShadowColor
+        internal Color ShadowColor
         {
             get { return GetValue(ShadowProperty); }
             set { SetValue(ShadowProperty, value); }
         }
 
-        public Color Separator
+        internal Color Separator
         {
             get { return GetValue(SeparatorProperty); }
             set { SetValue(SeparatorProperty, value); }
@@ -256,7 +256,7 @@ namespace Acrux.Controls
         {
         }
 
-        public string Text
+        internal string Text
         {
             get { return _text; }
             set
@@ -268,7 +268,7 @@ namespace Acrux.Controls
             }
         }
 
-        public string Icon
+        internal string Icon
         {
             get { return _icon; }
             set
@@ -280,8 +280,8 @@ namespace Acrux.Controls
             }
         }
 
-        public float IconRotation { get; set; }
-        public bool Selected
+        internal float IconRotation { get; set; }
+        internal bool Selected
         {
             get { return _selected; }
             set
@@ -292,14 +292,14 @@ namespace Acrux.Controls
             }
         }
 
-        public Func<bool> SelectedProvider { get; set; }
-        public Action Clicked { get; set; }
+        internal Func<bool> SelectedProvider { get; set; }
+        internal Action Clicked { get; set; }
 
         /// <summary>Click event; SE's script whitelist forbids EventHandler&lt;T&gt;, so handlers are (sender, e) actions.</summary>
         public event Action<object, RoutedEventArgs> Click;
-        public Action SecondaryClicked { get; set; }
+        internal Action SecondaryClicked { get; set; }
         public object Tag { get; set; }
-        public bool ShowTopSeparator { get; set; }
+        internal bool ShowTopSeparator { get; set; }
         public override bool AcceptsKeyboardFocus
         {
             get { return true; }
@@ -511,7 +511,11 @@ namespace Acrux.Controls
                 Flyout.OverlayOwner = this;
         }
 
-        protected virtual void InvokeClick()
+        /// <summary>
+        /// The click itself, called on every activation (Avalonia's OnClick): raises Click, runs Command and opens
+        /// the Flyout. Override it to act on clicks.
+        /// </summary>
+        protected virtual void OnClick()
         {
             if (!IsEffectivelyEnabled)
                 return;
@@ -534,6 +538,13 @@ namespace Acrux.Controls
                 flyout.PlacementTarget = this;
                 flyout.Open();
             }
+        }
+
+        // Every activation goes through here, so released clients overriding it still see each click.
+        [ClientObsolete("Override OnClick.")]
+        protected virtual void InvokeClick()
+        {
+            OnClick();
         }
 
         bool IOverlayProvider.IsOverlayOpen

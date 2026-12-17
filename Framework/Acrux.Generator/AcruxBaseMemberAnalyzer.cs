@@ -194,8 +194,14 @@ public sealed class AcruxBaseMemberAnalyzer : IIncrementalGenerator
                 return;
             }
 
-            INamedTypeSymbol owner = _acruxTypes.Find(name.Substring(0, separator));
-            string member = name.Substring(separator + 1);
+            // "Owner.Member", "prefix:Owner.Member" or "(prefix:Owner.Member)": an attached member of Owner.
+            string ownerName = name.Substring(0, separator).TrimStart('(', ' ');
+            ownerName = ownerName.Substring(ownerName.IndexOf(':') + 1);
+            // Classes.name="{Binding Flag}" (or True/False) is Avalonia's conditional class, not a member of Classes.
+            if (ownerName == "Classes" && node is XAttribute)
+                return;
+            INamedTypeSymbol owner = _acruxTypes.Find(ownerName);
+            string member = name.Substring(separator + 1).TrimEnd(')', ' ');
             if (owner != null && !BaseMemberWhitelist.IsAllowedAttached(owner, member))
                 Report(NonBaseMember, node, owner.Name, member);
         }

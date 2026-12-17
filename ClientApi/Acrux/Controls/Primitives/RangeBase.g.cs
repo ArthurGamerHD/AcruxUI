@@ -16,9 +16,6 @@ namespace Acrux.Controls.Primitives
         public float LargeChange { get { return __UiBridge_Acrux_Controls_Primitives_RangeBase.m13(Native); } set { __UiBridge_Acrux_Controls_Primitives_RangeBase.m14(Native, value); } }
         public global::System.Action<float> ValueChanged { get { return __UiBridge_Acrux_Controls_Primitives_RangeBase.m15(Native); } set { __UiBridge_Acrux_Controls_Primitives_RangeBase.m16(Native, value); } }
         public void SetCurrentValue(float @value, bool @notify = false)  { __UiBridge_Acrux_Controls_Primitives_RangeBase.m17(Native, @value, @notify); }
-        protected float EffectiveMaximum { get { return __UiBridge_Acrux_Controls_Primitives_RangeBase.m18(Native); } }
-        protected float Coerce(float @value)  { return __UiBridge_Acrux_Controls_Primitives_RangeBase.m19(Native, @value); }
-        protected void RaiseValueChanged(float @value)  { __UiBridge_Acrux_Controls_Primitives_RangeBase.m20(Native, @value); }
         protected RangeBase() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Controls_Primitives_RangeBase.m21(this));
@@ -44,9 +41,6 @@ namespace Acrux.Controls.Primitives
         internal static global::System.Func<object, global::System.Action<float>> m15;
         internal static global::System.Action<object, global::System.Action<float>> m16;
         internal static global::System.Action<object, float, bool> m17;
-        internal static global::System.Func<object, float> m18;
-        internal static global::System.Func<object, float, float> m19;
-        internal static global::System.Action<object, float> m20;
         internal static global::System.Func<object, object> m21;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
@@ -68,9 +62,6 @@ namespace Acrux.Controls.Primitives
             m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<float>>>(api, "Acrux.Controls.Primitives.RangeBase.get_ValueChanged");
             m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<float>>>(api, "Acrux.Controls.Primitives.RangeBase.set_ValueChanged");
             m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float, bool>>(api, "Acrux.Controls.Primitives.RangeBase.SetCurrentValue`0(float,bool)");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.RangeBase.get_EffectiveMaximum");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, float>>(api, "Acrux.Controls.Primitives.RangeBase.Coerce`0(float)");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Primitives.RangeBase.RaiseValueChanged`0(float)");
             m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.RangeBase.ctor()#remote");
         }
     }

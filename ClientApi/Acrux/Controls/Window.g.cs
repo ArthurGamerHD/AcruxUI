@@ -70,38 +70,32 @@ namespace Acrux.Controls
         public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_Window.m50(Native); } set { __UiBridge_Acrux_Controls_Window.m51(Native, value); } }
         public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_Window.m52(Native); } set { __UiBridge_Acrux_Controls_Window.m53(Native, value); } }
         public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_Window.m54(Native); } set { __UiBridge_Acrux_Controls_Window.m55(Native, value); } }
-        public global::VRageMath.RectangleF FrameBounds { get { return __UiBridge_Acrux_Controls_Window.m56(Native); } }
         public void Activate()  { __UiBridge_Acrux_Controls_Window.m57(Native); }
         internal void SetActiveWindow(global::Acrux.Controls.Window @active)  { __UiBridge_Acrux_Controls_Window.m58(Native, global::Acrux.Toolkit.Ui.Native(@active)); }
         public global::Acrux.Controls.Window Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m59(Native)); } }
         public global::System.Collections.Generic.IReadOnlyList<global::Acrux.Controls.Window> OwnedWindows { get { return global::Acrux.Toolkit.Ui.ReadOnlyListFromWire<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m60(Native), __x58 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(((object)__x58))); } }
         internal global::Acrux.Controls.Window ActiveModalWindow { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m61(Native)); } }
         internal bool IsModal { get { return __UiBridge_Acrux_Controls_Window.m62(Native); } }
-        public void Show(global::Acrux.Controls.Window @owner)  { __UiBridge_Acrux_Controls_Window.m63(Native, global::Acrux.Toolkit.Ui.Native(@owner)); }
-        internal void OpenModal(global::Acrux.Controls.Window @owner)  { __UiBridge_Acrux_Controls_Window.m64(Native, global::Acrux.Toolkit.Ui.Native(@owner)); }
-        public global::Acrux.Controls.IWindowPlatform Platform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.IWindowPlatform>(__UiBridge_Acrux_Controls_Window.m65(Native)); } set { __UiBridge_Acrux_Controls_Window.m66(Native, global::Acrux.Controls.__UiBridge_Acrux_Controls_IWindowPlatform.Export(value)); } }
-        public bool IsOpen { get { return __UiBridge_Acrux_Controls_Window.m67(Native); } }
-        public double RenderScaling { get { return __UiBridge_Acrux_Controls_Window.m68(Native); } }
-        internal void SetRenderScaling(float @scaling)  { __UiBridge_Acrux_Controls_Window.m69(Native, @scaling); }
-        public bool CloseOnEscape { get { return __UiBridge_Acrux_Controls_Window.m70(Native); } set { __UiBridge_Acrux_Controls_Window.m71(Native, value); } }
+        public void Show()  { __UiBridge_Acrux_Controls_Window.m63(Native); }
+        public void Show(global::Acrux.Controls.Window @owner)  { __UiBridge_Acrux_Controls_Window.m64(Native, global::Acrux.Toolkit.Ui.Native(@owner)); }
+        internal void OpenModal(global::Acrux.Controls.Window @owner)  { __UiBridge_Acrux_Controls_Window.m65(Native, global::Acrux.Toolkit.Ui.Native(@owner)); }
+        public double RenderScaling { get { return __UiBridge_Acrux_Controls_Window.m69(Native); } }
+        internal void SetRenderScaling(float @scaling)  { __UiBridge_Acrux_Controls_Window.m70(Native, @scaling); }
         global::System.Action __event_Opened;
         bool __event_Opened_subscribed;
         public event global::System.Action Opened
         {
-            add { __event_Opened += value; if (!__event_Opened_subscribed && __UiBridge_Acrux_Controls_Window.m72 != null) { __event_Opened_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Opened; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m72(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Opened == null) return; __forward(); })); } }
+            add { __event_Opened += value; if (!__event_Opened_subscribed && __UiBridge_Acrux_Controls_Window.m73 != null) { __event_Opened_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Opened; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m73(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Opened == null) return; __forward(); })); } }
             remove { __event_Opened -= value; }
         }
         global::System.Action __event_Closed;
         bool __event_Closed_subscribed;
         public event global::System.Action Closed
         {
-            add { __event_Closed += value; if (!__event_Closed_subscribed && __UiBridge_Acrux_Controls_Window.m73 != null) { __event_Closed_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Closed; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m73(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Closed == null) return; __forward(); })); } }
+            add { __event_Closed += value; if (!__event_Closed_subscribed && __UiBridge_Acrux_Controls_Window.m74 != null) { __event_Closed_subscribed = true; var __forward = new global::System.Action(() => { var __h = __event_Closed; if (__h != null) __h(); }); __UiBridge_Acrux_Controls_Window.m74(Native, new global::System.Action(() => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Closed == null) return; __forward(); })); } }
             remove { __event_Closed -= value; }
         }
-        public global::Acrux.Controls.Window BindOpen(global::Acrux.Core.Input.Key @key)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m74(Native, (byte)(@key))); }
-        public bool UnbindOpen(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Controls_Window.m75(Native, (byte)(@key)); }
-        public void Open()  { __UiBridge_Acrux_Controls_Window.m76(Native); }
-        public void Close()  { __UiBridge_Acrux_Controls_Window.m77(Native); }
+        public void Close()  { __UiBridge_Acrux_Controls_Window.m78(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_Window
     {
@@ -161,28 +155,20 @@ namespace Acrux.Controls
         internal static global::System.Action<object, global::VRageMath.Vector4> m53;
         internal static global::System.Func<object, global::VRageMath.Vector4> m54;
         internal static global::System.Action<object, global::VRageMath.Vector4> m55;
-        internal static global::System.Func<object, global::VRageMath.RectangleF> m56;
         internal static global::System.Action<object> m57;
         internal static global::System.Action<object, object> m58;
         internal static global::System.Func<object, object> m59;
         internal static global::System.Func<object, object> m60;
         internal static global::System.Func<object, object> m61;
         internal static global::System.Func<object, bool> m62;
-        internal static global::System.Action<object, object> m63;
+        internal static global::System.Action<object> m63;
         internal static global::System.Action<object, object> m64;
-        internal static global::System.Func<object, object> m65;
-        internal static global::System.Action<object, object> m66;
-        internal static global::System.Func<object, bool> m67;
-        internal static global::System.Func<object, double> m68;
-        internal static global::System.Action<object, float> m69;
-        internal static global::System.Func<object, bool> m70;
-        internal static global::System.Action<object, bool> m71;
-        internal static global::System.Action<object, global::System.Action> m72;
+        internal static global::System.Action<object, object> m65;
+        internal static global::System.Func<object, double> m69;
+        internal static global::System.Action<object, float> m70;
         internal static global::System.Action<object, global::System.Action> m73;
-        internal static global::System.Func<object, byte, object> m74;
-        internal static global::System.Func<object, byte, bool> m75;
-        internal static global::System.Action<object> m76;
-        internal static global::System.Action<object> m77;
+        internal static global::System.Action<object, global::System.Action> m74;
+        internal static global::System.Action<object> m78;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Window.field_TitleProperty");
@@ -241,28 +227,20 @@ namespace Acrux.Controls
             m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Window.set_BorderThickness");
             m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Window.get_CornerRadius");
             m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Window.set_CornerRadius");
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Window.get_FrameBounds");
             m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Activate`0()");
             m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.SetActiveWindow`0(object)");
             m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_Owner");
             m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_OwnedWindows");
             m61 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_ActiveModalWindow");
             m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_IsModal");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.Show`0(object)");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.OpenModal`0(object)");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_Platform");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.set_Platform");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_IsOpen");
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.Window.get_RenderScaling");
-            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Window.SetRenderScaling`0(float)");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_CloseOnEscape");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Window.set_CloseOnEscape");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Window.add_Opened");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Window.add_Closed");
-            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, object>>(api, "Acrux.Controls.Window.BindOpen`0(byte)");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, bool>>(api, "Acrux.Controls.Window.UnbindOpen`0(byte)");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Open`0()");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Close`0()");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Show`0()");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.Show`0(object)");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.OpenModal`0(object)");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.Window.get_RenderScaling");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Window.SetRenderScaling`0(float)");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Window.add_Opened");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Window.add_Closed");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Close`0()");
         }
     }
 }

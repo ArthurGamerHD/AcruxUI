@@ -11,6 +11,7 @@
       <SetPlatform>Platform=AnyCPU</SetPlatform>
     </ProjectReference>
     <AdditionalFiles Include="../../AcruxUiToolkit/acrux-ui-toolkit-shared.txt" />
+    <AdditionalFiles Include="../../ClientApi/api.shipped.txt" />
     <Compile Include="$(AcruxRoot)/Acrux.Toolkit/Server/**/*.cs" />
   </ItemGroup>
   <Import Project="$(AdkRoot)/Adk.Mvvm/Adk.Mvvm.projitems" />

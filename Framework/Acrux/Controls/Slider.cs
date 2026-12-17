@@ -7,6 +7,7 @@ using Acrux.Core.PropertySystem;
 using Acrux.Rendering;
 using Acrux.Styling;
 using Acrux.Core.Input;
+using Acrux.Extensions.SpaceEngineers;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -35,40 +36,13 @@ namespace Acrux.Controls
                 nameof(TickPlacement), TickPlacement.None, UiInvalidation.Measure);
         public static readonly StyledProperty<IList<float>> TicksProperty =
             StyledProperty.Register<Slider, IList<float>>(nameof(Ticks), null);
-        // Track and thumb geometry are styled properties, so a theme can size them to its textures (Space
-        // Engineers draws Keen's framed rail over the whole control and runs the thumb inside it).
-        public static readonly StyledProperty<float> TrackHeightProperty =
-            StyledProperty.Register<Slider, float>(
-                nameof(TrackHeight), 6f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> TrackInsetProperty =
-            StyledProperty.Register<Slider, float>(
-                nameof(TrackInset), 12f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> TrackVisualHeightProperty =
-            StyledProperty.Register<Slider, float>(
-                nameof(TrackVisualHeight), -1f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> TrackVisualInsetProperty =
-            StyledProperty.Register<Slider, float>(
-                nameof(TrackVisualInset), -1f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ThumbSizeProperty =
-            StyledProperty.Register<Slider, float>(
-                nameof(ThumbSize), 16f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<BackgroundBrush> TrackBackgroundProperty =
-            StyledProperty.RegisterInternal<Slider, BackgroundBrush>(
-                nameof(TrackBackground),
-                new SolidColorBrush(new Color(82, 98, 107)));
-        public static readonly StyledProperty<BackgroundBrush> FillBackgroundProperty =
-            StyledProperty.RegisterInternal<Slider, BackgroundBrush>(
-                nameof(FillBackground),
-                new SolidColorBrush(new Color(80, 160, 255)));
-        public static readonly StyledProperty<BackgroundBrush> ThumbBackgroundProperty =
-            StyledProperty.RegisterInternal<Slider, BackgroundBrush>(
-                nameof(ThumbBackground), new SolidColorBrush(Color.White));
-        public static readonly StyledProperty<Color> ThumbShadowProperty =
-            StyledProperty.RegisterInternal<Slider, Color>(
-                nameof(ThumbShadow), new Color(0, 0, 0, 90));
-        public static readonly StyledProperty<Vector2> ThumbShadowOffsetProperty =
-            StyledProperty.RegisterInternal<Slider, Vector2>(
-                nameof(ThumbShadowOffset), new Vector2(1f, 1f));
+        // Track and thumb geometry: Space Engineers' theme sizes them to its textures (SpaceEngineersSlider). Named here
+        // so that creating a slider registers them before its styles resolve.
+        internal static readonly StyledProperty<float> TrackHeightProperty = SpaceEngineersSlider.TrackHeightProperty;
+        internal static readonly StyledProperty<float> TrackInsetProperty = SpaceEngineersSlider.TrackInsetProperty;
+        internal static readonly StyledProperty<float> TrackVisualHeightProperty = SpaceEngineersSlider.TrackVisualHeightProperty;
+        internal static readonly StyledProperty<float> TrackVisualInsetProperty = SpaceEngineersSlider.TrackVisualInsetProperty;
+        internal static readonly StyledProperty<float> ThumbSizeProperty = SpaceEngineersSlider.ThumbSizeProperty;
 
         public Slider()
         {
@@ -110,67 +84,14 @@ namespace Acrux.Controls
             set { SetValue(TicksProperty, value); }
         }
 
-        public float TrackHeight
-        {
-            get { return GetValue(TrackHeightProperty); }
-            set { SetValue(TrackHeightProperty, value); }
-        }
+        float TrackHeight => GetValue(TrackHeightProperty);
+        float TrackInset => GetValue(TrackInsetProperty);
+        float TrackVisualHeight => GetValue(TrackVisualHeightProperty);
+        float TrackVisualInset => GetValue(TrackVisualInsetProperty);
+        float ThumbSize => GetValue(ThumbSizeProperty);
 
-        public float TrackInset
-        {
-            get { return GetValue(TrackInsetProperty); }
-            set { SetValue(TrackInsetProperty, value); }
-        }
+        internal Func<float> ValueProvider { get; set; }
 
-        public float TrackVisualHeight
-        {
-            get { return GetValue(TrackVisualHeightProperty); }
-            set { SetValue(TrackVisualHeightProperty, value); }
-        }
-
-        public float TrackVisualInset
-        {
-            get { return GetValue(TrackVisualInsetProperty); }
-            set { SetValue(TrackVisualInsetProperty, value); }
-        }
-
-        public float ThumbSize
-        {
-            get { return GetValue(ThumbSizeProperty); }
-            set { SetValue(ThumbSizeProperty, value); }
-        }
-
-        public BackgroundBrush TrackBackground
-        {
-            get { return GetValue(TrackBackgroundProperty); }
-            set { SetValue(TrackBackgroundProperty, value); }
-        }
-
-        public BackgroundBrush FillBackground
-        {
-            get { return GetValue(FillBackgroundProperty); }
-            set { SetValue(FillBackgroundProperty, value); }
-        }
-
-        public BackgroundBrush ThumbBackground
-        {
-            get { return GetValue(ThumbBackgroundProperty); }
-            set { SetValue(ThumbBackgroundProperty, value); }
-        }
-
-        public Color ThumbShadow
-        {
-            get { return GetValue(ThumbShadowProperty); }
-            set { SetValue(ThumbShadowProperty, value); }
-        }
-
-        public Vector2 ThumbShadowOffset
-        {
-            get { return GetValue(ThumbShadowOffsetProperty); }
-            set { SetValue(ThumbShadowOffsetProperty, value); }
-        }
-
-        public Func<float> ValueProvider { get; set; }
         public override bool AcceptsKeyboardFocus
         {
             get { return true; }

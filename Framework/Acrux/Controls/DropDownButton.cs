@@ -8,18 +8,18 @@ namespace Acrux.Controls
     {
         static DropDownButton() { }
 
-        public static readonly StyledProperty<bool> IsDropDownOpenProperty =
+        internal static readonly StyledProperty<bool> IsDropDownOpenProperty =
             StyledProperty.Register<DropDownButton, bool>(nameof(IsDropDownOpen), false);
 
-        public bool IsDropDownOpen
+        internal bool IsDropDownOpen
         {
             get { return GetValue(IsDropDownOpenProperty); }
             set { SetValue(IsDropDownOpenProperty, value); }
         }
 
-        protected override void InvokeClick()
+        protected override void OnClick()
         {
-            base.InvokeClick();
+            base.OnClick();
             if (Flyout != null)
                 IsDropDownOpen = true;
         }

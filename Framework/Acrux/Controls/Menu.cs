@@ -403,7 +403,7 @@ namespace Acrux.Controls
 
         internal void Execute()
         {
-            base.InvokeClick();
+            base.OnClick();
         }
 
         internal ContextMenu OwnerContextMenu
@@ -420,7 +420,7 @@ namespace Acrux.Controls
             }
         }
 
-        protected override void InvokeClick()
+        protected override void OnClick()
         {
             if (!IsEffectivelyEnabled)
                 return;
@@ -431,7 +431,7 @@ namespace Acrux.Controls
             else if (contextMenu != null)
                 contextMenu.Activate(this);
             else
-                base.InvokeClick();
+                base.OnClick();
         }
 
         protected override void OnPropertyChanged(IStyledProperty property)

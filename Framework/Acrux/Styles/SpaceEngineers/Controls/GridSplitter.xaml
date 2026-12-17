@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The game has no splitter: unseen until the pointer finds it, then the separator lines' colour
+     (THEMED_GUI_LINE_COLOR), and the text highlight's while dragged. -->
+<Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="GridSplitter">
+    <Setter Property="Background" Value="#00000000" />
+  </Style>
+  <Style Selector="GridSplitter:pointerover">
+    <Setter Property="Background" Value="#FF4D6371" />
+  </Style>
+  <Style Selector="GridSplitter:pressed">
+    <Setter Property="Background" Value="#FFDCF4FC" />
+  </Style>
+</Styles>

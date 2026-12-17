@@ -52,6 +52,7 @@
 
     <ItemGroup>
         <AdditionalFiles Include="acrux-ui-toolkit-shared.txt" />
+        <AdditionalFiles Include="..\ClientApi\api.shipped.txt" />
         <AdditionalFiles Include="Dialogs\*.xaml" />
         <Compile Include="..\Framework\Acrux.Toolkit\Server\**\*.cs" Link="AcruxToolkit\Server\%(RecursiveDir)%(Filename)%(Extension)" />
     </ItemGroup>

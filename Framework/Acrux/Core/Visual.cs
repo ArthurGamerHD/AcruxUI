@@ -15,7 +15,7 @@ namespace Acrux.Core
 
         protected abstract IUiInvalidatable InvalidationParent { get; }
 
-        public bool Visible
+        internal bool Visible
         {
             get { return _visible; }
             set
@@ -27,7 +27,7 @@ namespace Acrux.Core
             }
         }
 
-        public virtual bool Enabled
+        internal virtual bool Enabled
         {
             get { return _enabled; }
             set

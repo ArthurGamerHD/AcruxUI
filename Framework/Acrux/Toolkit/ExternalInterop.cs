@@ -12,8 +12,8 @@ namespace Acrux.Toolkit.Server
     {
         internal static Func<object, IResourceProvider> ResourceProviderAdapter;
         internal static Action<string> Warning;
-        // Writes one line to the game log as is (the caller formats it).
-        internal static Action<string> Log;
+        // Writes one line to the game log: (severity, message), the severity a MyLogSeverity name (Info, Warning, Error).
+        internal static Action<string, string> Log;
         // Finds a texture key's file on the render thread and returns the work that reads its pixels (premultiplied RGBA,
         // at most the given side, from the largest mip that fits), which runs on a background thread; null when the key
         // is unknown. Lets a GradientBrush be re-encoded into an OpacityMask texture.
@@ -21,12 +21,12 @@ namespace Acrux.Toolkit.Server
         // Runs work on a background thread; null runs it inline.
         internal static Action<Action> RunInBackground;
 
-        /// <summary>"[Acrux] - Client &lt;client&gt; &lt;level&gt;: &lt;message&gt;", for a problem Acrux found in one client's content.</summary>
-        internal static void LogClient(string client, string level, string message)
+        /// <summary>"Client &lt;client&gt;: &lt;message&gt;" at the given severity, for a problem Acrux found in one client's content.</summary>
+        internal static void LogClient(string client, string severity, string message)
         {
             var log = Log;
             if (log != null)
-                log("[Acrux] - Client " + (string.IsNullOrEmpty(client) ? "unknown" : client) + " " + level + ": " + message);
+                log(severity, "Client " + (string.IsNullOrEmpty(client) ? "unknown" : client) + ": " + message);
         }
 
         static readonly HashSet<string> Warned = new HashSet<string>(StringComparer.Ordinal);

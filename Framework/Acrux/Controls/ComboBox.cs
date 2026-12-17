@@ -31,7 +31,7 @@ namespace Acrux.Controls
 
         static ComboBox() { }
 
-        public static readonly StyledProperty<float> HeaderHeightProperty =
+        internal static readonly StyledProperty<float> HeaderHeightProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(HeaderHeight), 34f, UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsDropDownOpenProperty =
@@ -59,10 +59,10 @@ namespace Acrux.Controls
             StyledProperty.Register<ComboBox, IDataTemplate>(nameof(SelectionBoxItemTemplate), null);
         public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
             StyledProperty.Register<ComboBox, IDataTemplate>(nameof(ItemTemplate), null);
-        public static readonly StyledProperty<float> OptionHeightProperty =
+        internal static readonly StyledProperty<float> OptionHeightProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(OptionHeight), 32f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> SpacingProperty =
+        internal static readonly StyledProperty<float> SpacingProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(Spacing), 0f, UiInvalidation.Arrange);
         public static readonly StyledProperty<Vector4> CornerRadiusProperty =
@@ -72,13 +72,13 @@ namespace Acrux.Controls
         public static readonly StyledProperty<Vector4> PaddingProperty =
             StyledProperty.Register<ComboBox, Vector4>(
                 nameof(Padding), new Vector4(12f, 0f, 8f, 0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> PopupPaddingProperty =
+        internal static readonly StyledProperty<Vector4> PopupPaddingProperty =
             StyledProperty.RegisterInternal<ComboBox, Vector4>(
                 nameof(PopupPadding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> TextScaleProperty =
+        internal static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(TextScale), 0.68f, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> IndicatorSizeProperty =
+        internal static readonly StyledProperty<float> IndicatorSizeProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(IndicatorSize), 9f, UiInvalidation.Measure);
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
@@ -95,7 +95,7 @@ namespace Acrux.Controls
         public static readonly StyledProperty<object> SelectedItemProperty =
             StyledProperty.Register<ComboBox, object>(nameof(SelectedItem), null, UiInvalidation.Measure);
 
-        public float HeaderHeight
+        internal float HeaderHeight
         {
             get { return GetValue(HeaderHeightProperty); }
             set { SetValue(HeaderHeightProperty, value); }
@@ -223,13 +223,13 @@ namespace Acrux.Controls
                 OnSelectedItemChanged();
             }
         }
-        public float OptionHeight
+        internal float OptionHeight
         {
             get { return GetValue(OptionHeightProperty); }
             set { SetValue(OptionHeightProperty, value); }
         }
 
-        public float Spacing
+        internal float Spacing
         {
             get { return GetValue(SpacingProperty); }
             set { SetValue(SpacingProperty, value); }
@@ -253,19 +253,19 @@ namespace Acrux.Controls
             set { SetValue(PaddingProperty, value); }
         }
 
-        public Vector4 PopupPadding
+        internal Vector4 PopupPadding
         {
             get { return GetValue(PopupPaddingProperty); }
             set { SetValue(PopupPaddingProperty, value); }
         }
 
-        public float TextScale
+        internal float TextScale
         {
             get { return GetValue(TextScaleProperty); }
             set { SetValue(TextScaleProperty, value); }
         }
 
-        public float IndicatorSize
+        internal float IndicatorSize
         {
             get { return GetValue(IndicatorSizeProperty); }
             set { SetValue(IndicatorSizeProperty, value); }
@@ -343,21 +343,21 @@ namespace Acrux.Controls
 
         /// <summary>The preferred side for the drop-down. It opens on the other side when it does not fit and that side
         /// has more room, and is shortened to the room on the side it opens.</summary>
-        public ComboBoxOpenDirection OpenDirection { get; set; } = ComboBoxOpenDirection.Down;
+        internal ComboBoxOpenDirection OpenDirection { get; set; } = ComboBoxOpenDirection.Down;
 
-        public bool IsOpen
+        internal bool IsOpen
         {
             get { return IsDropDownOpen; }
         }
 
         /// <summary>An option's text when there is no <see cref="ItemTemplate"/>; null uses ToString().</summary>
-        public Func<object, string> ItemLabel { get; set; }
+        internal Func<object, string> ItemLabel { get; set; }
 
         /// <summary>The user picked another option (not raised when code sets the selection).</summary>
         public Action<object> SelectionChanged { get; set; }
 
         /// <summary>The drop-down opened or closed, or the keyboard moved the selection.</summary>
-        public Action StateChanged { get; set; }
+        internal Action StateChanged { get; set; }
 
         public override bool AcceptsKeyboardFocus
         {
@@ -384,21 +384,21 @@ namespace Acrux.Controls
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
-        public void Configure(RectangleF bounds, float scale)
+        internal void Configure(RectangleF bounds, float scale)
         {
             _layoutScale = Math.Max(0.01f, scale);
             Arrange(bounds);
             Visible = true;
         }
 
-        public void Open()
+        internal void Open()
         {
             if (IsOpen || !Enabled || _options.Count == 0)
                 return;
             IsDropDownOpen = true;
         }
 
-        public void Close()
+        internal void Close()
         {
             if (!IsOpen)
                 return;

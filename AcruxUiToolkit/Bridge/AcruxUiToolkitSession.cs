@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using System.IO;
 using Acrux.Toolkit.Server;
@@ -43,13 +44,15 @@ namespace Acrux.Bridge
             // LCD surfaces list only the textures defined when they were created; this finds the ones defined since
             // (block icons, textures a client mod registers at run time). One lookup serves every client mod.
             Acrux.Lcd.LcdTextureResolver.IsTextureDefined = IsLcdTextureDefined;
-            Acrux.Toolkit.Server.ExternalInterop.Warning = message => MyLog.Default.WriteLineAndConsole("Acrux UI: " + message);
-            Acrux.Toolkit.Server.ExternalInterop.Log = message => MyLog.Default.WriteLineAndConsole(message);
+            Acrux.Toolkit.Server.ExternalInterop.Warning = message => LogHelper.Log(MyLogSeverity.Warning, message);
+            Acrux.Toolkit.Server.ExternalInterop.Log = (severity, message) => LogHelper.Log(
+                severity == "Error" ? MyLogSeverity.Error : severity == "Warning" ? MyLogSeverity.Warning : MyLogSeverity.Info,
+                message);
             Acrux.Toolkit.Server.ExternalInterop.LoadTexturePixels = TexturePixelLoader.Load;
             Acrux.Toolkit.Server.ExternalInterop.RunInBackground = work => MyAPIGateway.Parallel.StartBackground(work);
             MyAPIGateway.Utilities.RegisterMessageHandler(RequestChannel, OnRequest);
             MyAPIGateway.Utilities.MessageEntered += OnChatMessage;
-            MyLog.Default.WriteLineAndConsole("Acrux UI: " + AcruxSettings.Load());
+            LogHelper.Log(MyLogSeverity.Info, AcruxSettings.Load());
             // Clients that loaded before the toolkit wait on the broadcast channel. A failing client must
             // not take the toolkit (and every other client) down with it.
             try
@@ -58,9 +61,9 @@ namespace Acrux.Bridge
             }
             catch (Exception error)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: a client failed while connecting: " + error);
+                LogHelper.Log(MyLogSeverity.Error, "A client failed while connecting: " + error);
             }
-            MyLog.Default.WriteLineAndConsole("Acrux UI: published " + _api.Count + " members on " + RequestChannel + ".");
+            LogHelper.Log(MyLogSeverity.Info, "Published " + _api.Count + " members on " + RequestChannel + ".");
         }
 
         // The crash screen's QR texture is drawn on the client's surface, so it is paid from the client's budget.

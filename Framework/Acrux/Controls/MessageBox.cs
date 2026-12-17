@@ -427,7 +427,7 @@ namespace Acrux.Controls
             ConfigureButton(0, button1);
             ConfigureButton(1, button2);
             ConfigureButton(2, button3);
-            _descriptionScroller.ScrollTo(0f, 0f);
+            _descriptionScroller.Offset = Vector2.Zero;
             _showClosed = closed;
             _escapeResult = FindEscapeResult();
             IsOpen = true;

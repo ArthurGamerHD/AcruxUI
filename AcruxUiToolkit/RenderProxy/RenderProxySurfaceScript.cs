@@ -187,7 +187,9 @@ namespace Acrux.Lcd
                 drawFrame.AddRange(sprites);
             var block = m_block as VRage.Game.ModAPI.IMyCubeBlock;
             var render = block == null ? null : block.Render as MyRenderComponentScreenAreas;
-            if (render == null)
+            // A world saved with this script selects it while the block initializes, before it is in the scene and
+            // its screen areas exist: DrawFrame has the sprites, and the game draws them once the panel is up.
+            if (render == null || !block.InScene)
                 return;
             Vector2 surface = m_surface.SurfaceSize;
             Vector2 aspect = surface.X > surface.Y

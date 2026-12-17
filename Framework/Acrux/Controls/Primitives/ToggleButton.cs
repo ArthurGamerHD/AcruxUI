@@ -1,5 +1,7 @@
 using System;
+using Acrux.Core;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Styling;
 
 namespace Acrux.Controls.Primitives
@@ -16,6 +18,13 @@ namespace Acrux.Controls.Primitives
         public static readonly StyledProperty<bool> IsThreeStateProperty =
             StyledProperty.Register<ToggleButton, bool>(nameof(IsThreeState), false);
 
+        public static readonly RoutedEvent<RoutedEventArgs> IsCheckedChangedEvent =
+            RoutedEvent.Register<ToggleButton, RoutedEventArgs>(nameof(IsCheckedChanged), RoutingStrategies.Bubble);
+
+        /// <summary>IsChecked changed, by a click or by code. SE's script whitelist forbids EventHandler&lt;T&gt;, so
+        /// handlers are (sender, e) actions.</summary>
+        public event Action<object, RoutedEventArgs> IsCheckedChanged;
+
         public bool? IsChecked
         {
             get { return GetValue(IsCheckedProperty); }
@@ -28,8 +37,9 @@ namespace Acrux.Controls.Primitives
             set { SetValue(IsThreeStateProperty, value); }
         }
 
-        public Func<bool?> IsCheckedProvider { get; set; }
-        public Action<bool?> CheckedChanged { get; set; }
+        internal Func<bool?> IsCheckedProvider { get; set; }
+
+        internal Action<bool?> CheckedChanged { get; set; }
 
         protected virtual bool? CurrentCheckedValue
         {
@@ -45,12 +55,28 @@ namespace Acrux.Controls.Primitives
             PseudoClasses.Set(PseudoClassNames.Indeterminate, !value.HasValue);
         }
 
-        protected override void InvokeClick()
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            if (property == IsCheckedProperty)
+                OnIsCheckedChanged(new RoutedEventArgs(IsCheckedChangedEvent, this));
+        }
+
+        /// <summary>Raises IsCheckedChanged (Avalonia's name).</summary>
+        protected virtual void OnIsCheckedChanged(RoutedEventArgs e)
+        {
+            Action<object, RoutedEventArgs> changed = IsCheckedChanged;
+            if (changed != null)
+                changed(this, e);
+            IsCheckedChangedEvent.RaiseClassHandlers(this, e);
+        }
+
+        protected override void OnClick()
         {
             if (!IsEffectivelyEnabled)
                 return;
             Toggle();
-            base.InvokeClick();
+            base.OnClick();
         }
 
         protected virtual void Toggle()

@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using Sandbox.Game.EntityComponents;
 using Sandbox.ModAPI;
@@ -124,7 +125,7 @@ namespace Acrux.Lcd
             }
             catch (Exception error)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: render proxy settings listener failed: " + error);
+                LogHelper.Log(MyLogSeverity.Error, "Render proxy settings listener failed: " + error);
             }
         }
 

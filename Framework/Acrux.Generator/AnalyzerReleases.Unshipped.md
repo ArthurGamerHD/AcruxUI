@@ -16,3 +16,7 @@ ACRUX009 | Acrux.Generator | Warning | Styled-property enums clients cannot name
 ACRUX010 | Acrux.Generator | Error | x:DataType view models must be observable (INotifyPropertyChanged)
 ACRUX011 | Acrux.Generator | Error | [PreviewWith] values must fit their member
 ACRUX012 | Acrux.Generator | Error | XAML event handlers must name a compatible method of the x:Class
+ACRUX020 | Acrux.Generator | Error | Shipped members gone from their type must have an Acrux.Extensions replacement
+ACRUX021 | Acrux.Generator | Error | Shipped members must have only one Acrux.Extensions replacement
+ACRUX022 | Acrux.Generator | Warning | Members of types Avalonia also has must be Avalonia's (or whitelisted)
+ACRUX023 | Acrux.Generator | Error | Client API members must require the optional modules they name

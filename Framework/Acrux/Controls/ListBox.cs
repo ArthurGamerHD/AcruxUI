@@ -20,23 +20,23 @@ namespace Acrux.Controls
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.Register<ListBox, BackgroundBrush>(
                 nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> BorderProperty =
-            StyledProperty.Register<ListBox, Color>(
-                "Border", Color.Transparent);
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Alias(StyledProperty.Register<ListBox, Color>(nameof(BorderBrush), Color.Transparent), "Border");
+        internal static readonly StyledProperty<Color> BorderProperty = BorderBrushProperty;
         public static readonly StyledProperty<Vector4> BorderThicknessProperty =
             StyledProperty.Register<ListBox, Vector4>(nameof(BorderThickness), new Vector4(0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> ItemBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> ItemBackgroundProperty =
             StyledProperty.Register<ListBox, BackgroundBrush>(
                 nameof(ItemBackground), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<BackgroundBrush> SelectedItemBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> SelectedItemBackgroundProperty =
             StyledProperty.Register<ListBox, BackgroundBrush>(
                 nameof(SelectedItemBackground), new SolidColorBrush(new Color(80, 160, 255, 180)));
-        public static readonly StyledProperty<Color> ItemBorderProperty =
+        internal static readonly StyledProperty<Color> ItemBorderProperty =
             StyledProperty.Register<ListBox, Color>(
                 nameof(ItemBorder), Color.Transparent);
-        public static readonly StyledProperty<Vector4> ItemBorderThicknessProperty =
+        internal static readonly StyledProperty<Vector4> ItemBorderThicknessProperty =
             StyledProperty.Register<ListBox, Vector4>(nameof(ItemBorderThickness), new Vector4(0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> ItemPaddingProperty =
+        internal static readonly StyledProperty<Vector4> ItemPaddingProperty =
             StyledProperty.Register<ListBox, Vector4>(
                 nameof(ItemPadding), new Vector4(8f, 4f, 8f, 4f), UiInvalidation.Measure);
 
@@ -46,10 +46,16 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, value); }
         }
 
-        public Color BorderColor
+        public Color BorderBrush
         {
-            get { return GetValue(BorderProperty); }
-            set { SetValue(BorderProperty, value); }
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        internal Color BorderColor
+        {
+            get { return BorderBrush; }
+            set { BorderBrush = value; }
         }
 
         public Vector4 BorderThickness
@@ -58,31 +64,31 @@ namespace Acrux.Controls
             set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
         }
 
-        public BackgroundBrush ItemBackground
+        internal BackgroundBrush ItemBackground
         {
             get { return GetValue(ItemBackgroundProperty); }
             set { SetValue(ItemBackgroundProperty, value); }
         }
 
-        public BackgroundBrush SelectedItemBackground
+        internal BackgroundBrush SelectedItemBackground
         {
             get { return GetValue(SelectedItemBackgroundProperty); }
             set { SetValue(SelectedItemBackgroundProperty, value); }
         }
 
-        public Color ItemBorder
+        internal Color ItemBorder
         {
             get { return GetValue(ItemBorderProperty); }
             set { SetValue(ItemBorderProperty, value); }
         }
 
-        public Vector4 ItemBorderThickness
+        internal Vector4 ItemBorderThickness
         {
             get { return GetValue(ItemBorderThicknessProperty); }
             set { SetValue(ItemBorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
         }
 
-        public Vector4 ItemPadding
+        internal Vector4 ItemPadding
         {
             get { return GetValue(ItemPaddingProperty); }
             set { SetValue(ItemPaddingProperty, value); }
@@ -97,16 +103,17 @@ namespace Acrux.Controls
         public int SelectedIndex
         {
             get { return IndexOfItem(_selectedItem); }
+            set { SelectIndex(value, false); }
         }
 
         public Action<object> SelectionChanged { get; set; }
 
-        public void SelectIndex(int index, bool notify = false)
+        internal void SelectIndex(int index, bool notify = false)
         {
             Select(index >= 0 && index < ItemCount ? GetItemAt(index) : null, notify);
         }
 
-        public void Select(object item, bool notify = false)
+        internal void Select(object item, bool notify = false)
         {
             object next = item;
             if (next != null && IndexOfItem(next) < 0)
@@ -222,11 +229,12 @@ namespace Acrux.Controls
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.Register<ListBoxItem, BackgroundBrush>(
                 nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<BackgroundBrush> SelectedBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> SelectedBackgroundProperty =
             StyledProperty.Register<ListBoxItem, BackgroundBrush>(
                 nameof(SelectedBackground), new SolidColorBrush(new Color(80, 160, 255, 180)));
-        public static readonly StyledProperty<Color> BorderProperty =
-            StyledProperty.Register<ListBoxItem, Color>("Border", Color.Transparent);
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Alias(StyledProperty.Register<ListBoxItem, Color>(nameof(BorderBrush), Color.Transparent), "Border");
+        internal static readonly StyledProperty<Color> BorderProperty = BorderBrushProperty;
         public static readonly StyledProperty<Vector4> BorderThicknessProperty =
             StyledProperty.Register<ListBoxItem, Vector4>(nameof(BorderThickness), new Vector4(0f), UiInvalidation.Measure);
 
@@ -244,16 +252,22 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, value); }
         }
 
-        public BackgroundBrush SelectedBackground
+        internal BackgroundBrush SelectedBackground
         {
             get { return GetValue(SelectedBackgroundProperty); }
             set { SetValue(SelectedBackgroundProperty, value); }
         }
 
-        public Color BorderColor
+        public Color BorderBrush
         {
-            get { return GetValue(BorderProperty); }
-            set { SetValue(BorderProperty, value); }
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        internal Color BorderColor
+        {
+            get { return BorderBrush; }
+            set { BorderBrush = value; }
         }
 
         public Vector4 BorderThickness

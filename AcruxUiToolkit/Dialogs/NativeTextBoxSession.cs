@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using Sandbox.Common.ObjectBuilders;
 using Sandbox.Definitions;
@@ -89,7 +90,7 @@ namespace Acrux.Dialogs
             }
             catch (Exception error)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: native text box result failed: " + error);
+                LogHelper.Log(MyLogSeverity.Error, "Native text box result failed: " + error);
             }
         }
 
@@ -180,7 +181,7 @@ namespace Acrux.Dialogs
 
         static void Fail(string reason)
         {
-            MyLog.Default.WriteLineAndConsole("Acrux UI: native text box: " + reason);
+            LogHelper.Log(MyLogSeverity.Warning, "Native text box: " + reason);
             Close();
         }
 

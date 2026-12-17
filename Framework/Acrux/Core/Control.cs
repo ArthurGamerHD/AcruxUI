@@ -114,15 +114,23 @@ namespace Acrux.Core
                 return remote != null && remote.RemotePeer != null ? remote.RemotePeer.GetType() : (object)GetType();
             }
         }
-        /// <summary>Same as <see cref="Visible"/>.</summary>
+        /// <summary>Whether the control is shown and takes part in layout.</summary>
         public bool IsVisible { get { return Visible; } set { Visible = value; } }
+
+        /// <summary>Whether the control takes input (false sets :disabled).</summary>
+        public bool IsEnabled { get { return Enabled; } set { Enabled = value; } }
+
+        Acrux.Controls.Classes _classes;
+
+        /// <summary>The control's style classes, Avalonia's Classes.</summary>
+        public Acrux.Controls.Classes Classes => _classes ?? (_classes = new Acrux.Controls.Classes(this));
 
         /// <summary>The control whose template created this control.</summary>
         public TemplatedControl TemplatedParent { get; internal set; }
 
         protected PseudoClassCollection PseudoClasses => _pseudoClasses;
 
-        public override bool Enabled
+        internal override bool Enabled
         {
             get { return base.Enabled; }
             set
@@ -243,7 +251,7 @@ namespace Acrux.Core
             set { SetValue(ContextMenuProperty, value); }
         }
 
-        public string StyleClass
+        internal string StyleClass
         {
             get { return _styleClass; }
             set
@@ -262,7 +270,7 @@ namespace Acrux.Core
         /// Adds or removes one class of <see cref="StyleClass"/>, keeping the others (Avalonia's
         /// <c>Classes.Set(name, value)</c>): what XAML's <c>Classes.name="{Binding Flag}"</c> compiles to.
         /// </summary>
-        public void SetStyleClass(string name, bool enabled)
+        internal void SetStyleClass(string name, bool enabled)
         {
             if (string.IsNullOrWhiteSpace(name))
                 return;
@@ -360,7 +368,7 @@ namespace Acrux.Core
 
 
         /// <summary>Returns whether a pseudoclass is currently active.</summary>
-        public bool HasPseudoClass(string pseudoClass)
+        internal bool HasPseudoClass(string pseudoClass)
         {
             return _pseudoClasses.Contains(pseudoClass);
         }

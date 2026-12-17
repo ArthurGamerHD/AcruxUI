@@ -16,6 +16,8 @@ static class ApiContract
 
     static readonly Regex Member = new Regex("(?:Get|Api)<(.+?)>\\((?:api, )?\"([^\"]+)\"\\)", RegexOptions.Compiled);
     static readonly Regex RawMember = new Regex("TryGetValue\\(\"([^\"]+)\"", RegexOptions.Compiled);
+    // Ids a member moved to Acrux.Extensions still answers to (ClientApi/Acrux/Toolkit/LegacyMembers.g.cs).
+    static readonly Regex LegacyMember = new Regex("^// legacy member (.+?) -> ", RegexOptions.Compiled | RegexOptions.Multiline);
     static readonly Regex Constant = new Regex("public const (?:int|long) (RequestChannel|BroadcastChannel|ProtocolVersion) = ([0-9A-Fa-fxL]+);", RegexOptions.Compiled);
     static readonly Regex Namespace = new Regex("^\\s*namespace ([\\w.]+)", RegexOptions.Compiled | RegexOptions.Multiline);
     static readonly Regex EnumDecl = new Regex("\\benum (\\w+)(?:\\s*:\\s*(\\w+))?\\s*\\{([^}]*)\\}", RegexOptions.Compiled);
@@ -35,6 +37,8 @@ static class ApiContract
             }
             foreach (Match m in RawMember.Matches(text))
                 lines.Add("member " + m.Groups[1].Value + " : (raw)");
+            foreach (Match m in LegacyMember.Matches(text))
+                lines.Add("member " + m.Groups[1].Value);
             foreach (Match m in Constant.Matches(text))
                 lines.Add("handshake " + m.Groups[1].Value + " = " + m.Groups[2].Value.TrimEnd('L'));
             CollectEnums(text, lines);

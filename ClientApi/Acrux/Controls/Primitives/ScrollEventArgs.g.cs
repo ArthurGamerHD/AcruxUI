@@ -8,19 +8,19 @@ namespace Acrux.Controls.Primitives
         {
             __AttachNative(__UiBridge_Acrux_Controls_Primitives_ScrollEventArgs.m0((int)(@type), @newValue));
         }
-        public global::Acrux.Controls.Primitives.ScrollEventType Type { get { return (global::Acrux.Controls.Primitives.ScrollEventType)(__UiBridge_Acrux_Controls_Primitives_ScrollEventArgs.m1(Native)); } }
-        public float NewValue { get { return __UiBridge_Acrux_Controls_Primitives_ScrollEventArgs.m2(Native); } }
+        public global::Acrux.Controls.Primitives.ScrollEventType ScrollEventType { get { return (global::Acrux.Controls.Primitives.ScrollEventType)(__UiBridge_Acrux_Controls_Primitives_ScrollEventArgs.m1(Native)); } }
+        public float NewValue { get { return __UiBridge_Acrux_Controls_Primitives_ScrollEventArgs.m3(Native); } }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_ScrollEventArgs
     {
         internal static global::System.Func<int, float, object> m0;
         internal static global::System.Func<object, int> m1;
-        internal static global::System.Func<object, float> m2;
+        internal static global::System.Func<object, float> m3;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<int, float, object>>(api, "Acrux.Controls.Primitives.ScrollEventArgs.ctor(int,float)");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.ScrollEventArgs.get_Type");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.ScrollEventArgs.get_NewValue");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.ScrollEventArgs.get_ScrollEventType");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.ScrollEventArgs.get_NewValue");
         }
     }
 }

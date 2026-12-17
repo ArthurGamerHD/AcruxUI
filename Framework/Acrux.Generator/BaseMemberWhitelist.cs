@@ -94,6 +94,10 @@ internal static class BaseMemberWhitelist
         INamedTypeSymbol acruxType = NearestAcruxType(type);
         if (acruxType == null || IsExtension(acruxType))
             return true;
+        // Framework internals kept public for advanced mods (AdvancedMemberWhitelist), on the type declaring them.
+        for (INamedTypeSymbol current = acruxType; current != null && IsAcruxType(current); current = current.BaseType)
+            if (AdvancedMemberWhitelist.IsAllowed(current.Name, member))
+                return true;
         HashSet<string> members;
         return !Members.TryGetValue(acruxType.Name, out members) || members.Contains(member);
     }

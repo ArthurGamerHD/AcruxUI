@@ -32,6 +32,10 @@ namespace Acrux.Styling
             for (int i = 0; i < properties.Count; i++)
                 Register(properties[i]);
             StyledPropertyCatalog.Registered += Register;
+            IList<KeyValuePair<string, IStyledProperty>> aliases = StyledPropertyCatalog.AliasSnapshot();
+            for (int i = 0; i < aliases.Count; i++)
+                RegisterAlias(aliases[i].Value, aliases[i].Key);
+            StyledPropertyCatalog.AliasRegistered += RegisterAlias;
             GeneratedTypeCatalog.Register(this);
         }
 
@@ -148,6 +152,16 @@ namespace Acrux.Styling
             Control control,
             out IStyledProperty property)
         {
+            // Attached properties are registered as "Owner.Property" (Avalonia's setter form); a setter may also write
+            // them "prefix:Owner.Property" or in parentheses.
+            if (propertyName.IndexOf('.') > 0)
+            {
+                propertyName = propertyName.Trim('(', ')', ' ');
+                int colon = propertyName.IndexOf(':');
+                if (colon >= 0 && colon < propertyName.IndexOf('.'))
+                    propertyName = propertyName.Substring(colon + 1);
+            }
+
             if (entry.Properties.TryGetValue(propertyName, out property))
                 return true;
 
@@ -173,6 +187,24 @@ namespace Acrux.Styling
             if (!_types.TryGetValue(property.OwnerType.Name, out shortEntry) ||
                 shortEntry.OwnerType == property.OwnerType)
                 Register(property, property.OwnerType.Name, property.OwnerType);
+        }
+
+        void RegisterAlias(IStyledProperty property, string alias)
+        {
+            AddAlias(property, alias, property.OwnerType.FullName);
+            TypeEntry shortEntry;
+            if (_types.TryGetValue(property.OwnerType.Name, out shortEntry) &&
+                shortEntry.OwnerType == property.OwnerType)
+                AddAlias(property, alias, property.OwnerType.Name);
+        }
+
+        void AddAlias(IStyledProperty property, string alias, string selectorName)
+        {
+            GetOrCreate(selectorName, property.OwnerType).Properties[alias] = property;
+            Generation++;
+            Action<string> changed = MetadataChanged;
+            if (changed != null)
+                changed(selectorName);
         }
 
         void Register(IStyledProperty property, string selectorName, Type ownerType)

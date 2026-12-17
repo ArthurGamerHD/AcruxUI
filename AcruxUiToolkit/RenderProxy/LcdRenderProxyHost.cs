@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using LcdEyeTrackingApi;
 using VRage.Game.GUI.TextPanel;
@@ -242,7 +243,7 @@ namespace Acrux.Lcd
             }
             catch (Exception error)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: a render proxy host failed to relayout: " + error);
+                LogHelper.Log(MyLogSeverity.Error, "A render proxy host failed to relayout: " + error);
             }
         }
 

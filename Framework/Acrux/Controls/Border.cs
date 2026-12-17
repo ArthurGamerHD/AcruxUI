@@ -60,7 +60,7 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, value); }
         }
 
-        public Color BackgroundColor
+        internal Color BackgroundColor
         {
             get
             {
@@ -70,7 +70,7 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, new SolidColorBrush(value)); }
         }
 
-        public Func<Color> BackgroundColorProvider { get; set; }
+        internal Func<Color> BackgroundColorProvider { get; set; }
 
         public Color BorderBrush
         {
@@ -78,7 +78,7 @@ namespace Acrux.Controls
             set { SetValue(BorderBrushProperty, value); }
         }
 
-        public Func<Color> BorderColorProvider { get; set; }
+        internal Func<Color> BorderColorProvider { get; set; }
         public Vector4 BorderThickness
         {
             get { return GetValue(BorderThicknessProperty); }
@@ -88,12 +88,12 @@ namespace Acrux.Controls
         bool HasBorderThickness =>
             BorderThickness.X > 0f || BorderThickness.Y > 0f || BorderThickness.Z > 0f || BorderThickness.W > 0f;
 
-        public Color ShadowColor { get; set; } = Color.Transparent;
-        public Vector2 ShadowOffset { get; set; }
+        internal Color ShadowColor { get; set; } = Color.Transparent;
+        internal Vector2 ShadowOffset { get; set; }
 
-        public bool Interactive { get; set; }
-        public Action Clicked { get; set; }
-        public Action SecondaryClicked { get; set; }
+        internal bool Interactive { get; set; }
+        internal Action Clicked { get; set; }
+        internal Action SecondaryClicked { get; set; }
 
         /// <summary>Top-left, top-right, bottom-right and bottom-left radii, like CornerRadius.</summary>
         public Vector4 CornerRadius
@@ -110,7 +110,7 @@ namespace Acrux.Controls
             }
         }
 
-        public bool UseGeneratedTexture
+        internal bool UseGeneratedTexture
         {
             get { return _useGeneratedTexture; }
             set
@@ -122,7 +122,7 @@ namespace Acrux.Controls
             }
         }
 
-        public Action<PixelCanvas> CustomTexturePainter
+        internal Action<PixelCanvas> CustomTexturePainter
         {
             get { return _customTexturePainter; }
             set
@@ -137,7 +137,7 @@ namespace Acrux.Controls
             }
         }
 
-        public string GeneratedTextureName
+        internal string GeneratedTextureName
         {
             get { return _generatedTextureName; }
             set

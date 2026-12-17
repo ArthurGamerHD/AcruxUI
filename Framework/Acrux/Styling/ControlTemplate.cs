@@ -220,6 +220,11 @@ namespace Acrux.Styling
             registry.RegisterProperty<PathShape, Acrux.Controls.Shapes.PenLineCap>("Path", "StrokeLineCap",
                 (path, value) => path.StrokeLineCap = value);
 
+            registry.Register<Menu>("Menu", () => new Menu());
+            registry.Register<MenuItem>("MenuItem", () => new MenuItem());
+            registry.RegisterProperty<MenuItem, string>("MenuItem", "Header",
+                (item, value) => item.Header = value);
+
             registry.Register<DropDownButton>("DropDownButton", () => new DropDownButton());
             registry.Register<RepeatButton>("RepeatButton", () => new RepeatButton());
             registry.RegisterProperty<RepeatButton, int>("RepeatButton", "Delay",
@@ -238,6 +243,12 @@ namespace Acrux.Styling
                 (slider, value) => slider.Value = value);
             registry.RegisterProperty<Slider, Orientation>("Slider", "Orientation",
                 (slider, value) => slider.Orientation = value);
+
+            registry.Register<GridSplitter>("GridSplitter", () => new GridSplitter());
+            registry.RegisterProperty<GridSplitter, BackgroundBrush>("GridSplitter", "Background",
+                (splitter, value) => splitter.Background = value);
+            registry.RegisterProperty<GridSplitter, GridResizeDirection>("GridSplitter", "ResizeDirection",
+                (splitter, value) => splitter.ResizeDirection = value);
 
             registry.Register<TextBox>("TextBox", () => new TextBox());
             registry.RegisterProperty<TextBox, string>("TextBox", "Text",

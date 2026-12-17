@@ -41,10 +41,40 @@ namespace Acrux.Layout
                 parent.AddChild(this);
         }
 
-        public float[] Columns { get; private set; }
-        public float[] Rows { get; private set; }
+        internal float[] Columns { get; private set; }
+        internal float[] Rows { get; private set; }
 
-        public void SetColumns(params float[] columns)
+        // For GridSplitter: the definitions as set, and their sizes as last arranged; null without definitions.
+        internal GridLength[] ColumnDefinitionsLayout => _columnLayout;
+        internal GridLength[] RowDefinitionsLayout => _rowLayout;
+        internal float[] ArrangedColumns { get; private set; }
+        internal float[] ArrangedRows { get; private set; }
+
+        // Avalonia's attached Grid.Column, Grid.Row, Grid.ColumnSpan and Grid.RowSpan, for code.
+        public static int GetColumn(VisualElement element) => element.GridColumn;
+        public static void SetColumn(VisualElement element, int value) => element.GridColumn = value;
+        public static int GetRow(VisualElement element) => element.GridRow;
+        public static void SetRow(VisualElement element, int value) => element.GridRow = value;
+        public static int GetColumnSpan(VisualElement element) => element.GridColumnSpan;
+        public static void SetColumnSpan(VisualElement element, int value) => element.GridColumnSpan = value;
+        public static int GetRowSpan(VisualElement element) => element.GridRowSpan;
+        public static void SetRowSpan(VisualElement element, int value) => element.GridRowSpan = value;
+
+        /// <summary>The columns' sizes (Avalonia's ColumnDefinitions): pixels, Auto or star weights.</summary>
+        public GridLength[] ColumnDefinitions
+        {
+            get { return _columnLayout == null ? null : (GridLength[])_columnLayout.Clone(); }
+            set { SetColumnDefinitions(value ?? new GridLength[0]); }
+        }
+
+        /// <summary>The rows' sizes (Avalonia's RowDefinitions): pixels, Auto or star weights.</summary>
+        public GridLength[] RowDefinitions
+        {
+            get { return _rowLayout == null ? null : (GridLength[])_rowLayout.Clone(); }
+            set { SetRowDefinitions(value ?? new GridLength[0]); }
+        }
+
+        internal void SetColumns(params float[] columns)
         {
             _columnLayout = null;
             _measuredAutoColumns = null;
@@ -52,7 +82,7 @@ namespace Acrux.Layout
             Invalidate(UiInvalidation.Measure);
         }
 
-        public void SetRows(params float[] rows)
+        internal void SetRows(params float[] rows)
         {
             _rowLayout = null;
             _measuredAutoRows = null;
@@ -60,7 +90,7 @@ namespace Acrux.Layout
             Invalidate(UiInvalidation.Measure);
         }
 
-        public void SetColumnDefinitions(params GridLength[] columns)
+        internal void SetColumnDefinitions(params GridLength[] columns)
         {
             _columnLayout = NormalizeGridLengths(columns);
             _measuredAutoColumns = new float[_columnLayout.Length];
@@ -68,7 +98,7 @@ namespace Acrux.Layout
             Invalidate(UiInvalidation.Measure);
         }
 
-        public void SetRowDefinitions(params GridLength[] rows)
+        internal void SetRowDefinitions(params GridLength[] rows)
         {
             _rowLayout = NormalizeGridLengths(rows);
             _measuredAutoRows = new float[_rowLayout.Length];
@@ -76,12 +106,12 @@ namespace Acrux.Layout
             Invalidate(UiInvalidation.Measure);
         }
 
-        public void SetRowLayout(params GridLength[] rows)
+        internal void SetRowLayout(params GridLength[] rows)
         {
             SetRowDefinitions(rows);
         }
 
-        public T Set<T>(T child, int column, int row, int columnSpan = 1, int rowSpan = 1)
+        internal T Set<T>(T child, int column, int row, int columnSpan = 1, int rowSpan = 1)
             where T : VisualElement
         {
             ValidatePlacement(column, row, columnSpan, rowSpan);
@@ -163,6 +193,8 @@ namespace Acrux.Layout
             float[] resolvedRows = _rowLayout == null
                 ? null
                 : ResolveRowSizes(bounds.Height);
+            ArrangedColumns = resolvedColumns;
+            ArrangedRows = resolvedRows;
             IReadOnlyList<VisualElement> children = VisualChildren;
             for (int i = 0; i < children.Count; i++)
             {

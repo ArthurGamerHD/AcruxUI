@@ -45,11 +45,11 @@ namespace Acrux.Addons
         /// </summary>
         public static readonly StyledProperty<bool> IsPerceptiveProperty =
             StyledProperty.Register<ColorSlider, bool>(nameof(IsPerceptive), true, UiInvalidation.Render);
-        public static readonly StyledProperty<float> TrackHeightProperty =
+        internal static readonly StyledProperty<float> TrackHeightProperty =
             StyledProperty.Register<ColorSlider, float>(nameof(TrackHeight), 12f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> TrackInsetProperty =
+        internal static readonly StyledProperty<float> TrackInsetProperty =
             StyledProperty.Register<ColorSlider, float>(nameof(TrackInset), 9f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ThumbSizeProperty =
+        internal static readonly StyledProperty<float> ThumbSizeProperty =
             StyledProperty.Register<ColorSlider, float>(nameof(ThumbSize), 18f, UiInvalidation.Arrange);
 
         public ColorSlider()
@@ -87,19 +87,19 @@ namespace Acrux.Addons
             set { SetValue(IsPerceptiveProperty, value); }
         }
 
-        public float TrackHeight
+        internal float TrackHeight
         {
             get { return GetValue(TrackHeightProperty); }
             set { SetValue(TrackHeightProperty, value); }
         }
 
-        public float TrackInset
+        internal float TrackInset
         {
             get { return GetValue(TrackInsetProperty); }
             set { SetValue(TrackInsetProperty, value); }
         }
 
-        public float ThumbSize
+        internal float ThumbSize
         {
             get { return GetValue(ThumbSizeProperty); }
             set { SetValue(ThumbSizeProperty, value); }

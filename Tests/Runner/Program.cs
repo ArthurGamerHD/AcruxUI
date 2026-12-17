@@ -41,6 +41,7 @@ static class Program
         // The harness host compiles Acrux only; Acrux.* features live in the toolkit mod project.
         var missing = Acrux.Toolkit.Ui.Missing.Where(m => !m.StartsWith("Acrux.", StringComparison.Ordinal)).ToList();
         Check(missing.Count == 0, "client found every Acrux toolkit member (" + string.Join(", ", missing.Take(5)) + ")");
+        LegacyMemberChecks(api);
 
         // Client styles: read by the client, parsed by the toolkit.
         Acrux.Styling.StyleSheet.SourceLoader = source => System.IO.File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, source.TrimStart('/')));
@@ -288,9 +289,9 @@ static class Program
         // <ImageBrush Opacity="{DynamicResource ...}"> in a style: resolved per control, and again when the resource changes.
         var resourceFaded = new Acrux.Controls.Border
         {
-            StyleClass = "resource-faded",
             Styles = Acrux.Styling.StyleSheet.LoadFromSource("/Styles/Opacity.styles.xml")
         };
+        resourceFaded.Classes.Add("resource-faded");
         resourceFaded.Resources.Add("imageOpacity", .25f);
         var resourceHost = new LcdGuiHost(SurfaceMock.Create(new Vector2(64, 64)), resourceFaded);
         resourceHost.Input.KeyboardEnabled = false;
@@ -468,10 +469,11 @@ static class Program
         combo.ItemTemplate = new toolkit::Acrux.Styling.DataTemplate<string>(item =>
         {
             var row = new toolkit::Acrux.Layout.Grid();
-            row.SetColumnDefinitions(toolkit::Acrux.Layout.GridLength.Auto, toolkit::Acrux.Layout.GridLength.Star);
-            row.Set(new toolkit::Acrux.Controls.Border { Width = 10, Height = 10 }, 0, 0, 1, 1);
+            row.ColumnDefinitions = new[] { toolkit::Acrux.Layout.GridLength.Auto, toolkit::Acrux.Layout.GridLength.Star };
+            row.AddChild(new toolkit::Acrux.Controls.Border { Width = 10, Height = 10 });
             text = new toolkit::Acrux.Controls.TextBlock { Text = item, TextTrimming = toolkit::Acrux.Controls.TextTrimming.CharacterEllipsis };
-            row.Set(text, 1, 0, 1, 1);
+            toolkit::Acrux.Layout.Grid.SetColumn(text, 1);
+            row.AddChild(text);
             return row;
         });
         combo.SelectedIndex = 0;
@@ -487,7 +489,7 @@ static class Program
             .GetField("_headerContent", flags).GetValue(combo);
         var indicator = (toolkit::Acrux.Core.VisualElement)typeof(toolkit::Acrux.Controls.ComboBox)
             .GetField("_headerIndicator", flags).GetValue(combo);
-        Check(text != null && presenter != null && presenter.Visible, "the templated selection is shown");
+        Check(text != null && presenter != null && presenter.IsVisible, "the templated selection is shown");
         if (text == null || presenter == null)
             return;
         Check(presenter.ClipToBounds, "the selection box clips templated content");
@@ -511,7 +513,7 @@ static class Program
             Content = new toolkit::Acrux.Controls.Border { Background = new toolkit::Acrux.Styling.SolidColorBrush(Color.Black) },
             Platform = platform
         };
-        root.Open();
+        root.Show();
         var host = platform.GetGuiHost(root);
         host.Input.KeyboardEnabled = false;
         Func<Vector2, toolkit::Acrux.Controls.Window> make = position =>
@@ -850,14 +852,15 @@ static class Program
     {
         Func<float, toolkit::Acrux.Controls.ComboBoxOpenDirection, RectangleF> open = (spacer, direction) =>
         {
-            var combo = new toolkit::Acrux.Controls.ComboBox(new[] { "a", "b", "c", "d", "e" }) { Height = 24, OpenDirection = direction };
+            var combo = new toolkit::Acrux.Controls.ComboBox(new[] { "a", "b", "c", "d", "e" }) { Height = 24 };
+            toolkit::Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetOpenDirection(combo, direction);
             var panel = new toolkit::Acrux.Layout.StackPanel();
             panel.Add(new toolkit::Acrux.Controls.Border { Height = spacer });
             panel.Add(combo);
             var host = new toolkit::Acrux.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(128, 128)), panel);
             host.Arrange(new RectangleF(0, 0, 128, 128));
             host.Draw(new List<MySprite>());
-            combo.Open();
+            combo.IsDropDownOpen = true;
             var popup = (toolkit::Acrux.Core.VisualElement)typeof(toolkit::Acrux.Controls.ComboBox)
                 .GetField("_popup", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(combo);
             return popup.Bounds;
@@ -909,7 +912,8 @@ static class Program
   </Style>
 </Styles>";
         var styles = toolkit::Acrux.Styling.StyleSheet.Load(xml);
-        var blink = new toolkit::Acrux.Controls.Border { StyleClass = "blink", Width = 10, Height = 10, Styles = styles };
+        var blink = new toolkit::Acrux.Controls.Border { Width = 10, Height = 10, Styles = styles };
+        blink.Classes.Add("blink");
         var blinkHost = new toolkit::Acrux.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(32, 32)), blink, clock);
         blinkHost.Arrange(new RectangleF(0, 0, 32, 32));
         blinkHost.Draw(new List<MySprite>());
@@ -925,19 +929,20 @@ static class Program
         blink.Opacity = 0.8f;
         runTo(90);
         Check(near(0f), "an animated value wins over a local value (" + blink.Opacity + ")");
-        blink.Visible = false;
+        blink.IsVisible = false;
         runTo(120);
-        blink.Visible = true;
+        blink.IsVisible = true;
         runTo(121);
         Check(Math.Abs(blink.Opacity - 1f / 30f) < 0.02f, "time stops while the control is hidden (" + blink.Opacity + ")");
-        blink.StyleClass = "";
+        blink.Classes.Clear();
         blinkHost.Draw(new List<MySprite>());
         Check(near(0.8f), "when the style stops matching, the animation stops and the local value is back (" + blink.Opacity + ")");
         int running = clock.ActiveCount;
         runTo(130);
         Check(running == 0 && near(0.8f), "a stopped style animation no longer runs (" + running + ")");
 
-        var once = new toolkit::Acrux.Controls.Border { StyleClass = "once", Width = 10, Height = 10, Styles = styles };
+        var once = new toolkit::Acrux.Controls.Border { Width = 10, Height = 10, Styles = styles };
+        once.Classes.Add("once");
         var onceHost = new toolkit::Acrux.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(32, 32)), once, clock);
         onceHost.Arrange(new RectangleF(0, 0, 32, 32));
         onceHost.Draw(new List<MySprite>());
@@ -1243,6 +1248,79 @@ static class Program
         Check(gradientA != null && ReferenceEquals(gradientA, gradientB) && borderA != null && ReferenceEquals(borderA, borderB) &&
               !ReferenceEquals(screenGradient, gradientA) && gradientStore.Invoke(null, new object[] { textures }) == null,
             "two LCD surfaces of one mod share gradient and Border texture stores; screen space and unshareable factories do not");
+    }
+
+    // A client built before a member moved to Acrux.Extensions asks for the old id: it gets the extension, and once
+    // registered, its own copy that names it in one warning.
+    static void LegacyMemberChecks(Dictionary<string, Delegate> api)
+    {
+        var bar = new Acrux.Controls.ProgressBar { Minimum = 0f, Maximum = 10f };
+        var setFraction = api["Acrux.Controls.ProgressBar.set_Fraction"] as Action<object, float>;
+        var getFraction = api["Acrux.Controls.ProgressBar.get_Fraction"] as Func<object, float>;
+        setFraction(bar.Native, 0.25f);
+        Check(Math.Abs(bar.Value - 2.5f) < 0.0001f && Math.Abs(getFraction(bar.Native) - 0.25f) < 0.0001f,
+            "an old client's ProgressBar.Fraction id reaches ProgressBarExtensions (value " + bar.Value + ")");
+
+        Assembly toolkitAssembly = typeof(toolkit::Acrux.Rendering.PixelCanvas).Assembly;
+        FieldInfo warningField = toolkitAssembly.GetType("Acrux.Toolkit.Server.ExternalInterop")
+            .GetField("Warning", BindingFlags.Static | BindingFlags.NonPublic);
+        object previousWarning = warningField.GetValue(null);
+        var warnings = new List<string>();
+        warningField.SetValue(null, new Action<string>(warnings.Add));
+        var register = (Func<IDictionary<string, object>, IDictionary<string, Delegate>>)api["Toolkit.RegisterClient"];
+        IDictionary<string, Delegate> overrides = register(new Dictionary<string, object>
+        {
+            { "name", "OldMod" },
+            { "owns", new Func<object, bool>(peer => false) },
+            { "textures.create", new Func<string, Vector2I, bool, object>((name, size, local) => null) },
+            { "textures.supported", new Func<bool>(() => false) },
+            { "textures.maxSide", new Func<int>(() => 0) },
+        });
+        try
+        {
+            Delegate bound;
+            var scrollTo = overrides.TryGetValue("Acrux.Layout.ScrollViewer.ScrollTo`0(float,float)", out bound) ? bound as Action<object, float, float> : null;
+            var viewer = new Acrux.Layout.ScrollViewer();
+            if (scrollTo != null)
+            {
+                scrollTo(viewer.Native, 0f, 0f);
+                scrollTo(viewer.Native, 0f, 0f);
+            }
+            Check(scrollTo != null && warnings.Count(w => w.Contains("OldMod") && w.Contains("ScrollViewer.ScrollTo")) == 1,
+                "an old client's ScrollViewer.ScrollTo is bound to it and warns once, by name (" + string.Join(" | ", warnings) + ")");
+
+            // In a mod built against this ClientApi (Debug, with Optional/Obsolete), an obsolete member throws.
+            string thrown = null;
+            try
+            {
+                Acrux.Extensions.ButtonExtensions.SetClicked(new Acrux.Controls.Button(), () => { });
+            }
+            catch (NotSupportedException error)
+            {
+                thrown = error.Message;
+            }
+            Check(thrown != null && thrown.Contains("is obsolete and must not be used") && thrown.Contains("Handle Click"),
+                "an obsolete member of the current ClientApi throws, naming its replacement (" + thrown + ")");
+
+            // A member that went internal keeps its id: the old client gets the same reply, and the first call is logged.
+            var getStyleClass = overrides.TryGetValue("Acrux.Core.Control.get_StyleClass", out bound) ? bound as Func<object, string> : null;
+            var styled = new Acrux.Controls.Border();
+            styled.Classes.Add("probe");
+            string oldReply = getStyleClass == null ? null : getStyleClass(styled.Native);
+            if (getStyleClass != null)
+                getStyleClass(styled.Native);
+            Check(oldReply == "probe" &&
+                  warnings.Count(w => w.Contains("OldMod") && w.Contains("Control.StyleClass") && w.Contains("Use Classes")) == 1,
+                "an old client's Control.StyleClass still answers (" + oldReply + ") and warns once with its replacement (" +
+                string.Join(" | ", warnings) + ")");
+        }
+        finally
+        {
+            warningField.SetValue(null, previousWarning);
+            Delegate unregister;
+            if (overrides.TryGetValue("Toolkit.UnregisterClient", out unregister))
+                ((Action)unregister)();
+        }
     }
 
     static void Check(bool ok, string what)

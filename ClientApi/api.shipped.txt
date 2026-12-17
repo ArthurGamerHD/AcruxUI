@@ -72,6 +72,10 @@ enum Acrux.Controls.Documents.FontWeight.Normal = 0
 enum Acrux.Controls.Documents.TextDecorationLocation : int
 enum Acrux.Controls.Documents.TextDecorationLocation.Strikethrough = 1
 enum Acrux.Controls.Documents.TextDecorationLocation.Underline = 0
+enum Acrux.Controls.GridResizeDirection : int
+enum Acrux.Controls.GridResizeDirection.Auto = 0
+enum Acrux.Controls.GridResizeDirection.Columns = 1
+enum Acrux.Controls.GridResizeDirection.Rows = 2
 enum Acrux.Controls.MessageBoxResult : int
 enum Acrux.Controls.MessageBoxResult.Cancel = 2
 enum Acrux.Controls.MessageBoxResult.Close = 3
@@ -1419,6 +1423,13 @@ member Acrux.Controls.Flyout.get_FlyoutPresenterClasses : System.Func<object, st
 member Acrux.Controls.Flyout.get_Target : System.Func<object, object>
 member Acrux.Controls.Flyout.set_Content : System.Action<object, object>
 member Acrux.Controls.Flyout.set_FlyoutPresenterClasses : System.Action<object, string>
+member Acrux.Controls.GridSplitter.ctor() : System.Func<object>
+member Acrux.Controls.GridSplitter.field_BackgroundProperty : System.Func<object>
+member Acrux.Controls.GridSplitter.field_ResizeDirectionProperty : System.Func<object>
+member Acrux.Controls.GridSplitter.get_Background : System.Func<object, object>
+member Acrux.Controls.GridSplitter.get_ResizeDirection : System.Func<object, int>
+member Acrux.Controls.GridSplitter.set_Background : System.Action<object, object>
+member Acrux.Controls.GridSplitter.set_ResizeDirection : System.Action<object, int>
 member Acrux.Controls.IWindowImpl.BindOpen`0(byte) : System.Action<object, byte>
 member Acrux.Controls.IWindowImpl.Close`0() : System.Action<object>
 member Acrux.Controls.IWindowImpl.Open`0() : System.Action<object>
@@ -1633,6 +1644,7 @@ member Acrux.Controls.NumericUpDown.field_FormatStringProperty : System.Func<obj
 member Acrux.Controls.NumericUpDown.field_IncrementProperty : System.Func<object>
 member Acrux.Controls.NumericUpDown.field_MaximumProperty : System.Func<object>
 member Acrux.Controls.NumericUpDown.field_MinimumProperty : System.Func<object>
+member Acrux.Controls.NumericUpDown.field_ShowButtonSpinnerProperty : System.Func<object>
 member Acrux.Controls.NumericUpDown.field_StepProperty : System.Func<object>
 member Acrux.Controls.NumericUpDown.field_ValueProperty : System.Func<object>
 member Acrux.Controls.NumericUpDown.get_Compact : System.Func<object, bool>
@@ -1641,6 +1653,7 @@ member Acrux.Controls.NumericUpDown.get_FormatString : System.Func<object, strin
 member Acrux.Controls.NumericUpDown.get_Increment : System.Func<object, double>
 member Acrux.Controls.NumericUpDown.get_Maximum : System.Func<object, double>
 member Acrux.Controls.NumericUpDown.get_Minimum : System.Func<object, double>
+member Acrux.Controls.NumericUpDown.get_ShowButtonSpinner : System.Func<object, bool>
 member Acrux.Controls.NumericUpDown.get_Step : System.Func<object, double>
 member Acrux.Controls.NumericUpDown.get_Value : System.Func<object, double>
 member Acrux.Controls.NumericUpDown.get_ValueChanged : System.Func<object, System.Action<double>>
@@ -1650,6 +1663,7 @@ member Acrux.Controls.NumericUpDown.set_FormatString : System.Action<object, str
 member Acrux.Controls.NumericUpDown.set_Increment : System.Action<object, double>
 member Acrux.Controls.NumericUpDown.set_Maximum : System.Action<object, double>
 member Acrux.Controls.NumericUpDown.set_Minimum : System.Action<object, double>
+member Acrux.Controls.NumericUpDown.set_ShowButtonSpinner : System.Action<object, bool>
 member Acrux.Controls.NumericUpDown.set_Step : System.Action<object, double>
 member Acrux.Controls.NumericUpDown.set_Value : System.Action<object, double>
 member Acrux.Controls.NumericUpDown.set_ValueChanged : System.Action<object, System.Action<double>>
@@ -2789,7 +2803,11 @@ member Acrux.Layout.Grid.Set`1(object,int,int,int,int) : System.Func<object, obj
 member Acrux.Layout.Grid.ctor() : System.Func<object>
 member Acrux.Layout.Grid.ctor(int,int) : System.Func<int, int, object>
 member Acrux.Layout.Grid.ctor(object,int,int) : System.Func<object, int, int, object>
+member Acrux.Layout.Grid.get_ArrangedColumns : System.Func<object, float[]>
+member Acrux.Layout.Grid.get_ArrangedRows : System.Func<object, float[]>
+member Acrux.Layout.Grid.get_ColumnDefinitionsLayout : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_Columns : System.Func<object, float[]>
+member Acrux.Layout.Grid.get_RowDefinitionsLayout : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_Rows : System.Func<object, float[]>
 member Acrux.Layout.LayoutTransformControl.ctor() : System.Func<object>
 member Acrux.Layout.LayoutTransformControl.field_LayoutTransformProperty : System.Func<object>

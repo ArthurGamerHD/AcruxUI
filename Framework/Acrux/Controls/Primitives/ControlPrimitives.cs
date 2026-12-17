@@ -1,4 +1,5 @@
 using System;
+using Acrux.Core;
 
 namespace Acrux.Controls.Primitives
 {
@@ -38,7 +39,12 @@ namespace Acrux.Controls.Primitives
             NewValue = newValue;
         }
 
+        /// <summary>What kind of scroll happened.</summary>
+        public ScrollEventType ScrollEventType => Type;
+
+        [ClientObsolete("Use ScrollEventType.")]
         public ScrollEventType Type { get; }
+
         public float NewValue { get; }
     }
 

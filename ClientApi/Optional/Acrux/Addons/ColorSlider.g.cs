@@ -8,9 +8,12 @@ namespace Acrux.Addons
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel> ColorModelProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorComponent> ColorComponentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorComponent>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsPerceptiveProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m3());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackHeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m4());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ThumbSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m6());
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.TrackHeightProperty.")]
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackHeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m4());
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.TrackInsetProperty.")]
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m5());
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.ThumbSizeProperty.")]
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ThumbSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m6());
         public ColorSlider() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Addons_ColorSlider.m7());
@@ -19,9 +22,12 @@ namespace Acrux.Addons
         public global::Acrux.Addons.ColorModel ColorModel { get { return (global::Acrux.Addons.ColorModel)(__UiBridge_Acrux_Addons_ColorSlider.m10(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m11(Native, (int)(value)); } }
         public global::Acrux.Addons.ColorComponent ColorComponent { get { return (global::Acrux.Addons.ColorComponent)(__UiBridge_Acrux_Addons_ColorSlider.m12(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m13(Native, (int)(value)); } }
         public bool IsPerceptive { get { return __UiBridge_Acrux_Addons_ColorSlider.m14(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m15(Native, value); } }
-        public float TrackHeight { get { return __UiBridge_Acrux_Addons_ColorSlider.m16(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m17(Native, value); } }
-        public float TrackInset { get { return __UiBridge_Acrux_Addons_ColorSlider.m18(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m19(Native, value); } }
-        public float ThumbSize { get { return __UiBridge_Acrux_Addons_ColorSlider.m20(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m21(Native, value); } }
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")]
+        internal float TrackHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m16, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m17, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native, value); } }
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")]
+        internal float TrackInset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m18, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m19, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native, value); } }
+        [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")]
+        internal float ThumbSize { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m20, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m21, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native, value); } }
         public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorSlider.m22(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m23(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Addons_ColorSlider

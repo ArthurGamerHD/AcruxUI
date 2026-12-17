@@ -34,17 +34,26 @@ namespace Acrux.Controls
         public static readonly StyledProperty<double> ValueProperty =
             StyledProperty.Register<NumericUpDown, double>(
                 nameof(Value), 0d, UiInvalidation.Render);
-        public static readonly StyledProperty<double> StepProperty =
-            StyledProperty.Register<NumericUpDown, double>(nameof(Step), 1d);
-        public static readonly StyledProperty<string> FormatProperty =
-            StyledProperty.Register<NumericUpDown, string>(nameof(Format), "0.###");
-        /// <summary>Same as <see cref="StepProperty"/>.</summary>
-        public static readonly StyledProperty<double> IncrementProperty = StepProperty;
-        /// <summary>Same as <see cref="FormatProperty"/>.</summary>
-        public static readonly StyledProperty<string> FormatStringProperty = FormatProperty;
-        public static readonly StyledProperty<bool> CompactProperty =
+        public static readonly StyledProperty<double> IncrementProperty =
+            StyledProperty.Register<NumericUpDown, double>(nameof(Increment), 1d);
+        public static readonly StyledProperty<string> FormatStringProperty =
+            StyledProperty.Register<NumericUpDown, string>(nameof(FormatString), DEFAULT_FORMAT);
+        public static readonly StyledProperty<bool> ShowButtonSpinnerProperty =
             StyledProperty.Register<NumericUpDown, bool>(
-                nameof(Compact), false, UiInvalidation.Measure);
+                nameof(ShowButtonSpinner), true, UiInvalidation.Measure);
+
+        [ClientObsolete("Use IncrementProperty.")]
+        public static readonly StyledProperty<double> StepProperty =
+            StyledProperty.Alias(IncrementProperty, "Step");
+        [ClientObsolete("Use FormatStringProperty.")]
+        public static readonly StyledProperty<string> FormatProperty =
+            StyledProperty.Alias(FormatStringProperty, "Format");
+        // Still honoured for styles written against it; ShowButtonSpinner is the property.
+        [ClientObsolete("Use ShowButtonSpinnerProperty, inverted.")]
+        public static readonly StyledProperty<bool> CompactProperty =
+            StyledProperty.Register<NumericUpDown, bool>("Compact", false, UiInvalidation.Measure);
+
+        const string DEFAULT_FORMAT = "0.###";
 
         public double Minimum
         {
@@ -64,37 +73,49 @@ namespace Acrux.Controls
             set { SetNumericValue(value, false); }
         }
 
-        public double Step
-        {
-            get { return GetValue(StepProperty); }
-            set { SetValue(StepProperty, Math.Max(0d, value)); }
-        }
-
-        public string Format
-        {
-            get { return GetValue(FormatProperty) ?? "0.###"; }
-            set { SetValue(FormatProperty, string.IsNullOrWhiteSpace(value) ? "0.###" : value); }
-        }
-
-        /// <summary>Same as <see cref="Step"/>: the +/- button and wheel step.</summary>
+        /// <summary>The +/- button and wheel step.</summary>
         public double Increment
         {
-            get { return Step; }
-            set { Step = value; }
+            get { return GetValue(IncrementProperty); }
+            set { SetValue(IncrementProperty, Math.Max(0d, value)); }
         }
 
-        /// <summary>Same as <see cref="Format"/>: the .NET format of the shown value.</summary>
+        /// <summary>The .NET format of the shown value.</summary>
         public string FormatString
         {
-            get { return Format; }
-            set { Format = value; }
+            get { return GetValue(FormatStringProperty) ?? DEFAULT_FORMAT; }
+            set { SetValue(FormatStringProperty, string.IsNullOrWhiteSpace(value) ? DEFAULT_FORMAT : value); }
         }
 
+        /// <summary>Whether the step buttons show; without them the text box takes the whole width.</summary>
+        public bool ShowButtonSpinner
+        {
+            get { return GetValue(ShowButtonSpinnerProperty); }
+            set { SetValue(ShowButtonSpinnerProperty, value); }
+        }
+
+        [ClientObsolete("Use Increment.")]
+        public double Step
+        {
+            get { return Increment; }
+            set { Increment = value; }
+        }
+
+        [ClientObsolete("Use FormatString.")]
+        public string Format
+        {
+            get { return FormatString; }
+            set { FormatString = value; }
+        }
+
+        [ClientObsolete("Use ShowButtonSpinner, inverted.")]
         public bool Compact
         {
-            get { return GetValue(CompactProperty); }
-            set { SetValue(CompactProperty, value); }
+            get { return !ShowButtonSpinner; }
+            set { ShowButtonSpinner = !value; }
         }
+
+        bool HidesSpinner => !ShowButtonSpinner || GetValue(CompactProperty);
 
         public Action<double> ValueChanged { get; set; }
 
@@ -108,13 +129,13 @@ namespace Acrux.Controls
 
             if (_decreaseButton != null)
             {
-                _decreaseButton.Text = FormatStep(-Step);
-                _decreaseButton.Clicked = delegate { Add(-Step, true); };
+                _decreaseButton.Text = FormatStep(-Increment);
+                _decreaseButton.Clicked = delegate { Spin(-Increment); };
             }
             if (_increaseButton != null)
             {
-                _increaseButton.Text = FormatStep(Step);
-                _increaseButton.Clicked = delegate { Add(Step, true); };
+                _increaseButton.Text = FormatStep(Increment);
+                _increaseButton.Clicked = delegate { Spin(Increment); };
             }
             if (_textBox != null)
                 _textBox.TextChanged = OnTextChanged;
@@ -152,16 +173,29 @@ namespace Acrux.Controls
         {
             if (delta == 0 || !IsEffectivelyEnabled)
                 return false;
-            Add(delta > 0 ? Step : -Step, true);
+            Spin(delta > 0 ? Increment : -Increment);
             return true;
         }
 
+        [ClientObsolete("Avalonia has no Add: set Value (which does not raise ValueChanged).")]
         public void Add(double delta, bool notify = false)
         {
             SetNumericValue(Value + delta, notify);
         }
 
+        [ClientObsolete("Avalonia has no TrySetValue: parse the text and set Value (which does not raise ValueChanged).")]
         public bool TrySetValue(string text, bool notify = false)
+        {
+            return ParseValue(text, notify);
+        }
+
+        // The step buttons and the wheel: a user's change, so ValueChanged follows.
+        void Spin(double delta)
+        {
+            SetNumericValue(Value + delta, true);
+        }
+
+        bool ParseValue(string text, bool notify)
         {
             double parsed;
             if (!double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out parsed) &&
@@ -205,30 +239,30 @@ namespace Acrux.Controls
         {
             if (_synchronizingText)
                 return;
-            TrySetValue(text, true);
+            ParseValue(text, true);
         }
 
         void SynchronizeParts(bool forceText)
         {
             if (_layoutRoot != null &&
-                (!_hasAppliedCompact || _appliedCompact != Compact))
+                (!_hasAppliedCompact || _appliedCompact != HidesSpinner))
             {
-                _layoutRoot.SetColumns(Compact
+                _layoutRoot.SetColumns(HidesSpinner
                     ? new[] { 0f, 1f, 0f }
                     : new[] { 0.2f, 0.6f, 0.2f });
-                _appliedCompact = Compact;
+                _appliedCompact = HidesSpinner;
                 _hasAppliedCompact = true;
             }
             if (_decreaseButton != null)
             {
-                _decreaseButton.Visible = !Compact;
-                _decreaseButton.Text = FormatStep(-Step);
+                _decreaseButton.Visible = !HidesSpinner;
+                _decreaseButton.Text = FormatStep(-Increment);
                 _decreaseButton.Enabled = Enabled;
             }
             if (_increaseButton != null)
             {
-                _increaseButton.Visible = !Compact;
-                _increaseButton.Text = FormatStep(Step);
+                _increaseButton.Visible = !HidesSpinner;
+                _increaseButton.Text = FormatStep(Increment);
                 _increaseButton.Enabled = Enabled;
             }
             if (_textBox == null)
@@ -237,7 +271,7 @@ namespace Acrux.Controls
             _textBox.Enabled = Enabled;
             if (!forceText && _textBox.IsFocused)
                 return;
-            string text = Value.ToString(Format, CultureInfo.CurrentUICulture);
+            string text = Value.ToString(FormatString, CultureInfo.CurrentUICulture);
             if (string.Equals(_textBox.Text, text, StringComparison.Ordinal))
                 return;
             _synchronizingText = true;

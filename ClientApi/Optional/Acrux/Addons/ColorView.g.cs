@@ -4,7 +4,8 @@ namespace Acrux.Addons
     public sealed partial class ColorView : global::Acrux.Core.TemplatedControl 
     {
         internal ColorView(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static global::System.Collections.Generic.IList<global::VRageMath.Color> DefaultPalette { get { return __UiBridge_Acrux_Addons_ColorView.m0(); } }
+        [global::System.Obsolete("Read PaletteColors (this is its default).")]
+        internal static global::System.Collections.Generic.IList<global::VRageMath.Color> DefaultPalette { get { return __UiBridge_Acrux_Addons_ColorView.m0(); } }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ColorProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel> ColorModelProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.Generic.IList<global::VRageMath.Color>> PaletteColorsProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.Generic.IList<global::VRageMath.Color>>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m3());
@@ -26,9 +27,12 @@ namespace Acrux.Addons
         public bool IsHexInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m22(Native); } set { __UiBridge_Acrux_Addons_ColorView.m23(Native, value); } }
         public bool IsComponentTextInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m24(Native); } set { __UiBridge_Acrux_Addons_ColorView.m25(Native, value); } }
         public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorView.m26(Native); } set { __UiBridge_Acrux_Addons_ColorView.m27(Native, value); } }
-        public string HexText { get { return __UiBridge_Acrux_Addons_ColorView.m28(Native); } }
-        public static string ToHex(global::VRageMath.Color @color, bool @alpha)  { return __UiBridge_Acrux_Addons_ColorView.m29(@color, @alpha); }
-        public static bool TryParseHex(string @text, byte @alpha, out global::VRageMath.Color @color) { var __res = __UiBridge_Acrux_Addons_ColorView.m30(@text, @alpha); @color = ((global::VRageMath.Color)__res[1]); return ((bool)__res[0]); }
+        [global::System.Obsolete("Read Color.")]
+        internal string HexText { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m28, "Acrux.Addons.ColorView.HexText", "Read Color.")(Native); } }
+        [global::System.Obsolete("Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.")]
+        public static string ToHex(global::VRageMath.Color @color, bool @alpha)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m29, "Acrux.Addons.ColorView.ToHex", "Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.")(@color, @alpha); }
+        [global::System.Obsolete("Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.")]
+        public static bool TryParseHex(string @text, byte @alpha, out global::VRageMath.Color @color) { var __res = global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m30, "Acrux.Addons.ColorView.TryParseHex", "Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.")(@text, @alpha); @color = ((global::VRageMath.Color)__res[1]); return ((bool)__res[0]); }
     }
     internal static class __UiBridge_Acrux_Addons_ColorView
     {

@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
@@ -85,7 +86,7 @@ namespace Acrux.Lcd
                 }
                 catch (Exception error)
                 {
-                    MyLog.Default.WriteLineAndConsole("Acrux UI: render proxy update failed: " + error);
+                    LogHelper.Log(MyLogSeverity.Error, "Render proxy update failed: " + error);
                 }
             }
             Due.Clear();

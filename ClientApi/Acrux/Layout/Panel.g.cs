@@ -6,7 +6,6 @@ namespace Acrux.Layout
         protected internal Panel(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_Panel.m0());
         public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Layout_Panel.m1(Native)); } set { __UiBridge_Acrux_Layout_Panel.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        protected void DrawBackground(global::Acrux.Rendering.RenderContext @context)  { __UiBridge_Acrux_Layout_Panel.m3(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
         public Panel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(GetType() == typeof(global::Acrux.Layout.Panel) ? __UiBridge_Acrux_Layout_Panel.m4() : __UiBridge_Acrux_Layout_Panel.m5(this));
@@ -17,7 +16,6 @@ namespace Acrux.Layout
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object, object> m1;
         internal static global::System.Action<object, object> m2;
-        internal static global::System.Action<object, object> m3;
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object, object> m5;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
@@ -25,7 +23,6 @@ namespace Acrux.Layout
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Panel.field_BackgroundProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Panel.get_Background");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.Panel.set_Background");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.Panel.DrawBackground`0(object)");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Panel.ctor()");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Panel.ctor()#remote");
         }

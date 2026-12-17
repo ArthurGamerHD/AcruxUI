@@ -233,7 +233,7 @@ namespace Acrux.Controls
                     VisualElement tab = GetContainerAt(i);
                     if (tab != null && tab.Bounds.Right - origin > right + 0.5f)
                     {
-                        _strip.ScrollTo(tab.Bounds.Right - origin - _strip.ViewportWidth, 0f);
+                        _strip.Offset = new Vector2(tab.Bounds.Right - origin - _strip.ViewportWidth, 0f);
                         break;
                     }
                 }
@@ -245,7 +245,7 @@ namespace Acrux.Controls
                     VisualElement tab = GetContainerAt(i);
                     if (tab != null && tab.Bounds.X - origin < left - 0.5f)
                     {
-                        _strip.ScrollTo(tab.Bounds.X - origin, 0f);
+                        _strip.Offset = new Vector2(tab.Bounds.X - origin, 0f);
                         break;
                     }
                 }

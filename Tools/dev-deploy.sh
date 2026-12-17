@@ -9,7 +9,7 @@
 # usage: Tools/dev-deploy.sh                 everything
 #        Tools/dev-deploy.sh minimap lcd     toolkit + SDK, then only these clients
 #        SKIP_TOOLKIT=1 Tools/dev-deploy.sh  reuse the toolkit mod and newest SDK package already built
-# CONFIGURATION defaults to Debug.
+# CONFIGURATION defaults to Debug. MDK_INTERACTIVE=no keeps MDK's packager from opening windows (automated runs).
 #
 # Clients: the optional, untracked Tools/deploy.local.ini replaces the built-in list (minimap, lcd, highway, the
 # checkouts next to this repository). One "name = project" line per client, in build order:
@@ -25,6 +25,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PARENT="$(dirname "$ROOT")"
 CONFIGURATION="${CONFIGURATION:-Debug}"
+# MDK's targets reset MdkInteractive, so only a global property (-p) overrides it.
+MDK_ARGS=()
+[ -z "${MDK_INTERACTIVE:-}" ] || MDK_ARGS=("-p:MdkInteractive=$MDK_INTERACTIVE")
 SDK_OUT="$ROOT/Tools/Acrux.Sdk/out"
 CONFIG="$ROOT/Tools/deploy.local.ini"
 
@@ -82,7 +85,7 @@ step() {
 
 if [ -z "${SKIP_TOOLKIT:-}" ]; then
   echo "Toolkit:"
-  step toolkit dotnet build "$ROOT/AcruxUiToolkit/AcruxUiToolkit.csproj" -c "$CONFIGURATION" -nologo
+  step toolkit dotnet build "$ROOT/AcruxUiToolkit/AcruxUiToolkit.csproj" -c "$CONFIGURATION" -nologo "${MDK_ARGS[@]}"
   step sdk dotnet build "$ROOT/Tools/Acrux.Sdk/Acrux.Sdk.csproj" -c "$CONFIGURATION" -nologo
 fi
 
@@ -105,7 +108,7 @@ deploy_client() {
   else
     echo "dev-deploy: no update-acrux.sh above $project; building without an SDK update"
   fi
-  dotnet build "$project" -c "$CONFIGURATION" -nologo
+  dotnet build "$project" -c "$CONFIGURATION" -nologo "${MDK_ARGS[@]}"
 }
 
 declare -A PIDS=()

@@ -18,10 +18,10 @@ namespace Acrux.Controls.Primitives
                 nameof(Background),
                 new SolidColorBrush(new Color(56, 64, 70, 248)),
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> PointerOverBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> PointerOverBackgroundProperty =
             StyledProperty.RegisterInternal<Thumb, BackgroundBrush>(
                 nameof(PointerOverBackground), null, UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> PressedBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> PressedBackgroundProperty =
             StyledProperty.RegisterInternal<Thumb, BackgroundBrush>(
                 nameof(PressedBackground), null, UiInvalidation.Render);
 
@@ -30,12 +30,12 @@ namespace Acrux.Controls.Primitives
             get { return GetValue(BackgroundProperty); }
             set { SetValue(BackgroundProperty, value); }
         }
-        public BackgroundBrush PointerOverBackground
+        internal BackgroundBrush PointerOverBackground
         {
             get { return GetValue(PointerOverBackgroundProperty); }
             set { SetValue(PointerOverBackgroundProperty, value); }
         }
-        public BackgroundBrush PressedBackground
+        internal BackgroundBrush PressedBackground
         {
             get { return GetValue(PressedBackgroundProperty); }
             set { SetValue(PressedBackgroundProperty, value); }

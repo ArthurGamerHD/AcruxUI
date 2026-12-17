@@ -19,7 +19,7 @@ namespace Acrux.Controls
 
         public static readonly StyledProperty<VisualElement> ContentProperty =
             StyledProperty.Register<Flyout, VisualElement>(nameof(Content), null, UiInvalidation.Measure);
-        public static readonly StyledProperty<string> FlyoutPresenterClassesProperty =
+        internal static readonly StyledProperty<string> FlyoutPresenterClassesProperty =
             StyledProperty.Register<Flyout, string>(nameof(FlyoutPresenterClasses), null);
 
         readonly Border _presenter;

@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.IO;
 using Sandbox.ModAPI;
 using VRage.Utils;
@@ -48,8 +49,7 @@ namespace Acrux.Bridge
             }
             catch (Exception error)
             {
-                MyLog.Default.WriteLineAndConsole("Acrux UI: could not read " + FILE_NAME + ", using defaults: " +
-                                                  error.Message);
+                LogHelper.Log(MyLogSeverity.Warning, "Could not read " + FILE_NAME + ", using defaults: " + error.Message);
                 _current = new AcruxSettings();
                 return "could not read " + FILE_NAME + " (" + error.Message + "); using defaults.";
             }

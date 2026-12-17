@@ -148,6 +148,13 @@ namespace Acrux.Core.PropertySystem
             return property;
         }
 
+        /// <summary>The same property under a second name, for style setters.</summary>
+        internal static StyledProperty<T> Alias<T>(StyledProperty<T> property, string alias)
+        {
+            StyledPropertyCatalog.RegisterAlias(property, alias);
+            return property;
+        }
+
         internal static StyledProperty<T> RegisterInternal<TOwner, T>(
             string name,
             T defaultValue,

@@ -1,4 +1,5 @@
 using System;
+using Adk.Utils;
 using System.Collections.Generic;
 using Sandbox.Game.Entities;
 using Sandbox.ModAPI;
@@ -51,10 +52,7 @@ namespace Acrux.Cartography
 
         public static void LogError(Exception error, Type source)
         {
-            MyLog.Default.WriteLineAndConsole(string.Format(
-                "Acrux UI: cartography error in {0}: {1}",
-                source == null ? "unknown" : source.FullName,
-                error));
+            LogHelper.Log(MyLogSeverity.Error, "Cartography error in " + (source == null ? "unknown" : source.FullName) + ": " + error);
         }
     }
 }

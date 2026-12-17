@@ -442,6 +442,17 @@ namespace Acrux.Toolkit
             return toolkitType != null && ClientTypes.TryGetValue(toolkitType.FullName, out mapped) ? mapped : toolkitType;
         }
 
+        /// <summary>
+        /// The bridge of an [Obsolete] member: a mod built against this ClientApi must use the replacement, so calling it
+        /// throws. Mods built against an older ClientApi keep their own copy of this method and still reach the member
+        /// (the toolkit logs those calls).
+        /// </summary>
+        public static T Obsolete<T>(T member, string name, string message) where T : class
+        {
+            throw new NotSupportedException(name + " is obsolete and must not be used" +
+                                            (string.IsNullOrEmpty(message) ? "." : ": " + message));
+        }
+
         /// <summary>Logs once in the toolkit log (missing resources and similar soft failures).</summary>
         public static void WarnOnce(string message)
         {

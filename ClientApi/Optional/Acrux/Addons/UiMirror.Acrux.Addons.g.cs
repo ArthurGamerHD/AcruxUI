@@ -9,6 +9,8 @@ namespace Acrux.Toolkit
             global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorSlider.Load(api);
             global::Acrux.Addons.__UiBridge_Acrux_Addons_ColorView.Load(api);
             global::Acrux.Addons.__UiBridge_Acrux_Addons_KeySelector.Load(api);
+            global::Acrux.Extensions.__UiBridge_Acrux_Extensions_ColorViewExtensions__Acrux_Addons.Load(api);
+            global::Acrux.Extensions.SpaceEngineers.__UiBridge_Acrux_Extensions_SpaceEngineers_SpaceEngineersColorSlider__Acrux_Addons.Load(api);
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorSlider", native => { var w = new global::Acrux.Addons.ColorSlider(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.ColorView", native => { var w = new global::Acrux.Addons.ColorView(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Addons.KeySelector", native => { var w = new global::Acrux.Addons.KeySelector(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });

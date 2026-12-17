@@ -8,11 +8,13 @@
   <StyleInclude Source="./Controls/TextBox.xaml" />
   <StyleInclude Source="./Controls/ComboBox.xaml" />
   <StyleInclude Source="./Controls/Flyout.xaml" />
+  <StyleInclude Source="./Controls/Menu.xaml" />
   <StyleInclude Source="./Controls/ScrollBar.xaml" />
   <StyleInclude Source="./Controls/ScrollViewer.xaml" />
   <StyleInclude Source="./Controls/Window.xaml" />
   <StyleInclude Source="./Controls/MessageBox.xaml" />
   <StyleInclude Source="./Controls/NumericUpDown.xaml" />
   <StyleInclude Source="./Controls/Separator.xaml" />
+  <StyleInclude Source="./Controls/GridSplitter.xaml" />
   <StyleInclude Source="./Controls/ToolTip.xaml" />
 </Styles>

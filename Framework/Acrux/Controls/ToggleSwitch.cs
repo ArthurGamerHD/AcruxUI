@@ -35,17 +35,17 @@ namespace Acrux.Controls
             StyledProperty.Register<ToggleSwitch, IDataTemplate>(nameof(OffContentTemplate), null);
         public static readonly StyledProperty<IDataTemplate> OnContentTemplateProperty =
             StyledProperty.Register<ToggleSwitch, IDataTemplate>(nameof(OnContentTemplate), null);
-        public static readonly StyledProperty<int> TransitionFramesProperty =
+        internal static readonly StyledProperty<int> TransitionFramesProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, int>(nameof(TransitionFrames), 9);
-        public static readonly StyledProperty<float> DarkenProperty =
+        internal static readonly StyledProperty<float> DarkenProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, float>(nameof(Darken), 0f);
-        public static readonly StyledProperty<BackgroundBrush> ThumbBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> ThumbBackgroundProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, BackgroundBrush>(
                 nameof(ThumbBackground), new SolidColorBrush(Color.White));
-        public static readonly StyledProperty<Color> ThumbShadowProperty =
+        internal static readonly StyledProperty<Color> ThumbShadowProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, Color>(
                 nameof(ThumbShadow), new Color(0, 0, 0, 95));
-        public static readonly StyledProperty<Vector2> ThumbShadowOffsetProperty =
+        internal static readonly StyledProperty<Vector2> ThumbShadowOffsetProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, Vector2>(
                 nameof(ThumbShadowOffset), new Vector2(1f, 1f));
 
@@ -83,45 +83,45 @@ namespace Acrux.Controls
             set { SetValue(OnContentTemplateProperty, value); }
         }
 
-        public int TransitionFrames
+        internal int TransitionFrames
         {
             get { return GetValue(TransitionFramesProperty); }
             set { SetValue(TransitionFramesProperty, value); }
         }
 
-        public float Darken
+        internal float Darken
         {
             get { return GetValue(DarkenProperty); }
             set { SetValue(DarkenProperty, value); }
         }
 
-        public BackgroundBrush ThumbBackground
+        internal BackgroundBrush ThumbBackground
         {
             get { return GetValue(ThumbBackgroundProperty); }
             set { SetValue(ThumbBackgroundProperty, value); }
         }
 
-        public Color ThumbShadow
+        internal Color ThumbShadow
         {
             get { return GetValue(ThumbShadowProperty); }
             set { SetValue(ThumbShadowProperty, value); }
         }
 
-        public Vector2 ThumbShadowOffset
+        internal Vector2 ThumbShadowOffset
         {
             get { return GetValue(ThumbShadowOffsetProperty); }
             set { SetValue(ThumbShadowOffsetProperty, value); }
         }
 
-        public Func<bool> IsOnProvider { get; set; }
-        public Func<bool> GetState
+        internal Func<bool> IsOnProvider { get; set; }
+        internal Func<bool> GetState
         {
             get { return IsOnProvider; }
             set { IsOnProvider = value; }
         }
 
-        public Action<bool> ValueChanged { get; set; }
-        public Action<bool> Changed
+        internal Action<bool> ValueChanged { get; set; }
+        internal Action<bool> Changed
         {
             get { return ValueChanged; }
             set { ValueChanged = value; }

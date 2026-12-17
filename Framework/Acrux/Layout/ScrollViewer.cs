@@ -21,11 +21,11 @@ namespace Acrux.Layout
             Viewport = viewport;
         }
 
-        public Vector2 OldOffset { get; }
-        public Vector2 NewOffset { get; }
+        internal Vector2 OldOffset { get; }
+        internal Vector2 NewOffset { get; }
         public Vector2 OffsetDelta => NewOffset - OldOffset;
-        public Vector2 Extent { get; }
-        public Vector2 Viewport { get; }
+        internal Vector2 Extent { get; }
+        internal Vector2 Viewport { get; }
     }
 
     public sealed class ScrollViewer : Decorator
@@ -202,27 +202,27 @@ namespace Acrux.Layout
             }
         }
 
-        public static readonly StyledProperty<float> ScrollerWidthPixelsProperty =
+        internal static readonly StyledProperty<float> ScrollerWidthPixelsProperty =
             StyledProperty.RegisterInternal<ScrollViewer, float>(
                 nameof(ScrollerWidthPixels),
                 DEFAULT_SCROLLER_WIDTH_PIXELS,
                 UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ScrollBarVisualWidthPixelsProperty =
+        internal static readonly StyledProperty<float> ScrollBarVisualWidthPixelsProperty =
             StyledProperty.RegisterInternal<ScrollViewer, float>(
                 nameof(ScrollBarVisualWidthPixels),
                 -1f,
                 UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ScrollBarSideMarginPixelsProperty =
+        internal static readonly StyledProperty<float> ScrollBarSideMarginPixelsProperty =
             StyledProperty.RegisterInternal<ScrollViewer, float>(
                 nameof(ScrollBarSideMarginPixels),
                 -1f,
                 UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ScrollBarEndMarginPixelsProperty =
+        internal static readonly StyledProperty<float> ScrollBarEndMarginPixelsProperty =
             StyledProperty.RegisterInternal<ScrollViewer, float>(
                 nameof(ScrollBarEndMarginPixels),
                 -1f,
                 UiInvalidation.Arrange);
-        public static readonly StyledProperty<float> ScrollBarMinimumThumbPixelsProperty =
+        internal static readonly StyledProperty<float> ScrollBarMinimumThumbPixelsProperty =
             StyledProperty.RegisterInternal<ScrollViewer, float>(
                 nameof(ScrollBarMinimumThumbPixels),
                 MINIMUM_THUMB_PIXELS,
@@ -262,49 +262,49 @@ namespace Acrux.Layout
             StyledProperty.Register<ScrollViewer, Vector2>(
                 nameof(SmallChange), new Vector2(16f, 16f));
 
-        public static readonly StyledProperty<BackgroundBrush> ScrollBarTrackBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> ScrollBarTrackBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(ScrollBarTrackBackground),
                 new SolidColorBrush(new Color(82, 98, 107, 127)),
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> ScrollBarThumbBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> ScrollBarThumbBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(ScrollBarThumbBackground),
                 new SolidColorBrush(new Color(56, 64, 70, 248)),
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> VerticalScrollBarTrackBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> VerticalScrollBarTrackBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(VerticalScrollBarTrackBackground),
                 null,
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> VerticalScrollBarThumbBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> VerticalScrollBarThumbBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(VerticalScrollBarThumbBackground),
                 null,
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> HorizontalScrollBarTrackBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> HorizontalScrollBarTrackBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(HorizontalScrollBarTrackBackground),
                 null,
                 UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> HorizontalScrollBarThumbBackgroundProperty =
+        internal static readonly StyledProperty<BackgroundBrush> HorizontalScrollBarThumbBackgroundProperty =
             StyledProperty.RegisterInternal<ScrollViewer, BackgroundBrush>(
                 nameof(HorizontalScrollBarThumbBackground),
                 null,
                 UiInvalidation.Render);
 
-        public bool HorizontalScrollEnabled
+        internal bool HorizontalScrollEnabled
         {
             get { return HorizontalScrollBarVisibility != ScrollBarVisibility.Disabled; }
             set { HorizontalScrollBarVisibility = value ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled; }
         }
-        public bool VerticalScrollEnabled
+        internal bool VerticalScrollEnabled
         {
             get { return VerticalScrollBarVisibility != ScrollBarVisibility.Disabled; }
             set { VerticalScrollBarVisibility = value ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled; }
         }
-        public bool InputEnabled { get; set; } = true;
-        public float WheelStep
+        internal bool InputEnabled { get; set; } = true;
+        internal float WheelStep
         {
             get { return SmallChange.Y; }
             set { SmallChange = new Vector2(SmallChange.X, Math.Max(0f, value)); }
@@ -338,81 +338,81 @@ namespace Acrux.Layout
         public SnapPointsAlignment HorizontalSnapPointsAlignment { get { return GetValue(HorizontalSnapPointsAlignmentProperty); } set { SetValue(HorizontalSnapPointsAlignmentProperty, value); } }
         public SnapPointsAlignment VerticalSnapPointsAlignment { get { return GetValue(VerticalSnapPointsAlignmentProperty); } set { SetValue(VerticalSnapPointsAlignmentProperty, value); } }
         public Vector2 SmallChange { get { return GetValue(SmallChangeProperty); } set { SetValue(SmallChangeProperty, new Vector2(Math.Max(0f, value.X), Math.Max(0f, value.Y))); } }
-        public float ScrollerWidthPixels
+        internal float ScrollerWidthPixels
         {
             get { return GetValue(ScrollerWidthPixelsProperty); }
             set { SetValue(ScrollerWidthPixelsProperty, value); }
         }
-        public float ScrollBarVisualWidthPixels
+        internal float ScrollBarVisualWidthPixels
         {
             get { return GetValue(ScrollBarVisualWidthPixelsProperty); }
             set { SetValue(ScrollBarVisualWidthPixelsProperty, value); }
         }
-        public float ScrollBarSideMarginPixels
+        internal float ScrollBarSideMarginPixels
         {
             get { return GetValue(ScrollBarSideMarginPixelsProperty); }
             set { SetValue(ScrollBarSideMarginPixelsProperty, value); }
         }
-        public float ScrollBarEndMarginPixels
+        internal float ScrollBarEndMarginPixels
         {
             get { return GetValue(ScrollBarEndMarginPixelsProperty); }
             set { SetValue(ScrollBarEndMarginPixelsProperty, value); }
         }
-        public float ScrollBarMinimumThumbPixels
+        internal float ScrollBarMinimumThumbPixels
         {
             get { return GetValue(ScrollBarMinimumThumbPixelsProperty); }
             set { SetValue(ScrollBarMinimumThumbPixelsProperty, value); }
         }
-        public BackgroundBrush ScrollBarTrackBackground
+        internal BackgroundBrush ScrollBarTrackBackground
         {
             get { return GetValue(ScrollBarTrackBackgroundProperty); }
             set { SetValue(ScrollBarTrackBackgroundProperty, value); }
         }
-        public BackgroundBrush ScrollBarThumbBackground
+        internal BackgroundBrush ScrollBarThumbBackground
         {
             get { return GetValue(ScrollBarThumbBackgroundProperty); }
             set { SetValue(ScrollBarThumbBackgroundProperty, value); }
         }
-        public BackgroundBrush VerticalScrollBarTrackBackground
+        internal BackgroundBrush VerticalScrollBarTrackBackground
         {
             get { return GetValue(VerticalScrollBarTrackBackgroundProperty); }
             set { SetValue(VerticalScrollBarTrackBackgroundProperty, value); }
         }
-        public BackgroundBrush VerticalScrollBarThumbBackground
+        internal BackgroundBrush VerticalScrollBarThumbBackground
         {
             get { return GetValue(VerticalScrollBarThumbBackgroundProperty); }
             set { SetValue(VerticalScrollBarThumbBackgroundProperty, value); }
         }
-        public BackgroundBrush HorizontalScrollBarTrackBackground
+        internal BackgroundBrush HorizontalScrollBarTrackBackground
         {
             get { return GetValue(HorizontalScrollBarTrackBackgroundProperty); }
             set { SetValue(HorizontalScrollBarTrackBackgroundProperty, value); }
         }
-        public BackgroundBrush HorizontalScrollBarThumbBackground
+        internal BackgroundBrush HorizontalScrollBarThumbBackground
         {
             get { return GetValue(HorizontalScrollBarThumbBackgroundProperty); }
             set { SetValue(HorizontalScrollBarThumbBackgroundProperty, value); }
         }
 
-        public float HorizontalOffset
+        internal float HorizontalOffset
         {
             get { return _horizontalOffset; }
             set { SetOffsets(value, _verticalOffset, true); }
         }
 
-        public float VerticalOffset
+        internal float VerticalOffset
         {
             get { return _verticalOffset; }
             set { SetOffsets(_horizontalOffset, value, true); }
         }
 
-        public float ExtentWidth => _extentWidth;
-        public float ExtentHeight => _extentHeight;
-        public float ViewportWidth => _viewportBounds.Width;
-        public float ViewportHeight => _viewportBounds.Height;
+        internal float ExtentWidth => _extentWidth;
+        internal float ExtentHeight => _extentHeight;
+        internal float ViewportWidth => _viewportBounds.Width;
+        internal float ViewportHeight => _viewportBounds.Height;
         public RectangleF ViewportBounds => _viewportBounds;
-        public float MaxHorizontalOffset => Math.Max(0f, _extentWidth - _viewportBounds.Width);
-        public float MaxVerticalOffset => Math.Max(0f, _extentHeight - _viewportBounds.Height);
+        internal float MaxHorizontalOffset => Math.Max(0f, _extentWidth - _viewportBounds.Width);
+        internal float MaxVerticalOffset => Math.Max(0f, _extentHeight - _viewportBounds.Height);
         public bool IsHorizontallyScrollable => CanScrollHorizontally && MaxHorizontalOffset > 0f;
         public bool IsVerticallyScrollable => CanScrollVertically && MaxVerticalOffset > 0f;
         public Vector2 Extent => new Vector2(_extentWidth, _extentHeight);
@@ -425,7 +425,7 @@ namespace Acrux.Layout
         public override bool AcceptsKeyboardFocus => InputEnabled;
         public Action<ScrollChangedEventArgs> ScrollChanged { get; set; }
 
-        public void SetScrollBarColors(Color trackColor, Color thumbColor)
+        internal void SetScrollBarColors(Color trackColor, Color thumbColor)
         {
             ScrollBarTrackBackground = trackColor;
             ScrollBarThumbBackground = thumbColor;
@@ -508,7 +508,7 @@ namespace Acrux.Layout
             ArrangeTemplate(_panelBounds);
         }
 
-        public void RefreshContentLayout()
+        internal void RefreshContentLayout()
         {
             _panelBounds = GetPaddedBounds(Bounds);
             VisualElement child = Child;
@@ -563,12 +563,12 @@ namespace Acrux.Layout
             ArrangeContent(child);
         }
 
-        public void ScrollTo(float horizontalOffset, float verticalOffset)
+        void ScrollTo(float horizontalOffset, float verticalOffset)
         {
             SetOffsets(horizontalOffset, verticalOffset, true);
         }
 
-        public void ScrollBy(float horizontalDelta, float verticalDelta)
+        void ScrollBy(float horizontalDelta, float verticalDelta)
         {
             SetOffsets(_horizontalOffset + horizontalDelta, _verticalOffset + verticalDelta, true);
         }

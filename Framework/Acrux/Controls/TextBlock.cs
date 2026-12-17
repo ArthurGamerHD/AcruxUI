@@ -82,7 +82,7 @@ namespace Acrux.Controls
         public static readonly StyledProperty<HorizontalAlignment> TextAlignmentProperty =
             StyledProperty.Register<TextBlock, HorizontalAlignment>(
                 nameof(TextAlignment), HorizontalAlignment.Left, UiInvalidation.Render);
-        public static readonly StyledProperty<VerticalAlignment> VerticalTextAlignmentProperty =
+        internal static readonly StyledProperty<VerticalAlignment> VerticalTextAlignmentProperty =
             StyledProperty.RegisterInternal<TextBlock, VerticalAlignment>(
                 nameof(VerticalTextAlignment), VerticalAlignment.Center, UiInvalidation.Render);
         public static readonly StyledProperty<TextWrapping> TextWrappingProperty =
@@ -140,8 +140,8 @@ namespace Acrux.Controls
             set { SetValue(TextProperty, value); }
         }
 
-        public Func<string> TextProvider { get; set; }
-        public Func<Color> ColorProvider { get; set; }
+        internal Func<string> TextProvider { get; set; }
+        internal Func<Color> ColorProvider { get; set; }
 
         public float FontSize
         {
@@ -169,7 +169,7 @@ namespace Acrux.Controls
         }
 
         /// <summary>Vertical text alignment using the same primitive as layout.</summary>
-        public VerticalAlignment VerticalTextAlignment
+        internal VerticalAlignment VerticalTextAlignment
         {
             get { return GetValue(VerticalTextAlignmentProperty); }
             set { SetValue(VerticalTextAlignmentProperty, value); }

@@ -23,10 +23,10 @@
     <!-- Keen's rail textures are the whole control: a framed box (32x64 caps, a 4x64 centre) with the groove
          inside, drawn at full height (49.5 of 64 at 1080p: ~0.77). So the drawn track fills the slider, while the
          thumb (32x32, ~25 here) travels along the groove, which starts 16 texels (~12.5 here) into each cap. -->
-    <Setter Property="TrackVisualHeight" Value="1000" />
-    <Setter Property="TrackVisualInset" Value="0" />
-    <Setter Property="TrackInset" Value="12.5" />
-    <Setter Property="ThumbSize" Value="25" />
+    <Setter Property="SpaceEngineersSlider.TrackVisualHeight" Value="1000" />
+    <Setter Property="SpaceEngineersSlider.TrackVisualInset" Value="0" />
+    <Setter Property="SpaceEngineersSlider.TrackInset" Value="12.5" />
+    <Setter Property="SpaceEngineersSlider.ThumbSize" Value="25" />
   </Style>
   <Style Selector="Border.slider-track">
     <Setter Property="Background" Value="#00000000" />

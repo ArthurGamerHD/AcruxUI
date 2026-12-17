@@ -85,6 +85,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["ProgressBar"] = "Acrux.Controls.ProgressBar",
             ["RepeatButton"] = "Acrux.Controls.RepeatButton",
             ["Slider"] = "Acrux.Controls.Slider",
+            ["GridSplitter"] = "Acrux.Controls.GridSplitter",
             ["TabControl"] = "Acrux.Controls.TabControl",
             ["TabItem"] = "Acrux.Controls.TabItem",
             ["TextBlock"] = "Acrux.Controls.TextBlock",
@@ -866,12 +867,15 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 string propertyName = attribute.Name.LocalName;
                 if (propertyName == "name")
                     propertyName = "Name";
-                else if (propertyName == "Classes")
-                    propertyName = "StyleClass";
-                else if (propertyName == "IsEnabled")
-                    propertyName = "Enabled";
                 else if (IsGridPlacement(propertyName))
                     propertyName = GetGridPlacementProperty(propertyName);
+
+                // Classes="a b": Avalonia's style classes, added to the control's Classes.
+                if (propertyName == "Classes")
+                {
+                    EmitClasses(builder, target, targetType, attribute.Value, dataType, indent);
+                    continue;
+                }
 
                 if (IsType(targetType, "Acrux.Layout.Grid") &&
                     (propertyName == "Columns" || propertyName == "Rows"))
@@ -898,10 +902,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                         AppendIndent(builder, indent);
                         builder.Append(target);
                         builder.Append(propertyName == "ColumnDefinitions"
-                            ? ".SetColumnDefinitions("
-                            : ".SetRowDefinitions(");
+                            ? ".ColumnDefinitions = new global::Acrux.Layout.GridLength[] { "
+                            : ".RowDefinitions = new global::Acrux.Layout.GridLength[] { ");
                         builder.Append(definitions);
-                        builder.AppendLine(");");
+                        builder.AppendLine(" };");
                     }
                     continue;
                 }
@@ -976,7 +980,92 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             }
         }
 
-        // Classes.name="{Binding Flag}": the control has the class while the bool source is true (Control.SetStyleClass);
+        static bool HasClasses(INamedTypeSymbol targetType)
+        {
+            for (INamedTypeSymbol type = targetType; type != null; type = type.BaseType)
+                if (type.GetMembers("Classes").OfType<IPropertySymbol>().Any())
+                    return true;
+            return false;
+        }
+
+        // Classes="a b": each name is added to the control's Classes (literal names only, as Avalonia's).
+        // Classes="{Binding Names}" (an Acrux extension): the classes follow a string of space-separated names.
+        void EmitClasses(StringBuilder builder, string target, INamedTypeSymbol targetType, string value,
+            ITypeSymbol dataType, int indent)
+        {
+            if (!HasClasses(targetType))
+            {
+                Error(UnknownProperty, "'Classes' needs a styled control, not '" + targetType.Name + "'.");
+                return;
+            }
+            string bindingPath;
+            if (TryParseBinding(value, out bindingPath))
+            {
+                // As a string property's binding: a string source as is, any other through a Converter or StringFormat.
+                Acrux.Markup.BindingMarkup binding;
+                if (!Acrux.Markup.BindingMarkup.TryParse("{Binding " + bindingPath + "}", "Binding", out binding) ||
+                    binding.Path.IndexOf('.') >= 0 || dataType == null || binding.Mode == "TwoWay")
+                {
+                    Error(UnsupportedMarkup, "Classes bindings support one-way, one-segment paths only: '" + bindingPath + "'.");
+                    return;
+                }
+                bool formats = !string.IsNullOrWhiteSpace(binding.StringFormat);
+                ViewModelMember source = ViewModelMember.Find(dataType as INamedTypeSymbol, binding.Path, _compilation);
+                if (source == null || !source.ReadableByView ||
+                    (binding.ConverterKey == null && !formats && source.Type.SpecialType != SpecialType.System_String))
+                {
+                    Error(InvalidBinding, "Cannot bind 'Classes' to '" + dataType.Name + "." + binding.Path +
+                                          "': it needs a readable string of class names (or a Converter or StringFormat making one).");
+                    return;
+                }
+                string culture = binding.Culture == null ? "global::System.Globalization.CultureInfo.CurrentCulture" :
+                    "global::System.Globalization.CultureInfo.GetCultureInfo(" + SymbolDisplay.FormatLiteral(binding.Culture, true) + ")";
+                string converterVariable = null;
+                if (binding.ConverterKey != null)
+                {
+                    converterVariable = "__converter" + _nextVariable++;
+                    AppendIndent(builder, indent);
+                    builder.Append("global::Acrux.Data.Converters.IValueConverter ").Append(converterVariable).AppendLine(" = null;");
+                }
+                string valueType = source.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+                string miss = DeclareMiss(builder, indent);
+                AppendIndent(builder, indent);
+                builder.Append(target).Append(".Bind<object, ").Append(valueType).Append(">(")
+                    .Append(DesignGetter(dataType, source, source.Type, miss));
+                builder.Append(", delegate(").Append(valueType).Append(" value) { if (").Append(miss).Append(") return; ");
+                string names = "value";
+                if (binding.ConverterKey != null || formats)
+                    builder.Append("if (global::System.Object.ReferenceEquals(value, global::Acrux.Data.BindingOperations.DoNothing)) return; ");
+                if (binding.ConverterKey != null)
+                {
+                    builder.Append("object converted = global::Acrux.Extensions.ValueConverters.Convert(")
+                        .Append(converterVariable).Append(" ?? (").Append(converterVariable)
+                        .Append(" = global::Acrux.Extensions.ValueConverters.Resolve(").Append(target).Append(", ")
+                        .Append(SymbolDisplay.FormatLiteral(binding.ConverterKey, true)).Append(")), value, typeof(string), ")
+                        .Append(binding.Parameter == null ? "null" : SymbolDisplay.FormatLiteral(binding.Parameter, true))
+                        .Append(", ").Append(culture).Append(", ").Append(target)
+                        .Append("); if (global::System.Object.ReferenceEquals(converted, global::Acrux.Data.BindingOperations.DoNothing)) return; ");
+                    names = "converted";
+                }
+                if (formats)
+                    names = "(string)global::Acrux.Core.Binding.BindingStringFormat.Apply(" + names + ", typeof(string), " +
+                            SymbolDisplay.FormatLiteral(binding.StringFormat, true) + ", " + culture + ")";
+                else if (names != "value")
+                    names = "(" + names + " as string)";
+                builder.Append(target).Append(".Classes.Clear(); foreach (string __class in (").Append(names)
+                    .Append(" ?? string.Empty).Split(' ')) if (__class.Length > 0) ");
+                builder.Append(target).Append(".Classes.Add(__class); }, ");
+                builder.Append(SymbolDisplay.FormatLiteral(source.Name, true)).AppendLine(");");
+                return;
+            }
+            foreach (string name in (value ?? string.Empty).Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                AppendIndent(builder, indent);
+                builder.Append(target).Append(".Classes.Add(").Append(SymbolDisplay.FormatLiteral(name, true)).AppendLine(");");
+            }
+        }
+
+        // Classes.name="{Binding Flag}": the control has the class while the bool source is true (Classes.Set);
         // a literal True or False sets it once.
         void EmitClassToggle(
             StringBuilder builder,
@@ -992,10 +1081,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 Error(UnsupportedMarkup, "Invalid class name in 'Classes." + className + "'.");
                 return;
             }
-            bool styled = false;
-            for (INamedTypeSymbol type = targetType; type != null && !styled; type = type.BaseType)
-                styled = type.GetMembers("SetStyleClass").OfType<IMethodSymbol>().Any(m => m.Parameters.Length == 2);
-            if (!styled)
+            if (!HasClasses(targetType))
             {
                 Error(UnknownProperty, "'Classes." + className + "' needs a styled control, not '" + targetType.Name + "'.");
                 return;
@@ -1025,7 +1111,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 builder.Append(target).Append(".Bind<object, bool>(")
                     .Append(DesignGetter(dataType, source, source.Type, miss));
                 builder.Append(", delegate(bool value) { if (").Append(miss).Append(") return; ");
-                builder.Append(target).Append(".SetStyleClass(").Append(name).Append(", value); }, ");
+                builder.Append(target).Append(".Classes.Set(").Append(name).Append(", value); }, ");
                 builder.Append(SymbolDisplay.FormatLiteral(source.Name, true)).AppendLine(");");
                 return;
             }
@@ -1037,7 +1123,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 return;
             }
             AppendIndent(builder, indent);
-            builder.Append(target).Append(".SetStyleClass(").Append(name).Append(", ")
+            builder.Append(target).Append(".Classes.Set(").Append(name).Append(", ")
                 .Append(literal ? "true" : "false").AppendLine(");");
         }
 
@@ -1937,23 +2023,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             int indent)
         {
             AppendIndent(builder, indent);
-            if (IsType(parentType, "Acrux.Layout.Grid"))
-            {
-                builder.Append(parent);
-                builder.Append(".Set(");
-                builder.Append(child.Variable);
-                builder.Append(", ");
-                builder.Append(child.Variable);
-                builder.Append(".GridColumn, ");
-                builder.Append(child.Variable);
-                builder.Append(".GridRow, ");
-                builder.Append(child.Variable);
-                builder.Append(".GridColumnSpan, ");
-                builder.Append(child.Variable);
-                builder.Append(".GridRowSpan");
-                builder.AppendLine(");");
-            }
-            else if (IsType(parentType, "Acrux.Controls.Flyout"))
+            if (IsType(parentType, "Acrux.Controls.Flyout"))
             {
                 // A flyout's one child is its content, as Avalonia's Flyout.Content.
                 builder.Append(parent);

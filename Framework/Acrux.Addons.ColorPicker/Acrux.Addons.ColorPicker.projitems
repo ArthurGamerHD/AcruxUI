@@ -10,6 +10,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)HsvColor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ColorSlider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ColorView.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Extensions\ColorPickerExtensions.cs" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)Styles\**\*.xaml" Link="Content\Data\Gui\Styles\Acrux\Addons\%(RecursiveDir)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </AdditionalFiles>

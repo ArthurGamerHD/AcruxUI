@@ -230,8 +230,9 @@ namespace Acrux.Controls
             if (!MatchesPath(path))
             {
                 ClearChildren();
+                // The layer is outside the tree: each panel takes its item's data context, as the item's children would.
                 for (int i = 0; i < path.Count; i++)
-                    AddChild(path[i].SubMenu);
+                    AddChild(path[i].SubMenu).InheritDataContext(path[i].DataContext);
             }
 
             Measure(area.Size);

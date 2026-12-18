@@ -1110,6 +1110,7 @@ member Acrux.Controls.Border.set_UseGeneratedTexture : System.Action<object, boo
 member Acrux.Controls.Button.DrawPresenterContent`0(object,global::VRageMath.RectangleF) : System.Action<object, object, VRageMath.RectangleF>
 member Acrux.Controls.Button.InvokeClick`0() : System.Action<object>
 member Acrux.Controls.Button.MeasureDrawnContent`0() : System.Func<object, VRageMath.Vector2>
+member Acrux.Controls.Button.OnClick`0() : System.Action<object>
 member Acrux.Controls.Button.OnFlyoutClosed`0() : System.Action<object>
 member Acrux.Controls.Button.add_Click : System.Action<object, System.Action<object, object>>
 member Acrux.Controls.Button.ctor() : System.Func<object>
@@ -1178,6 +1179,7 @@ member Acrux.Controls.Button.get_TextScale : System.Func<object, float>
 member Acrux.Controls.Button.get_UseMissingIconFallback : System.Func<object, bool>
 member Acrux.Controls.Button.get_VerticalContentAlignment : System.Func<object, int>
 member Acrux.Controls.Button.hook.InvokeClick() : System.Action<System.Action<object>>
+member Acrux.Controls.Button.hook.OnClick() : System.Action<System.Action<object>>
 member Acrux.Controls.Button.hook.OnFlyoutClosed() : System.Action<System.Action<object>>
 member Acrux.Controls.Button.set_Background : System.Action<object, object>
 member Acrux.Controls.Button.set_BorderBrush : System.Action<object, VRageMath.Color>
@@ -1236,6 +1238,15 @@ member Acrux.Controls.Chrome.CaptionButton.get_Glyph : System.Func<object, int>
 member Acrux.Controls.Chrome.CaptionButton.set_Glyph : System.Action<object, int>
 member Acrux.Controls.Chrome.CaptionGlyphs.Release`0()s : System.Action
 member Acrux.Controls.Chrome.CaptionGlyphs.TryGet#out(object,int,bool,out object)s : System.Func<object, int, bool, object[]>
+member Acrux.Controls.Classes.AddRange`0(global::System.Collections.Generic.IEnumerable<string>) : System.Action<object, System.Collections.Generic.IEnumerable<string>>
+member Acrux.Controls.Classes.Add`0(string) : System.Action<object, string>
+member Acrux.Controls.Classes.Clear`0() : System.Action<object>
+member Acrux.Controls.Classes.Contains`0(string) : System.Func<object, string, bool>
+member Acrux.Controls.Classes.Remove`0(string) : System.Func<object, string, bool>
+member Acrux.Controls.Classes.Set`0(string,bool) : System.Action<object, string, bool>
+member Acrux.Controls.Classes.ctor(object) : System.Func<object, object>
+member Acrux.Controls.Classes.get_Count : System.Func<object, int>
+member Acrux.Controls.Classes.get_Item(int) : System.Func<object, int, string>
 member Acrux.Controls.ComboBox.Close`0() : System.Action<object>
 member Acrux.Controls.ComboBox.Configure`0(global::VRageMath.RectangleF,float) : System.Action<object, VRageMath.RectangleF, float>
 member Acrux.Controls.ComboBox.OnDropDownOpenChanged`0(bool) : System.Action<object, bool>
@@ -1479,6 +1490,7 @@ member Acrux.Controls.ListBox.SelectIndex`0(int,bool) : System.Action<object, in
 member Acrux.Controls.ListBox.Select`0(object,bool) : System.Action<object, object, bool>
 member Acrux.Controls.ListBox.ctor() : System.Func<object>
 member Acrux.Controls.ListBox.field_BackgroundProperty : System.Func<object>
+member Acrux.Controls.ListBox.field_BorderBrushProperty : System.Func<object>
 member Acrux.Controls.ListBox.field_BorderProperty : System.Func<object>
 member Acrux.Controls.ListBox.field_BorderThicknessProperty : System.Func<object>
 member Acrux.Controls.ListBox.field_ItemBackgroundProperty : System.Func<object>
@@ -1487,6 +1499,7 @@ member Acrux.Controls.ListBox.field_ItemBorderThicknessProperty : System.Func<ob
 member Acrux.Controls.ListBox.field_ItemPaddingProperty : System.Func<object>
 member Acrux.Controls.ListBox.field_SelectedItemBackgroundProperty : System.Func<object>
 member Acrux.Controls.ListBox.get_Background : System.Func<object, object>
+member Acrux.Controls.ListBox.get_BorderBrush : System.Func<object, VRageMath.Color>
 member Acrux.Controls.ListBox.get_BorderColor : System.Func<object, VRageMath.Color>
 member Acrux.Controls.ListBox.get_BorderThickness : System.Func<object, VRageMath.Vector4>
 member Acrux.Controls.ListBox.get_ItemBackground : System.Func<object, object>
@@ -1498,21 +1511,25 @@ member Acrux.Controls.ListBox.get_SelectedItem : System.Func<object, object>
 member Acrux.Controls.ListBox.get_SelectedItemBackground : System.Func<object, object>
 member Acrux.Controls.ListBox.get_SelectionChanged : System.Func<object, System.Action<object>>
 member Acrux.Controls.ListBox.set_Background : System.Action<object, object>
+member Acrux.Controls.ListBox.set_BorderBrush : System.Action<object, VRageMath.Color>
 member Acrux.Controls.ListBox.set_BorderColor : System.Action<object, VRageMath.Color>
 member Acrux.Controls.ListBox.set_BorderThickness : System.Action<object, VRageMath.Vector4>
 member Acrux.Controls.ListBox.set_ItemBackground : System.Action<object, object>
 member Acrux.Controls.ListBox.set_ItemBorder : System.Action<object, VRageMath.Color>
 member Acrux.Controls.ListBox.set_ItemBorderThickness : System.Action<object, VRageMath.Vector4>
 member Acrux.Controls.ListBox.set_ItemPadding : System.Action<object, VRageMath.Vector4>
+member Acrux.Controls.ListBox.set_SelectedIndex : System.Action<object, int>
 member Acrux.Controls.ListBox.set_SelectedItem : System.Action<object, object>
 member Acrux.Controls.ListBox.set_SelectedItemBackground : System.Action<object, object>
 member Acrux.Controls.ListBox.set_SelectionChanged : System.Action<object, System.Action<object>>
 member Acrux.Controls.ListBoxItem.ctor() : System.Func<object>
 member Acrux.Controls.ListBoxItem.field_BackgroundProperty : System.Func<object>
+member Acrux.Controls.ListBoxItem.field_BorderBrushProperty : System.Func<object>
 member Acrux.Controls.ListBoxItem.field_BorderProperty : System.Func<object>
 member Acrux.Controls.ListBoxItem.field_BorderThicknessProperty : System.Func<object>
 member Acrux.Controls.ListBoxItem.field_SelectedBackgroundProperty : System.Func<object>
 member Acrux.Controls.ListBoxItem.get_Background : System.Func<object, object>
+member Acrux.Controls.ListBoxItem.get_BorderBrush : System.Func<object, VRageMath.Color>
 member Acrux.Controls.ListBoxItem.get_BorderColor : System.Func<object, VRageMath.Color>
 member Acrux.Controls.ListBoxItem.get_BorderThickness : System.Func<object, VRageMath.Vector4>
 member Acrux.Controls.ListBoxItem.get_Clicked : System.Func<object, System.Action<object>>
@@ -1521,6 +1538,7 @@ member Acrux.Controls.ListBoxItem.get_Item : System.Func<object, object>
 member Acrux.Controls.ListBoxItem.get_MoveSelection : System.Func<object, System.Action<object, int>>
 member Acrux.Controls.ListBoxItem.get_SelectedBackground : System.Func<object, object>
 member Acrux.Controls.ListBoxItem.set_Background : System.Action<object, object>
+member Acrux.Controls.ListBoxItem.set_BorderBrush : System.Action<object, VRageMath.Color>
 member Acrux.Controls.ListBoxItem.set_BorderColor : System.Action<object, VRageMath.Color>
 member Acrux.Controls.ListBoxItem.set_BorderThickness : System.Action<object, VRageMath.Vector4>
 member Acrux.Controls.ListBoxItem.set_Clicked : System.Action<object, System.Action<object>>
@@ -1791,6 +1809,7 @@ member Acrux.Controls.Primitives.ScrollBar.set_ViewportSize : System.Action<obje
 member Acrux.Controls.Primitives.ScrollBar.set_Visibility : System.Action<object, int>
 member Acrux.Controls.Primitives.ScrollEventArgs.ctor(int,float) : System.Func<int, float, object>
 member Acrux.Controls.Primitives.ScrollEventArgs.get_NewValue : System.Func<object, float>
+member Acrux.Controls.Primitives.ScrollEventArgs.get_ScrollEventType : System.Func<object, int>
 member Acrux.Controls.Primitives.ScrollEventArgs.get_Type : System.Func<object, int>
 member Acrux.Controls.Primitives.Thumb.ctor() : System.Func<object>
 member Acrux.Controls.Primitives.Thumb.field_BackgroundProperty : System.Func<object>
@@ -1808,9 +1827,12 @@ member Acrux.Controls.Primitives.Thumb.set_DragDelta : System.Action<object, Sys
 member Acrux.Controls.Primitives.Thumb.set_DragStarted : System.Action<object, System.Action<VRageMath.Vector2>>
 member Acrux.Controls.Primitives.Thumb.set_PointerOverBackground : System.Action<object, object>
 member Acrux.Controls.Primitives.Thumb.set_PressedBackground : System.Action<object, object>
+member Acrux.Controls.Primitives.ToggleButton.OnIsCheckedChanged`0(object) : System.Action<object, object>
 member Acrux.Controls.Primitives.ToggleButton.Toggle`0() : System.Action<object>
+member Acrux.Controls.Primitives.ToggleButton.add_IsCheckedChanged : System.Action<object, System.Action<object, object>>
 member Acrux.Controls.Primitives.ToggleButton.ctor() : System.Func<object>
 member Acrux.Controls.Primitives.ToggleButton.ctor()#remote : System.Func<object, object>
+member Acrux.Controls.Primitives.ToggleButton.field_IsCheckedChangedEvent : System.Func<object>
 member Acrux.Controls.Primitives.ToggleButton.field_IsCheckedProperty : System.Func<object>
 member Acrux.Controls.Primitives.ToggleButton.field_IsThreeStateProperty : System.Func<object>
 member Acrux.Controls.Primitives.ToggleButton.get_CheckedChanged : System.Func<object, System.Action<bool?>>
@@ -1818,6 +1840,7 @@ member Acrux.Controls.Primitives.ToggleButton.get_CurrentCheckedValue : System.F
 member Acrux.Controls.Primitives.ToggleButton.get_IsChecked : System.Func<object, bool?>
 member Acrux.Controls.Primitives.ToggleButton.get_IsCheckedProvider : System.Func<object, System.Func<bool?>>
 member Acrux.Controls.Primitives.ToggleButton.get_IsThreeState : System.Func<object, bool>
+member Acrux.Controls.Primitives.ToggleButton.hook.OnIsCheckedChanged(object) : System.Action<System.Action<object, object>>
 member Acrux.Controls.Primitives.ToggleButton.hook.Toggle() : System.Action<System.Action<object>>
 member Acrux.Controls.Primitives.ToggleButton.set_CheckedChanged : System.Action<object, System.Action<bool?>>
 member Acrux.Controls.Primitives.ToggleButton.set_IsChecked : System.Action<object, bool?>
@@ -2215,6 +2238,7 @@ member Acrux.Controls.Window.Open`0() : System.Action<object>
 member Acrux.Controls.Window.SetActiveWindow`0(object) : System.Action<object, object>
 member Acrux.Controls.Window.SetPlatformResource`0(string,object) : System.Action<object, string, object>
 member Acrux.Controls.Window.SetRenderScaling`0(float) : System.Action<object, float>
+member Acrux.Controls.Window.Show`0() : System.Action<object>
 member Acrux.Controls.Window.Show`0(object) : System.Action<object, object>
 member Acrux.Controls.Window.UnbindOpen`0(byte) : System.Func<object, byte, bool>
 member Acrux.Controls.Window.add_Activated : System.Action<object, System.Action>
@@ -2328,10 +2352,12 @@ member Acrux.Core.Control.field_OpacityProperty : System.Func<object>
 member Acrux.Core.Control.field_RenderTransformProperty : System.Func<object>
 member Acrux.Core.Control.field_VerticalAlignmentProperty : System.Func<object>
 member Acrux.Core.Control.field_WidthProperty : System.Func<object>
+member Acrux.Core.Control.get_Classes : System.Func<object, object>
 member Acrux.Core.Control.get_ClipToBounds : System.Func<object, bool>
 member Acrux.Core.Control.get_ContextMenu : System.Func<object, object>
 member Acrux.Core.Control.get_Cursor : System.Func<object, byte>
 member Acrux.Core.Control.get_IsDisabledState : System.Func<object, bool>
+member Acrux.Core.Control.get_IsEnabled : System.Func<object, bool>
 member Acrux.Core.Control.get_IsVisible : System.Func<object, bool>
 member Acrux.Core.Control.get_Name : System.Func<object, string>
 member Acrux.Core.Control.get_Opacity : System.Func<object, float>
@@ -2350,6 +2376,7 @@ member Acrux.Core.Control.hook.UpdatePseudoClasses() : System.Action<System.Acti
 member Acrux.Core.Control.set_ClipToBounds : System.Action<object, bool>
 member Acrux.Core.Control.set_ContextMenu : System.Action<object, object>
 member Acrux.Core.Control.set_Cursor : System.Action<object, byte>
+member Acrux.Core.Control.set_IsEnabled : System.Action<object, bool>
 member Acrux.Core.Control.set_IsVisible : System.Action<object, bool>
 member Acrux.Core.Control.set_Name : System.Action<object, string>
 member Acrux.Core.Control.set_Opacity : System.Action<object, float>
@@ -2739,12 +2766,324 @@ member Acrux.Dialogs.ModStorage.get_Name : System.Func<object, string>
 member Acrux.Dialogs.ModStorage.set_Name : System.Action<object, string>
 member Acrux.Dialogs.NativeDialogs.OpenNativeTextBox`0(string,string,string,global::System.Action<string>,bool)s : System.Action<string, string, string, System.Action<string>, bool>
 member Acrux.Dialogs.NativeDialogs.get_IsNativeTextBoxOpen : System.Func<bool>
+member Acrux.Extensions.BorderExtensions.GetBackgroundColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.BorderExtensions.GetBackgroundColor`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.BorderExtensions.GetBorderColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.BorderExtensions.SetBackgroundColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.BorderExtensions.SetBackgroundColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.BorderExtensions.SetBorderColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.ButtonExtensions.GetClicked`0(object)s : System.Func<object, System.Action>
+member Acrux.Extensions.ButtonExtensions.GetSelectedProvider`0(object)s : System.Func<object, System.Func<bool>>
+member Acrux.Extensions.ButtonExtensions.GetText`0(object)s : System.Func<object, string>
+member Acrux.Extensions.ButtonExtensions.SetClicked`0(object,global::System.Action)s : System.Action<object, System.Action>
+member Acrux.Extensions.ButtonExtensions.SetSelectedProvider`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>>
+member Acrux.Extensions.ButtonExtensions.SetText`0(object,string)s : System.Action<object, string>
 member Acrux.Extensions.ClickEffect.GetIsEnabled`0(object)s : System.Func<object, bool>
 member Acrux.Extensions.ClickEffect.Install`0()s : System.Action
 member Acrux.Extensions.ClickEffect.SetIsEnabled`0(object,bool)s : System.Action<object, bool>
 member Acrux.Extensions.ClickEffect.Uninstall`0()s : System.Action
 member Acrux.Extensions.ClickEffect.field_IsEnabledProperty : System.Func<object>
+member Acrux.Extensions.ColorHexExtensions.ToHex`0(global::VRageMath.Color,bool)s : System.Func<VRageMath.Color, bool, string>
+member Acrux.Extensions.ColorHexExtensions.TryParseHex#out(string,byte,out global::VRageMath.Color)s : System.Func<string, byte, object[]>
+member Acrux.Extensions.ColorViewExtensions.GetHexText`0(object)s : System.Func<object, string>
+member Acrux.Extensions.ColorViewExtensions.field_DefaultPalette : System.Func<System.Collections.Generic.IList<VRageMath.Color>>
+member Acrux.Extensions.ComboBoxExtensions.Close`0(object)s : System.Action<object>
+member Acrux.Extensions.ComboBoxExtensions.GetIsOpen`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.ComboBoxExtensions.GetItemLabel`0(object)s : System.Func<object, System.Func<object, string>>
+member Acrux.Extensions.ComboBoxExtensions.GetStateChanged`0(object)s : System.Func<object, System.Action>
+member Acrux.Extensions.ComboBoxExtensions.Open`0(object)s : System.Action<object>
+member Acrux.Extensions.ComboBoxExtensions.SetItemLabel`0(object,global::System.Func<object, string>)s : System.Action<object, System.Func<object, string>>
+member Acrux.Extensions.ComboBoxExtensions.SetStateChanged`0(object,global::System.Action)s : System.Action<object, System.Action>
+member Acrux.Extensions.ControlExtensions.GetStyleClass`0(object)s : System.Func<object, string>
+member Acrux.Extensions.ControlExtensions.HasPseudoClass`0(object,string)s : System.Func<object, string, bool>
+member Acrux.Extensions.ControlExtensions.SetStyleClass`0(object,string)s : System.Action<object, string>
+member Acrux.Extensions.ControlExtensions.SetStyleClass`0(object,string,bool)s : System.Action<object, string, bool>
+member Acrux.Extensions.DropDownButtonExtensions.GetIsDropDownOpen`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.DropDownButtonExtensions.SetIsDropDownOpen`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.DropDownButtonExtensions.field_IsDropDownOpenProperty : System.Func<object>
+member Acrux.Extensions.FlyoutExtensions.field_FlyoutPresenterClassesProperty : System.Func<object>
+member Acrux.Extensions.GridExtensions.GetColumns`0(object)s : System.Func<object, float[]>
+member Acrux.Extensions.GridExtensions.GetRows`0(object)s : System.Func<object, float[]>
+member Acrux.Extensions.GridExtensions.SetColumnDefinitions`0(object,object[])s : System.Action<object, object[]>
+member Acrux.Extensions.GridExtensions.SetColumns`0(object,float[])s : System.Action<object, float[]>
+member Acrux.Extensions.GridExtensions.SetRowDefinitions`0(object,object[])s : System.Action<object, object[]>
+member Acrux.Extensions.GridExtensions.SetRowLayout`0(object,object[])s : System.Action<object, object[]>
+member Acrux.Extensions.GridExtensions.SetRows`0(object,float[])s : System.Action<object, float[]>
+member Acrux.Extensions.GridExtensions.Set`1(object,object,int,int,int,int)s : System.Func<object, object, int, int, int, int, object>
 member Acrux.Extensions.IClickEffect.Play`0(object) : System.Action<object, object>
+member Acrux.Extensions.ListBoxExtensions.GetBorderColor`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.ListBoxExtensions.SelectIndex`0(object,int,bool)s : System.Action<object, int, bool>
+member Acrux.Extensions.ListBoxExtensions.Select`0(object,object,bool)s : System.Action<object, object, bool>
+member Acrux.Extensions.ListBoxExtensions.SetBorderColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.ListBoxExtensions.field_BorderProperty : System.Func<object>
+member Acrux.Extensions.ListBoxItemExtensions.GetBorderColor`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.ListBoxItemExtensions.SetBorderColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.ListBoxItemExtensions.field_BorderProperty : System.Func<object>
+member Acrux.Extensions.ProgressBarExtensions.GetFraction`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ProgressBarExtensions.SetFraction`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollBarExtensions.GetThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollBarExtensions.GetTrackBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollBarExtensions.SetThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollBarExtensions.SetTrackBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollBarExtensions.field_ThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollBarExtensions.field_TrackBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.GetExtentHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetExtentWidth`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetExtent`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalOffset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollBarThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollBarTrackBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollEnabled`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.GetInputEnabled`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.GetMaxHorizontalOffset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetMaxVerticalOffset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetNewOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.ScrollViewerExtensions.GetOldOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarEndMarginPixels`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarSideMarginPixels`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarTrackBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarVisualWidthPixels`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetVerticalOffset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollBarThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollBarTrackBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollEnabled`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.GetViewportHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetViewportWidth`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.GetViewport`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.ScrollViewerExtensions.GetWheelStep`0(object)s : System.Func<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.RefreshContentLayout`0(object)s : System.Action<object>
+member Acrux.Extensions.ScrollViewerExtensions.ScrollBy`0(object,float,float)s : System.Action<object, float, float>
+member Acrux.Extensions.ScrollViewerExtensions.ScrollTo`0(object,float,float)s : System.Action<object, float, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalOffset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollBarThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollBarTrackBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollEnabled`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.SetInputEnabled`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarColors`0(object,global::VRageMath.Color,global::VRageMath.Color)s : System.Action<object, VRageMath.Color, VRageMath.Color>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarEndMarginPixels`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarSideMarginPixels`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarTrackBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarVisualWidthPixels`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetVerticalOffset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollBarThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollBarTrackBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollEnabled`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.ScrollViewerExtensions.SetWheelStep`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.ScrollViewerExtensions.field_HorizontalScrollBarThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_HorizontalScrollBarTrackBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_ScrollBarEndMarginPixelsProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_ScrollBarSideMarginPixelsProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_ScrollBarThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_ScrollBarTrackBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_ScrollBarVisualWidthPixelsProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_VerticalScrollBarThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ScrollViewerExtensions.field_VerticalScrollBarTrackBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SliderExtensions.GetFillBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SliderExtensions.GetThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SliderExtensions.GetThumbShadowOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.SliderExtensions.GetThumbShadow`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SliderExtensions.GetTrackBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SliderExtensions.GetValueProvider`0(object)s : System.Func<object, System.Func<float>>
+member Acrux.Extensions.SliderExtensions.SetFillBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SliderExtensions.SetThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SliderExtensions.SetThumbShadowOffset`0(object,global::VRageMath.Vector2)s : System.Action<object, VRageMath.Vector2>
+member Acrux.Extensions.SliderExtensions.SetThumbShadow`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SliderExtensions.SetTrackBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SliderExtensions.SetValueProvider`0(object,global::System.Func<float>)s : System.Action<object, System.Func<float>>
+member Acrux.Extensions.SliderExtensions.field_FillBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SliderExtensions.field_ThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SliderExtensions.field_ThumbShadowOffsetProperty : System.Func<object>
+member Acrux.Extensions.SliderExtensions.field_ThumbShadowProperty : System.Func<object>
+member Acrux.Extensions.SliderExtensions.field_TrackBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked`0(object)s : System.Func<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter`0(object)s : System.Func<object, System.Action<object>>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName`0(object)s : System.Func<object, string>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked`0(object)s : System.Func<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetClicked`0(object,global::System.Action)s : System.Action<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetCustomTexturePainter`0(object,global::System.Action<object>)s : System.Action<object, System.Action<object>>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetGeneratedTextureName`0(object,string)s : System.Action<object, string>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetInteractive`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetSecondaryClicked`0(object,global::System.Action)s : System.Action<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetShadowColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetShadowOffset`0(object,global::VRageMath.Vector2)s : System.Action<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetUseGeneratedTexture`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon`0(object)s : System.Func<object, string>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked`0(object)s : System.Func<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape`0(object)s : System.Func<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIconRotation`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIconScale`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIcon`0(object,string)s : System.Action<object, string>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetScale`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSecondaryClicked`0(object,global::System.Action)s : System.Action<object, System.Action>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSelected`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSeparatorInset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSeparatorThickness`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSeparator`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetShadowColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetShadowOffset`0(object,global::VRageMath.Vector2)s : System.Action<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetShape`0(object,int)s : System.Action<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetShowTopSeparator`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetTextScale`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetUseMissingIconFallback`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_IconScaleProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_ScaleProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_SeparatorInsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_SeparatorProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_SeparatorThicknessProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_ShadowOffsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_ShadowProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_ShapeProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_TextScaleProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.field_UseMissingIconFallbackProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.SetThumbSize`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.SetTrackHeight`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.SetTrackInset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.field_ThumbSizeProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.field_TrackHeightProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.field_TrackInsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.Configure`0(object,global::VRageMath.RectangleF,float)s : System.Action<object, VRageMath.RectangleF, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetHeaderHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetIndicatorSize`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetOpenDirection`0(object)s : System.Func<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetOptionHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetPopupPadding`0(object)s : System.Func<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetSpacing`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetTextScale`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetHeaderHeight`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetIndicatorSize`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetOpenDirection`0(object,int)s : System.Action<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetOptionHeight`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetPopupPadding`0(object,global::VRageMath.Vector4)s : System.Action<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetSpacing`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetTextScale`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_HeaderHeightProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_IndicatorSizeProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_OptionHeightProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_PopupPaddingProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_SpacingProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.field_TextScaleProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness`0(object)s : System.Func<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding`0(object)s : System.Func<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBorderThickness`0(object,global::VRageMath.Vector4)s : System.Action<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBorder`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemPadding`0(object,global::VRageMath.Vector4)s : System.Action<object, VRageMath.Vector4>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetSelectedItemBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.field_ItemBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.field_ItemBorderProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.field_ItemBorderThicknessProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.field_ItemPaddingProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.field_SelectedItemBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.GetSelectedBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.SetSelectedBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.field_SelectedBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersProgressBar.GetIsReversed`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersProgressBar.SetIsReversed`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersProgressBar.field_IsReversedProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.GetMinimumThumbLength`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.GetThickness`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.SetMinimumThumbLength`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.SetThickness`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.field_MinimumThumbLengthProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollBar.field_ThicknessProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.SetScrollBarMinimumThumbPixels`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.SetScrollerWidthPixels`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.field_ScrollBarMinimumThumbPixelsProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.field_ScrollerWidthPixelsProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.GetThumbSize`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.GetTrackHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.GetTrackInset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.GetTrackVisualHeight`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.GetTrackVisualInset`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetThumbSize`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackHeight`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackInset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackVisualHeight`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackVisualInset`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.field_ThumbSizeProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.field_TrackHeightProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.field_TrackInsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.field_TrackVisualHeightProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.field_TrackVisualInsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment`0(object)s : System.Func<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.SetVerticalTextAlignment`0(object,int)s : System.Action<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.field_VerticalTextAlignmentProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken`0(object)s : System.Func<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset`0(object)s : System.Func<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow`0(object)s : System.Func<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames`0(object)s : System.Func<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetDarken`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetThumbBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetThumbShadowOffset`0(object,global::VRageMath.Vector2)s : System.Action<object, VRageMath.Vector2>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetThumbShadow`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetTransitionFrames`0(object,int)s : System.Action<object, int>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.field_DarkenProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.field_ThumbBackgroundProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.field_ThumbShadowOffsetProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.field_ThumbShadowProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.field_TransitionFramesProperty : System.Func<object>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetIsOpen`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.SetCloseOnEscape`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.TextBlockExtensions.GetColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.TextBlockExtensions.GetTextProvider`0(object)s : System.Func<object, System.Func<string>>
+member Acrux.Extensions.TextBlockExtensions.SetColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>>
+member Acrux.Extensions.TextBlockExtensions.SetTextProvider`0(object,global::System.Func<string>)s : System.Action<object, System.Func<string>>
+member Acrux.Extensions.TextBoxExtensions.GetTextScale`0(object)s : System.Func<object, float>
+member Acrux.Extensions.TextBoxExtensions.GetValueChanged`0(object)s : System.Func<object, System.Action<string>>
+member Acrux.Extensions.TextBoxExtensions.GetValue`0(object)s : System.Func<object, string>
+member Acrux.Extensions.TextBoxExtensions.SetTextScale`0(object,float)s : System.Action<object, float>
+member Acrux.Extensions.TextBoxExtensions.SetValueChanged`0(object,global::System.Action<string>)s : System.Action<object, System.Action<string>>
+member Acrux.Extensions.TextBoxExtensions.SetValue`0(object,string)s : System.Action<object, string>
+member Acrux.Extensions.TextBoxExtensions.field_TextScaleProperty : System.Func<object>
+member Acrux.Extensions.ThumbExtensions.GetPointerOverBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ThumbExtensions.GetPressedBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.ThumbExtensions.SetPointerOverBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ThumbExtensions.SetPressedBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.ThumbExtensions.field_PointerOverBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ThumbExtensions.field_PressedBackgroundProperty : System.Func<object>
+member Acrux.Extensions.ToggleButtonExtensions.GetCheckedChanged`0(object)s : System.Func<object, System.Action<bool?>>
+member Acrux.Extensions.ToggleButtonExtensions.GetIsCheckedProvider`0(object)s : System.Func<object, System.Func<bool?>>
+member Acrux.Extensions.ToggleButtonExtensions.SetCheckedChanged`0(object,global::System.Action<bool?>)s : System.Action<object, System.Action<bool?>>
+member Acrux.Extensions.ToggleButtonExtensions.SetIsCheckedProvider`0(object,global::System.Func<bool?>)s : System.Action<object, System.Func<bool?>>
+member Acrux.Extensions.ToggleSwitchExtensions.GetChanged`0(object)s : System.Func<object, System.Action<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.GetGetState`0(object)s : System.Func<object, System.Func<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.GetIsOnProvider`0(object)s : System.Func<object, System.Func<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.GetValueChanged`0(object)s : System.Func<object, System.Action<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.SetChanged`0(object,global::System.Action<bool>)s : System.Action<object, System.Action<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.SetGetState`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.SetIsOnProvider`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>>
+member Acrux.Extensions.ToggleSwitchExtensions.SetValueChanged`0(object,global::System.Action<bool>)s : System.Action<object, System.Action<bool>>
+member Acrux.Extensions.TrackExtensions.GetBackground`0(object)s : System.Func<object, object>
+member Acrux.Extensions.TrackExtensions.SetBackground`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.TrackExtensions.field_BackgroundProperty : System.Func<object>
 member Acrux.Extensions.VirtualizingUniformGrid.ctor() : System.Func<object>
 member Acrux.Extensions.VirtualizingUniformGrid.field_ColumnSpacingProperty : System.Func<object>
 member Acrux.Extensions.VirtualizingUniformGrid.field_ColumnsProperty : System.Func<object>
@@ -2755,7 +3094,12 @@ member Acrux.Extensions.VirtualizingUniformGrid.get_RowSpacing : System.Func<obj
 member Acrux.Extensions.VirtualizingUniformGrid.set_ColumnSpacing : System.Action<object, float>
 member Acrux.Extensions.VirtualizingUniformGrid.set_Columns : System.Action<object, int>
 member Acrux.Extensions.VirtualizingUniformGrid.set_RowSpacing : System.Action<object, float>
+member Acrux.Extensions.VisualExtensions.GetEnabled`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.VisualExtensions.GetVisible`0(object)s : System.Func<object, bool>
+member Acrux.Extensions.VisualExtensions.SetEnabled`0(object,bool)s : System.Action<object, bool>
+member Acrux.Extensions.VisualExtensions.SetVisible`0(object,bool)s : System.Action<object, bool>
 member Acrux.Extensions.WindowDialogs.ShowModal`0(object,object)s : System.Action<object, object>
+member Acrux.Extensions.WindowExtensions.Open`0(object)s : System.Action<object>
 member Acrux.Gui.CreateVisualTree`0(object) : System.Func<object, object, object>
 member Acrux.Gui.CreateVisualTree`0(object,object) : System.Func<object, object, object, object>
 member Acrux.Gui.PrepareRender`0(object)s : System.Func<object, object>
@@ -2794,10 +3138,18 @@ member Acrux.Layout.Decorator.hook.GetLayoutPadding() : System.Action<System.Fun
 member Acrux.Layout.Decorator.hook.IsAuxiliaryChild(object) : System.Action<System.Func<object, object, bool>>
 member Acrux.Layout.Decorator.set_Child : System.Action<object, object>
 member Acrux.Layout.Decorator.set_Padding : System.Action<object, VRageMath.Vector4>
+member Acrux.Layout.Grid.GetColumnSpan`0(object)s : System.Func<object, int>
+member Acrux.Layout.Grid.GetColumn`0(object)s : System.Func<object, int>
+member Acrux.Layout.Grid.GetRowSpan`0(object)s : System.Func<object, int>
+member Acrux.Layout.Grid.GetRow`0(object)s : System.Func<object, int>
 member Acrux.Layout.Grid.SetColumnDefinitions`0(object[]) : System.Action<object, object[]>
+member Acrux.Layout.Grid.SetColumnSpan`0(object,int)s : System.Action<object, int>
+member Acrux.Layout.Grid.SetColumn`0(object,int)s : System.Action<object, int>
 member Acrux.Layout.Grid.SetColumns`0(float[]) : System.Action<object, float[]>
 member Acrux.Layout.Grid.SetRowDefinitions`0(object[]) : System.Action<object, object[]>
 member Acrux.Layout.Grid.SetRowLayout`0(object[]) : System.Action<object, object[]>
+member Acrux.Layout.Grid.SetRowSpan`0(object,int)s : System.Action<object, int>
+member Acrux.Layout.Grid.SetRow`0(object,int)s : System.Action<object, int>
 member Acrux.Layout.Grid.SetRows`0(float[]) : System.Action<object, float[]>
 member Acrux.Layout.Grid.Set`1(object,int,int,int,int) : System.Func<object, object, int, int, int, int, object>
 member Acrux.Layout.Grid.ctor() : System.Func<object>
@@ -2805,10 +3157,14 @@ member Acrux.Layout.Grid.ctor(int,int) : System.Func<int, int, object>
 member Acrux.Layout.Grid.ctor(object,int,int) : System.Func<object, int, int, object>
 member Acrux.Layout.Grid.get_ArrangedColumns : System.Func<object, float[]>
 member Acrux.Layout.Grid.get_ArrangedRows : System.Func<object, float[]>
+member Acrux.Layout.Grid.get_ColumnDefinitions : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_ColumnDefinitionsLayout : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_Columns : System.Func<object, float[]>
+member Acrux.Layout.Grid.get_RowDefinitions : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_RowDefinitionsLayout : System.Func<object, object[]>
 member Acrux.Layout.Grid.get_Rows : System.Func<object, float[]>
+member Acrux.Layout.Grid.set_ColumnDefinitions : System.Action<object, object[]>
+member Acrux.Layout.Grid.set_RowDefinitions : System.Action<object, object[]>
 member Acrux.Layout.LayoutTransformControl.ctor() : System.Func<object>
 member Acrux.Layout.LayoutTransformControl.field_LayoutTransformProperty : System.Func<object>
 member Acrux.Layout.LayoutTransformControl.get_LayoutTransform : System.Func<object, object>

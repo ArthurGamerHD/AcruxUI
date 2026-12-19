@@ -210,6 +210,141 @@
 // legacy member Acrux.Core.Visual.get_Visible : System.Func<object, bool> -> (served directly) Use IsVisible.
 // legacy member Acrux.Core.Visual.set_Enabled : System.Action<object, bool> -> (served directly) Set IsEnabled.
 // legacy member Acrux.Core.Visual.set_Visible : System.Action<object, bool> -> (served directly) Set IsVisible.
+// legacy member Acrux.Extensions.BorderExtensions.GetBackgroundColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind Background instead.
+// legacy member Acrux.Extensions.BorderExtensions.GetBackgroundColor`0(object)s : System.Func<object, VRageMath.Color> -> (served directly) Set Background (a colour converts to a solid brush).
+// legacy member Acrux.Extensions.BorderExtensions.GetBorderColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind BorderBrush instead.
+// legacy member Acrux.Extensions.BorderExtensions.SetBackgroundColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind Background instead.
+// legacy member Acrux.Extensions.BorderExtensions.SetBackgroundColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color> -> (served directly) Set Background (a colour converts to a solid brush).
+// legacy member Acrux.Extensions.BorderExtensions.SetBorderColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind BorderBrush instead.
+// legacy member Acrux.Extensions.ButtonExtensions.GetClicked`0(object)s : System.Func<object, System.Action> -> (served directly) Handle Click (or set Command).
+// legacy member Acrux.Extensions.ButtonExtensions.GetSelectedProvider`0(object)s : System.Func<object, System.Func<bool>> -> (served directly) Set SpaceEngineersButton.Selected from a binding instead.
+// legacy member Acrux.Extensions.ButtonExtensions.GetText`0(object)s : System.Func<object, string> -> (served directly) Set Content.
+// legacy member Acrux.Extensions.ButtonExtensions.SetClicked`0(object,global::System.Action)s : System.Action<object, System.Action> -> (served directly) Handle Click (or set Command).
+// legacy member Acrux.Extensions.ButtonExtensions.SetSelectedProvider`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>> -> (served directly) Set SpaceEngineersButton.Selected from a binding instead.
+// legacy member Acrux.Extensions.ButtonExtensions.SetText`0(object,string)s : System.Action<object, string> -> (served directly) Set Content.
+// legacy member Acrux.Extensions.ColorViewExtensions.GetHexText`0(object)s : System.Func<object, string> -> (served directly) Read Color.
+// legacy member Acrux.Extensions.ComboBoxExtensions.Close`0(object)s : System.Action<object> -> (served directly) Set IsDropDownOpen to false.
+// legacy member Acrux.Extensions.ComboBoxExtensions.GetIsOpen`0(object)s : System.Func<object, bool> -> (served directly) Use IsDropDownOpen.
+// legacy member Acrux.Extensions.ComboBoxExtensions.GetItemLabel`0(object)s : System.Func<object, System.Func<object, string>> -> (served directly) Set ItemTemplate.
+// legacy member Acrux.Extensions.ComboBoxExtensions.GetStateChanged`0(object)s : System.Func<object, System.Action> -> (served directly) Bind IsDropDownOpen and SelectedIndex instead.
+// legacy member Acrux.Extensions.ComboBoxExtensions.Open`0(object)s : System.Action<object> -> (served directly) Set IsDropDownOpen to true.
+// legacy member Acrux.Extensions.ComboBoxExtensions.SetItemLabel`0(object,global::System.Func<object, string>)s : System.Action<object, System.Func<object, string>> -> (served directly) Set ItemTemplate.
+// legacy member Acrux.Extensions.ComboBoxExtensions.SetStateChanged`0(object,global::System.Action)s : System.Action<object, System.Action> -> (served directly) Bind IsDropDownOpen and SelectedIndex instead.
+// legacy member Acrux.Extensions.ControlExtensions.GetStyleClass`0(object)s : System.Func<object, string> -> (served directly) Use Classes (Add, Remove, Set).
+// legacy member Acrux.Extensions.ControlExtensions.HasPseudoClass`0(object,string)s : System.Func<object, string, bool> -> (served directly) Call Classes.Contains(":name").
+// legacy member Acrux.Extensions.ControlExtensions.SetStyleClass`0(object,string)s : System.Action<object, string> -> (served directly) Use Classes (Add, Remove, Set).
+// legacy member Acrux.Extensions.ControlExtensions.SetStyleClass`0(object,string,bool)s : System.Action<object, string, bool> -> (served directly) Call Classes.Set.
+// legacy member Acrux.Extensions.DropDownButtonExtensions.GetIsDropDownOpen`0(object)s : System.Func<object, bool> -> (served directly) Open the button's Flyout instead.
+// legacy member Acrux.Extensions.DropDownButtonExtensions.SetIsDropDownOpen`0(object,bool)s : System.Action<object, bool> -> (served directly) Open the button's Flyout instead.
+// legacy member Acrux.Extensions.GridExtensions.GetColumns`0(object)s : System.Func<object, float[]> -> (served directly) Use ColumnDefinitions.
+// legacy member Acrux.Extensions.GridExtensions.GetRows`0(object)s : System.Func<object, float[]> -> (served directly) Use RowDefinitions.
+// legacy member Acrux.Extensions.GridExtensions.SetColumnDefinitions`0(object,object[])s : System.Action<object, object[]> -> (served directly) Set ColumnDefinitions.
+// legacy member Acrux.Extensions.GridExtensions.SetColumns`0(object,float[])s : System.Action<object, float[]> -> (served directly) Set ColumnDefinitions (pixel GridLengths).
+// legacy member Acrux.Extensions.GridExtensions.SetRowDefinitions`0(object,object[])s : System.Action<object, object[]> -> (served directly) Set RowDefinitions.
+// legacy member Acrux.Extensions.GridExtensions.SetRowLayout`0(object,object[])s : System.Action<object, object[]> -> (served directly) Set RowDefinitions.
+// legacy member Acrux.Extensions.GridExtensions.SetRows`0(object,float[])s : System.Action<object, float[]> -> (served directly) Set RowDefinitions (pixel GridLengths).
+// legacy member Acrux.Extensions.GridExtensions.Set`1(object,object,int,int,int,int)s : System.Func<object, object, int, int, int, int, object> -> (served directly) Call Grid.SetColumn and Grid.SetRow (and the span setters) on the child, then AddChild.
+// legacy member Acrux.Extensions.ListBoxExtensions.GetBorderColor`0(object)s : System.Func<object, VRageMath.Color> -> (served directly) Use BorderBrush.
+// legacy member Acrux.Extensions.ListBoxExtensions.SelectIndex`0(object,int,bool)s : System.Action<object, int, bool> -> (served directly) Set SelectedIndex.
+// legacy member Acrux.Extensions.ListBoxExtensions.Select`0(object,object,bool)s : System.Action<object, object, bool> -> (served directly) Set SelectedItem.
+// legacy member Acrux.Extensions.ListBoxExtensions.SetBorderColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color> -> (served directly) Set BorderBrush.
+// legacy member Acrux.Extensions.ListBoxItemExtensions.GetBorderColor`0(object)s : System.Func<object, VRageMath.Color> -> (served directly) Use BorderBrush.
+// legacy member Acrux.Extensions.ListBoxItemExtensions.SetBorderColor`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color> -> (served directly) Set BorderBrush.
+// legacy member Acrux.Extensions.ProgressBarExtensions.GetFraction`0(object)s : System.Func<object, float> -> (served directly) Use Percentage / 100.
+// legacy member Acrux.Extensions.ProgressBarExtensions.SetFraction`0(object,float)s : System.Action<object, float> -> (served directly) Set Value between Minimum and Maximum.
+// legacy member Acrux.Extensions.ScrollBarExtensions.GetThumbBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's Thumb instead.
+// legacy member Acrux.Extensions.ScrollBarExtensions.GetTrackBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's Track and Thumb instead.
+// legacy member Acrux.Extensions.ScrollBarExtensions.SetThumbBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's Thumb instead.
+// legacy member Acrux.Extensions.ScrollBarExtensions.SetTrackBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's Track and Thumb instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetExtentHeight`0(object)s : System.Func<object, float> -> (served directly) Use Extent.Y.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetExtentWidth`0(object)s : System.Func<object, float> -> (served directly) Use Extent.X.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetExtent`0(object)s : System.Func<object, VRageMath.Vector2> -> (served directly) Read the ScrollViewer's Extent instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalOffset`0(object)s : System.Func<object, float> -> (served directly) Use Offset.X.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollBarThumbBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollBarTrackBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetHorizontalScrollEnabled`0(object)s : System.Func<object, bool> -> (served directly) Set HorizontalScrollBarVisibility (Disabled turns scrolling off).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetInputEnabled`0(object)s : System.Func<object, bool> -> (served directly) Set IsEnabled.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetMaxHorizontalOffset`0(object)s : System.Func<object, float> -> (served directly) Use ScrollBarMaximum.X.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetMaxVerticalOffset`0(object)s : System.Func<object, float> -> (served directly) Use ScrollBarMaximum.Y.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetNewOffset`0(object)s : System.Func<object, VRageMath.Vector2> -> (served directly) Read the ScrollViewer's Offset instead (OffsetDelta is the change).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetOldOffset`0(object)s : System.Func<object, VRageMath.Vector2> -> (served directly) Read the ScrollViewer's Offset instead (OffsetDelta is the change).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarEndMarginPixels`0(object)s : System.Func<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarSideMarginPixels`0(object)s : System.Func<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarThumbBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarTrackBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetScrollBarVisualWidthPixels`0(object)s : System.Func<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetVerticalOffset`0(object)s : System.Func<object, float> -> (served directly) Use Offset.Y.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollBarThumbBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollBarTrackBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetVerticalScrollEnabled`0(object)s : System.Func<object, bool> -> (served directly) Set VerticalScrollBarVisibility (Disabled turns scrolling off).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetViewportHeight`0(object)s : System.Func<object, float> -> (served directly) Use Viewport.Y.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetViewportWidth`0(object)s : System.Func<object, float> -> (served directly) Use Viewport.X.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetViewport`0(object)s : System.Func<object, VRageMath.Vector2> -> (served directly) Read the ScrollViewer's Viewport instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.GetWheelStep`0(object)s : System.Func<object, float> -> (served directly) Use SmallChange.Y.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.RefreshContentLayout`0(object)s : System.Action<object> -> (served directly) Call InvalidateMeasure.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.ScrollBy`0(object,float,float)s : System.Action<object, float, float> -> (served directly) Set Offset to the current Offset plus the delta.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.ScrollTo`0(object,float,float)s : System.Action<object, float, float> -> (served directly) Set Offset.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalOffset`0(object,float)s : System.Action<object, float> -> (served directly) Set Offset.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollBarThumbBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollBarTrackBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetHorizontalScrollEnabled`0(object,bool)s : System.Action<object, bool> -> (served directly) Set HorizontalScrollBarVisibility (Disabled turns scrolling off).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetInputEnabled`0(object,bool)s : System.Action<object, bool> -> (served directly) Set IsEnabled.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarColors`0(object,global::VRageMath.Color,global::VRageMath.Color)s : System.Action<object, VRageMath.Color, VRageMath.Color> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarEndMarginPixels`0(object,float)s : System.Action<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarSideMarginPixels`0(object,float)s : System.Action<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarThumbBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarTrackBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetScrollBarVisualWidthPixels`0(object,float)s : System.Action<object, float> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetVerticalOffset`0(object,float)s : System.Action<object, float> -> (served directly) Set Offset.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollBarThumbBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollBarTrackBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's ScrollBar instead.
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetVerticalScrollEnabled`0(object,bool)s : System.Action<object, bool> -> (served directly) Set VerticalScrollBarVisibility (Disabled turns scrolling off).
+// legacy member Acrux.Extensions.ScrollViewerExtensions.SetWheelStep`0(object,float)s : System.Action<object, float> -> (served directly) Set SmallChange.
+// legacy member Acrux.Extensions.SliderExtensions.GetFillBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's PART_Fill instead.
+// legacy member Acrux.Extensions.SliderExtensions.GetThumbBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.GetThumbShadowOffset`0(object)s : System.Func<object, VRageMath.Vector2> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.GetThumbShadow`0(object)s : System.Func<object, VRageMath.Color> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.GetTrackBackground`0(object)s : System.Func<object, object> -> (served directly) Style the template's PART_Track instead.
+// legacy member Acrux.Extensions.SliderExtensions.GetValueProvider`0(object)s : System.Func<object, System.Func<float>> -> (served directly) Bind Value instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetFillBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's PART_Fill instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetThumbBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetThumbShadowOffset`0(object,global::VRageMath.Vector2)s : System.Action<object, VRageMath.Vector2> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetThumbShadow`0(object,global::VRageMath.Color)s : System.Action<object, VRageMath.Color> -> (served directly) Style the template's PART_Thumb instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetTrackBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the template's PART_Track instead.
+// legacy member Acrux.Extensions.SliderExtensions.SetValueProvider`0(object,global::System.Func<float>)s : System.Action<object, System.Func<float>> -> (served directly) Bind Value instead.
+// legacy member Acrux.Extensions.TextBlockExtensions.GetColorProvider`0(object)s : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind Foreground instead.
+// legacy member Acrux.Extensions.TextBlockExtensions.GetTextProvider`0(object)s : System.Func<object, System.Func<string>> -> (served directly) Bind Text instead.
+// legacy member Acrux.Extensions.TextBlockExtensions.SetColorProvider`0(object,global::System.Func<global::VRageMath.Color>)s : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind Foreground instead.
+// legacy member Acrux.Extensions.TextBlockExtensions.SetTextProvider`0(object,global::System.Func<string>)s : System.Action<object, System.Func<string>> -> (served directly) Bind Text instead.
+// legacy member Acrux.Extensions.TextBoxExtensions.GetTextScale`0(object)s : System.Func<object, float> -> (served directly) Use FontSize.
+// legacy member Acrux.Extensions.TextBoxExtensions.GetValueChanged`0(object)s : System.Func<object, System.Action<string>> -> (served directly) Use TextChanged.
+// legacy member Acrux.Extensions.TextBoxExtensions.GetValue`0(object)s : System.Func<object, string> -> (served directly) Use Text.
+// legacy member Acrux.Extensions.TextBoxExtensions.SetTextScale`0(object,float)s : System.Action<object, float> -> (served directly) Set FontSize.
+// legacy member Acrux.Extensions.TextBoxExtensions.SetValueChanged`0(object,global::System.Action<string>)s : System.Action<object, System.Action<string>> -> (served directly) Set TextChanged.
+// legacy member Acrux.Extensions.TextBoxExtensions.SetValue`0(object,string)s : System.Action<object, string> -> (served directly) Set Text.
+// legacy member Acrux.Extensions.ThumbExtensions.GetPointerOverBackground`0(object)s : System.Func<object, object> -> (served directly) Set Background in a :pointerover style.
+// legacy member Acrux.Extensions.ThumbExtensions.GetPressedBackground`0(object)s : System.Func<object, object> -> (served directly) Set Background in a :pressed style.
+// legacy member Acrux.Extensions.ThumbExtensions.SetPointerOverBackground`0(object,object)s : System.Action<object, object> -> (served directly) Set Background in a :pointerover style.
+// legacy member Acrux.Extensions.ThumbExtensions.SetPressedBackground`0(object,object)s : System.Action<object, object> -> (served directly) Set Background in a :pressed style.
+// legacy member Acrux.Extensions.ToggleButtonExtensions.GetCheckedChanged`0(object)s : System.Func<object, System.Action<bool?>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.ToggleButtonExtensions.GetIsCheckedProvider`0(object)s : System.Func<object, System.Func<bool?>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleButtonExtensions.SetCheckedChanged`0(object,global::System.Action<bool?>)s : System.Action<object, System.Action<bool?>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.ToggleButtonExtensions.SetIsCheckedProvider`0(object,global::System.Func<bool?>)s : System.Action<object, System.Func<bool?>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.GetChanged`0(object)s : System.Func<object, System.Action<bool>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.GetGetState`0(object)s : System.Func<object, System.Func<bool>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.GetIsOnProvider`0(object)s : System.Func<object, System.Func<bool>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.GetValueChanged`0(object)s : System.Func<object, System.Action<bool>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.SetChanged`0(object,global::System.Action<bool>)s : System.Action<object, System.Action<bool>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.SetGetState`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.SetIsOnProvider`0(object,global::System.Func<bool>)s : System.Action<object, System.Func<bool>> -> (served directly) Bind IsChecked.
+// legacy member Acrux.Extensions.ToggleSwitchExtensions.SetValueChanged`0(object,global::System.Action<bool>)s : System.Action<object, System.Action<bool>> -> (served directly) Handle IsCheckedChanged.
+// legacy member Acrux.Extensions.TrackExtensions.GetBackground`0(object)s : System.Func<object, object> -> (served directly) Style the ScrollBar template's Border behind the Track instead.
+// legacy member Acrux.Extensions.TrackExtensions.SetBackground`0(object,object)s : System.Action<object, object> -> (served directly) Style the ScrollBar template's Border behind the Track instead.
+// legacy member Acrux.Extensions.VisualExtensions.GetEnabled`0(object)s : System.Func<object, bool> -> (served directly) Use IsEnabled.
+// legacy member Acrux.Extensions.VisualExtensions.GetVisible`0(object)s : System.Func<object, bool> -> (served directly) Use IsVisible.
+// legacy member Acrux.Extensions.VisualExtensions.SetEnabled`0(object,bool)s : System.Action<object, bool> -> (served directly) Set IsEnabled.
+// legacy member Acrux.Extensions.VisualExtensions.SetVisible`0(object,bool)s : System.Action<object, bool> -> (served directly) Set IsVisible.
+// legacy member Acrux.Extensions.WindowExtensions.Open`0(object)s : System.Action<object> -> (served directly) Call Show.
 // legacy member Acrux.Layout.Grid.SetColumnDefinitions`0(object[]) : System.Action<object, object[]> -> (served directly) Set ColumnDefinitions.
 // legacy member Acrux.Layout.Grid.SetColumns`0(float[]) : System.Action<object, float[]> -> (served directly) Set ColumnDefinitions (pixel GridLengths).
 // legacy member Acrux.Layout.Grid.SetRowDefinitions`0(object[]) : System.Action<object, object[]> -> (served directly) Set RowDefinitions.

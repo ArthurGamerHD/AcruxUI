@@ -16,7 +16,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\SpaceEngineers\SpaceEngineersWindow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\WindowExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\ControlExtensions.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Controls\Classes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ClassesInternal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\ScrollBarExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\SpaceEngineers\SpaceEngineersScrollBar.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\BorderExtensions.cs" />
@@ -125,6 +125,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Primitives\ToggleButton.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Binding\Bindings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Control.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\BridgeNameAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\ClientObsoleteAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\TemplatedControl.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\FrameworkElement.cs" />

@@ -53,6 +53,9 @@
                       ReferenceOutputAssembly="false" OutputItemType="AcruxSdkAnalyzer"
                       SetConfiguration="Configuration=Release" SetPlatform="Platform=AnyCPU" />
     <None Include="build\Acrux.Sdk.props;build\Acrux.Sdk.targets" Pack="true" PackagePath="build/" />
+    <!-- Rider XAML IntelliSense for the views (design time only), imported by build/Acrux.Sdk.props and .targets. -->
+    <None Include="..\AcruxIntellisense\AcruxIntellisense.props;..\AcruxIntellisense\AcruxIntellisense.targets;..\AcruxIntellisense\*.cs"
+          Pack="true" PackagePath="build/intellisense/" />
   </ItemGroup>
 
   <Target Name="AcruxSdkPackAnalyzers" BeforeTargets="_GetPackageFiles" DependsOnTargets="ResolveProjectReferences">

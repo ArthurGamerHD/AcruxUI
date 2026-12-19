@@ -46,4 +46,10 @@
     <AcruxPreviewBundledHost>$(AcruxSdkRoot)tools\preview\AcruxPreviewHost.dll</AcruxPreviewBundledHost>
   </PropertyGroup>
   <Import Project="$(_AcruxPreviewProps)" Condition="'$(AcruxPreviewFromCheckout)' == 'true' And '$(Configuration)' == 'Debug'" />
+
+  <!--
+    Rider XAML IntelliSense for the views: completion, Ctrl+click and find usages on elements, attributes and bindings.
+    Design-time builds only (Rider's project model), so it adds nothing to the mod. AcruxIntellisense=false turns it off.
+  -->
+  <Import Project="intellisense\AcruxIntellisense.props" />
 </Project>

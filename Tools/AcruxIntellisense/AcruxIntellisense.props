@@ -1,0 +1,45 @@
+<Project>
+  <!-- Rider XAML IntelliSense for Acrux views (completion, Ctrl+click, find usages), at design time only:
+       Rider's project model build sets DesignTimeBuild=true; real builds and MDK packing never see any of this.
+       Rider enables its Avalonia XAML support for a project referencing an assembly named "Avalonia.Base", so this
+       compiles a stub of that name (the xmlns attributes and stand-ins for markup Acrux parses itself) and adds the
+       Acrux xmlns mapping. AcruxIntellisense.targets makes Rider read .xaml views as XAML.
+       Imported by the Acrux.Sdk package (build/intellisense/) and by the toolkit itself; importing it twice is harmless.
+       Set AcruxIntellisense=false to turn it off. -->
+  <PropertyGroup Condition="'$(DesignTimeBuild)' == 'true' And '$(AcruxIntellisense)' != 'false'">
+    <_AcruxIntellisenseOn>true</_AcruxIntellisenseOn>
+    <_AcruxIntellisenseDir>$(MSBuildThisFileDirectory)</_AcruxIntellisenseDir>
+    <!-- One folder per stub source (per package version): NuGet keeps pack-time file dates, so a date check alone could
+         keep a stub built from another version. -->
+    <_AcruxIntellisenseStub>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'acrux-intellisense', '$([MSBuild]::StableStringHash('$(_AcruxIntellisenseDir)').ToString('x8'))', 'Avalonia.Base.dll'))</_AcruxIntellisenseStub>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_AcruxIntellisenseOn)' == 'true'">
+    <Compile Include="$(_AcruxIntellisenseDir)AcruxXmlns.AcruxDesign.cs" Exclude="@(Compile)"
+             Link="Properties\AcruxXmlns.AcruxDesign.cs" Visible="false" />
+    <!-- Client mods: their ClientApi wrappers are partial classes; the toolkit's own types are not. -->
+    <Compile Include="$(_AcruxIntellisenseDir)AcruxClientDesign.AcruxDesign.cs" Exclude="@(Compile)"
+             Link="Properties\AcruxClientDesign.AcruxDesign.cs" Visible="false"
+             Condition="'$(AssemblyName)' != 'AcruxUiToolkit'" />
+  </ItemGroup>
+
+  <Target Name="_AcruxIntellisenseCompileStub" AfterTargets="ResolveAssemblyReferences"
+          Condition="'$(_AcruxIntellisenseOn)' == 'true'"
+          Inputs="$(_AcruxIntellisenseDir)AvaloniaBaseStub.cs" Outputs="$(_AcruxIntellisenseStub)">
+    <ItemGroup>
+      <_AcruxIntellisenseCorlib Include="@(ReferencePath)"
+                                Condition="'%(Filename)' == 'mscorlib' or '%(Filename)' == 'netstandard' or '%(Filename)' == 'System.Runtime'" />
+    </ItemGroup>
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_AcruxIntellisenseStub)'))" />
+    <Csc Sources="$(_AcruxIntellisenseDir)AvaloniaBaseStub.cs" References="@(_AcruxIntellisenseCorlib)"
+         NoStandardLib="true" TargetType="library" OutputAssembly="$(_AcruxIntellisenseStub)"
+         Deterministic="true" NoLogo="true" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="_AcruxIntellisenseReferenceStub" AfterTargets="_AcruxIntellisenseCompileStub"
+          Condition="'$(_AcruxIntellisenseOn)' == 'true' And Exists('$(_AcruxIntellisenseStub)')">
+    <ItemGroup>
+      <ReferencePath Include="$(_AcruxIntellisenseStub)" Exclude="@(ReferencePath)" />
+    </ItemGroup>
+  </Target>
+</Project>

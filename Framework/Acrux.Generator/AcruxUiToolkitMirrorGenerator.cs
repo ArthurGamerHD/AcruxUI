@@ -545,6 +545,15 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
 
         static string WithoutGlobal(string type) => type.Replace("global::", "");
 
+        // A type's name on the bridge: its [BridgeName] (Acrux.Core.BridgeNameAttribute) when it was renamed in C#
+        // after release, so released clients keep calling the same keys; else its C# name.
+        static string WireName(INamedTypeSymbol type)
+        {
+            AttributeData bridgeName = type.OriginalDefinition.GetAttributes()
+                .FirstOrDefault(a => a.AttributeClass?.Name == "BridgeNameAttribute");
+            return bridgeName?.ConstructorArguments.FirstOrDefault().Value as string ?? type.ToDisplayString();
+        }
+
         // A shipped id the bridge no longer serves, whose member is gone from its type, is served by the one
         // Acrux.Extensions member that stands in for it: a method of that name taking the type first (an extension
         // method), GetX / SetX for a property X, or a static field of the field's name. The wire delegate must be the
@@ -571,7 +580,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     continue;
                 string typeName = head.Substring(0, dot);
                 string last = head.Substring(dot + 1);
-                INamedTypeSymbol owner = _compilation.GetTypeByMetadataName(typeName);
+                INamedTypeSymbol owner = _compilation.GetTypeByMetadataName(typeName)
+                                         ?? _mirrored.FirstOrDefault(t => WireName(t) == typeName);
                 if (owner == null || !_mirrored.Contains(owner) || last == "ctor")
                     continue;
 
@@ -1518,6 +1528,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             }
 
             string fullName = type.ToDisplayString();
+            // Keys on the bridge: the [BridgeName] when the type has one, else its C# name (fullName).
+            string wireName = WireName(type);
             string key = Sanitize(fullName);
             string bridge = "__UiBridge_" + key;
             string ns = type.ContainingNamespace.ToDisplayString();
@@ -1864,10 +1876,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             // factory for toolkit objects whose nearest mirrored type is this one
             string factoryClient = typeParamNames.Count == 0 ? clientSelf : "global::" + ns + "." + type.Name + "<" + string.Join(", ", placeholderArgs) + ">";
             if (isInterface)
-                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => new global::" + ns + ".__Proxy_" + key +
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(wireName) + ", native => new global::" + ns + ".__Proxy_" + key +
                                (typeParamNames.Count > 0 ? "<" + string.Join(", ", placeholderArgs) + ">" : "") + "(native));");
             else if (!isStatic && !type.IsAbstract)
-                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(fullName) + ", native => { var w = new " + factoryClient + "(" + ClientRuntime +
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(wireName) + ", native => { var w = new " + factoryClient + "(" + ClientRuntime +
                                ".Deferred.Value); w.__AttachNative(native); return w; });");
 
             // ---- assemble server
@@ -1918,7 +1930,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 string sig = "ctor(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")";
                 if (!emittedSignatures.Add(sig))
                     throw new SkipException("duplicate wire signature");
-                string id = fullName + "." + sig;
+                string id = wireName + "." + sig;
                 bool publicCreatable = !type.IsAbstract && (ctor.DeclaredAccessibility == Accessibility.Public || ctor.DeclaredAccessibility == Accessibility.Internal || ctor.DeclaredAccessibility == Accessibility.ProtectedOrInternal);
                 string wireArgs = string.Join(", ", ps.Select(p => p.Map.Wire));
                 string createField = null, remoteField = null;
@@ -1988,7 +2000,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 string sig = m.Name + "`" + m.TypeParameters.Length + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
                 if (!emittedSignatures.Add(sig))
                     throw new SkipException("duplicate wire signature");
-                string id = fullName + "." + sig;
+                string id = wireName + "." + sig;
 
                 var wireTypes = new List<string>();
                 if (instance) wireTypes.Add("object");
@@ -2082,20 +2094,20 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             void EmitListMembers(TypeMap item)
             {
                 string list = "((global::System.Collections.IList)__o)";
-                string add = Field("global::System.Action<object, " + item.Wire + ">", fullName + ".List.Add");
-                Server(fullName + ".List.Add", "global::System.Action<object, " + item.Wire + ">", "(__o, __v) => " + list + ".Add(" + item.SFrom("__v") + ")");
-                string count = Field("global::System.Func<object, int>", fullName + ".List.Count");
-                Server(fullName + ".List.Count", "global::System.Func<object, int>", "__o => " + list + ".Count");
-                string get = Field("global::System.Func<object, int, " + item.Wire + ">", fullName + ".List.Get");
-                Server(fullName + ".List.Get", "global::System.Func<object, int, " + item.Wire + ">", "(__o, __i) => " + item.STo("(" + item.Server + ")" + list + "[__i]"));
-                string set = Field("global::System.Action<object, int, " + item.Wire + ">", fullName + ".List.Set");
-                Server(fullName + ".List.Set", "global::System.Action<object, int, " + item.Wire + ">", "(__o, __i, __v) => " + list + "[__i] = " + item.SFrom("__v"));
-                string insert = Field("global::System.Action<object, int, " + item.Wire + ">", fullName + ".List.Insert");
-                Server(fullName + ".List.Insert", "global::System.Action<object, int, " + item.Wire + ">", "(__o, __i, __v) => " + list + ".Insert(__i, " + item.SFrom("__v") + ")");
-                string removeAt = Field("global::System.Action<object, int>", fullName + ".List.RemoveAt");
-                Server(fullName + ".List.RemoveAt", "global::System.Action<object, int>", "(__o, __i) => " + list + ".RemoveAt(__i)");
-                string clear = Field("global::System.Action<object>", fullName + ".List.Clear");
-                Server(fullName + ".List.Clear", "global::System.Action<object>", "__o => " + list + ".Clear()");
+                string add = Field("global::System.Action<object, " + item.Wire + ">", wireName + ".List.Add");
+                Server(wireName + ".List.Add", "global::System.Action<object, " + item.Wire + ">", "(__o, __v) => " + list + ".Add(" + item.SFrom("__v") + ")");
+                string count = Field("global::System.Func<object, int>", wireName + ".List.Count");
+                Server(wireName + ".List.Count", "global::System.Func<object, int>", "__o => " + list + ".Count");
+                string get = Field("global::System.Func<object, int, " + item.Wire + ">", wireName + ".List.Get");
+                Server(wireName + ".List.Get", "global::System.Func<object, int, " + item.Wire + ">", "(__o, __i) => " + item.STo("(" + item.Server + ")" + list + "[__i]"));
+                string set = Field("global::System.Action<object, int, " + item.Wire + ">", wireName + ".List.Set");
+                Server(wireName + ".List.Set", "global::System.Action<object, int, " + item.Wire + ">", "(__o, __i, __v) => " + list + "[__i] = " + item.SFrom("__v"));
+                string insert = Field("global::System.Action<object, int, " + item.Wire + ">", wireName + ".List.Insert");
+                Server(wireName + ".List.Insert", "global::System.Action<object, int, " + item.Wire + ">", "(__o, __i, __v) => " + list + ".Insert(__i, " + item.SFrom("__v") + ")");
+                string removeAt = Field("global::System.Action<object, int>", wireName + ".List.RemoveAt");
+                Server(wireName + ".List.RemoveAt", "global::System.Action<object, int>", "(__o, __i) => " + list + ".RemoveAt(__i)");
+                string clear = Field("global::System.Action<object>", wireName + ".List.Clear");
+                Server(wireName + ".List.Clear", "global::System.Action<object>", "__o => " + list + ".Clear()");
                 string c = item.Client;
                 client.Append("        public void Add(").Append(c).Append(" item) { ").Append(add).Append("(Native, ").Append(item.C2W("item")).AppendLine("); }");
                 client.Append("        public int Count { get { return ").Append(count).AppendLine("(Native); } }");
@@ -2128,7 +2140,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 wireTypes.AddRange(ins.Select(p => p.Map.Wire));
                 wireTypes.Add("object[]");
                 string del = "global::System.Func<" + string.Join(", ", wireTypes) + ">";
-                string id = fullName + "." + m.Name + "#out(" + string.Join(",", ps.Select(p => (p.RefKind == RefKind.Out ? "out " : "") + p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
+                string id = wireName + "." + m.Name + "#out(" + string.Join(",", ps.Select(p => (p.RefKind == RefKind.Out ? "out " : "") + p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
                 if (!emittedSignatures.Add(id))
                     throw new SkipException("duplicate wire signature");
                 bool isVoid = ret.Wire == "void";
@@ -2200,7 +2212,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (ret == null || ps.Count != 1)
                     throw new SkipException("conversion types");
                 string del = "global::System.Func<" + ps[0].Map.Wire + ", " + ret.Wire + ">";
-                string id = fullName + "." + m.Name + "(" + ps[0].Map.Wire + ")";
+                string id = wireName + "." + m.Name + "(" + ps[0].Map.Wire + ")";
                 if (!emittedSignatures.Add(id))
                     throw new SkipException("duplicate conversion");
                 Server(id, del, ps[0].WireName + " => " + ret.STo("(" + ret.Server + ")" + ps[0].Map.SFrom(ps[0].WireName)));
@@ -2220,7 +2232,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     ? "global::System.Action<" + string.Join(", ", wireTypes) + ">"
                     : "global::System.Func<" + string.Join(", ", wireTypes.Concat(new[] { ret.Wire })) + ">";
                 string hookName = key + "_" + m.Name + "_" + (_lambda++);
-                string hookId = fullName + ".hook." + m.Name + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")";
+                string hookId = wireName + ".hook." + m.Name + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")";
 
                 // server: one hook slot per member holding each client's handler (each casts the peer to its own
                 // mod's wrapper types), plus the override in this remote class. The shared entry serves a client that
@@ -2269,7 +2281,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (p.GetMethod != null && IsAccessible(p.GetMethod))
                 {
                     string del = instance ? "global::System.Func<object, " + map.Wire + ">" : "global::System.Func<" + map.Wire + ">";
-                    string id = fullName + ".get_" + p.Name;
+                    string id = wireName + ".get_" + p.Name;
                     getterField = Field(del, id);
                     string access;
                     if (protectedGet)
@@ -2285,7 +2297,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (p.SetMethod != null && IsAccessible(p.SetMethod) && !p.SetMethod.IsInitOnly)
                 {
                     string del = instance ? "global::System.Action<object, " + map.Wire + ">" : "global::System.Action<" + map.Wire + ">";
-                    string id = fullName + ".set_" + p.Name;
+                    string id = wireName + ".set_" + p.Name;
                     setterField = Field(del, id);
                     bool protectedSet = IsProtected(p.SetMethod) || IsProtected(p);
                     string access;
@@ -2349,14 +2361,14 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (p.GetMethod != null && p.GetMethod.DeclaredAccessibility == Accessibility.Public)
                 {
                     string del = "global::System.Func<object, " + pm.Wire + ", " + map.Wire + ">";
-                    string id = fullName + ".get_Item(" + pm.Wire + ")";
+                    string id = wireName + ".get_Item(" + pm.Wire + ")";
                     getterField = Field(del, id);
                     Server(id, del, "(__o, __i) => " + map.STo("((" + serverType + ")__o)[" + pm.SFrom("__i") + "]"));
                 }
                 if (p.SetMethod != null && p.SetMethod.DeclaredAccessibility == Accessibility.Public)
                 {
                     string del = "global::System.Action<object, " + pm.Wire + ", " + map.Wire + ">";
-                    string id = fullName + ".set_Item(" + pm.Wire + ")";
+                    string id = wireName + ".set_Item(" + pm.Wire + ")";
                     setterField = Field(del, id);
                     Server(id, del, "(__o, __i, __v) => ((" + serverType + ")__o)[" + pm.SFrom("__i") + "] = " + map.SFrom("__v"));
                 }
@@ -2394,7 +2406,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     throw new SkipException("protected field");
                 bool instance = !f.IsStatic;
                 string del = instance ? "global::System.Func<object, " + map.Wire + ">" : "global::System.Func<" + map.Wire + ">";
-                string id = fullName + ".field_" + f.Name;
+                string id = wireName + ".field_" + f.Name;
                 string getterField = Field(del, id);
                 string access = instance ? "((" + serverType + ")__o)." + f.Name : serverType + "." + f.Name;
                 Server(id, del, (instance ? "__o" : "()") + " => " + map.STo(access));
@@ -2402,7 +2414,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (!f.IsReadOnly)
                 {
                     string sdel = instance ? "global::System.Action<object, " + map.Wire + ">" : "global::System.Action<" + map.Wire + ">";
-                    string sid = fullName + ".setfield_" + f.Name;
+                    string sid = wireName + ".setfield_" + f.Name;
                     setterField = Field(sdel, sid);
                     Server(sid, sdel, (instance ? "(__o, __v)" : "__v") + " => " + access + " = " + map.SFrom("__v"));
                 }
@@ -2443,7 +2455,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     throw new SkipException("event type " + dt.ToDisplayString());
                 bool instance = !e.IsStatic;
                 string del = instance ? "global::System.Action<object, " + map.Wire + ">" : "global::System.Action<" + map.Wire + ">";
-                string id = fullName + ".add_" + e.Name;
+                string id = wireName + ".add_" + e.Name;
                 string addField = Field(del, id);
                 string target = instance ? "((" + serverType + ")__o)." + e.Name : serverType + "." + e.Name;
                 Server(id, del, (instance ? "(__o, __h)" : "__h") + " => " + target + " += " + map.SFrom("__h"));
@@ -3186,7 +3198,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             {
                 string serverType = "global::" + t.ToDisplayString().Split('<')[0] +
                                     (t.TypeParameters.Length > 0 ? "<" + string.Join(", ", t.TypeParameters.Select(tp => Fq(tp.ConstraintTypes.FirstOrDefault(c => c.TypeKind == TypeKind.Class) ?? _compilation.GetSpecialType(SpecialType.System_Object)))) + ">" : "");
-                root.Append("            if (o is ").Append(serverType).Append(") return ").Append(Literal(t.ToDisplayString())).AppendLine(";");
+                root.Append("            if (o is ").Append(serverType).Append(") return ").Append(Literal(WireName(t))).AppendLine(";");
             }
             root.AppendLine("            return null;");
             root.AppendLine("        }");
@@ -3199,7 +3211,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             {
                 string serverType = "global::" + t.ToDisplayString().Split('<')[0] +
                                     (t.TypeParameters.Length > 0 ? "<" + string.Join(", ", t.TypeParameters.Select(tp => Fq(tp.ConstraintTypes.FirstOrDefault(c => c.TypeKind == TypeKind.Class) ?? _compilation.GetSpecialType(SpecialType.System_Object)))) + ">" : "");
-                root.Append("            if (o is ").Append(serverType).Append(") chain.Add(").Append(Literal(t.ToDisplayString().Split('<')[0])).AppendLine(");");
+                root.Append("            if (o is ").Append(serverType).Append(") chain.Add(").Append(Literal(WireName(t).Split('<')[0])).AppendLine(");");
             }
             root.AppendLine("            return chain;");
             root.AppendLine("        }");
@@ -3227,7 +3239,11 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             Case("System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]", "float?");
             foreach (var t in _mirrored.Concat(_shared).Where(t => t.TypeParameters.Length == 0 && !t.IsStatic && t.TypeKind != TypeKind.Delegate)
                          .OrderBy(t => t.ToDisplayString(), StringComparer.Ordinal))
+            {
                 Case(t.ToDisplayString(), Fq(t));
+                // Released clients name a renamed type by its bridge name.
+                Case(WireName(t), Fq(t));
+            }
             root.AppendLine("                default: return false;");
             root.AppendLine("            }");
             root.AppendLine("        }");
@@ -3240,7 +3256,11 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             var control = _compilation.GetTypeByMetadataName("Acrux.Core.Control");
             foreach (var t in _mirrored.Where(t => t.TypeParameters.Length == 0 && t.TypeKind == TypeKind.Class && control != null && InheritsFrom(t, control))
                          .OrderBy(t => t.ToDisplayString(), StringComparer.Ordinal))
+            {
                 root.Append("                case ").Append(Literal(t.ToDisplayString())).Append(": return c => c is ").Append(Fq(t)).AppendLine(";");
+                if (WireName(t) != t.ToDisplayString())
+                    root.Append("                case ").Append(Literal(WireName(t))).Append(": return c => c is ").Append(Fq(t)).AppendLine(";");
+            }
             root.AppendLine("                default: return null;");
             root.AppendLine("            }");
             root.AppendLine("        }");
@@ -3266,7 +3286,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 registrations.StandIns.AppendLine("    {");
                 registrations.StandIns.Append("        internal ").Append(standIn).Append("(").Append(ClientRuntime).AppendLine(".Deferred deferred) : base(deferred) { }");
                 registrations.StandIns.AppendLine("    }");
-                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(t.ToDisplayString()) + ", native => { var w = new " + ClientRuntime + "." + standIn +
+                registrations.Factories.Add(ClientRuntime + ".Ui.RegisterFactory(" + Literal(WireName(t)) + ", native => { var w = new " + ClientRuntime + "." + standIn +
                                             "(" + ClientRuntime + ".Deferred.Value); w.__AttachNative(native); return w; });");
             }
 

@@ -26,7 +26,7 @@ namespace Acrux.Toolkit
             global::Acrux.Controls.__UiBridge_Acrux_Controls_CheckBox.Load(api);
             global::Acrux.Controls.Chrome.__UiBridge_Acrux_Controls_Chrome_CaptionButton.Load(api);
             global::Acrux.Controls.Chrome.__UiBridge_Acrux_Controls_Chrome_CaptionGlyphs.Load(api);
-            global::Acrux.Controls.__UiBridge_Acrux_Controls_Classes.Load(api);
+            global::Acrux.Controls.__UiBridge_Acrux_Controls_ClassesInternal.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ComboBox.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ContentPresenter.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ContextMenu.Load(api);
@@ -225,7 +225,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Carousel", native => { var w = new global::Acrux.Controls.Carousel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.CheckBox", native => { var w = new global::Acrux.Controls.CheckBox(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Chrome.CaptionButton", native => { var w = new global::Acrux.Controls.Chrome.CaptionButton(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
-            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Classes", native => { var w = new global::Acrux.Controls.Classes(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Classes", native => { var w = new global::Acrux.Controls.ClassesInternal(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ComboBox", native => { var w = new global::Acrux.Controls.ComboBox(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ContentPresenter", native => { var w = new global::Acrux.Controls.ContentPresenter(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ContextMenu", native => { var w = new global::Acrux.Controls.ContextMenu(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -484,7 +484,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.CheckBox", typeof(global::Acrux.Controls.CheckBox));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Chrome.CaptionButton", typeof(global::Acrux.Controls.Chrome.CaptionButton));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Chrome.CaptionGlyph", typeof(global::Acrux.Controls.Chrome.CaptionGlyph));
-            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Classes", typeof(global::Acrux.Controls.Classes));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ClassesInternal", typeof(global::Acrux.Controls.ClassesInternal));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ComboBox", typeof(global::Acrux.Controls.ComboBox));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ComboBoxOpenDirection", typeof(global::Acrux.Controls.ComboBoxOpenDirection));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContentPresenter", typeof(global::Acrux.Controls.ContentPresenter));
@@ -751,7 +751,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.CheckBox": { global::Acrux.Controls.CheckBox v; return p.TryGetResource<global::Acrux.Controls.CheckBox>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Chrome.CaptionButton": { global::Acrux.Controls.Chrome.CaptionButton v; return p.TryGetResource<global::Acrux.Controls.Chrome.CaptionButton>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Chrome.CaptionGlyph": { global::Acrux.Controls.Chrome.CaptionGlyph v; return p.TryGetResource<global::Acrux.Controls.Chrome.CaptionGlyph>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
-                case "Acrux.Controls.Classes": { global::Acrux.Controls.Classes v; return p.TryGetResource<global::Acrux.Controls.Classes>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.ClassesInternal": { global::Acrux.Controls.ClassesInternal v; return p.TryGetResource<global::Acrux.Controls.ClassesInternal>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ComboBox": { global::Acrux.Controls.ComboBox v; return p.TryGetResource<global::Acrux.Controls.ComboBox>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ComboBoxOpenDirection": { global::Acrux.Controls.ComboBoxOpenDirection v; return p.TryGetResource<global::Acrux.Controls.ComboBoxOpenDirection>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ContentPresenter": { global::Acrux.Controls.ContentPresenter v; return p.TryGetResource<global::Acrux.Controls.ContentPresenter>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

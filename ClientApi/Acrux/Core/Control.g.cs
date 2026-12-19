@@ -23,7 +23,7 @@ namespace Acrux.Core
         public string Name { get { return __UiBridge_Acrux_Core_Control.m16(Native); } set { __UiBridge_Acrux_Core_Control.m17(Native, value); } }
         public bool IsVisible { get { return __UiBridge_Acrux_Core_Control.m18(Native); } set { __UiBridge_Acrux_Core_Control.m19(Native, value); } }
         public bool IsEnabled { get { return __UiBridge_Acrux_Core_Control.m20(Native); } set { __UiBridge_Acrux_Core_Control.m21(Native, value); } }
-        public global::Acrux.Controls.Classes Classes { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Classes>(__UiBridge_Acrux_Core_Control.m22(Native)); } }
+        public global::Acrux.Controls.ClassesInternal Classes { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ClassesInternal>(__UiBridge_Acrux_Core_Control.m22(Native)); } }
         public global::Acrux.Core.TemplatedControl TemplatedParent { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplatedControl>(__UiBridge_Acrux_Core_Control.m23(Native)); } internal set { __UiBridge_Acrux_Core_Control.m24(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         protected global::Acrux.Styling.PseudoClassCollection PseudoClasses { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.PseudoClassCollection>(__UiBridge_Acrux_Core_Control.m25(Native)); } }
         public float Opacity { get { return __UiBridge_Acrux_Core_Control.m26(Native); } set { __UiBridge_Acrux_Core_Control.m27(Native, value); } }

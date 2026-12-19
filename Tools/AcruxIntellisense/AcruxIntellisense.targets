@@ -1,0 +1,15 @@
+<Project>
+  <!-- Design time only (see AcruxIntellisense.props). Rider reads a .xaml file as XAML only for some build actions
+       (Page, AvaloniaXaml, ...), and Acrux views are AdditionalFiles (the generators' input), so Rider would read them as
+       plain XML. Each view also gets an AvaloniaXaml item, the one Rider shows and analyses; its AdditionalFiles twin
+       is hidden and keeps feeding the generators. .axaml views are XAML to Rider anyway. Style files (linked game
+       content, Content\) are left alone. Import after the project's items. -->
+  <ItemGroup Condition="'$(_AcruxIntellisenseOn)' == 'true'">
+    <AvailableItemName Include="AvaloniaXaml" Exclude="@(AvailableItemName)" />
+    <_AcruxIntellisenseView Include="@(AdditionalFiles->WithMetadataValue('Extension', '.xaml'))" />
+    <_AcruxIntellisenseView Remove="@(_AcruxIntellisenseView->HasMetadata('Link'))" />
+    <_AcruxIntellisenseView Remove="Content\**;bin\**;obj\**" />
+    <AvaloniaXaml Include="@(_AcruxIntellisenseView)" Exclude="@(AvaloniaXaml)" />
+    <AdditionalFiles Update="@(_AcruxIntellisenseView)" Visible="false" />
+  </ItemGroup>
+</Project>

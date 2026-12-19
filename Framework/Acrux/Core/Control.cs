@@ -120,10 +120,10 @@ namespace Acrux.Core
         /// <summary>Whether the control takes input (false sets :disabled).</summary>
         public bool IsEnabled { get { return Enabled; } set { Enabled = value; } }
 
-        Acrux.Controls.Classes _classes;
+        Acrux.Controls.ClassesInternal _classes;
 
         /// <summary>The control's style classes, Avalonia's Classes.</summary>
-        public Acrux.Controls.Classes Classes => _classes ?? (_classes = new Acrux.Controls.Classes(this));
+        public Acrux.Controls.ClassesInternal Classes => _classes ?? (_classes = new Acrux.Controls.ClassesInternal(this));
 
         /// <summary>The control whose template created this control.</summary>
         public TemplatedControl TemplatedParent { get; internal set; }

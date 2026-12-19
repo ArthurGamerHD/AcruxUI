@@ -8,12 +8,15 @@ namespace Acrux.Controls
     /// A control's style classes (Avalonia's Classes): the names its styles select with ".name". As in Avalonia,
     /// Contains also answers for the pseudo-classes the control sets itself (":pointerover", ":pressed", ...), which
     /// code cannot add or remove.
+    /// Named ClassesInternal in C# so that, in XAML, "Classes" names Avalonia's type for Rider's IntelliSense
+    /// (Classes.name="{Binding Flag}"); on the bridge it is still Acrux.Controls.Classes, as released clients know it.
     /// </summary>
-    public sealed class Classes
+    [BridgeName("Acrux.Controls.Classes")]
+    public sealed class ClassesInternal
     {
         readonly Control _owner;
 
-        internal Classes(Control owner)
+        internal ClassesInternal(Control owner)
         {
             _owner = owner;
         }

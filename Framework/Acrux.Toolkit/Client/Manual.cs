@@ -226,7 +226,7 @@ namespace Acrux.Core.PropertySystem
     /// Client handle of a styled property. Values live in the toolkit property store so toolkit styles,
     /// template bindings and animations see client-registered properties exactly like built-in ones.
     /// </summary>
-    public sealed class StyledProperty<T> : IStyledProperty, Ui.IPendingProperty
+    public sealed partial class StyledProperty<T> : IStyledProperty, Ui.IPendingProperty
     {
         object _native;
         Func<object> _register;

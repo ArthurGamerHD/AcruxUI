@@ -36,6 +36,7 @@
 
     <Import Project="..\External\Adk\Adk.CodeGeneration.props" />
     <Import Project="..\Framework\Acrux.Generator\Acrux.Generator.props" />
+    <Import Project="..\Tools\AcruxIntellisense\AcruxIntellisense.props" />
     <Import Project="..\External\Adk\Adk.Mvvm\Adk.Mvvm.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux\Acrux.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux.Lcd\Acrux.Lcd.projitems" Label="Shared" />
@@ -147,4 +148,7 @@
         <ExportClientApi GeneratedRoot="$(_UiGenDir)\Acrux.Generator.AcruxUiToolkitMirrorGenerator\Client" Generated="@(_NewClientApi)"
                          Sources="@(_SharedSource);@(_ClientRuntime);@(_EyeTrackingApi)" Destination="$(ClientApiOutputPath)" Optional="@(_OptionalModule)" Condition="'@(_NewClientApi)' != ''" />
     </Target>
+
+    <!-- Rider reads the .xaml views as XAML (design time only; the props part is imported above). -->
+    <Import Project="..\Tools\AcruxIntellisense\AcruxIntellisense.targets" />
 </Project>

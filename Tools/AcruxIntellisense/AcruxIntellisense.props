@@ -1,6 +1,8 @@
 <Project>
   <!-- Rider XAML IntelliSense for Acrux views (completion, Ctrl+click, find usages), at design time only:
-       Rider's project model build sets DesignTimeBuild=true; real builds and MDK packing never see any of this.
+       Rider's project model build sets DesignTimeBuild=true, so real builds never see any of this. MDK's packer loads
+       the project the same way (Roslyn's MSBuildWorkspace sets DesignTimeBuild=true), so the design sources are copied
+       under obj/ before they are compiled: MDK deploys a source outside the project folder, ignores included.
        Rider enables its Avalonia XAML support for a project referencing an assembly named "Avalonia.Base", so this
        compiles a stub of that name (the xmlns attributes and stand-ins for markup Acrux parses itself) and adds the
        Acrux xmlns mapping. AcruxIntellisense.targets makes Rider read .xaml views as XAML.
@@ -11,17 +13,27 @@
     <_AcruxIntellisenseDir>$(MSBuildThisFileDirectory)</_AcruxIntellisenseDir>
     <!-- One folder per stub source (per package version): NuGet keeps pack-time file dates, so a date check alone could
          keep a stub built from another version. -->
-    <_AcruxIntellisenseStub>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'acrux-intellisense', '$([MSBuild]::StableStringHash('$(_AcruxIntellisenseDir)').ToString('x8'))', 'Avalonia.Base.dll'))</_AcruxIntellisenseStub>
+    <_AcruxIntellisenseOut>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'acrux-intellisense', '$([MSBuild]::StableStringHash('$(_AcruxIntellisenseDir)').ToString('x8'))'))</_AcruxIntellisenseOut>
+    <_AcruxIntellisenseStub>$(_AcruxIntellisenseOut)Avalonia.Base.dll</_AcruxIntellisenseStub>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(_AcruxIntellisenseOn)' == 'true'">
-    <Compile Include="$(_AcruxIntellisenseDir)AcruxXmlns.AcruxDesign.cs" Exclude="@(Compile)"
-             Link="Properties\AcruxXmlns.AcruxDesign.cs" Visible="false" />
+    <_AcruxIntellisenseSource Include="$(_AcruxIntellisenseDir)AcruxXmlns.AcruxDesign.cs" />
     <!-- Client mods: their ClientApi wrappers are partial classes; the toolkit's own types are not. -->
-    <Compile Include="$(_AcruxIntellisenseDir)AcruxClientDesign.AcruxDesign.cs" Exclude="@(Compile)"
-             Link="Properties\AcruxClientDesign.AcruxDesign.cs" Visible="false"
-             Condition="'$(AssemblyName)' != 'AcruxUiToolkit'" />
+    <_AcruxIntellisenseSource Include="$(_AcruxIntellisenseDir)AcruxClientDesign.AcruxDesign.cs"
+                              Condition="'$(AssemblyName)' != 'AcruxUiToolkit'" />
   </ItemGroup>
+
+  <Target Name="_AcruxIntellisenseAddSources" BeforeTargets="CoreCompile"
+          Condition="'$(_AcruxIntellisenseOn)' == 'true'">
+    <Copy SourceFiles="@(_AcruxIntellisenseSource)" DestinationFolder="$(_AcruxIntellisenseOut)"
+          SkipUnchangedFiles="true" ContinueOnError="true" />
+    <ItemGroup>
+      <_AcruxIntellisenseCopied Include="@(_AcruxIntellisenseSource->'$(_AcruxIntellisenseOut)%(Filename)%(Extension)')" />
+      <Compile Include="@(_AcruxIntellisenseCopied)" Exclude="@(Compile)" Visible="false"
+               Condition="Exists('%(_AcruxIntellisenseCopied.FullPath)')" />
+    </ItemGroup>
+  </Target>
 
   <Target Name="_AcruxIntellisenseCompileStub" AfterTargets="ResolveAssemblyReferences"
           Condition="'$(_AcruxIntellisenseOn)' == 'true'"

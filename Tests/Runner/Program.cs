@@ -396,6 +396,7 @@ static class Program
         ComboBoxPlacementChecks();
         FlyoutChecks();
         ComboBoxTemplateChecks();
+        GridDefaultPlacementChecks();
         WindowManagerChecks();
 
         Console.WriteLine(_failures == 0 ? "ALL CHECKS PASSED" : _failures + " CHECK(S) FAILED");
@@ -457,6 +458,22 @@ static class Program
         Check(run("Destination Pad", 12f, prefix) == "Destinat\u2026Pad", "PrefixCharacterEllipsis keeps 8 leading characters and fills the rest from the end");
         Check(run("Destination Pad", 7f, prefix) == "Destin\u2026", "PrefixCharacterEllipsis keeps only the prefix when 8 characters or fewer fit");
         Check(run("Destination Pad", 12f, toolkit::Acrux.Controls.TextTrimming.CharacterEllipsis) == "Destination\u2026", "CharacterEllipsis still trims at the end");
+    }
+
+    // With definitions, a child without Grid.Column/Row sits in cell 0,0 (Avalonia), not the next cell in sequence.
+    static void GridDefaultPlacementChecks()
+    {
+        var grid = new toolkit::Acrux.Layout.Grid();
+        grid.ColumnDefinitions = new[] { new toolkit::Acrux.Layout.GridLength(48), toolkit::Acrux.Layout.GridLength.Star };
+        var placed = new toolkit::Acrux.Controls.Border { Height = 10 };
+        toolkit::Acrux.Layout.Grid.SetColumn(placed, 1);
+        grid.AddChild(placed);
+        var unplaced = new toolkit::Acrux.Controls.Border { Width = 10, Height = 10, HorizontalAlignment = toolkit::Acrux.Core.HorizontalAlignment.Left };
+        grid.AddChild(unplaced);
+        var host = new toolkit::Acrux.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(200, 20)), grid);
+        host.Arrange(new RectangleF(0, 0, 200, 20));
+        Check(unplaced.Bounds.X < 1f, "an unplaced grid child with definitions sits in column 0 (" + unplaced.Bounds + ")");
+        Check(placed.Bounds.X >= 47f, "a placed grid child keeps its column (" + placed.Bounds + ")");
     }
 
     // A selection shown through an item template stays inside the box: the presenter clips it, and a TextBlock with

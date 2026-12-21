@@ -513,7 +513,7 @@ namespace Acrux.Layout
 
         Placement GetPlacement(VisualElement child, int index)
         {
-            if (!child.HasExplicitGridPlacement)
+            if (!child.HasExplicitGridPlacement && _columnLayout == null && _rowLayout == null)
                 return GetSequentialPlacement(index);
             return new Placement
             {

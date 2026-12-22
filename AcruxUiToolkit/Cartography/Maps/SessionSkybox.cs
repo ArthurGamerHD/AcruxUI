@@ -83,12 +83,16 @@ namespace Acrux.Cartography.Maps
                 throw new InvalidOperationException(failure);
             // Expanded definition paths identify their owning mod. Do not let a
             // different mod's identically named texture replace that explicit path.
+            // The owner is matched by its folder name, not the whole root: on Linux, se-linux-compat hands mods a
+            // Windows-shaped ModItem.GetPath() (C:\users\steamuser\...) while definition paths stay native.
             string normalized = path.Replace('\\', '/');
             bool expanded = !normalized.TrimStart('.','/').StartsWith("Textures/", StringComparison.OrdinalIgnoreCase);
+            string owner = expanded ? LastSegment(normalized.Substring(0, Math.Max(0,
+                normalized.IndexOf("/Textures/", StringComparison.OrdinalIgnoreCase)))) : null;
             for (int i = mods.Length - 1; i >= 0; i--)
             {
-                string root = mods[i].GetPath().Replace('\\', '/').TrimEnd('/') + "/";
-                if (expanded && !normalized.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue;
+                if (expanded && !string.Equals(LastSegment(mods[i].GetPath().Replace('\\', '/')), owner,
+                        StringComparison.OrdinalIgnoreCase)) continue;
                 try
                 {
                     using (var reader = MyAPIGateway.Utilities.ReadBinaryFileInModLocation(relative, mods[i]))
@@ -98,6 +102,12 @@ namespace Acrux.Cartography.Maps
             }
             using (var reader = MyAPIGateway.Utilities.ReadBinaryFileInGameContent(relative))
                 return SkyboxCubemap.Load(reader.BaseStream);
+        }
+
+        static string LastSegment(string path)
+        {
+            path = path.TrimEnd('/');
+            return path.Substring(path.LastIndexOf('/') + 1);
         }
 
         public void Clear()

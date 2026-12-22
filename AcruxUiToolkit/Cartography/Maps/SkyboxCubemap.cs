@@ -38,6 +38,8 @@ namespace Acrux.Cartography.Maps
                 else if (dxgi == 74 || dxgi == 75) format = 2;
                 else if (dxgi == 77 || dxgi == 78) format = 3;
                 else if (dxgi == 97 || dxgi == 98 || dxgi == 99) format = 7;
+                else if (dxgi == 94 || dxgi == 95) format = 6; // BC6H_UF16 (Space Engineers 2 skyboxes)
+                else if (dxgi == 96) format = 5; // BC6H_SF16
                 else if (dxgi == 28 || dxgi == 29 || dxgi == 87 || dxgi == 91)
                 {
                     format = 0;
@@ -71,6 +73,7 @@ namespace Acrux.Cartography.Maps
             var faces = new Color[6][];
             byte[] block = new byte[64];
             byte[] bc7Row = null;
+            int[] bc6hScratch = new int[12];
             byte[] skip = new byte[8192];
             for (int face = 0; face < 6; face++)
             {
@@ -115,6 +118,7 @@ namespace Acrux.Cartography.Maps
                             if (format == 7)
                                 for (int by = 0; by < 4; by++)
                                     Buffer.BlockCopy(bc7Row, by * rowWidth * 4 + bx * 16, block, by * 16, 16);
+                            else if (format == 5 || format == 6) Bc6hDecoder.DecodeBlock(source, bx * 16, format == 5, block, bc6hScratch);
                             else DecodeBcColor(source, bx * blockBytes + (format == 1 ? 0 : 8), format == 1, block);
                             int firstX = (bx * 4 * outputSide + size - 1) / size;
                             int firstY = (row * 4 * outputSide + size - 1) / size;

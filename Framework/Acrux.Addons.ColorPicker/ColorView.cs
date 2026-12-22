@@ -45,6 +45,8 @@ namespace Acrux.Addons
             StyledProperty.Register<ColorView, ColorModel>(nameof(ColorModel), ColorModel.Rgba, UiInvalidation.Render);
         public static readonly StyledProperty<IList<Color>> PaletteColorsProperty =
             StyledProperty.Register<ColorView, IList<Color>>(nameof(PaletteColors), DefaultPalette, UiInvalidation.Measure);
+        public static readonly StyledProperty<int> PaletteColumnCountProperty =
+            StyledProperty.Register<ColorView, int>(nameof(PaletteColumnCount), 8, UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsAlphaVisibleProperty =
             StyledProperty.Register<ColorView, bool>(nameof(IsAlphaVisible), false, UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsColorPaletteVisibleProperty =
@@ -87,11 +89,23 @@ namespace Acrux.Addons
             set { SetValue(ColorModelProperty, value); }
         }
 
-        /// <summary>The sample colors shown above the components (8 fit a row); a click picks one.</summary>
+        /// <summary>
+        /// The sample colors shown above the components, <see cref="PaletteColumnCount"/> a row; a click picks one.
+        /// </summary>
         public IList<Color> PaletteColors
         {
             get { return GetValue(PaletteColorsProperty); }
             set { SetValue(PaletteColorsProperty, value); }
+        }
+
+        /// <summary>
+        /// PaletteColumnCount (Avalonia): the samples in a row, when PART_Palette is a UniformGrid. 8 by default, which
+        /// fits the default samples.
+        /// </summary>
+        public int PaletteColumnCount
+        {
+            get { return GetValue(PaletteColumnCountProperty); }
+            set { SetValue(PaletteColumnCountProperty, value); }
         }
 
         public bool IsAlphaVisible
@@ -201,7 +215,8 @@ namespace Acrux.Addons
                 SyncParts(true);
             }
             else if (property == ColorModelProperty || property == IsAlphaVisibleProperty ||
-                     property == PaletteColorsProperty || property == IsColorPaletteVisibleProperty ||
+                     property == PaletteColorsProperty || property == PaletteColumnCountProperty ||
+                     property == IsColorPaletteVisibleProperty ||
                      property == IsColorModelVisibleProperty || property == IsHexInputVisibleProperty ||
                      property == IsComponentTextInputVisibleProperty)
             {
@@ -394,6 +409,9 @@ namespace Acrux.Addons
                 if (_palette != null)
                 {
                     _palette.IsVisible = IsColorPaletteVisible && PaletteColors != null && PaletteColors.Count > 0;
+                    var grid = _palette as UniformGrid;
+                    if (grid != null)
+                        grid.Columns = Math.Max(1, PaletteColumnCount);
                     if (!ReferenceEquals(_builtPalette, PaletteColors))
                         BuildPalette();
                 }

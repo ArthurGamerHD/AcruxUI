@@ -8,8 +8,8 @@
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Spacing="6">
-          <!-- [1][2]...[8]: the samples (PaletteColors), added by the view. -->
-          <UniformGrid Name="PART_Palette" Columns="8" MinHeight="36" />
+          <!-- [1][2]...: the samples (PaletteColors), PaletteColumnCount a row, added by the view. -->
+          <UniformGrid Name="PART_Palette" MinHeight="36" />
           <!-- [RGB|HSV] [hex] -->
           <Grid ColumnDefinitions="Auto,Auto,*">
             <ToggleButton Name="PART_RgbButton" Classes="color-model">

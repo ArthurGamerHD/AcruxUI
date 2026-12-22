@@ -8,6 +8,10 @@
     <IsRoslynComponent>true</IsRoslynComponent>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <!-- A new assembly version every build: Roslyn's compiler server keeps analyzers loaded by name and version, so a
+         server that outlives a build (Rider's) would go on running the previous generator. -->
+    <AssemblyVersion>0.$([System.DateTime]::UtcNow.ToString('yyMM')).$([System.DateTime]::UtcNow.ToString('ddHH')).$([System.DateTime]::UtcNow.ToString('mmss'))</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
     <ClientApiRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\ClientApi\'))</ClientApiRoot>
   </PropertyGroup>
 

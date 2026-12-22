@@ -362,6 +362,21 @@ namespace Acrux.Toolkit
                 text = "Mod {0} called Acrux API with an incompatible Toolkit Mod\r\n" +
                        "Update Acrux UI Toolkit and this mod to their latest versions\r\n" +
                        ToolkitWorkshopUrl + "\r\n";
+            else if (IsToolkitInSession())
+            {
+                // Seen with plugins that patch session component registration (SeamlessClient): one bad component aborts
+                // the game's registration loop, and every mod after it in load order silently never starts.
+                text = "Mod {0} could not use Acrux UI: the Toolkit did not start\r\n" +
+                       "Acrux UI Toolkit is in this world, but its session component\r\n" +
+                       "was never initialized. Another mod or plugin probably failed\r\n" +
+                       "while the world loaded, leaving the game partially loaded.\r\n\r\n" +
+                       "Look for the first error before this crash in the {3}";
+                var partial = new InvalidOperationException("Mod " + name + " called Acrux API (" + typeName +
+                    ") but the Acrux UI Toolkit session component was never initialized, although the Toolkit mod is " +
+                    "in this world's mod list. Another mod or plugin probably failed while the world loaded and left " +
+                    "the game partially loaded: look for the first error before this one.");
+                throw CreateCrash(partial, name, text, true);
+            }
             else
                 text = "Mod {0} called Acrux API without the Toolkit Mod\r\n" +
                        "Acrux UI Toolkit is required to display UI\r\n" +
@@ -375,6 +390,21 @@ namespace Acrux.Toolkit
                 ") without the Toolkit Mod. " + (Error ?? "The Acrux UI Toolkit mod is not loaded in this world.") +
                 " Acrux UI Toolkit: " + ToolkitWorkshopUrl);
             throw CreateCrash(error, name, text, true);
+        }
+
+        const ulong ToolkitWorkshopId = 3841029557;
+        // Folder name of a local (unpublished) deployment of the toolkit.
+        const string ToolkitLocalName = "AcruxUiToolkit";
+
+        static bool IsToolkitInSession()
+        {
+            if (MyAPIGateway.Session == null || MyAPIGateway.Session.Mods == null)
+                return false;
+            foreach (var mod in MyAPIGateway.Session.Mods)
+                if (mod.PublishedFileId == ToolkitWorkshopId ||
+                    (mod.PublishedFileId == 0 && string.Equals(mod.Name, ToolkitLocalName, StringComparison.OrdinalIgnoreCase)))
+                    return true;
+            return false;
         }
 
         /// <summary>

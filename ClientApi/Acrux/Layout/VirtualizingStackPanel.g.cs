@@ -4,33 +4,73 @@ namespace Acrux.Layout
     public sealed partial class VirtualizingStackPanel : global::Acrux.Layout.Panel, global::Acrux.Extensions.IVirtualizingItemsPanel 
     {
         internal VirtualizingStackPanel(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation> OrientationProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m0());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> CacheLengthProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m1());
-        public global::Acrux.Core.Orientation Orientation { get { return (global::Acrux.Core.Orientation)(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m2(Native)); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m3(Native, (int)(value)); } }
-        public double CacheLength { get { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m4(Native); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m5(Native, value); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AreHorizontalSnapPointsRegularProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AreVerticalSnapPointsRegularProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m1());
+        public bool AreHorizontalSnapPointsRegular { get { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m2(Native); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m3(Native, value); } }
+        public bool AreVerticalSnapPointsRegular { get { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m4(Native); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m5(Native, value); } }
+        global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> __event_HorizontalSnapPointsChanged;
+        bool __event_HorizontalSnapPointsChanged_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> HorizontalSnapPointsChanged
+        {
+            add { __event_HorizontalSnapPointsChanged += value; if (!__event_HorizontalSnapPointsChanged_subscribed && __UiBridge_Acrux_Layout_VirtualizingStackPanel.m6 != null) { __event_HorizontalSnapPointsChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d404 => __d404 == null ? null : new global::System.Action<object, object>((__p404_0, __p404_1) => __d404(global::Acrux.Toolkit.Ui.FromWire(__p404_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p404_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_HorizontalSnapPointsChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Layout_VirtualizingStackPanel.m6(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_HorizontalSnapPointsChanged == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_HorizontalSnapPointsChanged -= value; }
+        }
+        global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> __event_VerticalSnapPointsChanged;
+        bool __event_VerticalSnapPointsChanged_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> VerticalSnapPointsChanged
+        {
+            add { __event_VerticalSnapPointsChanged += value; if (!__event_VerticalSnapPointsChanged_subscribed && __UiBridge_Acrux_Layout_VirtualizingStackPanel.m7 != null) { __event_VerticalSnapPointsChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d406 => __d406 == null ? null : new global::System.Action<object, object>((__p406_0, __p406_1) => __d406(global::Acrux.Toolkit.Ui.FromWire(__p406_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p406_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_VerticalSnapPointsChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Layout_VirtualizingStackPanel.m7(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_VerticalSnapPointsChanged == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_VerticalSnapPointsChanged -= value; }
+        }
+        public global::System.Collections.Generic.IReadOnlyList<double> GetIrregularSnapPoints(global::Acrux.Core.Orientation @orientation, global::Acrux.Controls.Primitives.SnapPointsAlignment @snapPointsAlignment)  { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m8(Native, (int)(@orientation), (int)(@snapPointsAlignment)); }
+        public double GetRegularSnapPoints(global::Acrux.Core.Orientation @orientation, global::Acrux.Controls.Primitives.SnapPointsAlignment @snapPointsAlignment, out double @offset) { var __res = __UiBridge_Acrux_Layout_VirtualizingStackPanel.m9(Native, (int)(@orientation), (int)(@snapPointsAlignment)); @offset = ((double)__res[1]); return ((double)__res[0]); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation> OrientationProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> CacheLengthProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m11());
+        public global::Acrux.Core.Orientation Orientation { get { return (global::Acrux.Core.Orientation)(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m12(Native)); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m13(Native, (int)(value)); } }
+        public double CacheLength { get { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m14(Native); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m15(Native, value); } }
         public VirtualizingStackPanel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m6());
+            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m16());
         }
     }
     internal static class __UiBridge_Acrux_Layout_VirtualizingStackPanel
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m1;
-        internal static global::System.Func<object, int> m2;
-        internal static global::System.Action<object, int> m3;
-        internal static global::System.Func<object, double> m4;
-        internal static global::System.Action<object, double> m5;
-        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object, bool> m2;
+        internal static global::System.Action<object, bool> m3;
+        internal static global::System.Func<object, bool> m4;
+        internal static global::System.Action<object, bool> m5;
+        internal static global::System.Action<object, global::System.Action<object, object>> m6;
+        internal static global::System.Action<object, global::System.Action<object, object>> m7;
+        internal static global::System.Func<object, int, int, global::System.Collections.Generic.IReadOnlyList<double>> m8;
+        internal static global::System.Func<object, int, int, object[]> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object, int> m12;
+        internal static global::System.Action<object, int> m13;
+        internal static global::System.Func<object, double> m14;
+        internal static global::System.Action<object, double> m15;
+        internal static global::System.Func<object> m16;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_OrientationProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_CacheLengthProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.get_Orientation");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.set_Orientation");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.get_CacheLength");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.set_CacheLength");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_AreHorizontalSnapPointsRegularProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_AreVerticalSnapPointsRegularProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.VirtualizingStackPanel.get_AreHorizontalSnapPointsRegular");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.VirtualizingStackPanel.set_AreHorizontalSnapPointsRegular");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.VirtualizingStackPanel.get_AreVerticalSnapPointsRegular");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.VirtualizingStackPanel.set_AreVerticalSnapPointsRegular");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Layout.VirtualizingStackPanel.add_HorizontalSnapPointsChanged");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Layout.VirtualizingStackPanel.add_VerticalSnapPointsChanged");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int, global::System.Collections.Generic.IReadOnlyList<double>>>(api, "Acrux.Layout.VirtualizingStackPanel.GetIrregularSnapPoints`0(int,int)");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int, object[]>>(api, "Acrux.Layout.VirtualizingStackPanel.GetRegularSnapPoints#out(int,int,out double)");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_OrientationProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_CacheLengthProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.get_Orientation");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.set_Orientation");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.get_CacheLength");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.set_CacheLength");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.ctor()");
         }
     }
 }

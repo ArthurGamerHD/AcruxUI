@@ -1247,6 +1247,13 @@ static partial class Program
         ((T.Controls.Border)stack.VisualChildren[0]).Height = 40;
         host.Draw(new List<MySprite>());
         Check(changed == 1, "VerticalSnapPointsChanged is raised when an item's size changes (" + changed + ")");
+
+        var virtualList = new T.Controls.ListBox { ItemsSource = Enumerable.Range(0, 50).Select(i => (object)("row " + i)).ToList(),
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.VirtualizingStackPanel()) };
+        Host(virtualList, 100, 80);
+        var panelOfList = Descendants<T.Layout.VirtualizingStackPanel>(virtualList).FirstOrDefault();
+        var listPoints = panelOfList == null ? null : panelOfList.GetIrregularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Near);
+        Check(listPoints != null && listPoints.Count == 50 && listPoints[1] > 0d, "VirtualizingStackPanel reports a snap point per item, realized or not");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

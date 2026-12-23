@@ -44,6 +44,7 @@ static partial class Program
         MultilineTextBoxChecks();
         TextBoxClipboardChecks();
         TextBoxCaretAndAlignmentChecks();
+        AlignmentAndTemplateAppliedChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -520,6 +521,34 @@ static partial class Program
         Check(low.Data != null && high.Data != null &&
               low.Position.Value.Y - bottom.Bounds.Y > high.Position.Value.Y - top.Bounds.Y + 20f,
             "VerticalContentAlignment=Bottom puts the lines at the bottom of a tall box");
+    }
+
+    // TileBrush.AlignmentX/Y and TemplatedControl.TemplateApplied / ApplyTemplate.
+    static void AlignmentAndTemplateAppliedChecks()
+    {
+        var previousSize = T.Lcd.LcdTextureResolver.TextureSize;
+        T.Lcd.LcdTextureResolver.TextureSize = name => new Vector2(20, 20);
+        List<MySprite> sprites;
+        try
+        {
+            var brush = new T.Styling.ImageBrush("SquareSimple") { Stretch = T.Styling.Stretch.None,
+                AlignmentX = T.Styling.AlignmentX.Right, AlignmentY = T.Styling.AlignmentY.Top };
+            sprites = Frame(new T.Controls.Border { Width = 100, Height = 60, Background = brush });
+        }
+        finally
+        {
+            T.Lcd.LcdTextureResolver.TextureSize = previousSize;
+        }
+        MySprite image = sprites.LastOrDefault(sp => sp.Type == SpriteType.TEXTURE);
+        Check(image.Position.HasValue && Math.Abs(image.Position.Value.X - 90f) < 1f && Math.Abs(image.Position.Value.Y - 10f) < 1f,
+            "ImageBrush AlignmentX=Right, AlignmentY=Top place an unstretched image at the top right (" + image.Position + ")");
+
+        var button = new T.Controls.Button { Content = "x" };
+        object found = null;
+        button.TemplateApplied += (sender, e) => found = e.NameScope.Find("PART_Chrome");
+        button.ApplyTemplate();
+        Check(found != null && ReferenceEquals(found, button.GetTemplateChild("PART_Chrome")),
+            "ApplyTemplate builds the template and TemplateApplied finds its named parts");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

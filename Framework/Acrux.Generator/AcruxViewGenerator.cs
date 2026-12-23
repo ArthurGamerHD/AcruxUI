@@ -1990,6 +1990,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                         setters.Add("Stretch = global::Acrux.Styling.Stretch." + attribute.Value.Trim());
                     else if (attribute.Name.LocalName == "TileMode")
                         setters.Add("TileMode = global::Acrux.Styling.TileMode." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "AlignmentX")
+                        setters.Add("AlignmentX = global::Acrux.Styling.AlignmentX." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "AlignmentY")
+                        setters.Add("AlignmentY = global::Acrux.Styling.AlignmentY." + attribute.Value.Trim());
                     else if (attribute.Name.LocalName == "SourceRect")
                         setters.Add("SourceRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
                     else if (attribute.Name.LocalName == "DestinationRect")

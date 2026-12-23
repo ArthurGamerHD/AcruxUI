@@ -4,6 +4,22 @@ using VRageMath;
 
 namespace Acrux.Styling
 {
+    /// <summary>Media.AlignmentX: where a tile's image sits across when the stretch leaves room.</summary>
+    public enum AlignmentX
+    {
+        Left,
+        Center,
+        Right
+    }
+
+    /// <summary>Media.AlignmentY: where a tile's image sits down when the stretch leaves room.</summary>
+    public enum AlignmentY
+    {
+        Top,
+        Center,
+        Bottom
+    }
+
     /// <summary>Media.Stretch.</summary>
     public enum Stretch
     {
@@ -41,6 +57,10 @@ namespace Acrux.Styling
         public string Source { get; set; }
         public Stretch Stretch { get; set; } = Stretch.Fill;
         public TileMode TileMode { get; set; }
+        /// <summary>TileBrush.AlignmentX: the image's place across its tile when the stretch leaves room (centered by default).</summary>
+        public AlignmentX AlignmentX { get; set; } = AlignmentX.Center;
+        /// <summary>TileBrush.AlignmentY: the image's place down its tile when the stretch leaves room (centered by default).</summary>
+        public AlignmentY AlignmentY { get; set; } = AlignmentY.Center;
         public RelativeRect DestinationRect { get; set; } = RelativeRect.Fill;
 
         /// <summary>The part of the texture to show (in % of it, or in texture pixels where the texture's size is known,
@@ -76,6 +96,12 @@ namespace Acrux.Styling
                 case "TileMode":
                     brush.TileMode = (TileMode)Enum.Parse(typeof(TileMode), value.Trim(), true);
                     return true;
+                case "AlignmentX":
+                    brush.AlignmentX = (AlignmentX)Enum.Parse(typeof(AlignmentX), value.Trim(), true);
+                    return true;
+                case "AlignmentY":
+                    brush.AlignmentY = (AlignmentY)Enum.Parse(typeof(AlignmentY), value.Trim(), true);
+                    return true;
                 case "DestinationRect":
                     brush.DestinationRect = RelativeRect.Parse(value);
                     return true;
@@ -102,6 +128,8 @@ namespace Acrux.Styling
             {
                 Stretch = Stretch,
                 TileMode = TileMode,
+                AlignmentX = AlignmentX,
+                AlignmentY = AlignmentY,
                 DestinationRect = DestinationRect,
                 SourceRect = SourceRect,
                 Transform = Transform,
@@ -116,6 +144,8 @@ namespace Acrux.Styling
             return string.Equals(Source, brush.Source, StringComparison.Ordinal) &&
                    Stretch == brush.Stretch &&
                    TileMode == brush.TileMode &&
+                   AlignmentX == brush.AlignmentX &&
+                   AlignmentY == brush.AlignmentY &&
                    DestinationRect.Equals(brush.DestinationRect) &&
                    SourceRect.Equals(brush.SourceRect) &&
                    Equals(Transform, brush.Transform) &&
@@ -130,6 +160,7 @@ namespace Acrux.Styling
                 int hash = (Source ?? string.Empty).GetHashCode();
                 hash = hash * 397 ^ (int)Stretch;
                 hash = hash * 397 ^ (int)TileMode;
+                hash = hash * 397 ^ ((int)AlignmentX * 3 + (int)AlignmentY);
                 hash = hash * 397 ^ DestinationRect.GetHashCode();
                 hash = hash * 397 ^ SourceRect.GetHashCode();
                 hash = hash * 397 ^ (Transform == null ? 0 : Transform.GetHashCode());
@@ -160,7 +191,7 @@ namespace Acrux.Styling
             Vector2 sourceSize;
             bool sized = context.Textures.TryGetSize(texture, out sourceSize);
             RectangleF tile = DestinationRect.ToPixels(bounds);
-            RectangleF content = sized ? Arrange(tile, Stretch, sourceSize) : Arrange(tile, Stretch);
+            RectangleF content = Align(tile, sized ? Arrange(tile, Stretch, sourceSize) : Arrange(tile, Stretch));
             // A SourceRect in % works without the texture's size (filling the destination); one in pixels needs it.
             bool cropped = !SourceRect.Equals(RelativeRect.Fill) && (sized || SourceRect.Unit == RelativeUnit.Relative);
             if (cropped)
@@ -171,7 +202,7 @@ namespace Acrux.Styling
                 RectangleF part = SourceRect.ToPixels(new RectangleF(0f, 0f, whole.X, whole.Y));
                 if (part.Width <= 0f || part.Height <= 0f)
                     return;
-                RectangleF shown = sized ? Arrange(tile, Stretch, part.Size) : tile;
+                RectangleF shown = sized ? Align(tile, Arrange(tile, Stretch, part.Size)) : tile;
                 Vector2 scale = shown.Size / part.Size;
                 content = new RectangleF(shown.Position - part.Position * scale, whole * scale);
                 tile = Intersect(tile, shown);
@@ -215,6 +246,14 @@ namespace Acrux.Styling
                         context.DrawTexture(texture, placed, Color.White);
                 }
             }
+        }
+
+        // Moves a centered arrangement to AlignmentX / AlignmentY within the tile.
+        RectangleF Align(RectangleF tile, RectangleF arranged)
+        {
+            float x = AlignmentX == AlignmentX.Left ? tile.X : AlignmentX == AlignmentX.Right ? tile.Right - arranged.Width : arranged.X;
+            float y = AlignmentY == AlignmentY.Top ? tile.Y : AlignmentY == AlignmentY.Bottom ? tile.Bottom - arranged.Height : arranged.Y;
+            return new RectangleF(x, y, arranged.Width, arranged.Height);
         }
 
         static RectangleF Intersect(RectangleF a, RectangleF b)

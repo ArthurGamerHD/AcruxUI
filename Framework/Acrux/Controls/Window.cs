@@ -331,6 +331,12 @@ namespace Acrux.Controls
         bool IsManaged => Owner != null && !_modal && WindowState == WindowState.Normal && IsFramed;
         float ResizeGrip => IsManaged && CanResize ? Math.Max(ResizeGripSize, Math.Max(BorderThickness.X, BorderThickness.Z)) : 0f;
         bool HasTitleBar => WindowState != WindowState.FullScreen && WindowDecorations == WindowDecorations.Full;
+
+        /// <summary>TopLevel.ClientSize: the size of the area inside the window's frame and title bar, as last laid out.</summary>
+        public Vector2 ClientSize => _clientBounds.Size;
+
+        /// <summary>TopLevel.FrameSize: the window's whole size, frame and title bar included (null before it is laid out).</summary>
+        public Vector2? FrameSize => _hasViewport ? _frameBounds.Size : (Vector2?)null;
         float TitleBarHeight => ExtendClientAreaTitleBarHeightHint > 0f ? ExtendClientAreaTitleBarHeightHint : DefaultTitleBarHeight;
 
         protected override bool IsAuxiliaryChild(VisualElement child)

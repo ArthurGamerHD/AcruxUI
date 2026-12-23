@@ -71,6 +71,7 @@ static partial class Program
         HoldingChecks();
         FocusChangingChecks();
         SnapPointsChecks();
+        WindowSizeChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1254,6 +1255,16 @@ static partial class Program
         var panelOfList = Descendants<T.Layout.VirtualizingStackPanel>(virtualList).FirstOrDefault();
         var listPoints = panelOfList == null ? null : panelOfList.GetIrregularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Near);
         Check(listPoints != null && listPoints.Count == 50 && listPoints[1] > 0d, "VirtualizingStackPanel reports a snap point per item, realized or not");
+    }
+
+    // Window (TopLevel): ClientSize, FrameSize.
+    static void WindowSizeChecks()
+    {
+        var window = new T.Controls.Window { Title = "w", Width = 200, Height = 150 };
+        Check(window.FrameSize == null, "FrameSize is null before layout");
+        Host(window, 400, 300);
+        Check(window.FrameSize.HasValue && window.FrameSize.Value.X >= window.ClientSize.X && window.FrameSize.Value.Y > window.ClientSize.Y &&
+              window.ClientSize.X > 0f, "ClientSize is the area inside the frame and title bar (" + window.ClientSize + " in " + window.FrameSize + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

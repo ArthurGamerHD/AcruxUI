@@ -65,6 +65,7 @@ static partial class Program
         TextPresenterChecks();
         FocusAdornerChecks();
         CustomPlacementChecks();
+        AccessKeyChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1066,6 +1067,18 @@ static partial class Program
             "CustomPopupPlacementCallback places a Custom popup (" + content.Bounds + ", size " + seenSize + ")");
         var menu = new T.Controls.ContextMenu { CustomPopupPlacementCallback = p => { } };
         Check(menu.CustomPopupPlacementCallback != null, "ContextMenu has CustomPopupPlacementCallback");
+    }
+
+    // ContentPresenter.RecognizesAccessKey.
+    static void AccessKeyChecks()
+    {
+        var presenter = new T.Controls.ContentPresenter { Content = "_Save as__copy", RecognizesAccessKey = true };
+        var sprites = Frame(presenter);
+        var texts = sprites.Where(sp => sp.Type == SpriteType.TEXT).Select(sp => sp.Data).ToList();
+        Check(string.Concat(texts).Replace(" ", "") == "Saveas_copy" && texts.Contains("S"),
+            "RecognizesAccessKey drops the marker and underlines the key (" + string.Join("|", texts) + ")");
+        var plain = new T.Controls.ContentPresenter { Content = "_Save" };
+        Check(Frame(plain).Any(sp => sp.Data == "_Save"), "without it the text shows as is");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

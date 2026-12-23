@@ -41,6 +41,70 @@ namespace Acrux.Controls
         public static readonly StyledProperty<int> MaxLinesProperty =
             StyledProperty.Register<ContentPresenter, int>(nameof(MaxLines), 0, UiInvalidation.Measure);
 
+        public static readonly StyledProperty<bool> RecognizesAccessKeyProperty =
+            StyledProperty.Register<ContentPresenter, bool>(nameof(RecognizesAccessKey), false, UiInvalidation.Measure);
+
+        /// <summary>ContentPresenter.RecognizesAccessKey: text content's access-key marker (the first single '_') is
+        /// dropped and the character after it underlined; "__" shows one '_'. (Acrux does not yet move focus on the
+        /// key itself.)</summary>
+        public bool RecognizesAccessKey
+        {
+            get { return GetValue(RecognizesAccessKeyProperty); }
+            set { SetValue(RecognizesAccessKeyProperty, value); }
+        }
+
+        TextBlock _accessKeyHost;
+        string _accessKeyText;
+
+        // Shows text content without its access-key marker, the key underlined.
+        void ApplyAccessKey(TextBlock text)
+        {
+            string content = RecognizesAccessKey ? Content as string : null;
+            if (content == null || content.IndexOf('_') < 0)
+            {
+                if (_accessKeyHost != null && ReferenceEquals(_accessKeyHost, text))
+                    text.Inlines = null;
+                _accessKeyHost = null;
+                _accessKeyText = null;
+                return;
+            }
+            if (ReferenceEquals(_accessKeyHost, text) && content == _accessKeyText)
+                return;
+            _accessKeyHost = text;
+            _accessKeyText = content;
+            var before = new System.Text.StringBuilder();
+            var after = new System.Text.StringBuilder();
+            char key = '\0';
+            for (int i = 0; i < content.Length; i++)
+            {
+                char c = content[i];
+                System.Text.StringBuilder into = key == '\0' ? before : after;
+                if (c == '_' && i + 1 < content.Length)
+                {
+                    char next = content[i + 1];
+                    i++;
+                    if (next == '_' || key != '\0')
+                        into.Append(next);
+                    else
+                        key = next;
+                    continue;
+                }
+                into.Append(c);
+            }
+            var inlines = new Acrux.Controls.Documents.InlineCollection();
+            if (before.Length > 0)
+                inlines.Add(new Acrux.Controls.Documents.Run(before.ToString()));
+            if (key != '\0')
+            {
+                var underline = new Acrux.Controls.Documents.Underline();
+                underline.Inlines.Add(new Acrux.Controls.Documents.Run(key.ToString()));
+                inlines.Add(underline);
+            }
+            if (after.Length > 0)
+                inlines.Add(new Acrux.Controls.Documents.Run(after.ToString()));
+            text.Inlines = inlines;
+        }
+
         /// <summary>The text's alignment when the content is shown as text.</summary>
         public HorizontalAlignment TextAlignment
         {
@@ -93,6 +157,7 @@ namespace Acrux.Controls
                 text.LineHeight = LineHeight;
             if (MaxLines != 0)
                 text.MaxLines = MaxLines;
+            ApplyAccessKey(text);
         }
 
         readonly ContentSlot _slot;

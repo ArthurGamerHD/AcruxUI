@@ -41,6 +41,9 @@ static partial class Program
         SolidBrushOpacityChecks();
         ImageBrushMarkupChecks();
         TemplatePartStyleChecks();
+        MultilineTextBoxChecks();
+        TextBoxClipboardChecks();
+        TextBoxCaretAndAlignmentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -315,6 +318,208 @@ static partial class Program
         host.InvalidateFrame();
         host.Draw(frame);
         Check(frame.Any(sp => sp.Color == box.SelectionBrush), "the selection is highlighted with SelectionBrush");
+    }
+
+    // TextBox multi-line: AcceptsReturn, Up/Down, line Home/End, \r\n as one break, TextWrapping, MinLines/MaxLines.
+    static void MultilineTextBoxChecks()
+    {
+        var Key = new { Enter = T.Core.Input.Key.Enter, Up = T.Core.Input.Key.Up, Down = T.Core.Input.Key.Down,
+            Home = T.Core.Input.Key.Home, End = T.Core.Input.Key.End, Back = T.Core.Input.Key.Back, Control = T.Core.Input.Key.Control };
+        var single = new T.Controls.TextBox { Width = 150 };
+        var box = new T.Controls.TextBox { Width = 150, AcceptsReturn = true, LineHeight = 20 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(single);
+        panel.Add(box);
+        var host = Host(panel, 200, 400);
+        var input = new ScriptedInput();
+        single.Focus();
+        input.Type(host, "ab");
+        input.Press(host, Key.Enter);
+        Check(single.Text == "ab", "Enter types nothing without AcceptsReturn (" + single.Text + ")");
+        box.Focus();
+        input.Type(host, "abc");
+        input.Press(host, Key.Enter);
+        input.Type(host, "de");
+        host.Draw(new List<MySprite>());
+        Check(box.Text == "abc\nde" && box.CaretIndex == 6, "AcceptsReturn: Enter types a line break (" + box.Text.Replace("\n", "\\n") + ")");
+        Check(box.Bounds.Height > single.Bounds.Height + 5f, "a multi-line box grows with its lines (" + box.Bounds.Height + " vs " + single.Bounds.Height + ")");
+        input.Press(host, Key.Up);
+        Check(box.CaretIndex == 2, "Up moves to the same place on the line above (" + box.CaretIndex + ")");
+        input.Press(host, Key.End);
+        Check(box.CaretIndex == 3, "End goes to the end of the caret's line (" + box.CaretIndex + ")");
+        input.Press(host, Key.Down);
+        input.Press(host, Key.Home);
+        Check(box.CaretIndex == 4, "Down then Home goes to the start of the next line (" + box.CaretIndex + ")");
+        input.Held.Add(Key.Control);
+        input.Press(host, Key.End);
+        input.Held.Clear();
+        Check(box.CaretIndex == 6, "Ctrl+End goes to the end of the text (" + box.CaretIndex + ")");
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        var lineA = sprites.FirstOrDefault(sp => sp.Data == "abc");
+        var lineB = sprites.FirstOrDefault(sp => sp.Data == "de");
+        Check(lineA.Data != null && lineB.Data != null && lineB.Position.Value.Y > lineA.Position.Value.Y + 5f,
+            "each line is drawn below the one before");
+        box.Text = "a\r\nb";
+        box.CaretIndex = 3;
+        input.Press(host, Key.Back);
+        Check(box.Text == "ab", "Backspace takes a \\r\\n line break as one (" + box.Text.Replace("\r", "\\r").Replace("\n", "\\n") + ")");
+
+        float oneLine = single.Bounds.Height;
+        box.Text = "1\n2";
+        host.Draw(new List<MySprite>());
+        float twoLines = box.Bounds.Height;
+        box.MaxLines = 2;
+        box.Text = "1\n2\n3\n4";
+        host.Draw(new List<MySprite>());
+        Check(Math.Abs(box.Bounds.Height - twoLines) < 0.5f && twoLines > oneLine, "MaxLines caps the height; more lines scroll (" + box.Bounds.Height + " vs " + twoLines + ")");
+        box.MaxLines = 0;
+        box.MinLines = 3;
+        box.Text = "";
+        host.Draw(new List<MySprite>());
+        Check(box.Bounds.Height > twoLines + 5f, "MinLines keeps an empty box tall (" + box.Bounds.Height + ")");
+
+        // The test surface measures 0.6 units a character at FontSize 0.72 (about 0.43): a 40-wide box fits about 40.
+        var wrapped = new T.Controls.TextBox { Width = 40, MinWidth = 0, TextWrapping = T.Controls.TextWrapping.Wrap, LineHeight = 20,
+            Text = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen" };
+        var wrapPanel = new T.Layout.StackPanel();
+        wrapPanel.Add(wrapped);
+        var wrapHost = Host(wrapPanel, 200, 300);
+        var wrapSprites = new List<MySprite>();
+        wrapHost.Draw(wrapSprites);
+        var textLines = wrapSprites.Where(sp => sp.Type == SpriteType.TEXT && sp.Data != null && sp.Data.Contains("o")).ToList();
+        Check(textLines.Count >= 2 && wrapped.Bounds.Height > oneLine + 5f,
+            "TextWrapping wraps long text at words and the box grows (" + wrapped.Bounds + " " + string.Join(" | ", textLines.Select(sp => sp.Data)) + ")");
+    }
+
+    // TextBox clipboard: Acrux's own (shared between mods, not the system's): Copy, Cut, Paste, their keys and events.
+    static void TextBoxClipboardChecks()
+    {
+        var K = T.Core.Input.Key.Control;
+        var from = new T.Controls.TextBox { Width = 150, Text = "hello world" };
+        var to = new T.Controls.TextBox { Width = 150 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(from);
+        panel.Add(to);
+        var host = Host(panel, 200, 120);
+        var input = new ScriptedInput();
+        from.Focus();
+        from.SelectionStart = 0;
+        from.SelectionEnd = 5;
+        Check(from.CanCopy && from.CanCut, "a selection can be copied and cut");
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.C);
+        input.Held.Clear();
+        to.Focus();
+        Check(to.CanPaste, "the copied text can be pasted into another box");
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.V);
+        input.Held.Clear();
+        Check(to.Text == "hello" && to.CaretIndex == 5, "Ctrl+C then Ctrl+V copies between boxes (" + to.Text + ")");
+        from.Focus();
+        from.SelectionStart = 5;
+        from.SelectionEnd = 11;
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.X);
+        input.Held.Clear();
+        Check(from.Text == "hello" && from.CanUndo, "Ctrl+X cuts the selection, undoably (" + from.Text + ")");
+        to.Focus();
+        to.CaretIndex = 0;
+        to.Paste();
+        Check(to.Text == " worldhello", "Paste types the cut text at the caret (" + to.Text + ")");
+
+        from.Text = "one\ntwo";
+        from.SelectAll();
+        from.Copy();
+        to.Text = "";
+        to.Paste();
+        Check(to.Text == "one", "a single-line box pastes the first line only (" + to.Text + ")");
+        to.AcceptsReturn = true;
+        to.Text = "";
+        to.Paste();
+        Check(to.Text == "one\ntwo", "a multi-line box pastes every line");
+        to.AcceptsReturn = false;
+        to.Text = "";
+        to.MaxLength = 2;
+        to.Paste();
+        Check(to.Text == "on", "Paste keeps to MaxLength (" + to.Text + ")");
+        to.MaxLength = 0;
+        to.IsReadOnly = true;
+        Check(!to.CanPaste, "a read-only box cannot paste");
+        to.IsReadOnly = false;
+        to.Text = "";
+        to.PastingFromClipboard += (sender, e) => e.Handled = true;
+        to.Paste();
+        Check(to.Text == "", "handling PastingFromClipboard cancels the paste");
+    }
+
+    // TextBox: CaretBlinkInterval, TextChanging, Horizontal/VerticalContentAlignment.
+    static void TextBoxCaretAndAlignmentChecks()
+    {
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var box = new T.Controls.TextBox { Width = 150 };
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(box);
+        var host = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(200, 200)), panel, clock);
+        host.Input.KeyboardEnabled = false;
+        host.Arrange(new RectangleF(0, 0, 200, 200));
+        var shown = typeof(T.Controls.TextBox).GetField("_caretShown", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        box.Focus();
+        host.Draw(new List<MySprite>());
+        runTo(20);
+        bool early = (bool)shown.GetValue(box);
+        runTo(40);
+        bool late = (bool)shown.GetValue(box);
+        runTo(70);
+        Check(early && !late && (bool)shown.GetValue(box), "the caret blinks every CaretBlinkInterval (500 ms: 30 frames)");
+        runTo(40 + 40);
+        var input = new ScriptedInput();
+        input.Type(host, "a");
+        Check((bool)shown.GetValue(box), "typing shows the caret solid again");
+        box.CaretBlinkInterval = TimeSpan.Zero;
+        runTo(200);
+        Check((bool)shown.GetValue(box), "a zero CaretBlinkInterval keeps the caret shown");
+
+        var order = new List<string>();
+        box.TextChanging += (sender, e) => order.Add("changing:" + box.Text);
+        box.TextChanged = text => order.Add("changed:" + text);
+        input.Type(host, "b");
+        Check(string.Join(",", order) == "changing:ab,changed:ab", "TextChanging comes before TextChanged (" + string.Join(",", order) + ")");
+        box.Text = "set";
+        Check(order.Last() == "changing:set", "TextChanging also follows a Text set from code");
+
+        var right = new T.Controls.TextBox { Width = 150, Text = "hi", HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        var left = new T.Controls.TextBox { Width = 150, Text = "hi" };
+        var bottom = new T.Controls.TextBox { Width = 150, Text = "low", AcceptsReturn = true, MinLines = 3, LineHeight = 20,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Bottom };
+        var top = new T.Controls.TextBox { Width = 150, Text = "high", AcceptsReturn = true, MinLines = 3, LineHeight = 20 };
+        var aligned = new T.Layout.StackPanel();
+        aligned.Add(right);
+        aligned.Add(left);
+        aligned.Add(bottom);
+        aligned.Add(top);
+        var alignedHost = Host(aligned, 200, 400);
+        var sprites = new List<MySprite>();
+        alignedHost.Draw(sprites);
+        var hiSprites = sprites.Where(sp => sp.Data == "hi").ToList();
+        MySprite low = sprites.FirstOrDefault(sp => sp.Data == "low"), high = sprites.FirstOrDefault(sp => sp.Data == "high");
+        Check(hiSprites.Count == 2 && hiSprites[0].Position.Value.X > hiSprites[1].Position.Value.X + 50f,
+            "HorizontalContentAlignment=Right puts the text at the right");
+        Check(low.Data != null && high.Data != null &&
+              low.Position.Value.Y - bottom.Bounds.Y > high.Position.Value.Y - top.Bounds.Y + 20f,
+            "VerticalContentAlignment=Bottom puts the lines at the bottom of a tall box");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

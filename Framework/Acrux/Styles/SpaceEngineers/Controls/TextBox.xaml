@@ -36,6 +36,15 @@
     <Setter Property="Foreground" Value="#ffffff" />
     <Setter Property="PlaceholderForeground" Value="#676d7b" />
   </Style>
+  <!-- A multi-line box grows with its lines (MinLines, MaxLines) from the one-line height. -->
+  <Style Selector="TextBox[AcceptsReturn=True]">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="TextBox[TextWrapping=Wrap]">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
   <Style Selector="Button.text-box-clear">
     <Setter Property="Width" Value="22" />
     <Setter Property="Height" Value="22" />

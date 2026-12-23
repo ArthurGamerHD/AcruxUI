@@ -144,6 +144,7 @@ namespace Sample
         public TextBlock TitleBlock => Title;
         public TextBlock LocNamedBlock => LocNamed;
         public ComboBox PickerBox => Picker;
+        public TextBox BlinkingBox => Blinking;
         public TextBlock LocPositionalBlock => LocPositional;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;

@@ -143,6 +143,7 @@ namespace Sample
         public Button IncrementButton => Increment;
         public TextBlock TitleBlock => Title;
         public TextBlock LocNamedBlock => LocNamed;
+        public ComboBox PickerBox => Picker;
         public TextBlock LocPositionalBlock => LocPositional;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;

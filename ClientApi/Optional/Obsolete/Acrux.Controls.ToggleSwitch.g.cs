@@ -5,84 +5,84 @@ namespace Acrux.Controls
     public sealed partial class ToggleSwitch 
     {
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.TransitionFramesProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> TransitionFramesProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m4());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> TransitionFramesProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m7());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.DarkenProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> DarkenProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m5());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> DarkenProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m8());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.ThumbBackgroundProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m6());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m9());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.ThumbShadowProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ThumbShadowProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m7());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ThumbShadowProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m10());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.ThumbShadowOffsetProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> ThumbShadowOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m8());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> ThumbShadowOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m11());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames.")]
-        internal int TransitionFrames { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m19, "Acrux.Controls.ToggleSwitch.TransitionFrames", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m20, "Acrux.Controls.ToggleSwitch.TransitionFrames", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames.")(Native, value); } }
+        internal int TransitionFrames { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m22, "Acrux.Controls.ToggleSwitch.TransitionFrames", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m23, "Acrux.Controls.ToggleSwitch.TransitionFrames", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetTransitionFrames.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken.")]
-        internal float Darken { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m21, "Acrux.Controls.ToggleSwitch.Darken", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m22, "Acrux.Controls.ToggleSwitch.Darken", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken.")(Native, value); } }
+        internal float Darken { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m24, "Acrux.Controls.ToggleSwitch.Darken", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m25, "Acrux.Controls.ToggleSwitch.Darken", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetDarken.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground.")]
-        internal global::Acrux.Styling.BackgroundBrush ThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m23, "Acrux.Controls.ToggleSwitch.ThumbBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m24, "Acrux.Controls.ToggleSwitch.ThumbBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush ThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m26, "Acrux.Controls.ToggleSwitch.ThumbBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m27, "Acrux.Controls.ToggleSwitch.ThumbBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow.")]
-        internal global::VRageMath.Color ThumbShadow { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m25, "Acrux.Controls.ToggleSwitch.ThumbShadow", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m26, "Acrux.Controls.ToggleSwitch.ThumbShadow", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow.")(Native, value); } }
+        internal global::VRageMath.Color ThumbShadow { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m28, "Acrux.Controls.ToggleSwitch.ThumbShadow", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m29, "Acrux.Controls.ToggleSwitch.ThumbShadow", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadow.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset.")]
-        internal global::VRageMath.Vector2 ThumbShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m27, "Acrux.Controls.ToggleSwitch.ThumbShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m28, "Acrux.Controls.ToggleSwitch.ThumbShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset.")(Native, value); } }
+        internal global::VRageMath.Vector2 ThumbShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m30, "Acrux.Controls.ToggleSwitch.ThumbShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m31, "Acrux.Controls.ToggleSwitch.ThumbShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.GetThumbShadowOffset.")(Native, value); } }
         [global::System.Obsolete("Bind IsChecked.")]
-        internal global::System.Func<bool> IsOnProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m29, "Acrux.Controls.ToggleSwitch.IsOnProvider", "Bind IsChecked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m30, "Acrux.Controls.ToggleSwitch.IsOnProvider", "Bind IsChecked.")(Native, value); } }
+        internal global::System.Func<bool> IsOnProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m32, "Acrux.Controls.ToggleSwitch.IsOnProvider", "Bind IsChecked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m33, "Acrux.Controls.ToggleSwitch.IsOnProvider", "Bind IsChecked.")(Native, value); } }
         [global::System.Obsolete("Bind IsChecked.")]
-        internal global::System.Func<bool> GetState { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m31, "Acrux.Controls.ToggleSwitch.GetState", "Bind IsChecked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m32, "Acrux.Controls.ToggleSwitch.GetState", "Bind IsChecked.")(Native, value); } }
+        internal global::System.Func<bool> GetState { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m34, "Acrux.Controls.ToggleSwitch.GetState", "Bind IsChecked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m35, "Acrux.Controls.ToggleSwitch.GetState", "Bind IsChecked.")(Native, value); } }
         [global::System.Obsolete("Handle IsCheckedChanged.")]
-        internal global::System.Action<bool> ValueChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m33, "Acrux.Controls.ToggleSwitch.ValueChanged", "Handle IsCheckedChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m34, "Acrux.Controls.ToggleSwitch.ValueChanged", "Handle IsCheckedChanged.")(Native, value); } }
+        internal global::System.Action<bool> ValueChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m36, "Acrux.Controls.ToggleSwitch.ValueChanged", "Handle IsCheckedChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m37, "Acrux.Controls.ToggleSwitch.ValueChanged", "Handle IsCheckedChanged.")(Native, value); } }
         [global::System.Obsolete("Handle IsCheckedChanged.")]
-        internal global::System.Action<bool> Changed { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m35, "Acrux.Controls.ToggleSwitch.Changed", "Handle IsCheckedChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m36, "Acrux.Controls.ToggleSwitch.Changed", "Handle IsCheckedChanged.")(Native, value); } }
+        internal global::System.Action<bool> Changed { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m38, "Acrux.Controls.ToggleSwitch.Changed", "Handle IsCheckedChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ToggleSwitch__Obsolete.m39, "Acrux.Controls.ToggleSwitch.Changed", "Handle IsCheckedChanged.")(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Controls_ToggleSwitch__Obsolete
     {
-        internal static global::System.Func<object> m4;
-        internal static global::System.Func<object> m5;
-        internal static global::System.Func<object> m6;
         internal static global::System.Func<object> m7;
         internal static global::System.Func<object> m8;
-        internal static global::System.Func<object, int> m19;
-        internal static global::System.Action<object, int> m20;
-        internal static global::System.Func<object, float> m21;
-        internal static global::System.Action<object, float> m22;
-        internal static global::System.Func<object, object> m23;
-        internal static global::System.Action<object, object> m24;
-        internal static global::System.Func<object, global::VRageMath.Color> m25;
-        internal static global::System.Action<object, global::VRageMath.Color> m26;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m27;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m28;
-        internal static global::System.Func<object, global::System.Func<bool>> m29;
-        internal static global::System.Action<object, global::System.Func<bool>> m30;
-        internal static global::System.Func<object, global::System.Func<bool>> m31;
-        internal static global::System.Action<object, global::System.Func<bool>> m32;
-        internal static global::System.Func<object, global::System.Action<bool>> m33;
-        internal static global::System.Action<object, global::System.Action<bool>> m34;
-        internal static global::System.Func<object, global::System.Action<bool>> m35;
-        internal static global::System.Action<object, global::System.Action<bool>> m36;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object, int> m22;
+        internal static global::System.Action<object, int> m23;
+        internal static global::System.Func<object, float> m24;
+        internal static global::System.Action<object, float> m25;
+        internal static global::System.Func<object, object> m26;
+        internal static global::System.Action<object, object> m27;
+        internal static global::System.Func<object, global::VRageMath.Color> m28;
+        internal static global::System.Action<object, global::VRageMath.Color> m29;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m30;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m31;
+        internal static global::System.Func<object, global::System.Func<bool>> m32;
+        internal static global::System.Action<object, global::System.Func<bool>> m33;
+        internal static global::System.Func<object, global::System.Func<bool>> m34;
+        internal static global::System.Action<object, global::System.Func<bool>> m35;
+        internal static global::System.Func<object, global::System.Action<bool>> m36;
+        internal static global::System.Action<object, global::System.Action<bool>> m37;
+        internal static global::System.Func<object, global::System.Action<bool>> m38;
+        internal static global::System.Action<object, global::System.Action<bool>> m39;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_TransitionFramesProperty");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_DarkenProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbBackgroundProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbShadowProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbShadowOffsetProperty");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToggleSwitch.get_TransitionFrames");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToggleSwitch.set_TransitionFrames");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToggleSwitch.get_Darken");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToggleSwitch.set_Darken");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbBackground");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbBackground");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbShadow");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbShadow");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbShadowOffset");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbShadowOffset");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_IsOnProvider");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_IsOnProvider");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_GetState");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_GetState");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_ValueChanged");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_ValueChanged");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_Changed");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_Changed");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_TransitionFramesProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_DarkenProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbBackgroundProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbShadowProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_ThumbShadowOffsetProperty");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToggleSwitch.get_TransitionFrames");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToggleSwitch.set_TransitionFrames");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToggleSwitch.get_Darken");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToggleSwitch.set_Darken");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbBackground");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbBackground");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbShadow");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbShadow");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.ToggleSwitch.get_ThumbShadowOffset");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.ToggleSwitch.set_ThumbShadowOffset");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_IsOnProvider");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_IsOnProvider");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_GetState");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_GetState");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_ValueChanged");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_ValueChanged");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.get_Changed");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<bool>>>(api, "Acrux.Controls.ToggleSwitch.set_Changed");
         }
     }
 }

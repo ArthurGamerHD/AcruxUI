@@ -56,6 +56,7 @@ static partial class Program
         ContentPresenterTextChecks();
         VirtualizingStackPanelChecks();
         TransitionsChecks();
+        KnobTransitionsChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -839,6 +840,25 @@ static partial class Program
         Check(back.R < mid.R + 1, "changing back mid-run turns the transition around from the shown value (" + back + ")");
         runTo(frame + 70);
         Check(faded.Background.FallbackColor.R == 0, "the transition ends on the new value");
+    }
+
+    // ToggleSwitch.KnobTransitions times the knob.
+    static void KnobTransitionsChecks()
+    {
+        var position = typeof(T.Controls.ToggleSwitch).GetMethod("GetAnimatedPosition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        Func<T.Controls.ToggleSwitch, int, float> at = (sw, frame) => (float)position.Invoke(sw, new object[] { frame });
+        var timed = new T.Controls.ToggleSwitch { KnobTransitions = new T.Animation.Transitions {
+            new T.Animation.DoubleTransition { Duration = TimeSpan.FromSeconds(1), Easing = T.Animation.EasingMode.Linear } } };
+        at(timed, 0);
+        timed.IsChecked = true;
+        at(timed, 0);
+        float half = at(timed, 30);
+        Check(half > 0.45f && half < 0.55f && at(timed, 60) == 1f, "KnobTransitions' Duration and Easing time the knob (" + half + " at half time)");
+        var instant = new T.Controls.ToggleSwitch { KnobTransitions = new T.Animation.Transitions() };
+        at(instant, 0);
+        instant.IsChecked = true;
+        at(instant, 0);
+        Check(at(instant, 1) == 1f, "empty KnobTransitions move the knob at once");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

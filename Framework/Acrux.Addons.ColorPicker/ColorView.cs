@@ -25,6 +25,21 @@ namespace Acrux.Addons
     /// PART_AlphaRow (shown with <see cref="IsAlphaVisible"/>), PART_Preview (a Border filled with the color).
     /// </para>
     /// </summary>
+    /// <summary>AlphaComponentPosition (Avalonia): where the alpha goes in hex text.</summary>
+    public enum AlphaComponentPosition
+    {
+        Leading,
+        Trailing
+    }
+
+    /// <summary>IColorPalette (Avalonia): colors in columns, each with shades in rows.</summary>
+    public interface IColorPalette
+    {
+        int ColorCount { get; }
+        int ShadeCount { get; }
+        Color GetColor(int colorIndex, int shadeIndex);
+    }
+
     public sealed class ColorView : TemplatedControl
     {
         static ColorView() { }
@@ -57,6 +72,30 @@ namespace Acrux.Addons
             StyledProperty.Register<ColorView, bool>(nameof(IsHexInputVisible), true, UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsComponentTextInputVisibleProperty =
             StyledProperty.Register<ColorView, bool>(nameof(IsComponentTextInputVisible), true, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsAlphaEnabledProperty =
+            StyledProperty.Register<ColorView, bool>(nameof(IsAlphaEnabled), true, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsColorComponentsVisibleProperty =
+            StyledProperty.Register<ColorView, bool>(nameof(IsColorComponentsVisible), true, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsComponentSliderVisibleProperty =
+            StyledProperty.Register<ColorView, bool>(nameof(IsComponentSliderVisible), true, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsColorPreviewVisibleProperty =
+            StyledProperty.Register<ColorView, bool>(nameof(IsColorPreviewVisible), true, UiInvalidation.Measure);
+        public static readonly StyledProperty<AlphaComponentPosition> HexInputAlphaPositionProperty =
+            StyledProperty.Register<ColorView, AlphaComponentPosition>(nameof(HexInputAlphaPosition), AlphaComponentPosition.Trailing, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MinHueProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MinHue), 0, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MaxHueProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MaxHue), 359, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MinSaturationProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MinSaturation), 0, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MaxSaturationProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MaxSaturation), 100, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MinValueProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MinValue), 0, UiInvalidation.Render);
+        public static readonly StyledProperty<int> MaxValueProperty =
+            StyledProperty.Register<ColorView, int>(nameof(MaxValue), 100, UiInvalidation.Render);
+        public static readonly StyledProperty<IColorPalette> PaletteProperty =
+            StyledProperty.Register<ColorView, IColorPalette>(nameof(Palette), null, UiInvalidation.Measure);
 
         Panel _palette;
         ToggleButton _rgbButton;
@@ -138,6 +177,88 @@ namespace Acrux.Addons
             set { SetValue(IsComponentTextInputVisibleProperty, value); }
         }
 
+        /// <summary>Whether alpha can be edited; when false the color stays opaque and the alpha row is disabled.</summary>
+        public bool IsAlphaEnabled
+        {
+            get { return GetValue(IsAlphaEnabledProperty); }
+            set { SetValue(IsAlphaEnabledProperty, value); }
+        }
+
+        /// <summary>Whether the component rows (labels, sliders, boxes) are shown.</summary>
+        public bool IsColorComponentsVisible
+        {
+            get { return GetValue(IsColorComponentsVisibleProperty); }
+            set { SetValue(IsColorComponentsVisibleProperty, value); }
+        }
+
+        public bool IsComponentSliderVisible
+        {
+            get { return GetValue(IsComponentSliderVisibleProperty); }
+            set { SetValue(IsComponentSliderVisibleProperty, value); }
+        }
+
+        /// <summary>Whether PART_Preview (when the template has one) is shown.</summary>
+        public bool IsColorPreviewVisible
+        {
+            get { return GetValue(IsColorPreviewVisibleProperty); }
+            set { SetValue(IsColorPreviewVisibleProperty, value); }
+        }
+
+        /// <summary>Where the alpha goes in the hex text when alpha is shown: #AARRGGBB (Leading) or #RRGGBBAA
+        /// (Trailing, the default here; Avalonia defaults to Leading).</summary>
+        public AlphaComponentPosition HexInputAlphaPosition
+        {
+            get { return GetValue(HexInputAlphaPositionProperty); }
+            set { SetValue(HexInputAlphaPositionProperty, value); }
+        }
+
+        /// <summary>The lowest hue (degrees) the HSV hue slider and box allow.</summary>
+        public int MinHue
+        {
+            get { return GetValue(MinHueProperty); }
+            set { SetValue(MinHueProperty, value); }
+        }
+
+        public int MaxHue
+        {
+            get { return GetValue(MaxHueProperty); }
+            set { SetValue(MaxHueProperty, value); }
+        }
+
+        /// <summary>The lowest saturation (percent) the HSV saturation slider and box allow.</summary>
+        public int MinSaturation
+        {
+            get { return GetValue(MinSaturationProperty); }
+            set { SetValue(MinSaturationProperty, value); }
+        }
+
+        public int MaxSaturation
+        {
+            get { return GetValue(MaxSaturationProperty); }
+            set { SetValue(MaxSaturationProperty, value); }
+        }
+
+        /// <summary>The lowest value (percent) the HSV value slider and box allow.</summary>
+        public int MinValue
+        {
+            get { return GetValue(MinValueProperty); }
+            set { SetValue(MinValueProperty, value); }
+        }
+
+        public int MaxValue
+        {
+            get { return GetValue(MaxValueProperty); }
+            set { SetValue(MaxValueProperty, value); }
+        }
+
+        /// <summary>A palette for the samples: sets <see cref="PaletteColors"/> to its colors, shade by shade, and
+        /// <see cref="PaletteColumnCount"/> to its color count.</summary>
+        public IColorPalette Palette
+        {
+            get { return GetValue(PaletteProperty); }
+            set { SetValue(PaletteProperty, value); }
+        }
+
         /// <summary>The color as hue (degrees), saturation, value and alpha (0-1); keeps the hue of grays.</summary>
         public HsvColor HsvColor
         {
@@ -155,7 +276,7 @@ namespace Acrux.Addons
         /// <summary>The color as #RRGGBB, or #RRGGBBAA when alpha is shown.</summary>
         internal string HexText
         {
-            get { return ToHex(Color, IsAlphaVisible); }
+            get { return FormatHex(Color); }
         }
 
         protected override void OnApplyTemplate()
@@ -208,6 +329,11 @@ namespace Acrux.Addons
             base.OnPropertyChanged(property);
             if (_syncing)
                 return;
+            if (property == PaletteProperty)
+            {
+                ApplyPalette();
+                return;
+            }
             if (property == ColorProperty)
             {
                 // Set from outside: its HSV, keeping the hue where the color has none.
@@ -218,7 +344,11 @@ namespace Acrux.Addons
                      property == PaletteColorsProperty || property == PaletteColumnCountProperty ||
                      property == IsColorPaletteVisibleProperty ||
                      property == IsColorModelVisibleProperty || property == IsHexInputVisibleProperty ||
-                     property == IsComponentTextInputVisibleProperty)
+                     property == IsComponentTextInputVisibleProperty || property == IsAlphaEnabledProperty ||
+                     property == IsColorComponentsVisibleProperty || property == IsComponentSliderVisibleProperty ||
+                     property == IsColorPreviewVisibleProperty || property == HexInputAlphaPositionProperty ||
+                     property == MinHueProperty || property == MaxHueProperty || property == MinSaturationProperty ||
+                     property == MaxSaturationProperty || property == MinValueProperty || property == MaxValueProperty)
             {
                 SyncParts(true);
             }
@@ -279,12 +409,15 @@ namespace Acrux.Addons
             if (ColorModel == ColorModel.Hsva)
             {
                 double h = _hsv.H, s = _hsv.S, v = _hsv.V;
+                float low, high;
+                HsvRange(index, out low, out high);
+                value = Math.Max(low, Math.Min(high, value));
                 if (index == 0)
-                    h = Math.Max(0d, Math.Min(359.999d, value));
+                    h = Math.Min(359.999d, value);
                 else if (index == 1)
-                    s = Math.Max(0d, Math.Min(100d, value)) / 100d;
+                    s = value / 100d;
                 else
-                    v = Math.Max(0d, Math.Min(100d, value)) / 100d;
+                    v = value / 100d;
                 var hsv = new HsvColor(h, s, v, _hsv.A);
                 Commit(hsv.ToColor(), hsv);
                 return;
@@ -304,7 +437,7 @@ namespace Acrux.Addons
             if (_syncing)
                 return;
             Color color;
-            if (!TryParseHex(text, Color.A, out color))
+            if (!ParseHex(text, Color.A, out color))
                 return;
             Commit(color, HsvColor.FromColor(color, _hsv));
         }
@@ -316,6 +449,11 @@ namespace Acrux.Addons
 
         void Commit(Color color, HsvColor hsv)
         {
+            if (!IsAlphaEnabled && color.A != 255)
+            {
+                color.A = 255;
+                hsv = new HsvColor(hsv.H, hsv.S, hsv.V, 1d);
+            }
             bool changed = color != Color;
             _hsv = hsv;
             SetColor(color, hsv, false);
@@ -363,16 +501,34 @@ namespace Acrux.Addons
                 for (int i = 0; i < 4; i++)
                 {
                     ColorSlider slider = _sliders[i];
+                    bool components = IsColorComponentsVisible;
                     if (slider != null && (full || slider.Color != color))
                     {
                         slider.ColorModel = i == 3 ? ColorModel.Rgba : model;
                         slider.HsvColor = _hsv;
                         slider.Color = color;
+                        if (i < 3 && model == ColorModel.Hsva)
+                        {
+                            float low, high;
+                            HsvRange(i, out low, out high);
+                            slider.Minimum = low;
+                            slider.Maximum = high;
+                        }
                     }
+                    if (slider != null)
+                    {
+                        slider.IsVisible = components && IsComponentSliderVisible;
+                        if (i == 3)
+                            slider.IsEnabled = IsAlphaEnabled;
+                    }
+                    if (i < 3 && _labels[i] != null)
+                        _labels[i].IsVisible = components;
                     TextBox box = _boxes[i];
                     if (box != null)
                     {
-                        box.IsVisible = IsComponentTextInputVisible;
+                        box.IsVisible = components && IsComponentTextInputVisible;
+                        if (i == 3)
+                            box.IsEnabled = IsAlphaEnabled;
                         if (!box.IsFocused)
                         {
                             string text = FormatComponent(i, color, model);
@@ -386,11 +542,11 @@ namespace Acrux.Addons
                     if (_labels[i] != null && _labels[i].Text != names[i])
                         _labels[i].Text = names[i];
                 if (_alphaRow != null)
-                    _alphaRow.IsVisible = alpha;
+                    _alphaRow.IsVisible = alpha && IsColorComponentsVisible;
                 if (_hexTextBox != null)
                 {
                     _hexTextBox.IsVisible = IsHexInputVisible;
-                    string hex = ToHex(color, alpha);
+                    string hex = FormatHex(color);
                     if (!_hexTextBox.IsFocused && _hexTextBox.Text != hex)
                         _hexTextBox.Text = hex;
                 }
@@ -405,7 +561,10 @@ namespace Acrux.Addons
                     _hsvButton.IsChecked = model == ColorModel.Hsva;
                 }
                 if (_preview != null)
+                {
+                    _preview.IsVisible = IsColorPreviewVisible;
                     _preview.Background = new SolidColorBrush(color);
+                }
                 if (_palette != null)
                 {
                     _palette.IsVisible = IsColorPaletteVisible && PaletteColors != null && PaletteColors.Count > 0;
@@ -474,6 +633,56 @@ namespace Acrux.Addons
             }
             byte b = index == 0 ? color.R : index == 1 ? color.G : color.B;
             return b.ToString(CultureInfo.InvariantCulture);
+        }
+
+        // The HSV slider and box range of component index (0 hue, 1 saturation, 2 value), from Min/Max.
+        void HsvRange(int index, out float low, out float high)
+        {
+            int min, max, limit;
+            if (index == 0)
+            {
+                min = MinHue;
+                max = MaxHue;
+                limit = 360;
+            }
+            else
+            {
+                min = index == 1 ? MinSaturation : MinValue;
+                max = index == 1 ? MaxSaturation : MaxValue;
+                limit = 100;
+            }
+            low = Math.Max(0, Math.Min(limit, min));
+            high = Math.Max(low, Math.Min(limit, max));
+        }
+
+        void ApplyPalette()
+        {
+            IColorPalette palette = Palette;
+            if (palette == null)
+                return;
+            var colors = new List<Color>();
+            for (int shade = 0; shade < palette.ShadeCount; shade++)
+                for (int column = 0; column < palette.ColorCount; column++)
+                    colors.Add(palette.GetColor(column, shade));
+            PaletteColumnCount = Math.Max(1, palette.ColorCount);
+            PaletteColors = colors;
+        }
+
+        string FormatHex(Color color)
+        {
+            if (!IsAlphaVisible || HexInputAlphaPosition == AlphaComponentPosition.Trailing)
+                return Acrux.Extensions.ColorHexExtensions.ToHex(color, IsAlphaVisible);
+            return "#" + color.A.ToString("X2") + Acrux.Extensions.ColorHexExtensions.ToHex(color, false).Substring(1);
+        }
+
+        bool ParseHex(string text, byte alpha, out Color color)
+        {
+            if (!Acrux.Extensions.ColorHexExtensions.TryParseHex(text, alpha, out color))
+                return false;
+            string digits = text.Trim().TrimStart('#');
+            if (digits.Length == 8 && HexInputAlphaPosition == AlphaComponentPosition.Leading)
+                color = new Color(color.G, color.B, color.A, color.R);
+            return true;
         }
 
         static byte ToByte(double value)

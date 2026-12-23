@@ -15,26 +15,50 @@ namespace Acrux.Addons
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsColorModelVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m7());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsHexInputVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m8());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsComponentTextInputVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsAlphaEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsColorComponentsVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m11());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsComponentSliderVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsColorPreviewVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m13());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.AlphaComponentPosition> HexInputAlphaPositionProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.AlphaComponentPosition>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m14());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MinHueProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m15());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MaxHueProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m16());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MinSaturationProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m17());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MaxSaturationProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m18());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MinValueProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m19());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MaxValueProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m20());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.IColorPalette> PaletteProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.IColorPalette>.Lazy(() => __UiBridge_Acrux_Addons_ColorView.m21());
         public ColorView() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Addons_ColorView.m10());
+            __AttachNative(__UiBridge_Acrux_Addons_ColorView.m22());
         }
-        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Addons_ColorView.m11(Native); } set { __UiBridge_Acrux_Addons_ColorView.m12(Native, value); } }
-        public global::Acrux.Addons.ColorModel ColorModel { get { return (global::Acrux.Addons.ColorModel)(__UiBridge_Acrux_Addons_ColorView.m13(Native)); } set { __UiBridge_Acrux_Addons_ColorView.m14(Native, (int)(value)); } }
-        public global::System.Collections.Generic.IList<global::VRageMath.Color> PaletteColors { get { return __UiBridge_Acrux_Addons_ColorView.m15(Native); } set { __UiBridge_Acrux_Addons_ColorView.m16(Native, value); } }
-        public int PaletteColumnCount { get { return __UiBridge_Acrux_Addons_ColorView.m17(Native); } set { __UiBridge_Acrux_Addons_ColorView.m18(Native, value); } }
-        public bool IsAlphaVisible { get { return __UiBridge_Acrux_Addons_ColorView.m19(Native); } set { __UiBridge_Acrux_Addons_ColorView.m20(Native, value); } }
-        public bool IsColorPaletteVisible { get { return __UiBridge_Acrux_Addons_ColorView.m21(Native); } set { __UiBridge_Acrux_Addons_ColorView.m22(Native, value); } }
-        public bool IsColorModelVisible { get { return __UiBridge_Acrux_Addons_ColorView.m23(Native); } set { __UiBridge_Acrux_Addons_ColorView.m24(Native, value); } }
-        public bool IsHexInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m25(Native); } set { __UiBridge_Acrux_Addons_ColorView.m26(Native, value); } }
-        public bool IsComponentTextInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m27(Native); } set { __UiBridge_Acrux_Addons_ColorView.m28(Native, value); } }
-        public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorView.m29(Native); } set { __UiBridge_Acrux_Addons_ColorView.m30(Native, value); } }
+        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Addons_ColorView.m23(Native); } set { __UiBridge_Acrux_Addons_ColorView.m24(Native, value); } }
+        public global::Acrux.Addons.ColorModel ColorModel { get { return (global::Acrux.Addons.ColorModel)(__UiBridge_Acrux_Addons_ColorView.m25(Native)); } set { __UiBridge_Acrux_Addons_ColorView.m26(Native, (int)(value)); } }
+        public global::System.Collections.Generic.IList<global::VRageMath.Color> PaletteColors { get { return __UiBridge_Acrux_Addons_ColorView.m27(Native); } set { __UiBridge_Acrux_Addons_ColorView.m28(Native, value); } }
+        public int PaletteColumnCount { get { return __UiBridge_Acrux_Addons_ColorView.m29(Native); } set { __UiBridge_Acrux_Addons_ColorView.m30(Native, value); } }
+        public bool IsAlphaVisible { get { return __UiBridge_Acrux_Addons_ColorView.m31(Native); } set { __UiBridge_Acrux_Addons_ColorView.m32(Native, value); } }
+        public bool IsColorPaletteVisible { get { return __UiBridge_Acrux_Addons_ColorView.m33(Native); } set { __UiBridge_Acrux_Addons_ColorView.m34(Native, value); } }
+        public bool IsColorModelVisible { get { return __UiBridge_Acrux_Addons_ColorView.m35(Native); } set { __UiBridge_Acrux_Addons_ColorView.m36(Native, value); } }
+        public bool IsHexInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m37(Native); } set { __UiBridge_Acrux_Addons_ColorView.m38(Native, value); } }
+        public bool IsComponentTextInputVisible { get { return __UiBridge_Acrux_Addons_ColorView.m39(Native); } set { __UiBridge_Acrux_Addons_ColorView.m40(Native, value); } }
+        public bool IsAlphaEnabled { get { return __UiBridge_Acrux_Addons_ColorView.m41(Native); } set { __UiBridge_Acrux_Addons_ColorView.m42(Native, value); } }
+        public bool IsColorComponentsVisible { get { return __UiBridge_Acrux_Addons_ColorView.m43(Native); } set { __UiBridge_Acrux_Addons_ColorView.m44(Native, value); } }
+        public bool IsComponentSliderVisible { get { return __UiBridge_Acrux_Addons_ColorView.m45(Native); } set { __UiBridge_Acrux_Addons_ColorView.m46(Native, value); } }
+        public bool IsColorPreviewVisible { get { return __UiBridge_Acrux_Addons_ColorView.m47(Native); } set { __UiBridge_Acrux_Addons_ColorView.m48(Native, value); } }
+        public global::Acrux.Addons.AlphaComponentPosition HexInputAlphaPosition { get { return (global::Acrux.Addons.AlphaComponentPosition)(__UiBridge_Acrux_Addons_ColorView.m49(Native)); } set { __UiBridge_Acrux_Addons_ColorView.m50(Native, (int)(value)); } }
+        public int MinHue { get { return __UiBridge_Acrux_Addons_ColorView.m51(Native); } set { __UiBridge_Acrux_Addons_ColorView.m52(Native, value); } }
+        public int MaxHue { get { return __UiBridge_Acrux_Addons_ColorView.m53(Native); } set { __UiBridge_Acrux_Addons_ColorView.m54(Native, value); } }
+        public int MinSaturation { get { return __UiBridge_Acrux_Addons_ColorView.m55(Native); } set { __UiBridge_Acrux_Addons_ColorView.m56(Native, value); } }
+        public int MaxSaturation { get { return __UiBridge_Acrux_Addons_ColorView.m57(Native); } set { __UiBridge_Acrux_Addons_ColorView.m58(Native, value); } }
+        public int MinValue { get { return __UiBridge_Acrux_Addons_ColorView.m59(Native); } set { __UiBridge_Acrux_Addons_ColorView.m60(Native, value); } }
+        public int MaxValue { get { return __UiBridge_Acrux_Addons_ColorView.m61(Native); } set { __UiBridge_Acrux_Addons_ColorView.m62(Native, value); } }
+        public global::Acrux.Addons.IColorPalette Palette { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Addons.IColorPalette>(__UiBridge_Acrux_Addons_ColorView.m63(Native)); } set { __UiBridge_Acrux_Addons_ColorView.m64(Native, global::Acrux.Addons.__UiBridge_Acrux_Addons_IColorPalette.Export(value)); } }
+        public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorView.m65(Native); } set { __UiBridge_Acrux_Addons_ColorView.m66(Native, value); } }
         [global::System.Obsolete("Read Color.")]
-        internal string HexText { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m31, "Acrux.Addons.ColorView.HexText", "Read Color.")(Native); } }
+        internal string HexText { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m67, "Acrux.Addons.ColorView.HexText", "Read Color.")(Native); } }
         [global::System.Obsolete("Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.")]
-        public static string ToHex(global::VRageMath.Color @color, bool @alpha)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m32, "Acrux.Addons.ColorView.ToHex", "Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.")(@color, @alpha); }
+        public static string ToHex(global::VRageMath.Color @color, bool @alpha)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m68, "Acrux.Addons.ColorView.ToHex", "Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.")(@color, @alpha); }
         [global::System.Obsolete("Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.")]
-        public static bool TryParseHex(string @text, byte @alpha, out global::VRageMath.Color @color) { var __res = global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m33, "Acrux.Addons.ColorView.TryParseHex", "Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.")(@text, @alpha); @color = ((global::VRageMath.Color)__res[1]); return ((bool)__res[0]); }
+        public static bool TryParseHex(string @text, byte @alpha, out global::VRageMath.Color @color) { var __res = global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorView.m69, "Acrux.Addons.ColorView.TryParseHex", "Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.")(@text, @alpha); @color = ((global::VRageMath.Color)__res[1]); return ((bool)__res[0]); }
     }
     internal static class __UiBridge_Acrux_Addons_ColorView
     {
@@ -49,29 +73,65 @@ namespace Acrux.Addons
         internal static global::System.Func<object> m8;
         internal static global::System.Func<object> m9;
         internal static global::System.Func<object> m10;
-        internal static global::System.Func<object, global::VRageMath.Color> m11;
-        internal static global::System.Action<object, global::VRageMath.Color> m12;
-        internal static global::System.Func<object, int> m13;
-        internal static global::System.Action<object, int> m14;
-        internal static global::System.Func<object, global::System.Collections.Generic.IList<global::VRageMath.Color>> m15;
-        internal static global::System.Action<object, global::System.Collections.Generic.IList<global::VRageMath.Color>> m16;
-        internal static global::System.Func<object, int> m17;
-        internal static global::System.Action<object, int> m18;
-        internal static global::System.Func<object, bool> m19;
-        internal static global::System.Action<object, bool> m20;
-        internal static global::System.Func<object, bool> m21;
-        internal static global::System.Action<object, bool> m22;
-        internal static global::System.Func<object, bool> m23;
-        internal static global::System.Action<object, bool> m24;
-        internal static global::System.Func<object, bool> m25;
-        internal static global::System.Action<object, bool> m26;
-        internal static global::System.Func<object, bool> m27;
-        internal static global::System.Action<object, bool> m28;
-        internal static global::System.Func<object, global::System.Action<global::VRageMath.Color>> m29;
-        internal static global::System.Action<object, global::System.Action<global::VRageMath.Color>> m30;
-        internal static global::System.Func<object, string> m31;
-        internal static global::System.Func<global::VRageMath.Color, bool, string> m32;
-        internal static global::System.Func<string, byte, object[]> m33;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m17;
+        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object> m21;
+        internal static global::System.Func<object> m22;
+        internal static global::System.Func<object, global::VRageMath.Color> m23;
+        internal static global::System.Action<object, global::VRageMath.Color> m24;
+        internal static global::System.Func<object, int> m25;
+        internal static global::System.Action<object, int> m26;
+        internal static global::System.Func<object, global::System.Collections.Generic.IList<global::VRageMath.Color>> m27;
+        internal static global::System.Action<object, global::System.Collections.Generic.IList<global::VRageMath.Color>> m28;
+        internal static global::System.Func<object, int> m29;
+        internal static global::System.Action<object, int> m30;
+        internal static global::System.Func<object, bool> m31;
+        internal static global::System.Action<object, bool> m32;
+        internal static global::System.Func<object, bool> m33;
+        internal static global::System.Action<object, bool> m34;
+        internal static global::System.Func<object, bool> m35;
+        internal static global::System.Action<object, bool> m36;
+        internal static global::System.Func<object, bool> m37;
+        internal static global::System.Action<object, bool> m38;
+        internal static global::System.Func<object, bool> m39;
+        internal static global::System.Action<object, bool> m40;
+        internal static global::System.Func<object, bool> m41;
+        internal static global::System.Action<object, bool> m42;
+        internal static global::System.Func<object, bool> m43;
+        internal static global::System.Action<object, bool> m44;
+        internal static global::System.Func<object, bool> m45;
+        internal static global::System.Action<object, bool> m46;
+        internal static global::System.Func<object, bool> m47;
+        internal static global::System.Action<object, bool> m48;
+        internal static global::System.Func<object, int> m49;
+        internal static global::System.Action<object, int> m50;
+        internal static global::System.Func<object, int> m51;
+        internal static global::System.Action<object, int> m52;
+        internal static global::System.Func<object, int> m53;
+        internal static global::System.Action<object, int> m54;
+        internal static global::System.Func<object, int> m55;
+        internal static global::System.Action<object, int> m56;
+        internal static global::System.Func<object, int> m57;
+        internal static global::System.Action<object, int> m58;
+        internal static global::System.Func<object, int> m59;
+        internal static global::System.Action<object, int> m60;
+        internal static global::System.Func<object, int> m61;
+        internal static global::System.Action<object, int> m62;
+        internal static global::System.Func<object, object> m63;
+        internal static global::System.Action<object, object> m64;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Color>> m65;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Color>> m66;
+        internal static global::System.Func<object, string> m67;
+        internal static global::System.Func<global::VRageMath.Color, bool, string> m68;
+        internal static global::System.Func<string, byte, object[]> m69;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Collections.Generic.IList<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.field_DefaultPalette");
@@ -84,30 +144,66 @@ namespace Acrux.Addons
             m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsColorModelVisibleProperty");
             m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsHexInputVisibleProperty");
             m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsComponentTextInputVisibleProperty");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.ctor()");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorView.get_Color");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorView.set_Color");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_ColorModel");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_ColorModel");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.IList<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.get_PaletteColors");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Collections.Generic.IList<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.set_PaletteColors");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_PaletteColumnCount");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_PaletteColumnCount");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsAlphaVisible");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsAlphaVisible");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorPaletteVisible");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorPaletteVisible");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorModelVisible");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorModelVisible");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsHexInputVisible");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsHexInputVisible");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsComponentTextInputVisible");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsComponentTextInputVisible");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.get_ColorChanged");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.set_ColorChanged");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Addons.ColorView.get_HexText");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.Color, bool, string>>(api, "Acrux.Addons.ColorView.ToHex`0(global::VRageMath.Color,bool)s");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, byte, object[]>>(api, "Acrux.Addons.ColorView.TryParseHex#out(string,byte,out global::VRageMath.Color)s");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsAlphaEnabledProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsColorComponentsVisibleProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsComponentSliderVisibleProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_IsColorPreviewVisibleProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_HexInputAlphaPositionProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MinHueProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MaxHueProperty");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MinSaturationProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MaxSaturationProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MinValueProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_MaxValueProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.field_PaletteProperty");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorView.ctor()");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorView.get_Color");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorView.set_Color");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_ColorModel");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_ColorModel");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.IList<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.get_PaletteColors");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Collections.Generic.IList<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.set_PaletteColors");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_PaletteColumnCount");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_PaletteColumnCount");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsAlphaVisible");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsAlphaVisible");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorPaletteVisible");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorPaletteVisible");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorModelVisible");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorModelVisible");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsHexInputVisible");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsHexInputVisible");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsComponentTextInputVisible");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsComponentTextInputVisible");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsAlphaEnabled");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsAlphaEnabled");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorComponentsVisible");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorComponentsVisible");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsComponentSliderVisible");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsComponentSliderVisible");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorView.get_IsColorPreviewVisible");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorView.set_IsColorPreviewVisible");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_HexInputAlphaPosition");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_HexInputAlphaPosition");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MinHue");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MinHue");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MaxHue");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MaxHue");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MinSaturation");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MinSaturation");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MaxSaturation");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MaxSaturation");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MinValue");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MinValue");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorView.get_MaxValue");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorView.set_MaxValue");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Addons.ColorView.get_Palette");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Addons.ColorView.set_Palette");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.get_ColorChanged");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorView.set_ColorChanged");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Addons.ColorView.get_HexText");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.Color, bool, string>>(api, "Acrux.Addons.ColorView.ToHex`0(global::VRageMath.Color,bool)s");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, byte, object[]>>(api, "Acrux.Addons.ColorView.TryParseHex#out(string,byte,out global::VRageMath.Color)s");
         }
     }
 }

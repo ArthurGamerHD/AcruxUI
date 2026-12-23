@@ -571,7 +571,13 @@ namespace Acrux.Toolkit.Server
             api["Control.TryFindResource"] = new Func<object, string, object[]>((control, key) =>
             {
                 object value;
-                return ((Control)control).TryFindResource(key, out value) ? new[] { ToWire(value) } : null;
+                if (((Control)control).TryFindResource(key, out value))
+                    return new[] { ToWire(value) };
+                // A client binding's converter not reachable yet (its template is not attached): marks the binding being
+                // applied as depending on its context, so attaching the target re-runs it (the client's own count of
+                // such conversions is its copy of ValueConverters, which the toolkit cannot see).
+                Acrux.Extensions.ValueConverters.ContextualConversions++;
+                return null;
             });
             api["ResourceDictionary.TryGetValue"] = new Func<object, string, object[]>((dictionary, key) =>
             {

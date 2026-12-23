@@ -60,6 +60,20 @@ namespace Sample
         }
     }
 
+    /// <summary>Prefixes a value with ConverterParameter (a localisation key, as Effatum's LocKey).</summary>
+    public sealed class PrefixConverter : Acrux.Data.Converters.IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return parameter + (value == null ? "" : value.ToString());
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return value;
+        }
+    }
+
     public sealed class CounterViewModel : INotifyPropertyChanged, Acrux.Styling.IResourceProvider
     {
         public event Action<string> ResourceChanged;
@@ -120,6 +134,7 @@ namespace Sample
         public CounterView()
         {
             Resources.Add("Doubler", new DoublerConverter());
+            Resources.Add("Prefix", new PrefixConverter());
             InitializeComponent();
         }
 

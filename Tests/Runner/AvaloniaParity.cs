@@ -31,6 +31,7 @@ static partial class Program
         ListBoxParityChecks();
         MenuParityChecks();
         NumericUpDownParityChecks();
+        FlyoutParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -963,6 +964,57 @@ static partial class Program
         number.PlaceholderText = "none";
         number.Watermark = "empty";
         Check(box != null && box.PlaceholderText == "empty" && number.PlaceholderText == "empty", "Watermark is PlaceholderText, passed to the text box");
+    }
+
+    static void FlyoutParityChecks()
+    {
+        var target = new T.Controls.Button { Content = "target", Width = 60, Height = 30 };
+        var panel = new T.Layout.StackPanel();
+        panel.AddChild(target);
+        var host = Host(panel, 300, 300);
+
+        var templated = new T.Controls.Flyout
+        {
+            Content = 5,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "n" + value })
+        };
+        templated.ShowAt(target);
+        host.Draw(new List<MySprite>());
+        Check(Descendants<T.Controls.TextBlock>(templated.Child).Any(t => t.Text == "n5"), "ContentTemplate builds a non-visual Content");
+        templated.ContentTemplate = null;
+        Check(Descendants<T.Controls.TextBlock>(templated.Child).Any(t => t.Text == "5"), "without a template, Content shows as text");
+        templated.Hide();
+
+        var box = new T.Controls.TextBox { Width = 80 };
+        var standard = new T.Controls.Flyout { Content = box };
+        standard.ShowAt(target);
+        host.Draw(new List<MySprite>());
+        host.MovePointer(new Vector2(1, 1));
+        bool focused = box.IsFocused;
+        standard.Hide();
+        var other = new T.Controls.TextBox { Width = 80 };
+        var transient = new T.Controls.Flyout { Content = other, ShowMode = T.Controls.FlyoutShowMode.Transient };
+        transient.ShowAt(target);
+        host.Draw(new List<MySprite>());
+        host.MovePointer(new Vector2(2, 2));
+        Check(focused && !other.IsFocused, "ShowMode Standard focuses the content, Transient leaves focus alone");
+        transient.Hide();
+
+        var away = new T.Controls.Flyout
+        {
+            Content = new T.Controls.TextBlock { Text = "away", Width = 40, Height = 20 },
+            ShowMode = T.Controls.FlyoutShowMode.TransientWithDismissOnPointerMoveAway,
+            Placement = T.Controls.Primitives.PlacementMode.Bottom
+        };
+        T.Controls.Flyout.SetAttachedFlyout(target, away);
+        T.Controls.Flyout.ShowAttachedFlyout(target);
+        host.Draw(new List<MySprite>());
+        host.MovePointer(target.Bounds.Center + new Vector2(0, 20));
+        bool stayedNear = away.IsOpen;
+        host.MovePointer(new Vector2(290, 290));
+        Check(T.Controls.Flyout.GetAttachedFlyout(target) == away && stayedNear && !away.IsOpen,
+            "ShowAttachedFlyout opens the attached flyout; the move-away mode closes it only when the pointer strays far (" +
+            stayedNear + " " + away.IsOpen + " " + target.Bounds + " " + away.Child.Bounds + ")");
     }
 
     static void PointerEventChecks()

@@ -45,11 +45,13 @@ namespace Acrux.Controls.Primitives
         public global::System.Action Closed { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m57(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m58(Native, value); } }
         public void Open()  { __UiBridge_Acrux_Controls_Primitives_Popup.m59(Native); }
         public void Close()  { __UiBridge_Acrux_Controls_Primitives_Popup.m60(Native); }
-        internal static global::VRageMath.RectangleF Position(global::VRageMath.RectangleF @anchorRect, global::VRageMath.Vector2 @size, global::Acrux.Controls.Primitives.PopupAnchor @anchor, global::Acrux.Controls.Primitives.PopupGravity @gravity, global::VRageMath.Vector2 @offset, global::VRageMath.RectangleF @area, global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment @adjustment)  { return __UiBridge_Acrux_Controls_Primitives_Popup.m62(@anchorRect, @size, (int)(@anchor), (int)(@gravity), @offset, @area, (int)(@adjustment)); }
+        internal virtual void OnOverlayPass()  { __UiBridge_Acrux_Controls_Primitives_Popup.m62(Native); }
+        internal static global::VRageMath.RectangleF Position(global::VRageMath.RectangleF @anchorRect, global::VRageMath.Vector2 @size, global::Acrux.Controls.Primitives.PopupAnchor @anchor, global::Acrux.Controls.Primitives.PopupGravity @gravity, global::VRageMath.Vector2 @offset, global::VRageMath.RectangleF @area, global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment @adjustment)  { return __UiBridge_Acrux_Controls_Primitives_Popup.m63(@anchorRect, @size, (int)(@anchor), (int)(@gravity), @offset, @area, (int)(@adjustment)); }
         public Popup() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.Popup) ? __UiBridge_Acrux_Controls_Primitives_Popup.m63() : __UiBridge_Acrux_Controls_Primitives_Popup.m64(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.Popup) ? __UiBridge_Acrux_Controls_Primitives_Popup.m64() : __UiBridge_Acrux_Controls_Primitives_Popup.m65(this));
         }
+        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOverlayPass_156() { OnOverlayPass(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Popup
     {
@@ -114,9 +116,10 @@ namespace Acrux.Controls.Primitives
         internal static global::System.Action<object, global::System.Action> m58;
         internal static global::System.Action<object> m59;
         internal static global::System.Action<object> m60;
-        internal static global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m62;
-        internal static global::System.Func<object> m63;
-        internal static global::System.Func<object, object> m64;
+        internal static global::System.Action<object> m62;
+        internal static global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m63;
+        internal static global::System.Func<object> m64;
+        internal static global::System.Func<object, object> m65;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_ChildProperty");
@@ -180,9 +183,10 @@ namespace Acrux.Controls.Primitives
             m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.set_Closed");
             m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Open`0()");
             m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Close`0()");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Primitives.Popup.Position`0(global::VRageMath.RectangleF,global::VRageMath.Vector2,int,int,global::VRageMath.Vector2,global::VRageMath.RectangleF,int)s");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.ctor()");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.ctor()#remote");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.OnOverlayPass`0()");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Primitives.Popup.Position`0(global::VRageMath.RectangleF,global::VRageMath.Vector2,int,int,global::VRageMath.Vector2,global::VRageMath.RectangleF,int)s");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.ctor()");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.ctor()#remote");
         }
     }
 }

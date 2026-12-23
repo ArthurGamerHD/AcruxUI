@@ -460,6 +460,13 @@ namespace Acrux.Core
         // Pointer positions are tracked in root units; an element receives them in the units it is laid out in.
         Func<VisualElement, Vector2, Vector2> _toElementPoint;
 
+        /// <summary>Where the pointer was at the last input pass, in the tree's units.</summary>
+        internal bool TryGetLastPointer(out Vector2 point)
+        {
+            point = _lastPointer;
+            return _hasLastPointer;
+        }
+
         Vector2 ToElementPoint(VisualElement element, Vector2 point)
         {
             List<VisualElement> path = TransformPath(element);
@@ -957,6 +964,19 @@ namespace Acrux.Core
                                     !element.Focusable))
                 return false;
             SetFocus(element, focusVisible, NavigationMethod.Unspecified, null);
+            return true;
+        }
+
+        /// <summary>Focuses an element inside an open overlay (a flyout's content), which Focus refuses as it is outside the
+        /// tree: its owner chain must still reach the input root.</summary>
+        internal bool FocusOverlayContent(VisualElement element)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            if (!ReferenceEquals(root, ResolveInputRoot()) || !element.Visible || !element.IsEffectivelyEnabled || !element.Focusable)
+                return false;
+            SetFocus(element, false, NavigationMethod.Unspecified, null);
             return true;
         }
 

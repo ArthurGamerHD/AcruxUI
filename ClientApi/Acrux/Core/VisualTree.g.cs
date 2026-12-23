@@ -24,12 +24,14 @@ namespace Acrux.Core
         public static string DescribeInvalidation(global::Acrux.Core.VisualElement @root)  { return __UiBridge_Acrux_Core_VisualTree.m11(global::Acrux.Toolkit.Ui.Native(@root)); }
         public global::Acrux.Core.Control OpenToolTipTarget { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_VisualTree.m12(Native)); } }
         public bool NeedsRender { get { return __UiBridge_Acrux_Core_VisualTree.m13(Native); } }
-        public bool HandleInput(global::Acrux.Core.IInputSource @input)  { return __UiBridge_Acrux_Core_VisualTree.m14(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input)); }
-        public bool HandleInput(global::Acrux.Core.IInputSource @input, bool @keyboard)  { return __UiBridge_Acrux_Core_VisualTree.m15(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input), @keyboard); }
-        internal static void OverlayOpenChanged(bool @open)  { __UiBridge_Acrux_Core_VisualTree.m16(@open); }
-        public bool Focus(global::Acrux.Core.VisualElement @element, bool @focusVisible = true)  { return __UiBridge_Acrux_Core_VisualTree.m17(Native, global::Acrux.Toolkit.Ui.Native(@element), @focusVisible); }
-        public void ResetInput()  { __UiBridge_Acrux_Core_VisualTree.m18(Native); }
-        public void ReleasePointer()  { __UiBridge_Acrux_Core_VisualTree.m19(Native); }
+        internal bool TryGetLastPointer(out global::VRageMath.Vector2 @point) { var __res = __UiBridge_Acrux_Core_VisualTree.m14(Native); @point = ((global::VRageMath.Vector2)__res[1]); return ((bool)__res[0]); }
+        public bool HandleInput(global::Acrux.Core.IInputSource @input)  { return __UiBridge_Acrux_Core_VisualTree.m15(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input)); }
+        public bool HandleInput(global::Acrux.Core.IInputSource @input, bool @keyboard)  { return __UiBridge_Acrux_Core_VisualTree.m16(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input), @keyboard); }
+        internal static void OverlayOpenChanged(bool @open)  { __UiBridge_Acrux_Core_VisualTree.m17(@open); }
+        public bool Focus(global::Acrux.Core.VisualElement @element, bool @focusVisible = true)  { return __UiBridge_Acrux_Core_VisualTree.m18(Native, global::Acrux.Toolkit.Ui.Native(@element), @focusVisible); }
+        internal bool FocusOverlayContent(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Core_VisualTree.m19(Native, global::Acrux.Toolkit.Ui.Native(@element)); }
+        public void ResetInput()  { __UiBridge_Acrux_Core_VisualTree.m20(Native); }
+        public void ReleasePointer()  { __UiBridge_Acrux_Core_VisualTree.m21(Native); }
     }
     internal static class __UiBridge_Acrux_Core_VisualTree
     {
@@ -47,12 +49,14 @@ namespace Acrux.Core
         internal static global::System.Func<object, string> m11;
         internal static global::System.Func<object, object> m12;
         internal static global::System.Func<object, bool> m13;
-        internal static global::System.Func<object, object, bool> m14;
-        internal static global::System.Func<object, object, bool, bool> m15;
-        internal static global::System.Action<bool> m16;
-        internal static global::System.Func<object, object, bool, bool> m17;
-        internal static global::System.Action<object> m18;
-        internal static global::System.Action<object> m19;
+        internal static global::System.Func<object, object[]> m14;
+        internal static global::System.Func<object, object, bool> m15;
+        internal static global::System.Func<object, object, bool, bool> m16;
+        internal static global::System.Action<bool> m17;
+        internal static global::System.Func<object, object, bool, bool> m18;
+        internal static global::System.Func<object, object, bool> m19;
+        internal static global::System.Action<object> m20;
+        internal static global::System.Action<object> m21;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.VisualTree.ctor(object,object)");
@@ -69,12 +73,14 @@ namespace Acrux.Core
             m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Core.VisualTree.DescribeInvalidation`0(object)s");
             m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualTree.get_OpenToolTipTarget");
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualTree.get_NeedsRender");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualTree.HandleInput`0(object)");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool, bool>>(api, "Acrux.Core.VisualTree.HandleInput`0(object,bool)");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<bool>>(api, "Acrux.Core.VisualTree.OverlayOpenChanged`0(bool)s");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool, bool>>(api, "Acrux.Core.VisualTree.Focus`0(object,bool)");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualTree.ResetInput`0()");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualTree.ReleasePointer`0()");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Core.VisualTree.TryGetLastPointer#out(out global::VRageMath.Vector2)");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualTree.HandleInput`0(object)");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool, bool>>(api, "Acrux.Core.VisualTree.HandleInput`0(object,bool)");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<bool>>(api, "Acrux.Core.VisualTree.OverlayOpenChanged`0(bool)s");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool, bool>>(api, "Acrux.Core.VisualTree.Focus`0(object,bool)");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualTree.FocusOverlayContent`0(object)");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualTree.ResetInput`0()");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualTree.ReleasePointer`0()");
         }
     }
 }

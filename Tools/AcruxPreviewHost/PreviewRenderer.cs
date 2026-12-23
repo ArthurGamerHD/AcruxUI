@@ -494,6 +494,20 @@ namespace AcruxPreview
         string ResolveSource(string source)
         {
             string relative = (source ?? string.Empty).Replace('\\', '/').TrimStart('/');
+            const string addonsPrefix = "Data/Gui/Styles/Acrux/Addons/";
+            if (relative.StartsWith(addonsPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                // The mod ships each addon's Styles folder under Acrux/Addons.
+                string rest = relative.Substring(addonsPrefix.Length);
+                string framework = Path.Combine(_toolkitRoot, "Framework");
+                if (Directory.Exists(framework))
+                    foreach (string addon in Directory.EnumerateDirectories(framework, "Acrux.Addons.*"))
+                    {
+                        string candidate = Path.Combine(addon, "Styles", rest);
+                        if (File.Exists(candidate))
+                            return candidate;
+                    }
+            }
             const string acruxPrefix = "Data/Gui/Styles/Acrux/";
             if (relative.StartsWith(acruxPrefix, StringComparison.OrdinalIgnoreCase))
                 return Path.Combine(_toolkitRoot, "Framework/Acrux/Styles", relative.Substring(acruxPrefix.Length));

@@ -4,174 +4,206 @@ namespace Acrux.Layout
     public sealed partial class ScrollViewer : global::Acrux.Layout.Decorator 
     {
         internal ScrollViewer(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> OffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility> HorizontalScrollBarVisibilityProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m6());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility> VerticalScrollBarVisibilityProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m7());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> BringIntoViewOnFocusChangeProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m8());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AllowAutoHideProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m9());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsScrollChainingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m10());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsScrollInertiaEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m11());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsDeferredScrollingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m12());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType> HorizontalSnapPointsTypeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m13());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType> VerticalSnapPointsTypeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m14());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment> HorizontalSnapPointsAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m15());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment> VerticalSnapPointsAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m16());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> SmallChangeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m17());
-        public global::VRageMath.Vector2 Offset { get { return __UiBridge_Acrux_Layout_ScrollViewer.m32(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m33(Native, value); } }
-        public global::Acrux.Controls.Primitives.ScrollBarVisibility HorizontalScrollBarVisibility { get { return (global::Acrux.Controls.Primitives.ScrollBarVisibility)(__UiBridge_Acrux_Layout_ScrollViewer.m34(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m35(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.ScrollBarVisibility VerticalScrollBarVisibility { get { return (global::Acrux.Controls.Primitives.ScrollBarVisibility)(__UiBridge_Acrux_Layout_ScrollViewer.m36(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m37(Native, (int)(value)); } }
-        public bool BringIntoViewOnFocusChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m38(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m39(Native, value); } }
-        public bool AllowAutoHide { get { return __UiBridge_Acrux_Layout_ScrollViewer.m40(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m41(Native, value); } }
-        public bool IsScrollChainingEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m42(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m43(Native, value); } }
-        public bool IsScrollInertiaEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m44(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m45(Native, value); } }
-        public bool IsDeferredScrollingEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m46(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m47(Native, value); } }
-        public global::Acrux.Controls.Primitives.SnapPointsType HorizontalSnapPointsType { get { return (global::Acrux.Controls.Primitives.SnapPointsType)(__UiBridge_Acrux_Layout_ScrollViewer.m48(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m49(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.SnapPointsType VerticalSnapPointsType { get { return (global::Acrux.Controls.Primitives.SnapPointsType)(__UiBridge_Acrux_Layout_ScrollViewer.m50(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m51(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.SnapPointsAlignment HorizontalSnapPointsAlignment { get { return (global::Acrux.Controls.Primitives.SnapPointsAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m52(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m53(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.SnapPointsAlignment VerticalSnapPointsAlignment { get { return (global::Acrux.Controls.Primitives.SnapPointsAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m54(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m55(Native, (int)(value)); } }
-        public global::VRageMath.Vector2 SmallChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m56(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m57(Native, value); } }
-        public global::VRageMath.Vector2 Extent { get { return __UiBridge_Acrux_Layout_ScrollViewer.m93(Native); } }
-        public global::VRageMath.Vector2 Viewport { get { return __UiBridge_Acrux_Layout_ScrollViewer.m94(Native); } }
-        public global::VRageMath.Vector2 ScrollBarMaximum { get { return __UiBridge_Acrux_Layout_ScrollViewer.m95(Native); } }
-        public global::VRageMath.Vector2 LargeChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m96(Native); } }
-        public bool IsExpanded { get { return __UiBridge_Acrux_Layout_ScrollViewer.m97(Native); } }
-        public global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs> ScrollChanged { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>>)(__d368 => __d368 == null ? null : new global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>((__p368_0) => __d368(global::Acrux.Toolkit.Ui.Native(__p368_0)))))(__UiBridge_Acrux_Layout_ScrollViewer.m98(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m99(Native, ((global::System.Func<global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>, global::System.Action<object>>)(__d369 => __d369 == null ? null : new global::System.Action<object>((__p369_0) => __d369(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.ScrollChangedEventArgs>(__p369_0)))))(value)); } }
-        public void LineUp()  { __UiBridge_Acrux_Layout_ScrollViewer.m102(Native); }
-        public void LineDown()  { __UiBridge_Acrux_Layout_ScrollViewer.m103(Native); }
-        public void LineLeft()  { __UiBridge_Acrux_Layout_ScrollViewer.m104(Native); }
-        public void LineRight()  { __UiBridge_Acrux_Layout_ScrollViewer.m105(Native); }
-        public void PageUp()  { __UiBridge_Acrux_Layout_ScrollViewer.m106(Native); }
-        public void PageDown()  { __UiBridge_Acrux_Layout_ScrollViewer.m107(Native); }
-        public void PageLeft()  { __UiBridge_Acrux_Layout_ScrollViewer.m108(Native); }
-        public void PageRight()  { __UiBridge_Acrux_Layout_ScrollViewer.m109(Native); }
-        public void ScrollToHome()  { __UiBridge_Acrux_Layout_ScrollViewer.m110(Native); }
-        public void ScrollToEnd()  { __UiBridge_Acrux_Layout_ScrollViewer.m111(Native); }
-        public void BringIntoView(global::VRageMath.RectangleF @contentRectangle, float @margin = 0f)  { __UiBridge_Acrux_Layout_ScrollViewer.m112(Native, @contentRectangle, @margin); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> ContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m3());
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Layout_ScrollViewer.m4(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m5(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Layout_ScrollViewer.m6(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m7(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m8(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m9(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m10(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m11(Native, (int)(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> OffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m17());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility> HorizontalScrollBarVisibilityProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m18());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility> VerticalScrollBarVisibilityProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.ScrollBarVisibility>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m19());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> BringIntoViewOnFocusChangeProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m20());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AllowAutoHideProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m21());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsScrollChainingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m22());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsScrollInertiaEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m23());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsDeferredScrollingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m24());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType> HorizontalSnapPointsTypeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m25());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType> VerticalSnapPointsTypeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsType>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m26());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment> HorizontalSnapPointsAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m27());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment> VerticalSnapPointsAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.SnapPointsAlignment>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m28());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> SmallChangeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer.m29());
+        public global::VRageMath.Vector2 Offset { get { return __UiBridge_Acrux_Layout_ScrollViewer.m44(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m45(Native, value); } }
+        public global::Acrux.Controls.Primitives.ScrollBarVisibility HorizontalScrollBarVisibility { get { return (global::Acrux.Controls.Primitives.ScrollBarVisibility)(__UiBridge_Acrux_Layout_ScrollViewer.m46(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m47(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.ScrollBarVisibility VerticalScrollBarVisibility { get { return (global::Acrux.Controls.Primitives.ScrollBarVisibility)(__UiBridge_Acrux_Layout_ScrollViewer.m48(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m49(Native, (int)(value)); } }
+        public bool BringIntoViewOnFocusChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m50(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m51(Native, value); } }
+        public bool AllowAutoHide { get { return __UiBridge_Acrux_Layout_ScrollViewer.m52(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m53(Native, value); } }
+        public bool IsScrollChainingEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m54(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m55(Native, value); } }
+        public bool IsScrollInertiaEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m56(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m57(Native, value); } }
+        public bool IsDeferredScrollingEnabled { get { return __UiBridge_Acrux_Layout_ScrollViewer.m58(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m59(Native, value); } }
+        public global::Acrux.Controls.Primitives.SnapPointsType HorizontalSnapPointsType { get { return (global::Acrux.Controls.Primitives.SnapPointsType)(__UiBridge_Acrux_Layout_ScrollViewer.m60(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m61(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.SnapPointsType VerticalSnapPointsType { get { return (global::Acrux.Controls.Primitives.SnapPointsType)(__UiBridge_Acrux_Layout_ScrollViewer.m62(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m63(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.SnapPointsAlignment HorizontalSnapPointsAlignment { get { return (global::Acrux.Controls.Primitives.SnapPointsAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m64(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m65(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.SnapPointsAlignment VerticalSnapPointsAlignment { get { return (global::Acrux.Controls.Primitives.SnapPointsAlignment)(__UiBridge_Acrux_Layout_ScrollViewer.m66(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m67(Native, (int)(value)); } }
+        public global::VRageMath.Vector2 SmallChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m68(Native); } set { __UiBridge_Acrux_Layout_ScrollViewer.m69(Native, value); } }
+        public global::VRageMath.Vector2 Extent { get { return __UiBridge_Acrux_Layout_ScrollViewer.m105(Native); } }
+        public global::VRageMath.Vector2 Viewport { get { return __UiBridge_Acrux_Layout_ScrollViewer.m106(Native); } }
+        public global::VRageMath.Vector2 ScrollBarMaximum { get { return __UiBridge_Acrux_Layout_ScrollViewer.m107(Native); } }
+        public global::VRageMath.Vector2 LargeChange { get { return __UiBridge_Acrux_Layout_ScrollViewer.m108(Native); } }
+        public bool IsExpanded { get { return __UiBridge_Acrux_Layout_ScrollViewer.m109(Native); } }
+        public global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs> ScrollChanged { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>>)(__d368 => __d368 == null ? null : new global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>((__p368_0) => __d368(global::Acrux.Toolkit.Ui.Native(__p368_0)))))(__UiBridge_Acrux_Layout_ScrollViewer.m110(Native)); } set { __UiBridge_Acrux_Layout_ScrollViewer.m111(Native, ((global::System.Func<global::System.Action<global::Acrux.Layout.ScrollChangedEventArgs>, global::System.Action<object>>)(__d369 => __d369 == null ? null : new global::System.Action<object>((__p369_0) => __d369(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.ScrollChangedEventArgs>(__p369_0)))))(value)); } }
+        public void LineUp()  { __UiBridge_Acrux_Layout_ScrollViewer.m114(Native); }
+        public void LineDown()  { __UiBridge_Acrux_Layout_ScrollViewer.m115(Native); }
+        public void LineLeft()  { __UiBridge_Acrux_Layout_ScrollViewer.m116(Native); }
+        public void LineRight()  { __UiBridge_Acrux_Layout_ScrollViewer.m117(Native); }
+        public void PageUp()  { __UiBridge_Acrux_Layout_ScrollViewer.m118(Native); }
+        public void PageDown()  { __UiBridge_Acrux_Layout_ScrollViewer.m119(Native); }
+        public void PageLeft()  { __UiBridge_Acrux_Layout_ScrollViewer.m120(Native); }
+        public void PageRight()  { __UiBridge_Acrux_Layout_ScrollViewer.m121(Native); }
+        public void ScrollToHome()  { __UiBridge_Acrux_Layout_ScrollViewer.m122(Native); }
+        public void ScrollToEnd()  { __UiBridge_Acrux_Layout_ScrollViewer.m123(Native); }
+        public void BringIntoView(global::VRageMath.RectangleF @contentRectangle, float @margin = 0f)  { __UiBridge_Acrux_Layout_ScrollViewer.m124(Native, @contentRectangle, @margin); }
         public ScrollViewer() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_ScrollViewer.m113());
+            __AttachNative(__UiBridge_Acrux_Layout_ScrollViewer.m125());
         }
     }
     internal static class __UiBridge_Acrux_Layout_ScrollViewer
     {
-        internal static global::System.Func<object> m5;
-        internal static global::System.Func<object> m6;
-        internal static global::System.Func<object> m7;
-        internal static global::System.Func<object> m8;
-        internal static global::System.Func<object> m9;
-        internal static global::System.Func<object> m10;
-        internal static global::System.Func<object> m11;
-        internal static global::System.Func<object> m12;
-        internal static global::System.Func<object> m13;
-        internal static global::System.Func<object> m14;
-        internal static global::System.Func<object> m15;
-        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m0;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object, object> m4;
+        internal static global::System.Action<object, object> m5;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, int> m8;
+        internal static global::System.Action<object, int> m9;
+        internal static global::System.Func<object, int> m10;
+        internal static global::System.Action<object, int> m11;
         internal static global::System.Func<object> m17;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m32;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m33;
-        internal static global::System.Func<object, int> m34;
-        internal static global::System.Action<object, int> m35;
-        internal static global::System.Func<object, int> m36;
-        internal static global::System.Action<object, int> m37;
-        internal static global::System.Func<object, bool> m38;
-        internal static global::System.Action<object, bool> m39;
-        internal static global::System.Func<object, bool> m40;
-        internal static global::System.Action<object, bool> m41;
-        internal static global::System.Func<object, bool> m42;
-        internal static global::System.Action<object, bool> m43;
-        internal static global::System.Func<object, bool> m44;
-        internal static global::System.Action<object, bool> m45;
-        internal static global::System.Func<object, bool> m46;
-        internal static global::System.Action<object, bool> m47;
+        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object> m21;
+        internal static global::System.Func<object> m22;
+        internal static global::System.Func<object> m23;
+        internal static global::System.Func<object> m24;
+        internal static global::System.Func<object> m25;
+        internal static global::System.Func<object> m26;
+        internal static global::System.Func<object> m27;
+        internal static global::System.Func<object> m28;
+        internal static global::System.Func<object> m29;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m44;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m45;
+        internal static global::System.Func<object, int> m46;
+        internal static global::System.Action<object, int> m47;
         internal static global::System.Func<object, int> m48;
         internal static global::System.Action<object, int> m49;
-        internal static global::System.Func<object, int> m50;
-        internal static global::System.Action<object, int> m51;
-        internal static global::System.Func<object, int> m52;
-        internal static global::System.Action<object, int> m53;
-        internal static global::System.Func<object, int> m54;
-        internal static global::System.Action<object, int> m55;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m56;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m57;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m93;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m94;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m95;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m96;
-        internal static global::System.Func<object, bool> m97;
-        internal static global::System.Func<object, global::System.Action<object>> m98;
-        internal static global::System.Action<object, global::System.Action<object>> m99;
-        internal static global::System.Action<object> m102;
-        internal static global::System.Action<object> m103;
-        internal static global::System.Action<object> m104;
-        internal static global::System.Action<object> m105;
-        internal static global::System.Action<object> m106;
-        internal static global::System.Action<object> m107;
-        internal static global::System.Action<object> m108;
-        internal static global::System.Action<object> m109;
-        internal static global::System.Action<object> m110;
-        internal static global::System.Action<object> m111;
-        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m112;
-        internal static global::System.Func<object> m113;
+        internal static global::System.Func<object, bool> m50;
+        internal static global::System.Action<object, bool> m51;
+        internal static global::System.Func<object, bool> m52;
+        internal static global::System.Action<object, bool> m53;
+        internal static global::System.Func<object, bool> m54;
+        internal static global::System.Action<object, bool> m55;
+        internal static global::System.Func<object, bool> m56;
+        internal static global::System.Action<object, bool> m57;
+        internal static global::System.Func<object, bool> m58;
+        internal static global::System.Action<object, bool> m59;
+        internal static global::System.Func<object, int> m60;
+        internal static global::System.Action<object, int> m61;
+        internal static global::System.Func<object, int> m62;
+        internal static global::System.Action<object, int> m63;
+        internal static global::System.Func<object, int> m64;
+        internal static global::System.Action<object, int> m65;
+        internal static global::System.Func<object, int> m66;
+        internal static global::System.Action<object, int> m67;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m68;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m69;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m105;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m106;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m107;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m108;
+        internal static global::System.Func<object, bool> m109;
+        internal static global::System.Func<object, global::System.Action<object>> m110;
+        internal static global::System.Action<object, global::System.Action<object>> m111;
+        internal static global::System.Action<object> m114;
+        internal static global::System.Action<object> m115;
+        internal static global::System.Action<object> m116;
+        internal static global::System.Action<object> m117;
+        internal static global::System.Action<object> m118;
+        internal static global::System.Action<object> m119;
+        internal static global::System.Action<object> m120;
+        internal static global::System.Action<object> m121;
+        internal static global::System.Action<object> m122;
+        internal static global::System.Action<object> m123;
+        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m124;
+        internal static global::System.Func<object> m125;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_OffsetProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarVisibilityProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarVisibilityProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_BringIntoViewOnFocusChangeProperty");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_AllowAutoHideProperty");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsScrollChainingEnabledProperty");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsScrollInertiaEnabledProperty");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsDeferredScrollingEnabledProperty");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalSnapPointsTypeProperty");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalSnapPointsTypeProperty");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalSnapPointsAlignmentProperty");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalSnapPointsAlignmentProperty");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_SmallChangeProperty");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Offset");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.set_Offset");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarVisibility");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarVisibility");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarVisibility");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarVisibility");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_BringIntoViewOnFocusChange");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_BringIntoViewOnFocusChange");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_AllowAutoHide");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_AllowAutoHide");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsScrollChainingEnabled");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsScrollChainingEnabled");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsScrollInertiaEnabled");
-            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsScrollInertiaEnabled");
-            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsDeferredScrollingEnabled");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsDeferredScrollingEnabled");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalSnapPointsType");
-            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalSnapPointsType");
-            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalSnapPointsType");
-            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalSnapPointsType");
-            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalSnapPointsAlignment");
-            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalSnapPointsAlignment");
-            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalSnapPointsAlignment");
-            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalSnapPointsAlignment");
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_SmallChange");
-            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.set_SmallChange");
-            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Extent");
-            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Viewport");
-            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarMaximum");
-            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_LargeChange");
-            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsExpanded");
-            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Layout.ScrollViewer.get_ScrollChanged");
-            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Layout.ScrollViewer.set_ScrollChanged");
-            m102 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineUp`0()");
-            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineDown`0()");
-            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineLeft`0()");
-            m105 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineRight`0()");
-            m106 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageUp`0()");
-            m107 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageDown`0()");
-            m108 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageLeft`0()");
-            m109 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageRight`0()");
-            m110 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.ScrollToHome`0()");
-            m111 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.ScrollToEnd`0()");
-            m112 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Layout.ScrollViewer.BringIntoView`0(global::VRageMath.RectangleF,float)");
-            m113 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ContentProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ContentTemplateProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalContentAlignmentProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalContentAlignmentProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_Content");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_Content");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_ContentTemplate");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_ContentTemplate");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalContentAlignment");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalContentAlignment");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalContentAlignment");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalContentAlignment");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_OffsetProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarVisibilityProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarVisibilityProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_BringIntoViewOnFocusChangeProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_AllowAutoHideProperty");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsScrollChainingEnabledProperty");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsScrollInertiaEnabledProperty");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_IsDeferredScrollingEnabledProperty");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalSnapPointsTypeProperty");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalSnapPointsTypeProperty");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalSnapPointsAlignmentProperty");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalSnapPointsAlignmentProperty");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_SmallChangeProperty");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Offset");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.set_Offset");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarVisibility");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarVisibility");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarVisibility");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarVisibility");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_BringIntoViewOnFocusChange");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_BringIntoViewOnFocusChange");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_AllowAutoHide");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_AllowAutoHide");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsScrollChainingEnabled");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsScrollChainingEnabled");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsScrollInertiaEnabled");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsScrollInertiaEnabled");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsDeferredScrollingEnabled");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_IsDeferredScrollingEnabled");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalSnapPointsType");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalSnapPointsType");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalSnapPointsType");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalSnapPointsType");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalSnapPointsAlignment");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalSnapPointsAlignment");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.ScrollViewer.get_VerticalSnapPointsAlignment");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.ScrollViewer.set_VerticalSnapPointsAlignment");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_SmallChange");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.set_SmallChange");
+            m105 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Extent");
+            m106 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_Viewport");
+            m107 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarMaximum");
+            m108 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Layout.ScrollViewer.get_LargeChange");
+            m109 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsExpanded");
+            m110 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Layout.ScrollViewer.get_ScrollChanged");
+            m111 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Layout.ScrollViewer.set_ScrollChanged");
+            m114 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineUp`0()");
+            m115 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineDown`0()");
+            m116 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineLeft`0()");
+            m117 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.LineRight`0()");
+            m118 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageUp`0()");
+            m119 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageDown`0()");
+            m120 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageLeft`0()");
+            m121 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.PageRight`0()");
+            m122 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.ScrollToHome`0()");
+            m123 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.ScrollToEnd`0()");
+            m124 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Layout.ScrollViewer.BringIntoView`0(global::VRageMath.RectangleF,float)");
+            m125 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.ctor()");
         }
     }
 }

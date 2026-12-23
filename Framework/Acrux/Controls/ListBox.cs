@@ -432,6 +432,84 @@ namespace Acrux.Controls
 
         bool _isSelected;
 
+        public static readonly StyledProperty<object> ContentProperty =
+            StyledProperty.Register<ListBoxItem, object>(nameof(Content), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ListBoxItem, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<ListBoxItem, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<ListBoxItem, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        Acrux.Controls.ContentSlot _slot;
+
+        Acrux.Controls.ContentSlot Slot
+        {
+            get { return _slot ?? (_slot = new Acrux.Controls.ContentSlot(this, visual => Child = visual, () => Child)); }
+        }
+
+        /// <summary>ContentControl.Content: a visual, or a value built through ContentTemplate or a DataTemplate up the
+        /// tree. A Child set directly is returned while no Content is set.</summary>
+        public object Content
+        {
+            get { return GetValue(ContentProperty) ?? Child; }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        void ContentPropertyChanged(IStyledProperty property)
+        {
+            if (property == ContentProperty || property == ContentTemplateProperty)
+                Slot.Changed(GetValue(ContentProperty));
+        }
+
+        void EnsureContent()
+        {
+            object content = GetValue(ContentProperty);
+            if (content != null)
+                Slot.Ensure(content, ContentTemplate);
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            ContentPropertyChanged(property);
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            EnsureContent();
+            return base.MeasureOverride(availableSize);
+        }
+
+        protected override void ArrangeChildren(RectangleF bounds)
+        {
+            if (HorizontalContentAlignment == HorizontalAlignment.Stretch && VerticalContentAlignment == VerticalAlignment.Stretch)
+            {
+                base.ArrangeChildren(bounds);
+                return;
+            }
+            ContentSlot.ArrangeAligned(Child, bounds, GetLayoutPadding(), HorizontalContentAlignment, VerticalContentAlignment);
+            ArrangeTemplate(bounds);
+        }
+
         public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
 
 

@@ -4,26 +4,26 @@ namespace Acrux.Controls
 {
     public sealed partial class ListBoxItem 
     {
-        public object Item { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m5(Native)); } internal set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m6(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public global::System.Action<global::Acrux.Controls.ListBoxItem> Clicked { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Controls.ListBoxItem>>)(__d132 => __d132 == null ? null : new global::System.Action<global::Acrux.Controls.ListBoxItem>((__p132_0) => __d132(global::Acrux.Toolkit.Ui.Native(__p132_0)))))(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m7(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m8(Native, ((global::System.Func<global::System.Action<global::Acrux.Controls.ListBoxItem>, global::System.Action<object>>)(__d133 => __d133 == null ? null : new global::System.Action<object>((__p133_0) => __d133(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ListBoxItem>(__p133_0)))))(value)); } }
-        public global::System.Action<global::Acrux.Controls.ListBoxItem, int> MoveSelection { get { return ((global::System.Func<global::System.Action<object, int>, global::System.Action<global::Acrux.Controls.ListBoxItem, int>>)(__d140 => __d140 == null ? null : new global::System.Action<global::Acrux.Controls.ListBoxItem, int>((__p140_0, __p140_1) => __d140(global::Acrux.Toolkit.Ui.Native(__p140_0), __p140_1))))(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m11(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m12(Native, ((global::System.Func<global::System.Action<global::Acrux.Controls.ListBoxItem, int>, global::System.Action<object, int>>)(__d141 => __d141 == null ? null : new global::System.Action<object, int>((__p141_0, __p141_1) => __d141(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ListBoxItem>(__p141_0), __p141_1))))(value)); } }
+        public object Item { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m17(Native)); } internal set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m18(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::System.Action<global::Acrux.Controls.ListBoxItem> Clicked { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Controls.ListBoxItem>>)(__d132 => __d132 == null ? null : new global::System.Action<global::Acrux.Controls.ListBoxItem>((__p132_0) => __d132(global::Acrux.Toolkit.Ui.Native(__p132_0)))))(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m19(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m20(Native, ((global::System.Func<global::System.Action<global::Acrux.Controls.ListBoxItem>, global::System.Action<object>>)(__d133 => __d133 == null ? null : new global::System.Action<object>((__p133_0) => __d133(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ListBoxItem>(__p133_0)))))(value)); } }
+        public global::System.Action<global::Acrux.Controls.ListBoxItem, int> MoveSelection { get { return ((global::System.Func<global::System.Action<object, int>, global::System.Action<global::Acrux.Controls.ListBoxItem, int>>)(__d140 => __d140 == null ? null : new global::System.Action<global::Acrux.Controls.ListBoxItem, int>((__p140_0, __p140_1) => __d140(global::Acrux.Toolkit.Ui.Native(__p140_0), __p140_1))))(__UiBridge_Acrux_Controls_ListBoxItem__Advanced.m23(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem__Advanced.m24(Native, ((global::System.Func<global::System.Action<global::Acrux.Controls.ListBoxItem, int>, global::System.Action<object, int>>)(__d141 => __d141 == null ? null : new global::System.Action<object, int>((__p141_0, __p141_1) => __d141(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ListBoxItem>(__p141_0), __p141_1))))(value)); } }
     }
     internal static class __UiBridge_Acrux_Controls_ListBoxItem__Advanced
     {
-        internal static global::System.Func<object, object> m5;
-        internal static global::System.Action<object, object> m6;
-        internal static global::System.Func<object, global::System.Action<object>> m7;
-        internal static global::System.Action<object, global::System.Action<object>> m8;
-        internal static global::System.Func<object, global::System.Action<object, int>> m11;
-        internal static global::System.Action<object, global::System.Action<object, int>> m12;
+        internal static global::System.Func<object, object> m17;
+        internal static global::System.Action<object, object> m18;
+        internal static global::System.Func<object, global::System.Action<object>> m19;
+        internal static global::System.Action<object, global::System.Action<object>> m20;
+        internal static global::System.Func<object, global::System.Action<object, int>> m23;
+        internal static global::System.Action<object, global::System.Action<object, int>> m24;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBoxItem.get_Item");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBoxItem.set_Item");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.ListBoxItem.get_Clicked");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.ListBoxItem.set_Clicked");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.get_MoveSelection");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.set_MoveSelection");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBoxItem.get_Item");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBoxItem.set_Item");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.ListBoxItem.get_Clicked");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.ListBoxItem.set_Clicked");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.get_MoveSelection");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.set_MoveSelection");
         }
     }
 }

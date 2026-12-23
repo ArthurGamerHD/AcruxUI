@@ -48,6 +48,7 @@ static partial class Program
         ButtonContentTemplateChecks();
         UserControlContentChecks();
         ToolTipContentChecks();
+        ItemAndScrollContentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -615,6 +616,23 @@ static partial class Program
         var aligned = new T.Controls.ToolTip { Content = box, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right, Width = 80 };
         Host(aligned, 100, 100);
         Check(box.Bounds.Width < 11f && box.Bounds.Right > 60f, "ToolTip.HorizontalContentAlignment=Right puts the content at the right (" + box.Bounds + ")");
+    }
+
+    // ListBoxItem and ScrollViewer: Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void ItemAndScrollContentChecks()
+    {
+        var item = new T.Controls.ListBoxItem { Content = 3,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "row " + value }) };
+        Check(Frame(item).Any(sp => sp.Data == "row 3") && Equals(item.Content, 3), "ListBoxItem builds a value Content through ContentTemplate");
+
+        var inner = new T.Controls.Border { Width = 20, Height = 10 };
+        var scroll = new T.Layout.ScrollViewer { Content = inner, HorizontalContentAlignment = T.Core.HorizontalAlignment.Center,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Center };
+        Host(scroll, 100, 50);
+        Check(ReferenceEquals(scroll.Child, inner) && Math.Abs(inner.Bounds.Center.X - 50f) < 1f && Math.Abs(inner.Bounds.Center.Y - 25f) < 1f,
+            "ScrollViewer.Content is its child, centered by the content alignments (" + inner.Bounds + ")");
+        var text = new T.Layout.ScrollViewer { Content = "words" };
+        Check(Frame(text).Any(sp => sp.Data == "words"), "a ScrollViewer shows a text Content");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

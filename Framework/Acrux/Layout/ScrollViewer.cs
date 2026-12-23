@@ -30,6 +30,61 @@ namespace Acrux.Layout
 
     public sealed class ScrollViewer : Decorator
     {
+        public static readonly StyledProperty<object> ContentProperty =
+            StyledProperty.Register<ScrollViewer, object>(nameof(Content), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ScrollViewer, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<ScrollViewer, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<ScrollViewer, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        Acrux.Controls.ContentSlot _slot;
+
+        Acrux.Controls.ContentSlot Slot
+        {
+            get { return _slot ?? (_slot = new Acrux.Controls.ContentSlot(this, visual => Child = visual, () => Child)); }
+        }
+
+        /// <summary>ContentControl.Content: a visual, or a value built through ContentTemplate or a DataTemplate up the
+        /// tree. A Child set directly is returned while no Content is set.</summary>
+        public object Content
+        {
+            get { return GetValue(ContentProperty) ?? Child; }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        void ContentPropertyChanged(IStyledProperty property)
+        {
+            if (property == ContentProperty || property == ContentTemplateProperty)
+                Slot.Changed(GetValue(ContentProperty));
+        }
+
+        void EnsureContent()
+        {
+            object content = GetValue(ContentProperty);
+            if (content != null)
+                Slot.Ensure(content, ContentTemplate);
+        }
+
         const float DEFAULT_SCROLLER_WIDTH_PIXELS = 6f;
         const float MINIMUM_THUMB_PIXELS = 8f;
         const float WHEEL_INERTIA_IMPULSE = 0.12f;
@@ -463,6 +518,7 @@ namespace Acrux.Layout
         protected override void OnPropertyChanged(IStyledProperty property)
         {
             base.OnPropertyChanged(property);
+            ContentPropertyChanged(property);
             if (property == OffsetProperty && !_syncingOffsetProperty)
             {
                 Vector2 value = GetValue(OffsetProperty);
@@ -483,6 +539,7 @@ namespace Acrux.Layout
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            EnsureContent();
             VisualElement child = Child;
             if (child == null)
                 return Vector2.Zero;
@@ -860,11 +917,16 @@ namespace Acrux.Layout
 
         void ArrangeContent(VisualElement child)
         {
-            child.ArrangeInSlot(new RectangleF(
+            var extent = new RectangleF(
                 _viewportBounds.X - _horizontalOffset,
                 _viewportBounds.Y - _verticalOffset,
                 _extentWidth,
-                _extentHeight));
+                _extentHeight);
+            // Content smaller than the viewport sits where the content alignments say.
+            if (HorizontalContentAlignment == HorizontalAlignment.Stretch && VerticalContentAlignment == VerticalAlignment.Stretch)
+                child.ArrangeInSlot(extent);
+            else
+                Acrux.Controls.ContentSlot.ArrangeAligned(child, extent, Vector4.Zero, HorizontalContentAlignment, VerticalContentAlignment);
         }
 
         static float Clamp(float value, float min, float max)

@@ -38,9 +38,72 @@ namespace Acrux.Controls
         public static readonly StyledProperty<bool> ServiceEnabledProperty =
             StyledProperty.RegisterAttached<Control, bool>(typeof(ToolTip), "ServiceEnabled", true);
 
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ToolTip, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<ToolTip, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<ToolTip, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
         readonly Border _chrome;
+        readonly ContentControl _presenter;
         readonly TextBlock _text;
         object _content;
+
+        /// <summary>ContentControl.ContentTemplate: builds the view of a value Content (else a matching DataTemplate up
+        /// the owner's tree; else the value is shown as wrapped text).</summary>
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        // Puts the content in the presenter: a visual as is, a value through the template that applies, else as text.
+        void Present()
+        {
+            object value = _content;
+            var visual = value as VisualElement;
+            IDataTemplate template = visual != null || value == null ? null
+                : ContentTemplate ?? (value is string ? null : this.FindDataTemplate(value));
+            if (visual == null && template == null)
+            {
+                _text.Text = value == null ? string.Empty : value.ToString();
+                _presenter.ContentTemplate = null;
+                _presenter.Content = _text;
+                return;
+            }
+            _presenter.ContentTemplate = template;
+            _presenter.Content = value;
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            if (property == ContentTemplateProperty)
+                Present();
+            else if (property == HorizontalContentAlignmentProperty)
+                _presenter.HorizontalContentAlignment = HorizontalContentAlignment;
+            else if (property == VerticalContentAlignmentProperty)
+                _presenter.VerticalContentAlignment = VerticalContentAlignment;
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            Present();
+            return base.MeasureOverride(availableSize);
+        }
 
         static ToolTip()
         {
@@ -50,7 +113,8 @@ namespace Acrux.Controls
         public ToolTip()
         {
             _text = new TextBlock { StyleClass = "tooltip-text", TextWrapping = TextWrapping.Wrap };
-            _chrome = new Border { StyleClass = "tooltip-chrome", Child = _text };
+            _presenter = new ContentControl { Content = _text };
+            _chrome = new Border { StyleClass = "tooltip-chrome", Child = _presenter };
             Child = _chrome;
         }
 
@@ -60,14 +124,7 @@ namespace Acrux.Controls
             set
             {
                 _content = value;
-                var visual = value as VisualElement;
-                if (visual != null)
-                {
-                    _chrome.Child = visual;
-                    return;
-                }
-                _text.Text = value == null ? string.Empty : value.ToString();
-                _chrome.Child = _text;
+                Present();
                 Invalidate(UiInvalidation.Measure);
             }
         }

@@ -47,6 +47,7 @@ static partial class Program
         AlignmentAndTemplateAppliedChecks();
         ButtonContentTemplateChecks();
         UserControlContentChecks();
+        ToolTipContentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -598,6 +599,22 @@ static partial class Program
         var direct = new T.Controls.Border();
         legacy.Child = direct;
         Check(ReferenceEquals(legacy.Content, direct), "a Child set directly is still the UserControl's Content");
+    }
+
+    // ToolTip: ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void ToolTipContentChecks()
+    {
+        var tip = new T.Controls.ToolTip { Content = 42,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "tip " + value }) };
+        var sprites = Frame(tip);
+        Check(sprites.Any(sp => sp.Data == "tip 42"), "ToolTip.ContentTemplate builds the view of a value Content");
+        tip.ContentTemplate = null;
+        sprites = Frame(tip);
+        Check(sprites.Any(sp => sp.Data == "42"), "without a template the value is shown as text");
+        var box = new T.Controls.Border { Width = 10, Height = 10 };
+        var aligned = new T.Controls.ToolTip { Content = box, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right, Width = 80 };
+        Host(aligned, 100, 100);
+        Check(box.Bounds.Width < 11f && box.Bounds.Right > 60f, "ToolTip.HorizontalContentAlignment=Right puts the content at the right (" + box.Bounds + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

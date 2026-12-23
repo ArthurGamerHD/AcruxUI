@@ -4,14 +4,14 @@ namespace Acrux.Controls
 {
     public partial class TextBlock 
     {
-        public void InvalidateInlines()  { __UiBridge_Acrux_Controls_TextBlock__Advanced.m56(Native); }
+        public void InvalidateInlines()  { __UiBridge_Acrux_Controls_TextBlock__Advanced.m58(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_TextBlock__Advanced
     {
-        internal static global::System.Action<object> m56;
+        internal static global::System.Action<object> m58;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBlock.InvalidateInlines`0()");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBlock.InvalidateInlines`0()");
         }
     }
 }

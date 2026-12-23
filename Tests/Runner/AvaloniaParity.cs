@@ -72,6 +72,7 @@ static partial class Program
         FocusChangingChecks();
         SnapPointsChecks();
         WindowSizeChecks();
+        LabelBorderChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1265,6 +1266,23 @@ static partial class Program
         Host(window, 400, 300);
         Check(window.FrameSize.HasValue && window.FrameSize.Value.X >= window.ClientSize.X && window.FrameSize.Value.Y > window.ClientSize.Y &&
               window.ClientSize.X > 0f, "ClientSize is the area inside the frame and title bar (" + window.ClientSize + " in " + window.FrameSize + ")");
+    }
+
+    // Label: BorderBrush, BorderThickness, CornerRadius.
+    static void LabelBorderChecks()
+    {
+        var plain = new T.Controls.Label { Content = "name" };
+        var bordered = new T.Controls.Label { Content = "name", BorderThickness = new Vector4(3), BorderBrush = new Color(1, 200, 3),
+            Background = new T.Styling.SolidColorBrush(new Color(9, 9, 90)), CornerRadius = new Vector4(4) };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(bordered);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(Math.Abs(bordered.DesiredSize.Y - plain.DesiredSize.Y - 6f) < .01f, "a label's BorderThickness moves its text in (" + bordered.DesiredSize + " vs " + plain.DesiredSize + ")");
+        Check(sprites.Any(sp => sp.Color == new Color(1, 200, 3)) && sprites.Any(sp => sp.Color == new Color(9, 9, 90)),
+            "the border and background are drawn");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

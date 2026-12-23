@@ -36,10 +36,12 @@ namespace Acrux.Controls
         public float LineHeight { get { return __UiBridge_Acrux_Controls_TextBlock.m48(Native); } set { __UiBridge_Acrux_Controls_TextBlock.m49(Native, value); } }
         public float LineSpacing { get { return __UiBridge_Acrux_Controls_TextBlock.m50(Native); } set { __UiBridge_Acrux_Controls_TextBlock.m51(Native, value); } }
         public int MaxLines { get { return __UiBridge_Acrux_Controls_TextBlock.m52(Native); } set { __UiBridge_Acrux_Controls_TextBlock.m53(Native, value); } }
-        public global::Acrux.Controls.Documents.InlineCollection Inlines { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.InlineCollection>(__UiBridge_Acrux_Controls_TextBlock.m54(Native)); } set { __UiBridge_Acrux_Controls_TextBlock.m55(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::VRageMath.Vector4 TextInset { get { return __UiBridge_Acrux_Controls_TextBlock.m54(Native); } }
+        internal bool DrawsTextBackground { get { return __UiBridge_Acrux_Controls_TextBlock.m55(Native); } }
+        public global::Acrux.Controls.Documents.InlineCollection Inlines { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.InlineCollection>(__UiBridge_Acrux_Controls_TextBlock.m56(Native)); } set { __UiBridge_Acrux_Controls_TextBlock.m57(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public TextBlock() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.TextBlock) ? __UiBridge_Acrux_Controls_TextBlock.m57() : __UiBridge_Acrux_Controls_TextBlock.m58(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.TextBlock) ? __UiBridge_Acrux_Controls_TextBlock.m59() : __UiBridge_Acrux_Controls_TextBlock.m60(this));
         }
     }
     internal static class __UiBridge_Acrux_Controls_TextBlock
@@ -91,10 +93,12 @@ namespace Acrux.Controls
         internal static global::System.Action<object, float> m51;
         internal static global::System.Func<object, int> m52;
         internal static global::System.Action<object, int> m53;
-        internal static global::System.Func<object, object> m54;
-        internal static global::System.Action<object, object> m55;
-        internal static global::System.Func<object> m57;
-        internal static global::System.Func<object, object> m58;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m54;
+        internal static global::System.Func<object, bool> m55;
+        internal static global::System.Func<object, object> m56;
+        internal static global::System.Action<object, object> m57;
+        internal static global::System.Func<object> m59;
+        internal static global::System.Func<object, object> m60;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBlock.field_TextProperty");
@@ -144,10 +148,12 @@ namespace Acrux.Controls
             m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextBlock.set_LineSpacing");
             m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBlock.get_MaxLines");
             m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBlock.set_MaxLines");
-            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBlock.get_Inlines");
-            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBlock.set_Inlines");
-            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBlock.ctor()");
-            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBlock.ctor()#remote");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBlock.get_TextInset");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBlock.get_DrawsTextBackground");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBlock.get_Inlines");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBlock.set_Inlines");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBlock.ctor()");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBlock.ctor()#remote");
         }
     }
 }

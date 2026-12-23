@@ -274,11 +274,17 @@ namespace Acrux.Controls
         // The font text is measured and drawn with: the family's variant for FontWeight and FontStyle.
         string RenderFont => FontResolver.Resolve(FontFamily, FontWeight, FontStyle);
 
+        // The room around the text: Padding (a Label adds its border).
+        internal virtual Vector4 TextInset => Padding;
+
+        // Whether DrawSelf fills Background (a Label with a border draws it with the border instead).
+        internal virtual bool DrawsTextBackground => true;
+
         RectangleF ContentBounds
         {
             get
             {
-                Vector4 padding = Padding;
+                Vector4 padding = TextInset;
                 RectangleF bounds = Bounds;
                 return new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
                     Math.Max(0f, bounds.Width - padding.X - padding.Z), Math.Max(0f, bounds.Height - padding.Y - padding.W));
@@ -317,7 +323,7 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
-            Vector4 padding = Padding;
+            Vector4 padding = TextInset;
             float paddingWidth = padding.X + padding.Z;
             float paddingHeight = padding.Y + padding.W;
             var inner = new Vector2(Math.Max(0f, availableSize.X - paddingWidth), Math.Max(0f, availableSize.Y - paddingHeight));
@@ -381,7 +387,7 @@ namespace Acrux.Controls
         protected override void DrawSelf(RenderContext context)
         {
             BackgroundBrush background = Background;
-            if (background != null)
+            if (background != null && DrawsTextBackground)
                 context.Fill(Bounds, background);
             if (HasInlines)
             {

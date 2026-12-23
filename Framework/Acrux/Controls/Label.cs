@@ -63,6 +63,62 @@ namespace Acrux.Controls
             set { SetValue(VerticalContentAlignmentProperty, value); }
         }
 
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Register<Label, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
+            StyledProperty.Register<Label, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
+            StyledProperty.Register<Label, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+
+        /// <summary>TemplatedControl.BorderBrush: the color of the label's border.</summary>
+        public Color BorderBrush
+        {
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        /// <summary>TemplatedControl.BorderThickness: the label's border, inside its bounds (the text moves in by it).</summary>
+        public Vector4 BorderThickness
+        {
+            get { return GetValue(BorderThicknessProperty); }
+            set { SetValue(BorderThicknessProperty, value); }
+        }
+
+        /// <summary>TemplatedControl.CornerRadius: rounds the label's background and border.</summary>
+        public Vector4 CornerRadius
+        {
+            get { return GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
+        // Draws the background and border when either is shaped (a border, rounded corners).
+        Border _chrome;
+
+        bool HasChrome => BorderThickness != Vector4.Zero || CornerRadius != Vector4.Zero;
+
+        internal override Vector4 TextInset => base.TextInset + Vector4.Max(Vector4.Zero, BorderThickness);
+
+        internal override bool DrawsTextBackground => !HasChrome;
+
+        protected override void DrawSelf(Acrux.Rendering.RenderContext context)
+        {
+            if (HasChrome)
+            {
+                if (_chrome == null)
+                    _chrome = new Border();
+                _chrome.Background = Background;
+                _chrome.BorderBrush = BorderBrush;
+                _chrome.BorderThickness = BorderThickness;
+                _chrome.CornerRadius = CornerRadius;
+                if (!ReferenceEquals(_chrome.AttachedTextMetrics, AttachedTextMetrics))
+                    _chrome.AttachTextMetrics(AttachedTextMetrics);
+                _chrome.Measure(Bounds.Size);
+                _chrome.Arrange(Bounds);
+                _chrome.DrawTree(context);
+            }
+            base.DrawSelf(context);
+        }
+
         internal override HorizontalAlignment DrawnTextAlignment =>
             HorizontalContentAlignment == HorizontalAlignment.Stretch ? base.DrawnTextAlignment : HorizontalContentAlignment;
 

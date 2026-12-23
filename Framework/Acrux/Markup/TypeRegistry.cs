@@ -269,7 +269,11 @@ namespace Acrux.Markup
                 case "ToolTip.Placement": return typeof(Acrux.Controls.Primitives.PlacementMode);
                 case "ToolTip.ShowDelay": return typeof(int);
                 case "ToolTip.HorizontalOffset":
-                case "ToolTip.VerticalOffset": return typeof(float);
+                case "ToolTip.VerticalOffset":
+                case "Canvas.Left":
+                case "Canvas.Top":
+                case "Canvas.Right":
+                case "Canvas.Bottom": return typeof(float);
                 case "HorizontalAlignment": return typeof(HorizontalAlignment);
                 case "VerticalAlignment": return typeof(VerticalAlignment);
                 default: return null;
@@ -411,6 +415,10 @@ namespace Acrux.Markup
                 case "ToolTip.VerticalOffset":
                     Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)_converter.Convert(value, typeof(float)));
                     return true;
+                case "Canvas.Left": Acrux.Layout.Canvas.SetLeft(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Top": Acrux.Layout.Canvas.SetTop(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Right": Acrux.Layout.Canvas.SetRight(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Bottom": Acrux.Layout.Canvas.SetBottom(control, (float)_converter.Convert(value, typeof(float))); return true;
                 case "HorizontalAlignment":
                     control.HorizontalAlignment = (HorizontalAlignment)_converter.Convert(
                         value, typeof(HorizontalAlignment));
@@ -493,6 +501,10 @@ namespace Acrux.Markup
                 case "ToolTip.ShowDelay": return value => Acrux.Controls.ToolTip.SetShowDelay(control, (int)value);
                 case "ToolTip.HorizontalOffset": return value => Acrux.Controls.ToolTip.SetHorizontalOffset(control, (float)value);
                 case "ToolTip.VerticalOffset": return value => Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)value);
+                case "Canvas.Left": return value => Acrux.Layout.Canvas.SetLeft(control, (float)value);
+                case "Canvas.Top": return value => Acrux.Layout.Canvas.SetTop(control, (float)value);
+                case "Canvas.Right": return value => Acrux.Layout.Canvas.SetRight(control, (float)value);
+                case "Canvas.Bottom": return value => Acrux.Layout.Canvas.SetBottom(control, (float)value);
                 case "HorizontalAlignment":
                     return value => control.HorizontalAlignment = (HorizontalAlignment)value;
                 case "VerticalAlignment":

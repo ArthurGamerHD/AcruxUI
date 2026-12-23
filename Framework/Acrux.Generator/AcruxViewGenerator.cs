@@ -56,6 +56,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["Grid"] = "Acrux.Layout.Grid",
             ["StackPanel"] = "Acrux.Layout.StackPanel",
             ["WrapPanel"] = "Acrux.Layout.WrapPanel",
+            ["Canvas"] = "Acrux.Layout.Canvas",
             ["UniformGrid"] = "Acrux.Layout.UniformGrid",
             ["VirtualizingCarouselPanel"] = "Acrux.Layout.VirtualizingCarouselPanel",
             ["VirtualizingStackPanel"] = "Acrux.Layout.VirtualizingStackPanel",

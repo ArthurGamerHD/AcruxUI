@@ -134,6 +134,7 @@ namespace Acrux.Styling
             registry.Register<VirtualizingStackPanel>("VirtualizingStackPanel", () => new VirtualizingStackPanel());
 
             registry.Register<WrapPanel>("WrapPanel", () => new WrapPanel());
+            registry.Register<Canvas>("Canvas", () => new Canvas());
             registry.Register<UniformGrid>("UniformGrid", () => new UniformGrid());
             registry.Register<VirtualizingCarouselPanel>("VirtualizingCarouselPanel", () => new VirtualizingCarouselPanel());
             registry.RegisterProperty<UniformGrid, int>("UniformGrid", "Rows", (panel, value) => panel.Rows = value);

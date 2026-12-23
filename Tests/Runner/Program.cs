@@ -115,6 +115,13 @@ static partial class Program
         Check(view.FoldExpander.IsExpanded && ReferenceEquals(view.FoldExpander.Content, view.FoldTextBlock) && view.FoldTextBlock.IsVisible &&
               sprites.Any(sp => sp.Data == "More") && sprites.Any(sp => sp.Data == "folded"),
             "a XAML Expander takes its child as content and draws header and content");
+        Check(view.PlacedBorder.Bounds.X - view.BoardCanvas.Bounds.X == 5f &&
+              view.BoardCanvas.Bounds.Bottom - view.PlacedBorder.Bounds.Bottom == 2f && view.PlacedBorder.Bounds.Width == 6f,
+            "XAML Canvas.Left/Canvas.Bottom place a child in a Canvas (" + view.PlacedBorder.Bounds + " in " + view.BoardCanvas.Bounds + ")");
+        RectangleF row = view.ReversedControl.Bounds;
+        Check(view.SecondCellBorder.Bounds.X == row.X + 1f && view.FirstCellBorder.Bounds.X == row.X + 14f,
+            "a client ArrangeOverride places children with rectangles relative to the panel, margins applied (" +
+            view.SecondCellBorder.Bounds + " " + view.FirstCellBorder.Bounds + " in " + row + ")");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");

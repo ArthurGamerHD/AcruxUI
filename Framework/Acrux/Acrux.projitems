@@ -157,6 +157,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Layout\Panel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\ScrollViewer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\WrapPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Layout\Canvas.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\UniformGrid.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\VirtualizingCarouselPanel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\VirtualizingStackPanel.cs" />

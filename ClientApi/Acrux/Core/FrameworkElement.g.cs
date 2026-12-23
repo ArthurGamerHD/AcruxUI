@@ -16,13 +16,17 @@ namespace Acrux.Core
         public global::Acrux.Core.HorizontalAlignment HorizontalAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Core_FrameworkElement.m16(Native)); } set { __UiBridge_Acrux_Core_FrameworkElement.m17(Native, (int)(value)); } }
         public global::Acrux.Core.VerticalAlignment VerticalAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Core_FrameworkElement.m18(Native)); } set { __UiBridge_Acrux_Core_FrameworkElement.m19(Native, (int)(value)); } }
         public void Arrange(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_FrameworkElement.m20(Native, @bounds); }
-        public global::VRageMath.Vector2 Measure(global::VRageMath.Vector2 @availableSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m21(Native, @availableSize); }
-        protected virtual global::VRageMath.Vector2 MeasureOverride(global::VRageMath.Vector2 @availableSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m22(Native, @availableSize); }
-        internal void ArrangeInSlot(global::VRageMath.RectangleF @slot)  { __UiBridge_Acrux_Core_FrameworkElement.m23(Native, @slot); }
-        internal void ArrangeInSlot(global::VRageMath.RectangleF @slot, global::VRageMath.Vector2 @desiredSize)  { __UiBridge_Acrux_Core_FrameworkElement.m24(Native, @slot, @desiredSize); }
-        protected virtual void ArrangeChildren(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_FrameworkElement.m25(Native, @bounds); }
+        public void InvalidateMeasure()  { __UiBridge_Acrux_Core_FrameworkElement.m21(Native); }
+        public void InvalidateArrange()  { __UiBridge_Acrux_Core_FrameworkElement.m22(Native); }
+        public global::VRageMath.Vector2 Measure(global::VRageMath.Vector2 @availableSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m23(Native, @availableSize); }
+        protected virtual global::VRageMath.Vector2 MeasureOverride(global::VRageMath.Vector2 @availableSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m24(Native, @availableSize); }
+        internal void ArrangeInSlot(global::VRageMath.RectangleF @slot)  { __UiBridge_Acrux_Core_FrameworkElement.m25(Native, @slot); }
+        internal void ArrangeInSlot(global::VRageMath.RectangleF @slot, global::VRageMath.Vector2 @desiredSize)  { __UiBridge_Acrux_Core_FrameworkElement.m26(Native, @slot, @desiredSize); }
+        protected virtual global::VRageMath.Vector2 ArrangeOverride(global::VRageMath.Vector2 @finalSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m27(Native, @finalSize); }
+        protected virtual void ArrangeChildren(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_FrameworkElement.m28(Native, @bounds); }
         internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_MeasureOverride_200(global::VRageMath.Vector2 __w_availableSize) { return MeasureOverride(__w_availableSize); }
-        internal void __Hook_Acrux_Core_FrameworkElement_ArrangeChildren_201(global::VRageMath.RectangleF __w_bounds) { ArrangeChildren(__w_bounds); }
+        internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_ArrangeOverride_201(global::VRageMath.Vector2 __w_finalSize) { return ArrangeOverride(__w_finalSize); }
+        internal void __Hook_Acrux_Core_FrameworkElement_ArrangeChildren_202(global::VRageMath.RectangleF __w_bounds) { ArrangeChildren(__w_bounds); }
     }
     internal static class __UiBridge_Acrux_Core_FrameworkElement
     {
@@ -47,11 +51,14 @@ namespace Acrux.Core
         internal static global::System.Func<object, int> m18;
         internal static global::System.Action<object, int> m19;
         internal static global::System.Action<object, global::VRageMath.RectangleF> m20;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m21;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m22;
-        internal static global::System.Action<object, global::VRageMath.RectangleF> m23;
-        internal static global::System.Action<object, global::VRageMath.RectangleF, global::VRageMath.Vector2> m24;
+        internal static global::System.Action<object> m21;
+        internal static global::System.Action<object> m22;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m23;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m24;
         internal static global::System.Action<object, global::VRageMath.RectangleF> m25;
+        internal static global::System.Action<object, global::VRageMath.RectangleF, global::VRageMath.Vector2> m26;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m27;
+        internal static global::System.Action<object, global::VRageMath.RectangleF> m28;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.get_Bounds");
@@ -75,11 +82,14 @@ namespace Acrux.Core
             m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.FrameworkElement.get_VerticalAlignment");
             m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.FrameworkElement.set_VerticalAlignment");
             m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.Arrange`0(global::VRageMath.RectangleF)");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.Measure`0(global::VRageMath.Vector2)");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.MeasureOverride`0(global::VRageMath.Vector2)");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.ArrangeInSlot`0(global::VRageMath.RectangleF)");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.ArrangeInSlot`0(global::VRageMath.RectangleF,global::VRageMath.Vector2)");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.ArrangeChildren`0(global::VRageMath.RectangleF)");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.FrameworkElement.InvalidateMeasure`0()");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.FrameworkElement.InvalidateArrange`0()");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.Measure`0(global::VRageMath.Vector2)");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.MeasureOverride`0(global::VRageMath.Vector2)");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.ArrangeInSlot`0(global::VRageMath.RectangleF)");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.ArrangeInSlot`0(global::VRageMath.RectangleF,global::VRageMath.Vector2)");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.FrameworkElement.ArrangeOverride`0(global::VRageMath.Vector2)");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.FrameworkElement.ArrangeChildren`0(global::VRageMath.RectangleF)");
         }
     }
 }

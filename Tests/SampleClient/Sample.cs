@@ -131,6 +131,11 @@ namespace Sample
         public Acrux.Controls.Expander FoldExpander => Fold;
         public Acrux.Controls.TextBlock FoldTextBlock => FoldText;
         public Acrux.Controls.Border GradientBorder => Gradient;
+        public Acrux.Layout.Canvas BoardCanvas => Board;
+        public Acrux.Controls.Border PlacedBorder => Placed;
+        public ReversedRow ReversedControl => Reversed;
+        public Acrux.Controls.Border FirstCellBorder => FirstCell;
+        public Acrux.Controls.Border SecondCellBorder => SecondCell;
         public int PointerEnteredCount { get; private set; }
         public int PointerExitedCount { get; private set; }
         public object LastPointerSender { get; private set; }
@@ -205,6 +210,35 @@ namespace Sample
     }
 
     /// <summary>A client control with its own styled property, measure and render override.</summary>
+    /// <summary>A client panel laying out with Avalonia's ArrangeOverride: children in a row, last first.</summary>
+    public sealed class ReversedRow : Acrux.Layout.Panel
+    {
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            float width = 0f, height = 0f;
+            foreach (var child in VisualChildren)
+            {
+                Vector2 size = child.Measure(availableSize);
+                width += size.X;
+                height = Math.Max(height, size.Y);
+            }
+            return new Vector2(width, height);
+        }
+
+        protected override Vector2 ArrangeOverride(Vector2 finalSize)
+        {
+            float x = 0f;
+            var children = VisualChildren;
+            for (int i = children.Count - 1; i >= 0; i--)
+            {
+                Vector2 size = children[i].DesiredSize;
+                children[i].Arrange(new RectangleF(x, 0f, size.X, finalSize.Y));
+                x += size.X;
+            }
+            return finalSize;
+        }
+    }
+
     public sealed class Gauge : VisualElement
     {
         public static readonly StyledProperty<float> ValueProperty =

@@ -28,6 +28,13 @@
       <Expander x:Name="Fold" Header="More" IsExpanded="True" ExpandDirection="Down">
         <TextBlock x:Name="FoldText" Text="folded" />
       </Expander>
+      <Canvas x:Name="Board" Width="30" Height="20">
+        <Border x:Name="Placed" Canvas.Left="5" Canvas.Bottom="2" Width="6" Height="4" Background="Black" />
+      </Canvas>
+      <local:ReversedRow x:Name="Reversed" Height="10">
+        <Border x:Name="FirstCell" Width="8" Height="10" />
+        <Border x:Name="SecondCell" Width="12" Height="10" Margin="1,0,1,0" />
+      </local:ReversedRow>
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />
     </StackPanel>
     <ItemsControl Grid.Row="1" ItemsSource="{Binding Items}">

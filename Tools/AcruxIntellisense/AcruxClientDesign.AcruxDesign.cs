@@ -35,6 +35,13 @@ namespace Acrux.Styling
         IEnumerator IEnumerable.GetEnumerator() { return null; }
     }
 
+    // <Control.DataTemplates> takes DataTemplate elements and IDataTemplate objects (a [GeneratedViewLocator], ...);
+    // Add(IDataTemplate) is the wrapper's own.
+    public sealed partial class DataTemplates : IEnumerable
+    {
+        IEnumerator IEnumerable.GetEnumerator() { return null; }
+    }
+
     // A style holds setters and nested styles ("^:pointerover").
     public sealed partial class Style
     {

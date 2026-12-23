@@ -729,6 +729,17 @@ static partial class Program
                 : stretch == T.Styling.Stretch.Uniform ? new Vector2(200, 100) : new Vector2(200, 200);
             Check(shape.Bounds.Size == expected, "a Path with Stretch " + stretch + " sizes to " + expected + " (" + shape.Bounds.Size + ")");
         }
+
+        var scaledData = T.Media.Geometry.Parse("M 0 0 L 40 20");
+        scaledData.Transform = new T.Styling.ScaleTransform(2f, 2f);
+        var scaled = new T.Controls.Shapes.Path
+        {
+            Data = scaledData,
+            HorizontalAlignment = T.Core.HorizontalAlignment.Left,
+            VerticalAlignment = T.Core.VerticalAlignment.Top
+        };
+        Host(new T.Controls.Border { Child = scaled }, 200, 200);
+        Check(scaled.Bounds.Size == new Vector2(80, 40), "Geometry.Transform scales the path's points (" + scaled.Bounds.Size + ")");
     }
 
     // A left click at point with these keys held, through the scripted input.

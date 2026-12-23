@@ -81,7 +81,7 @@ namespace Acrux.Controls.Shapes
                 // Geometry units to layout units (the stretch), then to texture pixels.
                 float fitX = size.X / (float)requested.X, fitY = size.Y / (float)requested.Y;
                 Vector2 pixels = new Vector2(context.RenderScaling * fitX, context.RenderScaling * fitY);
-                GeometryFigure[] figures = Transform(Data.Figures, StretchTransform(Bounds.Size), pixels);
+                GeometryFigure[] figures = Transform(Data.TransformedFigures, StretchTransform(Bounds.Size), pixels);
                 float lineWidth = Math.Max(1f, thickness * Math.Min(fitX, fitY));
                 float[] dashPixels = stroked ? DashPattern(lineWidth) : null;
                 float dashOffset = StrokeDashOffset * lineWidth;
@@ -138,7 +138,7 @@ namespace Acrux.Controls.Shapes
             if (Data == null)
                 return null;
             float left = float.MaxValue, top = float.MaxValue, right = float.MinValue, bottom = float.MinValue;
-            foreach (var figure in Data.Figures)
+            foreach (var figure in Data.TransformedFigures)
             {
                 foreach (Vector2 p in figure.Points)
                 {

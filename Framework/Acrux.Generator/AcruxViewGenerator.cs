@@ -2407,6 +2407,13 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     return "new global::Acrux.Styling.SolidColorBrush(" + color + ")";
             }
 
+            // Avalonia's TimeSpan form ("0:0:0.5"), read now: the view gets the ticks.
+            if (fullTypeName == "System.TimeSpan")
+            {
+                TimeSpan span;
+                if (TimeSpan.TryParse(value.Trim(), CultureInfo.InvariantCulture, out span))
+                    return "new global::System.TimeSpan(" + span.Ticks.ToString(CultureInfo.InvariantCulture) + "L)";
+            }
             if (fullTypeName == "Acrux.Styling.Transform")
                 return "global::Acrux.Styling.Transform.Parse(" + SymbolDisplay.FormatLiteral(value, true) + ")";
             // Path data ("M0,0 L10,0 Z"), parsed by the toolkit when the view is built.

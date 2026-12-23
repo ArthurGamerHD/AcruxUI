@@ -43,6 +43,7 @@ static partial class Program
         TemplatePartStyleChecks();
         MultilineTextBoxChecks();
         TextBoxClipboardChecks();
+        TextBoxCaretAndAlignmentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -450,6 +451,75 @@ static partial class Program
         to.PastingFromClipboard += (sender, e) => e.Handled = true;
         to.Paste();
         Check(to.Text == "", "handling PastingFromClipboard cancels the paste");
+    }
+
+    // TextBox: CaretBlinkInterval, TextChanging, Horizontal/VerticalContentAlignment.
+    static void TextBoxCaretAndAlignmentChecks()
+    {
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var box = new T.Controls.TextBox { Width = 150 };
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(box);
+        var host = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(200, 200)), panel, clock);
+        host.Input.KeyboardEnabled = false;
+        host.Arrange(new RectangleF(0, 0, 200, 200));
+        var shown = typeof(T.Controls.TextBox).GetField("_caretShown", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        box.Focus();
+        host.Draw(new List<MySprite>());
+        runTo(20);
+        bool early = (bool)shown.GetValue(box);
+        runTo(40);
+        bool late = (bool)shown.GetValue(box);
+        runTo(70);
+        Check(early && !late && (bool)shown.GetValue(box), "the caret blinks every CaretBlinkInterval (500 ms: 30 frames)");
+        runTo(40 + 40);
+        var input = new ScriptedInput();
+        input.Type(host, "a");
+        Check((bool)shown.GetValue(box), "typing shows the caret solid again");
+        box.CaretBlinkInterval = TimeSpan.Zero;
+        runTo(200);
+        Check((bool)shown.GetValue(box), "a zero CaretBlinkInterval keeps the caret shown");
+
+        var order = new List<string>();
+        box.TextChanging += (sender, e) => order.Add("changing:" + box.Text);
+        box.TextChanged = text => order.Add("changed:" + text);
+        input.Type(host, "b");
+        Check(string.Join(",", order) == "changing:ab,changed:ab", "TextChanging comes before TextChanged (" + string.Join(",", order) + ")");
+        box.Text = "set";
+        Check(order.Last() == "changing:set", "TextChanging also follows a Text set from code");
+
+        var right = new T.Controls.TextBox { Width = 150, Text = "hi", HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        var left = new T.Controls.TextBox { Width = 150, Text = "hi" };
+        var bottom = new T.Controls.TextBox { Width = 150, Text = "low", AcceptsReturn = true, MinLines = 3, LineHeight = 20,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Bottom };
+        var top = new T.Controls.TextBox { Width = 150, Text = "high", AcceptsReturn = true, MinLines = 3, LineHeight = 20 };
+        var aligned = new T.Layout.StackPanel();
+        aligned.Add(right);
+        aligned.Add(left);
+        aligned.Add(bottom);
+        aligned.Add(top);
+        var alignedHost = Host(aligned, 200, 400);
+        var sprites = new List<MySprite>();
+        alignedHost.Draw(sprites);
+        var hiSprites = sprites.Where(sp => sp.Data == "hi").ToList();
+        MySprite low = sprites.FirstOrDefault(sp => sp.Data == "low"), high = sprites.FirstOrDefault(sp => sp.Data == "high");
+        Check(hiSprites.Count == 2 && hiSprites[0].Position.Value.X > hiSprites[1].Position.Value.X + 50f,
+            "HorizontalContentAlignment=Right puts the text at the right");
+        Check(low.Data != null && high.Data != null &&
+              low.Position.Value.Y - bottom.Bounds.Y > high.Position.Value.Y - top.Bounds.Y + 20f,
+            "VerticalContentAlignment=Bottom puts the lines at the bottom of a tall box");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

@@ -10,6 +10,7 @@ using Acrux.Styling;
 using Acrux.Core.Input;
 using Acrux.Controls.Primitives;
 using Acrux.Interactivity;
+using Acrux.Animation;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -173,6 +174,84 @@ namespace Acrux.Controls
             set { SetValue(NewLineProperty, value ?? "\n"); }
         }
 
+        /// <summary>TextBox.CaretBlinkInterval: how long the caret shows, then hides (zero or less: it does not blink).</summary>
+        public static readonly StyledProperty<TimeSpan> CaretBlinkIntervalProperty =
+            StyledProperty.Register<TextBox, TimeSpan>(nameof(CaretBlinkInterval), TimeSpan.FromMilliseconds(500), UiInvalidation.None);
+        /// <summary>TextBox.HorizontalContentAlignment: where the text sits in the box (Stretch: as TextAlignment says).</summary>
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<TextBox, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Render);
+        /// <summary>TextBox.VerticalContentAlignment: where the lines sit when shorter than the box (Stretch: one line
+        /// centered, several from the top).</summary>
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<TextBox, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Render);
+        public static readonly RoutedEvent<TextChangingEventArgs> TextChangingEvent =
+            RoutedEvent.Register<TextBox, TextChangingEventArgs>(nameof(TextChanging), RoutingStrategies.Bubble);
+
+        public TimeSpan CaretBlinkInterval
+        {
+            get { return GetValue(CaretBlinkIntervalProperty); }
+            set { SetValue(CaretBlinkIntervalProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        /// <summary>Raised when Text changes (typed or set), before TextChanged and before the box is laid out again.</summary>
+        public event Action<object, TextChangingEventArgs> TextChanging;
+
+        // The caret's blink: shown, then hidden, every CaretBlinkInterval while focused; solid again after each edit or move.
+        bool _caretShown = true;
+        AnimationHandle _blink;
+
+        void RestartCaretBlink()
+        {
+            _caretShown = true;
+            AnimationController clock = AnimationController;
+            int frames = (int)Math.Round(CaretBlinkInterval.TotalSeconds * 60d);
+            if (clock == null || clock.IsDisposed || frames <= 0 || !IsFocused)
+            {
+                if (_blink != null && clock != null && !clock.IsDisposed)
+                    clock.Cancel(this, "caret-blink", false);
+                _blink = null;
+                return;
+            }
+            _blink = clock.Run(this, () => Invalidate(UiInvalidation.Render), "caret-blink", AnimationConflict.Replace, new CaretBlink(this, frames));
+        }
+
+        sealed class CaretBlink : IAnimationStep, IFrameClockedStep
+        {
+            readonly TextBox _box;
+            readonly int _frames;
+
+            public CaretBlink(TextBox box, int frames)
+            {
+                _box = box;
+                _frames = frames;
+            }
+
+            public int DurationFrames => int.MaxValue;
+            public bool RequiresRedraw => false;
+            public void Begin() { }
+            public void Apply(float progress) { }
+
+            public bool Advance(long elapsedFrames, out bool changed)
+            {
+                bool shown = !_box.IsFocused || elapsedFrames / _frames % 2 == 0;
+                changed = shown != _box._caretShown;
+                _box._caretShown = shown;
+                return !_box.IsFocused;
+            }
+        }
+
         public static readonly RoutedEvent<RoutedEventArgs> CopyingToClipboardEvent =
             RoutedEvent.Register<TextBox, RoutedEventArgs>(nameof(CopyingToClipboard), RoutingStrategies.Bubble);
         public static readonly RoutedEvent<RoutedEventArgs> CuttingToClipboardEvent =
@@ -280,7 +359,10 @@ namespace Acrux.Controls
         {
             _presenter.Text = text;
             _presenter.Scale = FontSize;
-            _presenter.TextAlignment = TextAlignment;
+            HorizontalAlignment content = HorizontalContentAlignment;
+            _presenter.TextAlignment = TextAlignment == HorizontalAlignment.Left &&
+                (content == HorizontalAlignment.Center || content == HorizontalAlignment.Right) ? content : TextAlignment;
+            _presenter.VerticalContentAlignment = VerticalContentAlignment;
             _presenter.TextWrapping = TextWrapping;
             _presenter.LineHeight = LineHeight;
             _presenter.IsMultiline = IsMultiline;
@@ -614,7 +696,16 @@ namespace Acrux.Controls
             if (property == InnerLeftContentProperty || property == InnerRightContentProperty)
                 UpdateInnerContent();
             else if (property == TextProperty)
+            {
+                var changing = new TextChangingEventArgs(TextChangingEvent, this);
+                Action<object, TextChangingEventArgs> handler = TextChanging;
+                if (handler != null)
+                    handler(this, changing);
+                TextChangingEvent.RaiseClassHandlers(this, changing);
                 UpdateClearButton();
+            }
+            else if (property == CaretBlinkIntervalProperty)
+                RestartCaretBlink();
             else if (property == IsReadOnlyProperty)
                 PseudoClasses.Set(":readonly", IsReadOnly);
             else if (property == AcceptsReturnProperty || property == TextWrappingProperty)
@@ -705,7 +796,9 @@ namespace Acrux.Controls
             PreparePresenter(showPlaceholder ? PlaceholderText : Text);
             _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
             _presenter.Color = showPlaceholder ? PlaceholderForeground : Foreground;
-            _presenter.ShowCaret = IsFocused;
+            if (IsFocused && !_wasFocused)
+                RestartCaretBlink();
+            _presenter.ShowCaret = IsFocused && _caretShown;
             _presenter.ShowCapsLock = IsFocused && _capsLockShown;
             _presenter.CaretIndex = showPlaceholder ? 0 : Math.Max(0, Math.Min(_caretIndex, Text.Length));
             if (_wasFocused && !IsFocused && ClearSelectionOnLostFocus)
@@ -736,6 +829,7 @@ namespace Acrux.Controls
                 return;
             _caretIndex = _selectionStart = _selectionEnd = index;
             _selectingWithPointer = true;
+            RestartCaretBlink();
             RevealCaret();
             Invalidate(UiInvalidation.Render);
         }
@@ -779,6 +873,17 @@ namespace Acrux.Controls
         {
             if (input == null)
                 return;
+            string text = Text;
+            int caret = _caretIndex, start = _selectionStart, end = _selectionEnd;
+            KeyboardEdit(input);
+            // The caret shows solid after each edit or move, then blinks again.
+            if (caret != _caretIndex || start != _selectionStart || end != _selectionEnd ||
+                !string.Equals(text, Text, StringComparison.Ordinal))
+                RestartCaretBlink();
+        }
+
+        void KeyboardEdit(IInputSource input)
+        {
             string before = Text;
             int caretBefore = _caretIndex;
             string value = before;
@@ -992,6 +1097,15 @@ namespace Acrux.Controls
             if (!IsMultiline)
                 caret = new RectangleF(caret.X, 0f, caret.Width, Math.Max(1f, _scroller.ViewportHeight));
             _scroller.BringIntoView(caret, CaretRevealMargin);
+        }
+    }
+
+    /// <summary>TextChangingEventArgs (Avalonia): TextBox.TextChanging's arguments.</summary>
+    public sealed class TextChangingEventArgs : RoutedEventArgs
+    {
+        public TextChangingEventArgs(RoutedEvent routedEvent, object source)
+            : base(routedEvent, source)
+        {
         }
     }
 }

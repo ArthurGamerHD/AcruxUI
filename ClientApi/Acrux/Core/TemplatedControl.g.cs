@@ -32,7 +32,7 @@ namespace Acrux.Core
         {
             __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m40(this));
         }
-        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_225() { OnApplyTemplate(); }
+        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_227() { OnApplyTemplate(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl
     {

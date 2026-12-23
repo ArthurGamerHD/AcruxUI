@@ -41,6 +41,9 @@ namespace Acrux.Controls
         public float LineHeight { get; set; } = float.NaN;
         // A multi-line box: its lines start at the top. A single-line box centers its one line.
         internal bool IsMultiline { get; set; }
+        // The box's VerticalContentAlignment: where the lines sit when they take less height than the presenter
+        // (Stretch: a single line centered, several from the top).
+        internal VerticalAlignment VerticalContentAlignment { get; set; } = VerticalAlignment.Stretch;
 
         // Shows an up-chevron beside the caret while a host-side caps lock is on.
         internal bool ShowCapsLock { get; set; }
@@ -163,9 +166,16 @@ namespace Acrux.Controls
         // The vertical center of a line, relative to the presenter's top.
         float LineCenter(int line, int count)
         {
-            if (count <= 1 && !IsMultiline)
-                return Bounds.Height * 0.5f;
-            return (line + 0.5f) * ActualLineHeight;
+            VerticalAlignment alignment = VerticalContentAlignment;
+            if (alignment == VerticalAlignment.Stretch)
+            {
+                if (count <= 1 && !IsMultiline)
+                    return Bounds.Height * 0.5f;
+                alignment = VerticalAlignment.Top;
+            }
+            float free = Math.Max(0f, Bounds.Height - count * ActualLineHeight);
+            float top = alignment == VerticalAlignment.Bottom ? free : alignment == VerticalAlignment.Center ? free * 0.5f : 0f;
+            return top + (line + 0.5f) * ActualLineHeight;
         }
 
         protected override void DrawSelf(RenderContext context)

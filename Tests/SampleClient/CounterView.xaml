@@ -54,6 +54,7 @@
           </DataTemplate>
         </ComboBox.ItemTemplate>
       </ComboBox>
+      <TextBox x:Name="Blinking" CaretBlinkInterval="0:0:0.25" Width="40" />
       <TextBlock x:Name="LocNamed" Text="{loc:loc key='Sample_Hello', fallback=&quot;Hi there&quot;}" />
       <TextBlock x:Name="LocPositional" Text="{loc:loc Sample_Bye}" />
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />

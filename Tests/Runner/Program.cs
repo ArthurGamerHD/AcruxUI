@@ -112,6 +112,7 @@ static partial class Program
         Check(sprites.Any(s => s.Data == "item A") && sprites.Any(s => s.Data == "item B"), "ItemsControl built client DataTemplate<T> items");
         Check(sprites.Any(s => s.Data == "key_item A") && sprites.Any(s => s.Data == "key_item B"),
             "a converter resource in an ItemTemplate is found once the item is attached (Text refreshed)");
+        Check(view.BlinkingBox.CaretBlinkInterval == TimeSpan.FromMilliseconds(250), "a compiled view sets a TimeSpan from \"0:0:0.25\"");
         view.PickerBox.IsDropDownOpen = true;
         var dropDown = new List<MySprite>();
         host.Draw(dropDown);

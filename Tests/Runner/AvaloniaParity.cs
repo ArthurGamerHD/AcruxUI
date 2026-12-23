@@ -28,6 +28,7 @@ static partial class Program
         InputEventChecks();
         PointerEventChecks();
         ShapeParityChecks();
+        ListBoxParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -718,6 +719,90 @@ static partial class Program
                 : stretch == T.Styling.Stretch.Uniform ? new Vector2(200, 100) : new Vector2(200, 200);
             Check(shape.Bounds.Size == expected, "a Path with Stretch " + stretch + " sizes to " + expected + " (" + shape.Bounds.Size + ")");
         }
+    }
+
+    // A left click at point with these keys held, through the scripted input.
+    static void ClickWith(T.Lcd.LcdGuiHost host, ScriptedInput input, Vector2 point, params T.Core.Input.Key[] held)
+    {
+        input.Pointer = point;
+        input.Held.Clear();
+        foreach (var key in held) input.Held.Add(key);
+        input.Primary = input.NewPrimary = true;
+        host.VisualTree.HandleInput(input);
+        input.Primary = input.NewPrimary = false;
+        input.NewPrimaryReleased = true;
+        host.VisualTree.HandleInput(input);
+        input.NewPrimaryReleased = false;
+        input.Held.Clear();
+    }
+
+    static void ListBoxParityChecks()
+    {
+        var log = new List<string>();
+        var list = new T.Controls.ListBox { ItemsSource = new[] { "a", "b", "c", "d" } };
+        list.SelectionChanged += (sender, e) => log.Add("+" + string.Join("", e.AddedItems) + " -" + string.Join("", e.RemovedItems));
+        var host = Host(list, 200, 200);
+        var input = new ScriptedInput();
+
+        list.SelectedIndex = 1;
+        Check(string.Join(" | ", log) == "+b -" && list.SelectedItems.Count == 1 && (string)list.SelectedItems[0] == "b",
+            "code selecting raises SelectionChanged with the added item; SelectedItems follows (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        Vector2 Center(int i) => list.GetContainerAt(i).Bounds.Center;
+        ClickWith(host, input, Center(2), T.Core.Input.Key.LeftControl);
+        Check((string)list.SelectedItem == "c" && list.SelectedItems.Count == 1 && log.SequenceEqual(new[] { "+c -b" }),
+            "in Single mode Ctrl+click still selects just the item (" + string.Join(" | ", log) + ")");
+
+        list.SelectionMode = T.Controls.SelectionMode.Multiple;
+        log.Clear();
+        ClickWith(host, input, Center(0), T.Core.Input.Key.LeftControl);
+        Check(string.Join("", list.SelectedItems) == "ca" && log.SequenceEqual(new[] { "+a -" }), "Multiple: Ctrl+click adds an item (" + string.Join("", list.SelectedItems) + ")");
+        ClickWith(host, input, Center(2), T.Core.Input.Key.LeftControl);
+        Check(string.Join("", list.SelectedItems) == "a", "Multiple: Ctrl+click on a selected item removes it");
+        ClickWith(host, input, Center(3), T.Core.Input.Key.LeftShift);
+        Check(string.Join("", list.SelectedItems) == "cd", "Multiple: Shift+click selects the range from the last click (" + string.Join("", list.SelectedItems) + ")");
+        ClickWith(host, input, Center(1));
+        Check(string.Join("", list.SelectedItems) == "b", "Multiple: a plain click selects only the item");
+        list.SelectedItems.Add("d");
+        list.SelectedItems.Add("zz");
+        Check(string.Join("", list.SelectedItems) == "bd", "adding to SelectedItems selects (an item not in the list is refused)");
+
+        list.SelectionMode = T.Controls.SelectionMode.Toggle | T.Controls.SelectionMode.AlwaysSelected;
+        Check(string.Join("", list.SelectedItems) == "b", "leaving Multiple keeps one item");
+        ClickWith(host, input, Center(1));
+        Check((string)list.SelectedItem == "b", "AlwaysSelected keeps the last item when a toggle would clear it");
+        list.SelectionMode = T.Controls.SelectionMode.Toggle;
+        ClickWith(host, input, Center(1));
+        Check(list.SelectedItem == null && list.SelectedIndex == -1, "Toggle: a click on the selected item deselects it");
+
+        list.SelectionMode = T.Controls.SelectionMode.Single;
+        list.WrapSelection = true;
+        list.SelectedIndex = 3;
+        list.GetContainerAt(3).Focus();
+        input.Press(host, T.Core.Input.Key.Down);
+        Check(list.SelectedIndex == 0, "WrapSelection: Down on the last item goes to the first (" + list.SelectedIndex + ")");
+        list.WrapSelection = false;
+        input.Press(host, T.Core.Input.Key.Up);
+        Check(list.SelectedIndex == 0, "without WrapSelection, Up on the first item stays");
+
+        var many = new string[30];
+        for (int i = 0; i < many.Length; i++) many[i] = "item " + i;
+        var scrolledList = new T.Controls.ListBox { ItemsSource = many };
+        var scroller = new T.Layout.ScrollViewer { Child = scrolledList, Height = 100 };
+        var scrolledHost = Host(scroller, 200, 100);
+        scrolledList.SelectedIndex = 25;
+        scrolledHost.Draw(new List<MySprite>());
+        Check(scroller.Offset.Y > 0f, "AutoScrollToSelectedItem scrolls the selected item into view (" + scroller.Offset.Y + ")");
+
+        var combo = new T.Controls.ComboBox { ItemsSource = new[] { "x", "y" } };
+        string comboLog = "";
+        combo.SelectionChanged += (sender, e) => comboLog += "+" + string.Join("", e.AddedItems) + "-" + string.Join("", e.RemovedItems) + " ";
+        Host(combo, 200, 40);
+        string initial = (string)combo.SelectedItem;
+        combo.SelectedItem = "y";
+        combo.SelectedIndex = -1;
+        Check(comboLog == (initial == null ? "+y- +-y " : "+y-" + initial + " +-y "),
+            "ComboBox raises SelectionChanged for each change (" + comboLog + ", started at " + (initial ?? "none") + ")");
     }
 
     static void PointerEventChecks()

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Acrux.Core;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -325,7 +326,7 @@ namespace Acrux.Controls
             Action stateChanged = null)
         {
             ItemLabel = itemLabel;
-            SelectionChanged = selectionChanged;
+            SelectionChangedCallback = selectionChanged;
             StateChanged = stateChanged;
 
             _popupPanel = new StackPanel();
@@ -353,8 +354,19 @@ namespace Acrux.Controls
         /// <summary>An option's text when there is no <see cref="ItemTemplate"/>; null uses ToString().</summary>
         internal Func<object, string> ItemLabel { get; set; }
 
-        /// <summary>The user picked another option (not raised when code sets the selection).</summary>
-        public Action<object> SelectionChanged { get; set; }
+        public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
+            RoutedEvent.Register<ComboBox, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
+
+        /// <summary>The selection changed (by the user or by code): the option that left it and the one that joined.</summary>
+        public event Action<object, SelectionChangedEventArgs> SelectionChanged;
+
+        /// <summary>The callback released as SelectionChanged: the user picked another option (not raised for code).</summary>
+        [LegacyBridge("SelectionChanged")]
+        internal Action<object> SelectionChangedCallback { get; set; }
+
+        // The selection SelectionChanged last reported.
+        object _reportedItem;
+        bool _hasReported;
 
         /// <summary>The drop-down opened or closed, or the keyboard moved the selection.</summary>
         internal Action StateChanged { get; set; }
@@ -479,6 +491,22 @@ namespace Acrux.Controls
             }
             _hasHeaderContent = false;
             Invalidate(UiInvalidation.Measure);
+            RaiseSelectionChanged(item);
+        }
+
+        void RaiseSelectionChanged(object item)
+        {
+            object previous = _hasReported ? _reportedItem : null;
+            if (ReferenceEquals(previous, item) || Equals(previous, item))
+                return;
+            _reportedItem = item;
+            _hasReported = true;
+            var e = new SelectionChangedEventArgs(SelectionChangedEvent,
+                previous == null ? new object[0] : new[] { previous }, item == null ? new object[0] : new[] { item }) { Source = this };
+            Action<object, SelectionChangedEventArgs> handler = SelectionChanged;
+            if (handler != null)
+                handler(this, e);
+            SelectionChangedEvent.RaiseClassHandlers(this, e);
         }
 
         protected virtual void OnDropDownOpenChanged(bool isOpen)
@@ -672,8 +700,8 @@ namespace Acrux.Controls
                 ApplySelection(index);
             if (close)
                 IsDropDownOpen = false;
-            if (changed && SelectionChanged != null)
-                SelectionChanged(SelectedItem);
+            if (changed && SelectionChangedCallback != null)
+                SelectionChangedCallback(SelectedItem);
             if (!close)
                 RaiseStateChanged();
         }

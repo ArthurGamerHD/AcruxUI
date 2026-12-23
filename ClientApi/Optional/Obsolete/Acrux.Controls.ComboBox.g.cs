@@ -35,13 +35,13 @@ namespace Acrux.Controls
         [global::System.Obsolete("Set ItemTemplate.")]
         internal global::System.Func<object, string> ItemLabel { get { return ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d81 => __d81 == null ? null : new global::System.Func<object, string>((__p81_0) => __d81(global::Acrux.Toolkit.Ui.ToWire(__p81_0)))))(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m83, "Acrux.Controls.ComboBox.ItemLabel", "Set ItemTemplate.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m84, "Acrux.Controls.ComboBox.ItemLabel", "Set ItemTemplate.")(Native, ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d82 => __d82 == null ? null : new global::System.Func<object, string>((__p82_0) => __d82(global::Acrux.Toolkit.Ui.FromWire(__p82_0)))))(value)); } }
         [global::System.Obsolete("Bind IsDropDownOpen and SelectedIndex instead.")]
-        internal global::System.Action StateChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m87, "Acrux.Controls.ComboBox.StateChanged", "Bind IsDropDownOpen and SelectedIndex instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m88, "Acrux.Controls.ComboBox.StateChanged", "Bind IsDropDownOpen and SelectedIndex instead.")(Native, value); } }
+        internal global::System.Action StateChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m89, "Acrux.Controls.ComboBox.StateChanged", "Bind IsDropDownOpen and SelectedIndex instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m90, "Acrux.Controls.ComboBox.StateChanged", "Bind IsDropDownOpen and SelectedIndex instead.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.Configure.")]
-        internal void Configure(global::VRageMath.RectangleF @bounds, float @scale)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m89, "Acrux.Controls.ComboBox.Configure", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.Configure.")(Native, @bounds, @scale); }
+        internal void Configure(global::VRageMath.RectangleF @bounds, float @scale)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m91, "Acrux.Controls.ComboBox.Configure", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.Configure.")(Native, @bounds, @scale); }
         [global::System.Obsolete("Set IsDropDownOpen to true.")]
-        internal void Open()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m90, "Acrux.Controls.ComboBox.Open", "Set IsDropDownOpen to true.")(Native); }
+        internal void Open()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m92, "Acrux.Controls.ComboBox.Open", "Set IsDropDownOpen to true.")(Native); }
         [global::System.Obsolete("Set IsDropDownOpen to false.")]
-        internal void Close()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m91, "Acrux.Controls.ComboBox.Close", "Set IsDropDownOpen to false.")(Native); }
+        internal void Close()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ComboBox__Obsolete.m93, "Acrux.Controls.ComboBox.Close", "Set IsDropDownOpen to false.")(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_ComboBox__Obsolete
     {
@@ -68,11 +68,11 @@ namespace Acrux.Controls
         internal static global::System.Func<object, bool> m82;
         internal static global::System.Func<object, global::System.Func<object, string>> m83;
         internal static global::System.Action<object, global::System.Func<object, string>> m84;
-        internal static global::System.Func<object, global::System.Action> m87;
-        internal static global::System.Action<object, global::System.Action> m88;
-        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m89;
-        internal static global::System.Action<object> m90;
-        internal static global::System.Action<object> m91;
+        internal static global::System.Func<object, global::System.Action> m89;
+        internal static global::System.Action<object, global::System.Action> m90;
+        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m91;
+        internal static global::System.Action<object> m92;
+        internal static global::System.Action<object> m93;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_HeaderHeightProperty");
@@ -98,11 +98,11 @@ namespace Acrux.Controls
             m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ComboBox.get_IsOpen");
             m83 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, string>>>(api, "Acrux.Controls.ComboBox.get_ItemLabel");
             m84 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<object, string>>>(api, "Acrux.Controls.ComboBox.set_ItemLabel");
-            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.ComboBox.get_StateChanged");
-            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.ComboBox.set_StateChanged");
-            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Controls.ComboBox.Configure`0(global::VRageMath.RectangleF,float)");
-            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.Open`0()");
-            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.Close`0()");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.ComboBox.get_StateChanged");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.ComboBox.set_StateChanged");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Controls.ComboBox.Configure`0(global::VRageMath.RectangleF,float)");
+            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.Open`0()");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.Close`0()");
         }
     }
 }

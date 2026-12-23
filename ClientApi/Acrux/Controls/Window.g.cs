@@ -73,7 +73,7 @@ namespace Acrux.Controls
         public void Activate()  { __UiBridge_Acrux_Controls_Window.m57(Native); }
         internal void SetActiveWindow(global::Acrux.Controls.Window @active)  { __UiBridge_Acrux_Controls_Window.m58(Native, global::Acrux.Toolkit.Ui.Native(@active)); }
         public global::Acrux.Controls.Window Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m59(Native)); } }
-        public global::System.Collections.Generic.IReadOnlyList<global::Acrux.Controls.Window> OwnedWindows { get { return global::Acrux.Toolkit.Ui.ReadOnlyListFromWire<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m60(Native), __x58 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(((object)__x58))); } }
+        public global::System.Collections.Generic.IReadOnlyList<global::Acrux.Controls.Window> OwnedWindows { get { return global::Acrux.Toolkit.Ui.ReadOnlyListFromWire<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m60(Native), __x78 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(((object)__x78))); } }
         internal global::Acrux.Controls.Window ActiveModalWindow { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window.m61(Native)); } }
         internal bool IsModal { get { return __UiBridge_Acrux_Controls_Window.m62(Native); } }
         public void Show()  { __UiBridge_Acrux_Controls_Window.m63(Native); }

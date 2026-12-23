@@ -7,13 +7,14 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ListBoxItem.m0());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBoxItem.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBoxItem.m4());
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ListBoxItem.m11(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem.m12(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_ListBoxItem.m15(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m16(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_ListBoxItem.m19(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m20(Native, value); } }
-        public bool IsSelected { get { return __UiBridge_Acrux_Controls_ListBoxItem.m21(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m22(Native, value); } }
+        internal global::System.Action<global::Acrux.Controls.ListBoxItem, global::Acrux.Core.Input.KeyModifiers> ClickedWithModifiers { get { return ((global::System.Func<global::System.Action<object, int>, global::System.Action<global::Acrux.Controls.ListBoxItem, global::Acrux.Core.Input.KeyModifiers>>)(__d126 => __d126 == null ? null : new global::System.Action<global::Acrux.Controls.ListBoxItem, global::Acrux.Core.Input.KeyModifiers>((__p126_0, __p126_1) => __d126(global::Acrux.Toolkit.Ui.Native(__p126_0), (int)(__p126_1)))))(__UiBridge_Acrux_Controls_ListBoxItem.m9(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem.m10(Native, ((global::System.Func<global::System.Action<global::Acrux.Controls.ListBoxItem, global::Acrux.Core.Input.KeyModifiers>, global::System.Action<object, int>>)(__d127 => __d127 == null ? null : new global::System.Action<object, int>((__p127_0, __p127_1) => __d127(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ListBoxItem>(__p127_0), (global::Acrux.Core.Input.KeyModifiers)(__p127_1)))))(value)); } }
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ListBoxItem.m13(Native)); } set { __UiBridge_Acrux_Controls_ListBoxItem.m14(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_ListBoxItem.m17(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m18(Native, value); } }
+        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_ListBoxItem.m21(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m22(Native, value); } }
+        public bool IsSelected { get { return __UiBridge_Acrux_Controls_ListBoxItem.m23(Native); } set { __UiBridge_Acrux_Controls_ListBoxItem.m24(Native, value); } }
         public ListBoxItem() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ListBoxItem.m23());
+            __AttachNative(__UiBridge_Acrux_Controls_ListBoxItem.m25());
         }
     }
     internal static class __UiBridge_Acrux_Controls_ListBoxItem
@@ -21,29 +22,33 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m4;
-        internal static global::System.Func<object, object> m11;
-        internal static global::System.Action<object, object> m12;
-        internal static global::System.Func<object, global::VRageMath.Color> m15;
-        internal static global::System.Action<object, global::VRageMath.Color> m16;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m19;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m20;
-        internal static global::System.Func<object, bool> m21;
-        internal static global::System.Action<object, bool> m22;
-        internal static global::System.Func<object> m23;
+        internal static global::System.Func<object, global::System.Action<object, int>> m9;
+        internal static global::System.Action<object, global::System.Action<object, int>> m10;
+        internal static global::System.Func<object, object> m13;
+        internal static global::System.Action<object, object> m14;
+        internal static global::System.Func<object, global::VRageMath.Color> m17;
+        internal static global::System.Action<object, global::VRageMath.Color> m18;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m21;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m22;
+        internal static global::System.Func<object, bool> m23;
+        internal static global::System.Action<object, bool> m24;
+        internal static global::System.Func<object> m25;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.field_BackgroundProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.field_BorderBrushProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.field_BorderThicknessProperty");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBoxItem.get_Background");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBoxItem.set_Background");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.get_BorderBrush");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.set_BorderBrush");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBoxItem.get_BorderThickness");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBoxItem.set_BorderThickness");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBoxItem.get_IsSelected");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBoxItem.set_IsSelected");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.ctor()");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.get_ClickedWithModifiers");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, int>>>(api, "Acrux.Controls.ListBoxItem.set_ClickedWithModifiers");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBoxItem.get_Background");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBoxItem.set_Background");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.get_BorderBrush");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.set_BorderBrush");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBoxItem.get_BorderThickness");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBoxItem.set_BorderThickness");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBoxItem.get_IsSelected");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBoxItem.set_IsSelected");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.ctor()");
         }
     }
 }

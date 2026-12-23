@@ -408,6 +408,10 @@
 // legacy member Acrux.Layout.ScrollViewer.set_VerticalScrollEnabled : System.Action<object, bool> -> (served directly) Set VerticalScrollBarVisibility (Disabled turns scrolling off).
 // legacy member Acrux.Layout.ScrollViewer.set_WheelStep : System.Action<object, float> -> (served directly) Set SmallChange.
 // legacy member Acrux.Controls.Button.hook.InvokeClick() : System.Action<System.Action<object>> -> (hook of an obsolete virtual, for older ClientApis)
+// legacy member Acrux.Controls.ComboBox.get_SelectionChanged : System.Func<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ComboBox.set_SelectionChanged : System.Action<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ListBox.get_SelectionChanged : System.Func<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ListBox.set_SelectionChanged : System.Action<object, System.Action<object>> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerCaptureLost`0() : System.Action<object> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2, VRageMath.Vector2> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerPressed`0(global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2> -> (renamed after release, for older ClientApis)

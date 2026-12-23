@@ -2322,7 +2322,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (p.GetMethod != null && IsAccessible(p.GetMethod))
                 {
                     string del = instance ? "global::System.Func<object, " + map.Wire + ">" : "global::System.Func<" + map.Wire + ">";
-                    string id = wireName + ".get_" + p.Name;
+                    string id = wireName + ".get_" + (legacyName ?? p.Name);
                     getterField = Field(del, id);
                     string access;
                     if (protectedGet)
@@ -2338,7 +2338,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 if (p.SetMethod != null && IsAccessible(p.SetMethod) && !p.SetMethod.IsInitOnly)
                 {
                     string del = instance ? "global::System.Action<object, " + map.Wire + ">" : "global::System.Action<" + map.Wire + ">";
-                    string id = wireName + ".set_" + p.Name;
+                    string id = wireName + ".set_" + (legacyName ?? p.Name);
                     setterField = Field(del, id);
                     bool protectedSet = IsProtected(p.SetMethod) || IsProtected(p);
                     string access;

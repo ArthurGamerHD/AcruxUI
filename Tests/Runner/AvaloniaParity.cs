@@ -25,6 +25,7 @@ static partial class Program
         LabelParityChecks();
         LayoutTransformParityChecks();
         ToolTipParityChecks();
+        InputEventChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -634,5 +635,81 @@ static partial class Program
         T.Controls.ToolTip.SetServiceEnabled(panel, false);
         host.MovePointer(a.Bounds.Center);
         Check(host.VisualTree.OpenToolTipTarget == null, "ServiceEnabled false on a panel turns its controls' tips off");
+    }
+
+    // InputElement events: KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerWheelChanged, Tapped, DoubleTapped, RightTapped.
+    static void InputEventChecks()
+    {
+        var log = new List<string>();
+        var first = new T.Controls.Button { Content = "one", Height = 30 };
+        var second = new T.Controls.Button { Content = "two", Height = 30 };
+        var box = new T.Controls.TextBox { Width = 100 };
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(first);
+        panel.AddChild(second);
+        panel.AddChild(box);
+        panel.KeyDown += (sender, e) => log.Add("panel down " + e.Key + " from " + ((T.Controls.Button)e.Source).Content);
+        first.KeyDown += (sender, e) => log.Add("down " + e.Key + " " + e.KeyModifiers);
+        first.KeyUp += (sender, e) => log.Add("up " + e.Key);
+        first.GotFocus += (sender, e) => log.Add("got " + e.NavigationMethod);
+        first.LostFocus += (sender, e) => log.Add("lost");
+        panel.GotFocus += (sender, e) => log.Add("panel got");
+        var host = Host(panel, 200, 200);
+        var input = new ScriptedInput();
+
+        first.Focus();
+        Check(string.Join(" | ", log) == "got Unspecified | panel got", "GotFocus is raised and bubbles (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        input.Press(host, T.Core.Input.Key.A);
+        input.Press(host);
+        Check(string.Join(" | ", log) == "down A None | panel down A from one | up A",
+            "KeyDown bubbles from the focused control, KeyUp follows the release (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        input.Press(host, T.Core.Input.Key.Tab);
+        Check(second.IsFocused && log.Contains("lost") && log.Contains("panel down Tab from one"), "Tab raises KeyDown, then LostFocus as focus moves");
+        input.Press(host);
+        first.Focus();
+        log.Clear();
+        Action<object, T.Core.Input.KeyEventArgs> eatTab = (sender, e) => { if (e.Key == T.Core.Input.Key.Tab) e.Handled = true; };
+        first.KeyDown += eatTab;
+        input.Press(host, T.Core.Input.Key.Tab);
+        input.Press(host);
+        Check(first.IsFocused && !log.Contains("panel down Tab from one"), "a handled KeyDown stops bubbling and keeps Tab from moving focus");
+        first.KeyDown -= eatTab;
+
+        log.Clear();
+        host.MovePointer(second.Bounds.Center);
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(second.IsFocused && log.Contains("lost"), "a click moves focus with LostFocus");
+        first.Tapped += (sender, e) => log.Add("tapped " + e.GetPosition(first).X);
+        first.DoubleTapped += (sender, e) => log.Add("double");
+        first.RightTapped += (sender, e) => { log.Add("right"); e.Handled = true; };
+        first.GotFocus += (sender, e) => log.Add("got by " + e.NavigationMethod);
+        log.Clear();
+        host.MovePointer(first.Bounds.Position + new Vector2(7, 5));
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(log.Contains("got by Pointer") && log.Contains("tapped 7"), "a click raises Tapped with its position, GotFocus says Pointer (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(string.Join(" | ", log) == "double", "a second click at once raises DoubleTapped and no Tapped (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        first.ContextMenu = new T.Controls.ContextMenu();
+        host.ClickSecondary();
+        Check(log.Contains("right") && host.VisualTree.OpenToolTipTarget == null && !first.ContextMenu.IsOpen,
+            "a secondary click raises RightTapped; handling it keeps the context menu shut");
+
+        float wheel = 0f;
+        first.PointerWheelChanged += (sender, e) => { wheel = e.Delta.Y; };
+        host.Scroll(120);
+        Check(Math.Abs(wheel - 1f) < .001f, "the wheel raises PointerWheelChanged in notches (" + wheel + ")");
+
+        box.Focus();
+        box.TextInput += (sender, e) => { if (e.Text == "x") e.Handled = true; };
+        input.Type(host, "x");
+        input.Type(host, "y");
+        Check(box.Text == "y", "a handled TextInput keeps the text from the TextBox (" + box.Text + ")");
     }
 }

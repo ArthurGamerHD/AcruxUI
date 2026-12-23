@@ -270,6 +270,88 @@ namespace Acrux.Core
         /// <summary>Raised on each element the pointer leaves, after IsPointerOver turns off (direct, not bubbled).</summary>
         public event Action<object, PointerEventArgs> PointerExited;
 
+        public static readonly RoutedEvent<KeyEventArgs> KeyDownEvent =
+            RoutedEvent.Register<VisualElement, KeyEventArgs>(nameof(KeyDown), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<KeyEventArgs> KeyUpEvent =
+            RoutedEvent.Register<VisualElement, KeyEventArgs>(nameof(KeyUp), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TextInputEventArgs> TextInputEvent =
+            RoutedEvent.Register<VisualElement, TextInputEventArgs>(nameof(TextInput), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<GotFocusEventArgs> GotFocusEvent =
+            RoutedEvent.Register<VisualElement, GotFocusEventArgs>(nameof(GotFocus), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> LostFocusEvent =
+            RoutedEvent.Register<VisualElement, RoutedEventArgs>(nameof(LostFocus), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerWheelEventArgs> PointerWheelChangedEvent =
+            RoutedEvent.Register<VisualElement, PointerWheelEventArgs>(nameof(PointerWheelChanged), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> TappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(Tapped), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> DoubleTappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(DoubleTapped), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> RightTappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(RightTapped), RoutingStrategies.Bubble);
+
+        /// <summary>
+        /// A key went down while this element (or one inside it) has focus; bubbles up from the focused element. Marking
+        /// it Handled keeps the key from the focused control's own handling (and Tab from moving focus).
+        /// </summary>
+        public event Action<object, KeyEventArgs> KeyDown;
+        /// <summary>A key came up while this element (or one inside it) has focus; bubbles up from the focused element.</summary>
+        public event Action<object, KeyEventArgs> KeyUp;
+        /// <summary>Text was typed while this element (or one inside it) has focus; Handled keeps it from the control.</summary>
+        public event Action<object, TextInputEventArgs> TextInput;
+        /// <summary>This element, or one inside it, took keyboard focus.</summary>
+        public event Action<object, GotFocusEventArgs> GotFocus;
+        /// <summary>This element, or one inside it, lost keyboard focus.</summary>
+        public event Action<object, RoutedEventArgs> LostFocus;
+        /// <summary>The mouse wheel turned over this element; Handled keeps scroll viewers from scrolling.</summary>
+        public event Action<object, PointerWheelEventArgs> PointerWheelChanged;
+        /// <summary>A click: pressed and released on the same element (not the second click of a double click).</summary>
+        public event Action<object, TappedEventArgs> Tapped;
+        /// <summary>A second press on the same element within half a second of the first.</summary>
+        public event Action<object, TappedEventArgs> DoubleTapped;
+        /// <summary>A secondary (right) click: pressed and released on the same element.</summary>
+        public event Action<object, TappedEventArgs> RightTapped;
+
+        protected virtual void OnKeyDown(KeyEventArgs e) { }
+        protected virtual void OnKeyUp(KeyEventArgs e) { }
+        protected virtual void OnTextInput(TextInputEventArgs e) { }
+        protected virtual void OnGotFocus(GotFocusEventArgs e) { }
+        protected virtual void OnLostFocus(RoutedEventArgs e) { }
+        protected virtual void OnPointerWheelChanged(PointerWheelEventArgs e) { }
+
+        internal static readonly Action<VisualElement, KeyEventArgs> RaiseKeyDownOn = (el, e) => { el.OnKeyDown(e); Invoke(el.KeyDown, el, e); };
+        internal static readonly Action<VisualElement, KeyEventArgs> RaiseKeyUpOn = (el, e) => { el.OnKeyUp(e); Invoke(el.KeyUp, el, e); };
+        internal static readonly Action<VisualElement, TextInputEventArgs> RaiseTextInputOn = (el, e) => { el.OnTextInput(e); Invoke(el.TextInput, el, e); };
+        internal static readonly Action<VisualElement, GotFocusEventArgs> RaiseGotFocusOn = (el, e) => { el.OnGotFocus(e); Invoke(el.GotFocus, el, e); };
+        internal static readonly Action<VisualElement, RoutedEventArgs> RaiseLostFocusOn = (el, e) => { el.OnLostFocus(e); Invoke(el.LostFocus, el, e); };
+        internal static readonly Action<VisualElement, PointerWheelEventArgs> RaisePointerWheelChangedOn =
+            (el, e) => { el.OnPointerWheelChanged(e); Invoke(el.PointerWheelChanged, el, e); };
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseTappedOn = (el, e) => Invoke(el.Tapped, el, e);
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseDoubleTappedOn = (el, e) => Invoke(el.DoubleTapped, el, e);
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseRightTappedOn = (el, e) => Invoke(el.RightTapped, el, e);
+
+        // Instance handlers skip an event already handled, as Avalonia's do by default.
+        static void Invoke<TArgs>(Action<object, TArgs> handler, VisualElement sender, TArgs e) where TArgs : RoutedEventArgs
+        {
+            if (handler != null && !e.Handled)
+                handler(sender, e);
+        }
+
+        /// <summary>
+        /// Raises a bubbling input event from source up its parents (and through popups to their owners) until handled:
+        /// on each, its On* method, its handlers and the event's class handlers. True when handled.
+        /// </summary>
+        internal static bool Bubble<TArgs>(VisualElement source, RoutedEvent<TArgs> routedEvent, TArgs e,
+            Action<VisualElement, TArgs> raiseOn) where TArgs : RoutedEventArgs
+        {
+            for (VisualElement current = source; current != null && !e.Handled;
+                 current = current.Parent ?? current.OverlayOwner)
+            {
+                raiseOn(current, e);
+                routedEvent.RaiseClassHandlers(current, e);
+            }
+            return e.Handled;
+        }
+
         public bool IsPointerOver
         {
             get { return _isPointerOver; }
@@ -819,6 +901,15 @@ namespace Acrux.Core
             var reloadable = this as Acrux.Markup.IHotReloadableView;
             if (reloadable != null)
                 Acrux.Markup.HotReload.Untrack(reloadable);
+            KeyDown = null;
+            KeyUp = null;
+            TextInput = null;
+            GotFocus = null;
+            LostFocus = null;
+            PointerWheelChanged = null;
+            Tapped = null;
+            DoubleTapped = null;
+            RightTapped = null;
             AttachAnimationController(null);
             if (_resourceProvider != null)
                 _resourceProvider.ResourceChanged -= OnContextResourceChanged;

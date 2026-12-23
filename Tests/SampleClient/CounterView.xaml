@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/ArthurGamerHD/AcruxUI"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:Sample"
+             xmlns:loc="using:Sample.Localization"
              x:Class="Sample.CounterView"
              x:DataType="local:CounterViewModel"
              Classes="inline-root">
@@ -46,12 +47,17 @@
         </ContentControl.DataTemplates>
       </ContentControl>
       <ContentControl x:Name="Located" Content="{Binding Count}" />
+      <TextBlock x:Name="LocNamed" Text="{loc:loc key='Sample_Hello', fallback=&quot;Hi there&quot;}" />
+      <TextBlock x:Name="LocPositional" Text="{loc:loc Sample_Bye}" />
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />
     </StackPanel>
     <ItemsControl Grid.Row="1" ItemsSource="{Binding Items}">
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="local:CounterItem">
-          <TextBlock Text="{Binding Label}" />
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Label}" />
+            <TextBlock Text="{Binding Label, Converter={StaticResource Prefix}, ConverterParameter=key_}" />
+          </StackPanel>
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>

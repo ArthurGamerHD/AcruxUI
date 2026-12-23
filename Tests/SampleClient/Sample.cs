@@ -60,6 +60,20 @@ namespace Sample
         }
     }
 
+    /// <summary>Prefixes a value with ConverterParameter (a localisation key, as Effatum's LocKey).</summary>
+    public sealed class PrefixConverter : Acrux.Data.Converters.IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return parameter + (value == null ? "" : value.ToString());
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return value;
+        }
+    }
+
     public sealed class CounterViewModel : INotifyPropertyChanged, Acrux.Styling.IResourceProvider
     {
         public event Action<string> ResourceChanged;
@@ -120,6 +134,7 @@ namespace Sample
         public CounterView()
         {
             Resources.Add("Doubler", new DoublerConverter());
+            Resources.Add("Prefix", new PrefixConverter());
             InitializeComponent();
         }
 
@@ -127,6 +142,8 @@ namespace Sample
 
         public Button IncrementButton => Increment;
         public TextBlock TitleBlock => Title;
+        public TextBlock LocNamedBlock => LocNamed;
+        public TextBlock LocPositionalBlock => LocPositional;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;
         public Acrux.Controls.Border ShadowedBorder => Shadowed;
@@ -322,5 +339,18 @@ namespace Sample
             if (ReferenceEquals(property, ValueProperty))
                 PropertyChanges++;
         }
+    }
+}
+
+namespace Sample.Localization
+{
+    /// <summary>A mod's loc extension, as SE2 writes it ({loc:loc key='some_key'}) or positionally ({loc:loc some_key}).</summary>
+    public sealed class locExtension
+    {
+        public locExtension() { }
+        public locExtension(string key) { Key = key; }
+        public string Key { get; set; }
+        public string Fallback { get; set; }
+        public string ProvideValue() { return "loc:" + Key + (Fallback == null ? "" : "|" + Fallback); }
     }
 }

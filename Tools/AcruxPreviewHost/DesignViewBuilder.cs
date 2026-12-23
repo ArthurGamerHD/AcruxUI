@@ -578,9 +578,26 @@ namespace AcruxPreview
             if (!IsTextProperty(property))
                 return true;
             string localized;
-            string key = rest.Length == 0 ? name : rest;
+            string key = rest.Length == 0 ? name : NamedKey(rest);
             replaced = PreviewLocalization.TryGet(key, out localized) ? localized : key;
             return true;
+        }
+
+        // SE2's {loc:loc key='some_key'}: the key argument (else the first named one); a positional argument as is.
+        static string NamedKey(string argument)
+        {
+            var match = System.Text.RegularExpressions.Regex.Matches(argument,
+                @"(?:^|,)\s*([A-Za-z_]\w*)\s*=\s*(?:'([^']*)'|""([^""]*)""|([^,]*))");
+            if (match.Count == 0 || !argument.TrimStart().StartsWith(match[0].Groups[1].Value, StringComparison.Ordinal))
+                return argument;
+            System.Text.RegularExpressions.Match chosen = match[0];
+            foreach (System.Text.RegularExpressions.Match m in match)
+                if (string.Equals(m.Groups[1].Value, "key", StringComparison.OrdinalIgnoreCase))
+                    chosen = m;
+            for (int group = 2; group <= 4; group++)
+                if (chosen.Groups[group].Success)
+                    return chosen.Groups[group].Value.Trim();
+            return argument;
         }
 
         static bool IsTextProperty(string name)

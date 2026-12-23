@@ -42,6 +42,7 @@ static partial class Program
         ImageBrushMarkupChecks();
         TemplatePartStyleChecks();
         MultilineTextBoxChecks();
+        TextBoxClipboardChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -388,6 +389,67 @@ static partial class Program
         var textLines = wrapSprites.Where(sp => sp.Type == SpriteType.TEXT && sp.Data != null && sp.Data.Contains("o")).ToList();
         Check(textLines.Count >= 2 && wrapped.Bounds.Height > oneLine + 5f,
             "TextWrapping wraps long text at words and the box grows (" + wrapped.Bounds + " " + string.Join(" | ", textLines.Select(sp => sp.Data)) + ")");
+    }
+
+    // TextBox clipboard: Acrux's own (shared between mods, not the system's): Copy, Cut, Paste, their keys and events.
+    static void TextBoxClipboardChecks()
+    {
+        var K = T.Core.Input.Key.Control;
+        var from = new T.Controls.TextBox { Width = 150, Text = "hello world" };
+        var to = new T.Controls.TextBox { Width = 150 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(from);
+        panel.Add(to);
+        var host = Host(panel, 200, 120);
+        var input = new ScriptedInput();
+        from.Focus();
+        from.SelectionStart = 0;
+        from.SelectionEnd = 5;
+        Check(from.CanCopy && from.CanCut, "a selection can be copied and cut");
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.C);
+        input.Held.Clear();
+        to.Focus();
+        Check(to.CanPaste, "the copied text can be pasted into another box");
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.V);
+        input.Held.Clear();
+        Check(to.Text == "hello" && to.CaretIndex == 5, "Ctrl+C then Ctrl+V copies between boxes (" + to.Text + ")");
+        from.Focus();
+        from.SelectionStart = 5;
+        from.SelectionEnd = 11;
+        input.Held.Add(K);
+        input.Press(host, T.Core.Input.Key.X);
+        input.Held.Clear();
+        Check(from.Text == "hello" && from.CanUndo, "Ctrl+X cuts the selection, undoably (" + from.Text + ")");
+        to.Focus();
+        to.CaretIndex = 0;
+        to.Paste();
+        Check(to.Text == " worldhello", "Paste types the cut text at the caret (" + to.Text + ")");
+
+        from.Text = "one\ntwo";
+        from.SelectAll();
+        from.Copy();
+        to.Text = "";
+        to.Paste();
+        Check(to.Text == "one", "a single-line box pastes the first line only (" + to.Text + ")");
+        to.AcceptsReturn = true;
+        to.Text = "";
+        to.Paste();
+        Check(to.Text == "one\ntwo", "a multi-line box pastes every line");
+        to.AcceptsReturn = false;
+        to.Text = "";
+        to.MaxLength = 2;
+        to.Paste();
+        Check(to.Text == "on", "Paste keeps to MaxLength (" + to.Text + ")");
+        to.MaxLength = 0;
+        to.IsReadOnly = true;
+        Check(!to.CanPaste, "a read-only box cannot paste");
+        to.IsReadOnly = false;
+        to.Text = "";
+        to.PastingFromClipboard += (sender, e) => e.Handled = true;
+        to.Paste();
+        Check(to.Text == "", "handling PastingFromClipboard cancels the paste");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

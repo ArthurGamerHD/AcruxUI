@@ -9,6 +9,7 @@ using Acrux.Rendering;
 using Acrux.Styling;
 using Acrux.Core.Input;
 using Acrux.Controls.Primitives;
+using Acrux.Interactivity;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -170,6 +171,95 @@ namespace Acrux.Controls
         {
             get { return GetValue(NewLineProperty); }
             set { SetValue(NewLineProperty, value ?? "\n"); }
+        }
+
+        public static readonly RoutedEvent<RoutedEventArgs> CopyingToClipboardEvent =
+            RoutedEvent.Register<TextBox, RoutedEventArgs>(nameof(CopyingToClipboard), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> CuttingToClipboardEvent =
+            RoutedEvent.Register<TextBox, RoutedEventArgs>(nameof(CuttingToClipboard), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> PastingFromClipboardEvent =
+            RoutedEvent.Register<TextBox, RoutedEventArgs>(nameof(PastingFromClipboard), RoutingStrategies.Bubble);
+
+        /// <summary>Raised before Copy puts the selection on the clipboard; handling it cancels the copy.</summary>
+        public event Action<object, RoutedEventArgs> CopyingToClipboard;
+        /// <summary>Raised before Cut; handling it cancels the cut.</summary>
+        public event Action<object, RoutedEventArgs> CuttingToClipboard;
+        /// <summary>Raised before Paste; handling it cancels the paste.</summary>
+        public event Action<object, RoutedEventArgs> PastingFromClipboard;
+
+        // Acrux's own clipboard, shared by every mod the toolkit serves: the game's mod API cannot reach the system's.
+        static string _clipboard;
+
+        /// <summary>Whether Copy has something to copy (a selection).</summary>
+        public bool CanCopy => HasSelection;
+        /// <summary>Whether Cut can take the selection (a selection in an editable box).</summary>
+        public bool CanCut => HasSelection && !IsReadOnly;
+        /// <summary>Whether Paste can type into the box (editable, and the clipboard holds text).</summary>
+        public bool CanPaste => !IsReadOnly && !string.IsNullOrEmpty(_clipboard);
+
+        bool RaiseClipboardEvent(RoutedEvent<RoutedEventArgs> routed, Action<object, RoutedEventArgs> handler)
+        {
+            var e = new RoutedEventArgs(routed, this);
+            if (handler != null)
+                handler(this, e);
+            routed.RaiseClassHandlers(this, e);
+            return e.Handled;
+        }
+
+        /// <summary>Copies the selected text to Acrux's clipboard (shared between mods, not the system's).</summary>
+        public void Copy()
+        {
+            if (!CanCopy || RaiseClipboardEvent(CopyingToClipboardEvent, CopyingToClipboard))
+                return;
+            _clipboard = SelectedText;
+        }
+
+        /// <summary>Moves the selected text to Acrux's clipboard.</summary>
+        public void Cut()
+        {
+            if (!CanCut || RaiseClipboardEvent(CuttingToClipboardEvent, CuttingToClipboard))
+                return;
+            _clipboard = SelectedText;
+            string before = Text;
+            int caret = _caretIndex;
+            string value = DeleteSelection(before);
+            CommitEdit(before, caret, value);
+        }
+
+        /// <summary>Types Acrux's clipboard text at the caret, over the selection (its first line, unless AcceptsReturn).</summary>
+        public void Paste()
+        {
+            if (!CanPaste || RaiseClipboardEvent(PastingFromClipboardEvent, PastingFromClipboard))
+                return;
+            string text = _clipboard;
+            if (!AcceptsReturn)
+            {
+                int lineBreak = text.IndexOfAny(new[] { '\r', '\n' });
+                if (lineBreak >= 0)
+                    text = text.Substring(0, lineBreak);
+            }
+            string before = Text;
+            int caret = _caretIndex;
+            string value = HasSelection ? DeleteSelection(before) : before;
+            if (MaxLength > 0)
+                text = text.Substring(0, Math.Max(0, Math.Min(text.Length, MaxLength - value.Length)));
+            value = value.Insert(_caretIndex, text);
+            _caretIndex += text.Length;
+            _selectionStart = _selectionEnd = _caretIndex;
+            CommitEdit(before, caret, value);
+        }
+
+        void CommitEdit(string before, int caretBefore, string value)
+        {
+            if (string.Equals(before, value, StringComparison.Ordinal))
+            {
+                Invalidate(UiInvalidation.Render);
+                return;
+            }
+            RecordUndo(before, caretBefore);
+            Text = value;
+            if (TextChanged != null)
+                TextChanged(Text);
         }
 
         // Several lines: Enter types line breaks, or long lines wrap. Lines start at the top and the box scrolls vertically.
@@ -700,6 +790,21 @@ namespace Acrux.Controls
             if (control && input.IsNewKeyPressed(Key.A))
             {
                 SelectAll();
+                return;
+            }
+            if (control && (input.IsNewKeyPressed(Key.C) || input.IsNewKeyPressed(Key.Insert)))
+            {
+                Copy();
+                return;
+            }
+            if (control && input.IsNewKeyPressed(Key.X) || shift && input.IsNewKeyPressed(Key.Delete))
+            {
+                Cut();
+                return;
+            }
+            if (control && input.IsNewKeyPressed(Key.V) || shift && input.IsNewKeyPressed(Key.Insert))
+            {
+                Paste();
                 return;
             }
             if (control && (input.IsNewKeyPressed(Key.Y) || shift && input.IsNewKeyPressed(Key.Z)))

@@ -4,14 +4,14 @@ namespace Acrux.Controls
 {
     public sealed partial class TextBox 
     {
-        public float HorizontalOffset { get { return __UiBridge_Acrux_Controls_TextBox__Advanced.m104(Native); } }
+        public float HorizontalOffset { get { return __UiBridge_Acrux_Controls_TextBox__Advanced.m116(Native); } }
     }
     internal static class __UiBridge_Acrux_Controls_TextBox__Advanced
     {
-        internal static global::System.Func<object, float> m104;
+        internal static global::System.Func<object, float> m116;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_HorizontalOffset");
+            m116 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_HorizontalOffset");
         }
     }
 }

@@ -68,6 +68,7 @@ static partial class Program
         AccessKeyChecks();
         ComboBoxItemsPanelChecks();
         MenuItemsPanelChecks();
+        HoldingChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1144,6 +1145,53 @@ static partial class Program
         parent.Items.Add(new T.Controls.MenuItem { Header = "One" });
         parent.ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.WrapPanel());
         Check(parent.Items[0].Parent is T.Layout.WrapPanel, "MenuItem.ItemsPanel holds the submenu's items");
+    }
+
+    // Gestures.Holding: IsHoldingEnabled, IsHoldWithMouseEnabled.
+    static void HoldingChecks()
+    {
+        var target = new T.Controls.Button { Content = "hold", Width = 50, Height = 50 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(target);
+        var host = Host(panel, 100, 100);
+        var states = new List<T.Core.Input.HoldingState>();
+        panel.Holding += (sender, e) => states.Add(e.HoldingState);
+        var input = new ScriptedInput { Pointer = target.Bounds.Center };
+        Action hold = () =>
+        {
+            input.Primary = input.NewPrimary = true;
+            host.VisualTree.HandleInput(input);
+            input.NewPrimary = false;
+            System.Threading.Thread.Sleep(550);
+            host.VisualTree.HandleInput(input);
+            input.Primary = false;
+            input.NewPrimaryReleased = true;
+            host.VisualTree.HandleInput(input);
+            input.NewPrimaryReleased = false;
+        };
+        hold();
+        Check(states.Count == 0, "a held mouse press raises no Holding unless IsHoldWithMouseEnabled (as Avalonia)");
+        panel.IsHoldWithMouseEnabled = true;
+        hold();
+        Check(states.SequenceEqual(new[] { T.Core.Input.HoldingState.Started, T.Core.Input.HoldingState.Completed }),
+            "with IsHoldWithMouseEnabled on a container, holding starts after the hold time and completes on release (" + string.Join(",", states) + ")");
+        states.Clear();
+        target.IsHoldingEnabled = false;
+        hold();
+        Check(states.Count == 0, "IsHoldingEnabled false turns it off");
+        target.IsHoldingEnabled = true;
+        input.Primary = input.NewPrimary = true;
+        host.VisualTree.HandleInput(input);
+        input.NewPrimary = false;
+        System.Threading.Thread.Sleep(550);
+        host.VisualTree.HandleInput(input);
+        input.Pointer = target.Bounds.Center + new Vector2(10, 0);
+        host.VisualTree.HandleInput(input);
+        input.Primary = false;
+        input.NewPrimaryReleased = true;
+        host.VisualTree.HandleInput(input);
+        Check(states.SequenceEqual(new[] { T.Core.Input.HoldingState.Started, T.Core.Input.HoldingState.Cancelled }),
+            "moving away cancels a started hold (" + string.Join(",", states) + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

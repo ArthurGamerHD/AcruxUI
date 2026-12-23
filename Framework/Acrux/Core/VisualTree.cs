@@ -488,6 +488,59 @@ namespace Acrux.Core
                         DrawWindow(dialog, context);
         }
 
+        // Press and hold (Gestures.Holding): a primary press kept within HoldSlop of where it went down for HoldTicks
+        // starts it on the pressed element (when holding with the mouse is enabled there); release completes it, moving
+        // away cancels it.
+        const long HoldTicks = 500 * TimeSpan.TicksPerMillisecond;
+        const float HoldSlop = 4f;
+        VisualElement _holdTarget;
+        Vector2 _holdAt;
+        long _holdSince;
+        bool _holding;
+
+        void UpdateHolding(IInputSource input, Vector2 pointer, VisualElement hit)
+        {
+            if (input.IsNewPrimaryButtonPressed())
+            {
+                _holding = false;
+                _holdTarget = hit != null && hit.InheritedFlag(VisualElement.IsHoldingEnabledProperty) &&
+                              hit.InheritedFlag(VisualElement.IsHoldWithMouseEnabledProperty) ? hit : null;
+                _holdAt = pointer;
+                _holdSince = DateTime.UtcNow.Ticks;
+                return;
+            }
+            if (_holdTarget == null)
+                return;
+            if (!input.IsPrimaryButtonPressed())
+            {
+                if (_holding)
+                    RaiseHolding(HoldingState.Completed);
+                _holdTarget = null;
+                _holding = false;
+                return;
+            }
+            if (Vector2.Distance(pointer, _holdAt) > HoldSlop)
+            {
+                if (_holding)
+                    RaiseHolding(HoldingState.Cancelled);
+                _holdTarget = null;
+                _holding = false;
+                return;
+            }
+            if (!_holding && DateTime.UtcNow.Ticks - _holdSince >= HoldTicks)
+            {
+                _holding = true;
+                RaiseHolding(HoldingState.Started);
+            }
+        }
+
+        void RaiseHolding(HoldingState state)
+        {
+            VisualElement target = _holdTarget;
+            VisualElement.Bubble(target, VisualElement.HoldingEvent,
+                new HoldingRoutedEventArgs(state, _holdAt, PointerType.Mouse) { Source = target }, VisualElement.RaiseHoldingOn);
+        }
+
         // The focused element's FocusAdorner, over the window holding it while its focus is visible: laid out at the
         // element's bounds and drawn through its ancestors' transforms.
         void DrawFocusAdorner(VisualElement root, RenderContext context)
@@ -751,6 +804,7 @@ namespace Acrux.Core
 
             if (_pressed != null && input.IsPrimaryButtonPressed())
                 _pressed.PointerMovedCore(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
+            UpdateHolding(input, pointer, hit);
 
             if (input.IsNewPrimaryButtonReleased())
             {

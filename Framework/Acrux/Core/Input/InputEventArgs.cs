@@ -77,6 +77,34 @@ namespace Acrux.Core.Input
     }
 
     /// <summary>Avalonia's TappedEventArgs: a click (Tapped, DoubleTapped) or secondary click (RightTapped).</summary>
+    /// <summary>HoldingState: where a press-and-hold gesture is.</summary>
+    public enum HoldingState
+    {
+        /// <summary>The pointer stayed pressed, without moving away, past the hold time.</summary>
+        Started,
+        /// <summary>The held pointer was released.</summary>
+        Completed,
+        /// <summary>The held pointer moved away.</summary>
+        Cancelled
+    }
+
+    /// <summary>HoldingRoutedEventArgs: the Holding event's (Gestures.HoldingEvent).</summary>
+    public class HoldingRoutedEventArgs : RoutedEventArgs
+    {
+        public HoldingRoutedEventArgs(HoldingState holdingState, Vector2 position, PointerType pointerType)
+            : base(VisualElement.HoldingEvent)
+        {
+            HoldingState = holdingState;
+            Position = position;
+            PointerType = pointerType;
+        }
+
+        public HoldingState HoldingState { get; }
+        /// <summary>Where the pointer was pressed, in the tree's units.</summary>
+        public Vector2 Position { get; }
+        public PointerType PointerType { get; }
+    }
+
     public class TappedEventArgs : RoutedEventArgs
     {
         readonly Vector2 _position;

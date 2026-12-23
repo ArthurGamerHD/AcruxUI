@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Animation;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
@@ -620,6 +621,63 @@ namespace Acrux.Layout
             ArrangeContent(child);
         }
 
+        // Snap points (Horizontal/VerticalSnapPointsType): content that reports them (a StackPanel, directly or through
+        // single-child wrappers) makes a wheel step land on one. Mandatory: the point nearest where the step would go;
+        // MandatorySingle: the next point in the step's direction. Alignment places the point at the viewport's start,
+        // center or end.
+        bool TrySnap(Orientation orientation, SnapPointsType type, SnapPointsAlignment alignment, float current, float target,
+            float direction, float viewport, float max, out float snapped)
+        {
+            snapped = target;
+            if (type == SnapPointsType.None)
+                return false;
+            VisualElement content = Child;
+            IScrollSnapPointsInfo info = null;
+            for (int depth = 0; content != null && depth < 4; depth++)
+            {
+                info = content as IScrollSnapPointsInfo;
+                if (info != null)
+                    break;
+                content = content.VisualChildren.Count == 1 ? content.VisualChildren[0] : null;
+            }
+            if (info == null || Child == null)
+                return false;
+            bool vertical = orientation == Orientation.Vertical;
+            float origin = vertical ? content.Bounds.Y - Child.Bounds.Y : content.Bounds.X - Child.Bounds.X;
+            float shift = alignment == SnapPointsAlignment.Near ? 0f : alignment == SnapPointsAlignment.Center ? viewport * .5f : viewport;
+            var offsets = new List<float>();
+            if (vertical ? info.AreVerticalSnapPointsRegular : info.AreHorizontalSnapPointsRegular)
+            {
+                double first;
+                double interval = info.GetRegularSnapPoints(orientation, alignment, out first);
+                if (interval <= 0d)
+                    return false;
+                for (double point = first; offsets.Count < 10000 && origin + point - shift <= max + interval; point += interval)
+                    offsets.Add(origin + (float)point - shift);
+            }
+            else
+                foreach (double point in info.GetIrregularSnapPoints(orientation, alignment))
+                    offsets.Add(origin + (float)point - shift);
+            float best = float.NaN;
+            for (int i = 0; i < offsets.Count; i++)
+            {
+                float offset = Clamp(offsets[i], 0f, max);
+                if (type == SnapPointsType.MandatorySingle)
+                {
+                    if (direction > 0f ? offset <= current + .5f : offset >= current - .5f)
+                        continue;
+                    if (float.IsNaN(best) || Math.Abs(offset - current) < Math.Abs(best - current))
+                        best = offset;
+                }
+                else if (float.IsNaN(best) || Math.Abs(offset - target) < Math.Abs(best - target))
+                    best = offset;
+            }
+            if (float.IsNaN(best))
+                return false;
+            snapped = best;
+            return true;
+        }
+
         void ScrollTo(float horizontalOffset, float verticalOffset)
         {
             SetOffsets(horizontalOffset, verticalOffset, true);
@@ -698,14 +756,24 @@ namespace Acrux.Layout
             if (CanScrollVertically && MaxVerticalOffset > 0f)
             {
                 float step = Math.Max(1f, SmallChange.Y);
-                ScrollBy(0f, direction * step);
+                float snapped;
+                if (TrySnap(Orientation.Vertical, VerticalSnapPointsType, VerticalSnapPointsAlignment, _verticalOffset,
+                        _verticalOffset + direction * step, direction, ViewportHeight, MaxVerticalOffset, out snapped))
+                    ScrollTo(_horizontalOffset, snapped);
+                else
+                    ScrollBy(0f, direction * step);
                 AddScrollVelocity(Offset - before);
                 return !IsScrollChainingEnabled || (Offset - before).LengthSquared() > 0.0001f;
             }
             if (CanScrollHorizontally && MaxHorizontalOffset > 0f)
             {
                 float step = Math.Max(1f, SmallChange.X);
-                ScrollBy(direction * step, 0f);
+                float snapped;
+                if (TrySnap(Orientation.Horizontal, HorizontalSnapPointsType, HorizontalSnapPointsAlignment, _horizontalOffset,
+                        _horizontalOffset + direction * step, direction, ViewportWidth, MaxHorizontalOffset, out snapped))
+                    ScrollTo(snapped, _verticalOffset);
+                else
+                    ScrollBy(direction * step, 0f);
                 AddScrollVelocity(Offset - before);
                 return !IsScrollChainingEnabled || (Offset - before).LengthSquared() > 0.0001f;
             }

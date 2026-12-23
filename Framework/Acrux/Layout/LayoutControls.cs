@@ -1,12 +1,24 @@
 using System;
 using System.Collections.Generic;
+using Acrux.Controls.Primitives;
 using Acrux.Core;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using VRageMath;
 
 namespace Acrux.Layout
 {
+    // IScrollSnapPointsInfo (Avalonia's): content that tells a ScrollViewer where to snap. Positions are from the
+    // content's own origin.
+    internal interface IScrollSnapPointsInfo
+    {
+        bool AreHorizontalSnapPointsRegular { get; }
+        bool AreVerticalSnapPointsRegular { get; }
+        IReadOnlyList<double> GetIrregularSnapPoints(Orientation orientation, SnapPointsAlignment snapPointsAlignment);
+        double GetRegularSnapPoints(Orientation orientation, SnapPointsAlignment snapPointsAlignment, out double offset);
+    }
+
     public sealed class Grid : Panel
     {
         /// <summary>Grid.ColumnSpacing: the gap between columns, in layout units.</summary>
@@ -769,9 +781,99 @@ namespace Acrux.Layout
         Horizontal
     }
 
-    public sealed class StackPanel : Panel
+    public sealed class StackPanel : Panel, IScrollSnapPointsInfo
     {
         protected override void DrawSelf(Acrux.Rendering.RenderContext context) { DrawBackground(context); }
+
+        public static readonly StyledProperty<bool> AreHorizontalSnapPointsRegularProperty =
+            StyledProperty.Register<StackPanel, bool>(nameof(AreHorizontalSnapPointsRegular), false, UiInvalidation.None);
+        public static readonly StyledProperty<bool> AreVerticalSnapPointsRegularProperty =
+            StyledProperty.Register<StackPanel, bool>(nameof(AreVerticalSnapPointsRegular), false, UiInvalidation.None);
+
+        /// <summary>StackPanel.AreHorizontalSnapPointsRegular: whether a scroll viewer snaps a horizontal stack at regular
+        /// intervals (the first item's width plus Spacing) instead of at each item.</summary>
+        public bool AreHorizontalSnapPointsRegular
+        {
+            get { return GetValue(AreHorizontalSnapPointsRegularProperty); }
+            set { SetValue(AreHorizontalSnapPointsRegularProperty, value); }
+        }
+
+        /// <summary>StackPanel.AreVerticalSnapPointsRegular: the same for a vertical stack.</summary>
+        public bool AreVerticalSnapPointsRegular
+        {
+            get { return GetValue(AreVerticalSnapPointsRegularProperty); }
+            set { SetValue(AreVerticalSnapPointsRegularProperty, value); }
+        }
+
+        /// <summary>StackPanel.HorizontalSnapPointsChanged: a horizontal stack's items moved or changed size.</summary>
+        public event Action<object, RoutedEventArgs> HorizontalSnapPointsChanged;
+        /// <summary>StackPanel.VerticalSnapPointsChanged: a vertical stack's items moved or changed size.</summary>
+        public event Action<object, RoutedEventArgs> VerticalSnapPointsChanged;
+
+        /// <summary>StackPanel.GetIrregularSnapPoints: each item's start, center or end (by the alignment) along the
+        /// stacking axis, from the panel's origin; none across it.</summary>
+        public IReadOnlyList<double> GetIrregularSnapPoints(Orientation orientation, SnapPointsAlignment snapPointsAlignment)
+        {
+            var points = new List<double>();
+            bool vertical = orientation == Acrux.Core.Orientation.Vertical;
+            if (vertical != (Orientation == StackOrientation.Vertical))
+                return points;
+            IReadOnlyList<VisualElement> children = VisualChildren;
+            for (int i = 0; i < children.Count; i++)
+            {
+                VisualElement child = children[i];
+                if (!child.Visible)
+                    continue;
+                float start = vertical ? child.Bounds.Y - Bounds.Y : child.Bounds.X - Bounds.X;
+                float size = vertical ? child.Bounds.Height : child.Bounds.Width;
+                points.Add(snapPointsAlignment == SnapPointsAlignment.Near ? start
+                    : snapPointsAlignment == SnapPointsAlignment.Center ? start + size * .5f : start + size);
+            }
+            return points;
+        }
+
+        /// <summary>StackPanel.GetRegularSnapPoints: the interval between snap points (the first item's size plus
+        /// Spacing) and, in offset, where the first one is.</summary>
+        public double GetRegularSnapPoints(Orientation orientation, SnapPointsAlignment snapPointsAlignment, out double offset)
+        {
+            offset = 0d;
+            bool vertical = orientation == Acrux.Core.Orientation.Vertical;
+            if (vertical != (Orientation == StackOrientation.Vertical))
+                return 0d;
+            IReadOnlyList<VisualElement> children = VisualChildren;
+            for (int i = 0; i < children.Count; i++)
+            {
+                if (!children[i].Visible)
+                    continue;
+                float size = vertical ? children[i].Bounds.Height : children[i].Bounds.Width;
+                offset = snapPointsAlignment == SnapPointsAlignment.Near ? 0d
+                    : snapPointsAlignment == SnapPointsAlignment.Center ? size * .5d : size;
+                return size + Spacing;
+            }
+            return 0d;
+        }
+
+        float _snapSignature = float.NaN;
+
+        // Raises the stacking axis's SnapPointsChanged when the items' places changed in this arrange.
+        void CheckSnapPoints()
+        {
+            bool vertical = Orientation == StackOrientation.Vertical;
+            float signature = 0f;
+            IReadOnlyList<VisualElement> children = VisualChildren;
+            for (int i = 0; i < children.Count; i++)
+                if (children[i].Visible)
+                    signature = signature * 31f + (vertical ? children[i].Bounds.Height : children[i].Bounds.Width) + i;
+            if (signature == _snapSignature)
+                return;
+            bool first = float.IsNaN(_snapSignature);
+            _snapSignature = signature;
+            if (first)
+                return;
+            Action<object, RoutedEventArgs> handler = vertical ? VerticalSnapPointsChanged : HorizontalSnapPointsChanged;
+            if (handler != null)
+                handler(this, new RoutedEventArgs(null, this));
+        }
         public static readonly StyledProperty<float> SpacingProperty =
             StyledProperty.Register<StackPanel, float>(nameof(Spacing), 0f, UiInvalidation.Measure);
 
@@ -869,6 +971,7 @@ namespace Acrux.Layout
                 ArrangeHorizontal(bounds);
             else
                 ArrangeVertical(bounds);
+            CheckSnapPoints();
         }
 
         void ArrangeVertical(RectangleF bounds)

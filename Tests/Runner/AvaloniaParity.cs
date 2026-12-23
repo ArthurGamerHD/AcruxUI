@@ -70,6 +70,7 @@ static partial class Program
         MenuItemsPanelChecks();
         HoldingChecks();
         FocusChangingChecks();
+        SnapPointsChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1220,6 +1221,32 @@ static partial class Program
         b.LosingFocus += (sender, e) => { if (e.NewFocusedElement == c) e.NewFocusedElement = a; };
         c.Focus();
         Check(a.IsFocused && !c.IsFocused, "setting NewFocusedElement redirects focus");
+    }
+
+    // StackPanel snap points; ScrollViewer snapping on the wheel.
+    static void SnapPointsChecks()
+    {
+        var stack = new T.Layout.StackPanel();
+        for (int i = 0; i < 10; i++)
+            stack.Add(new T.Controls.Border { Height = 30 });
+        var viewer = new T.Layout.ScrollViewer { Child = stack, Height = 50, Width = 100,
+            VerticalSnapPointsType = T.Controls.Primitives.SnapPointsType.MandatorySingle };
+        var host = Host(viewer, 100, 50);
+        var points = stack.GetIrregularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Near);
+        Check(points.Count == 10 && Math.Abs(points[1] - 30d) < .01d, "StackPanel reports each item's start as a snap point (" + string.Join(",", points) + ")");
+        double first;
+        double interval = stack.GetRegularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Center, out first);
+        Check(Math.Abs(interval - 30d) < .01d && Math.Abs(first - 15d) < .01d, "and regular ones at the first item's size");
+        var input = new ScriptedInput { Pointer = new Vector2(50, 25), Wheel = -120 };
+        host.VisualTree.HandleInput(input);
+        Check(Math.Abs(viewer.Offset.Y - 30f) < .01f, "MandatorySingle: one wheel step goes to the next snap point (" + viewer.Offset.Y + ")");
+        host.VisualTree.HandleInput(input);
+        Check(Math.Abs(viewer.Offset.Y - 60f) < .01f, "and the next (" + viewer.Offset.Y + ")");
+        int changed = 0;
+        stack.VerticalSnapPointsChanged += (sender, e) => changed++;
+        ((T.Controls.Border)stack.VisualChildren[0]).Height = 40;
+        host.Draw(new List<MySprite>());
+        Check(changed == 1, "VerticalSnapPointsChanged is raised when an item's size changes (" + changed + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

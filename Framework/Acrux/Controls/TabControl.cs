@@ -5,6 +5,7 @@ using Acrux.Core;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Media;
 using Acrux.Rendering;
@@ -140,6 +141,74 @@ namespace Acrux.Controls
             set { SelectedIndex = value == null ? -1 : IndexOfItem(value); }
         }
 
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<TabControl, object>(nameof(SelectedValue), null);
+        public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
+            RoutedEvent.Register<TabControl, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        /// <summary>The selected item changed (by the user or by code).</summary>
+        public event Action<object, SelectionChangedEventArgs> SelectionChanged;
+
+        object _reportedItem;
+        bool _syncingValue;
+
+        // After SelectedIndex changed: SelectedValue follows, and SelectionChanged reports the change.
+        void SelectedIndexChanged()
+        {
+            int index = SelectedIndex;
+            object item = index >= 0 && index < ItemCount ? GetItemAt(index) : null;
+            _syncingValue = true;
+            try { SetValue(SelectedValueProperty, item); }
+            finally { _syncingValue = false; }
+            object previous = _reportedItem;
+            if (ReferenceEquals(previous, item) || Equals(previous, item))
+                return;
+            _reportedItem = item;
+            var e = new SelectionChangedEventArgs(SelectionChangedEvent,
+                previous == null ? new object[0] : new[] { previous }, item == null ? new object[0] : new[] { item }) { Source = this };
+            Action<object, SelectionChangedEventArgs> handler = SelectionChanged;
+            if (handler != null)
+                handler(this, e);
+            SelectionChangedEvent.RaiseClassHandlers(this, e);
+        }
+
+        void SelectedValueChanged()
+        {
+            if (_syncingValue)
+                return;
+            int index = IndexOfItem(SelectedValue);
+            if (index >= 0 || SelectedValue == null)
+                SelectedIndex = index;
+            SelectedIndexChanged();
+        }
+
+        public static readonly StyledProperty<bool> WrapSelectionProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(WrapSelection), false);
+        public static readonly StyledProperty<bool> AutoScrollToSelectedItemProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(AutoScrollToSelectedItem), true);
+
+        /// <summary>Whether the arrow keys go round from the last tab to the first, and back.</summary>
+        public bool WrapSelection
+        {
+            get { return GetValue(WrapSelectionProperty); }
+            set { SetValue(WrapSelectionProperty, value); }
+        }
+
+        /// <summary>Whether the tab strip scrolls to show a newly selected tab (true, as Avalonia).</summary>
+        public bool AutoScrollToSelectedItem
+        {
+            get { return GetValue(AutoScrollToSelectedItemProperty); }
+            set { SetValue(AutoScrollToSelectedItemProperty, value); }
+        }
+
         public object SelectedContent => _selectedContent;
 
         public IDataTemplate ContentTemplate
@@ -219,7 +288,10 @@ namespace Acrux.Controls
             if (index != SelectedIndex)
                 SelectedIndex = index;
             else
+            {
                 SynchronizeSelection();
+                SelectedIndexChanged();
+            }
         }
 
         protected override void OnPropertyChanged(IStyledProperty property)
@@ -227,10 +299,13 @@ namespace Acrux.Controls
             base.OnPropertyChanged(property);
             if (property == SelectedIndexProperty)
             {
-                _bringSelectedIntoView = true;
+                _bringSelectedIntoView = AutoScrollToSelectedItem;
                 SynchronizeSelection();
                 Invalidate(UiInvalidation.Arrange);
+                SelectedIndexChanged();
             }
+            else if (property == SelectedValueProperty)
+                SelectedValueChanged();
             else if (property == ContentTemplateProperty)
                 SynchronizeSelection();
             else if (property == TabStripPlacementProperty)
@@ -289,8 +364,11 @@ namespace Acrux.Controls
 
         internal void MoveSelection(int direction)
         {
-            if (ItemCount > 0)
-                SelectedIndex = Math.Max(0, Math.Min(ItemCount - 1, SelectedIndex + direction));
+            int count = ItemCount;
+            if (count <= 0)
+                return;
+            int next = SelectedIndex + direction;
+            SelectedIndex = WrapSelection ? (next % count + count) % count : Math.Max(0, Math.Min(count - 1, next));
         }
 
         // Scrolls just far enough to fully show the next tab cut off on that side.

@@ -24,9 +24,9 @@ namespace Acrux.Core
         internal void ArrangeInSlot(global::VRageMath.RectangleF @slot, global::VRageMath.Vector2 @desiredSize)  { __UiBridge_Acrux_Core_FrameworkElement.m26(Native, @slot, @desiredSize); }
         protected virtual global::VRageMath.Vector2 ArrangeOverride(global::VRageMath.Vector2 @finalSize)  { return __UiBridge_Acrux_Core_FrameworkElement.m27(Native, @finalSize); }
         protected virtual void ArrangeChildren(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_FrameworkElement.m28(Native, @bounds); }
-        internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_MeasureOverride_214(global::VRageMath.Vector2 __w_availableSize) { return MeasureOverride(__w_availableSize); }
-        internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_ArrangeOverride_215(global::VRageMath.Vector2 __w_finalSize) { return ArrangeOverride(__w_finalSize); }
-        internal void __Hook_Acrux_Core_FrameworkElement_ArrangeChildren_216(global::VRageMath.RectangleF __w_bounds) { ArrangeChildren(__w_bounds); }
+        internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_MeasureOverride_218(global::VRageMath.Vector2 __w_availableSize) { return MeasureOverride(__w_availableSize); }
+        internal global::VRageMath.Vector2 __Hook_Acrux_Core_FrameworkElement_ArrangeOverride_219(global::VRageMath.Vector2 __w_finalSize) { return ArrangeOverride(__w_finalSize); }
+        internal void __Hook_Acrux_Core_FrameworkElement_ArrangeChildren_220(global::VRageMath.RectangleF __w_bounds) { ArrangeChildren(__w_bounds); }
     }
     internal static class __UiBridge_Acrux_Core_FrameworkElement
     {

@@ -51,6 +51,7 @@ static partial class Program
         ItemAndScrollContentChecks();
         TabItemContentChecks();
         LabelContentChecks();
+        SelectedValueChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -673,6 +674,45 @@ static partial class Program
         Check(drawn.Data != null && drawn.Position.Value.X > 80f, "Label.HorizontalContentAlignment=Right puts the text at the right (" + drawn.Position + ")");
         var legacy = new T.Controls.Label { Text = "old" };
         Check(Equals(legacy.Content, "old"), "a Label's Text set on its own is its Content");
+    }
+
+    // SelectedValue on ListBox, ComboBox, TabControl, Carousel; SelectionChanged and SelectedItem on Carousel/TabControl;
+    // TabControl.WrapSelection.
+    static void SelectedValueChecks()
+    {
+        var items = new List<object> { "a", "b", "c" };
+        var list = new T.Controls.ListBox { ItemsSource = items };
+        Host(list, 100, 100);
+        list.SelectedValue = "b";
+        Check(Equals(list.SelectedItem, "b"), "ListBox.SelectedValue selects the item equal to it");
+        list.SelectedIndex = 2;
+        Check(Equals(list.SelectedValue, "c"), "ListBox.SelectedValue follows the selection");
+
+        var combo = new T.Controls.ComboBox { ItemsSource = items };
+        Host(combo, 100, 100);
+        combo.SelectedValue = "c";
+        Check(combo.SelectedIndex == 2, "ComboBox.SelectedValue selects the item equal to it");
+        combo.SelectedIndex = 0;
+        Check(Equals(combo.SelectedValue, "a"), "ComboBox.SelectedValue follows the selection");
+
+        var tabs = new T.Controls.TabControl { ItemsSource = items };
+        var changes = new List<string>();
+        tabs.SelectionChanged += (o, e) => changes.Add(string.Join("", e.RemovedItems) + ">" + string.Join("", e.AddedItems));
+        var tabsHost = Host(tabs, 200, 100);
+        tabs.SelectedValue = "c";
+        Check(tabs.SelectedIndex == 2 && changes.Last() == "a>c", "TabControl.SelectedValue selects, and SelectionChanged reports it (" + string.Join(",", changes) + ")");
+        tabs.WrapSelection = true;
+        tabs.GetContainerAt(2).Focus();
+        new ScriptedInput().Press(tabsHost, T.Core.Input.Key.Right);
+        Check(tabs.SelectedIndex == 0 && Equals(tabs.SelectedValue, "a"), "TabControl.WrapSelection goes from the last tab to the first");
+
+        var carousel = new T.Controls.Carousel { ItemsSource = items };
+        int carouselChanges = 0;
+        carousel.SelectionChanged += (o, e) => carouselChanges++;
+        Host(carousel, 100, 100);
+        carousel.SelectedItem = "b";
+        Check(carousel.SelectedIndex == 1 && Equals(carousel.SelectedValue, "b") && carouselChanges >= 1,
+            "Carousel.SelectedItem shows that item's page, with SelectedValue and SelectionChanged");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

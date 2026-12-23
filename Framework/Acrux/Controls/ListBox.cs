@@ -96,6 +96,25 @@ namespace Acrux.Controls
             set { SetValue(ItemPaddingProperty, value); }
         }
 
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<ListBox, object>(nameof(SelectedValue), null);
+        bool _syncingValue;
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        void SyncSelectedValue()
+        {
+            _syncingValue = true;
+            try { SetValue(SelectedValueProperty, SelectedItem); }
+            finally { _syncingValue = false; }
+        }
+
         /// <summary>The selected item (the first selected, when several are).</summary>
         public object SelectedItem
         {
@@ -184,6 +203,7 @@ namespace Acrux.Controls
             _selected.AddRange(distinct);
             SynchronizeSelection();
             SyncSelectedItems();
+            SyncSelectedValue();
             if (removed.Count > 0 || added.Count > 0)
             {
                 var e = new SelectionChangedEventArgs(SelectionChangedEvent, removed, added) { Source = this };
@@ -240,6 +260,12 @@ namespace Acrux.Controls
             base.OnPropertyChanged(property);
             if (ReferenceEquals(property, SelectionModeProperty))
                 ChangeSelection(new List<object>(_selected), false);
+            else if (ReferenceEquals(property, SelectedValueProperty) && !_syncingValue)
+            {
+                int index = IndexOfItem(SelectedValue);
+                Select(index >= 0 ? GetItemAt(index) : null, false);
+                SyncSelectedValue();
+            }
         }
 
         // A click on an item, with the modifiers held when it was pressed.

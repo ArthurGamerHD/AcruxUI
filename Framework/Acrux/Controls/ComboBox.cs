@@ -227,6 +227,11 @@ namespace Acrux.Controls
             {
                 OnSelectedItemChanged();
             }
+            else if (property == SelectedValueProperty && !_syncingSelection)
+            {
+                int index = IndexOf(SelectedValue);
+                ApplySelection(index >= 0 || _options.Count == 0 ? index : SelectedIndex);
+            }
         }
         internal float OptionHeight
         {
@@ -280,6 +285,17 @@ namespace Acrux.Controls
         bool _itemsDirty;
         // Set while the selection properties are written from inside, so their change handlers do not re-enter.
         bool _syncingSelection;
+
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<ComboBox, object>(nameof(SelectedValue), null);
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
         static readonly Acrux.Styling.RotateTransform DownwardIndicator = new Acrux.Styling.RotateTransform(180f);
         Border _headerIndicator;
         readonly Border _popup;
@@ -458,6 +474,7 @@ namespace Acrux.Controls
             {
                 SelectedIndex = item == null && index >= _options.Count ? -1 : index;
                 SelectedItem = item;
+                SelectedValue = item;
             }
             finally
             {

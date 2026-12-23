@@ -4,19 +4,19 @@ namespace Acrux.Controls
 {
     public partial class ComboBox 
     {
-        protected virtual void OnDropDownOpenChanged(bool @isOpen)  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m82(Native, @isOpen); }
-        protected virtual void OnItemTemplateChanged()  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m83(Native); }
-        internal void __Hook_Acrux_Controls_ComboBox_OnDropDownOpenChanged_88(bool __w_isOpen) { OnDropDownOpenChanged(__w_isOpen); }
-        internal void __Hook_Acrux_Controls_ComboBox_OnItemTemplateChanged_89() { OnItemTemplateChanged(); }
+        protected virtual void OnDropDownOpenChanged(bool @isOpen)  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m85(Native, @isOpen); }
+        protected virtual void OnItemTemplateChanged()  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m86(Native); }
+        internal void __Hook_Acrux_Controls_ComboBox_OnDropDownOpenChanged_90(bool __w_isOpen) { OnDropDownOpenChanged(__w_isOpen); }
+        internal void __Hook_Acrux_Controls_ComboBox_OnItemTemplateChanged_91() { OnItemTemplateChanged(); }
     }
     internal static class __UiBridge_Acrux_Controls_ComboBox__Advanced
     {
-        internal static global::System.Action<object, bool> m82;
-        internal static global::System.Action<object> m83;
+        internal static global::System.Action<object, bool> m85;
+        internal static global::System.Action<object> m86;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ComboBox.OnDropDownOpenChanged`0(bool)");
-            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.OnItemTemplateChanged`0()");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ComboBox.OnDropDownOpenChanged`0(bool)");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.OnItemTemplateChanged`0()");
         }
     }
 }

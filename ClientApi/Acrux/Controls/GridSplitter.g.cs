@@ -4,21 +4,20 @@ namespace Acrux.Controls
     public sealed partial class GridSplitter : global::Acrux.Core.TemplatedControl 
     {
         internal GridSplitter(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m0());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m0());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.GridResizeDirection> ResizeDirectionProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.GridResizeDirection>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.GridResizeBehavior> ResizeBehaviorProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.GridResizeBehavior>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> DragIncrementProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m3());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> KeyboardIncrementProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowsPreviewProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m5());
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_GridSplitter.m6(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m7(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::Acrux.Controls.GridResizeDirection ResizeDirection { get { return (global::Acrux.Controls.GridResizeDirection)(__UiBridge_Acrux_Controls_GridSplitter.m8(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m9(Native, (int)(value)); } }
-        public global::Acrux.Controls.GridResizeBehavior ResizeBehavior { get { return (global::Acrux.Controls.GridResizeBehavior)(__UiBridge_Acrux_Controls_GridSplitter.m10(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m11(Native, (int)(value)); } }
-        public float DragIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m12(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m13(Native, value); } }
-        public float KeyboardIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m14(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m15(Native, value); } }
-        public bool ShowsPreview { get { return __UiBridge_Acrux_Controls_GridSplitter.m16(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m17(Native, value); } }
+        public global::Acrux.Controls.GridResizeDirection ResizeDirection { get { return (global::Acrux.Controls.GridResizeDirection)(__UiBridge_Acrux_Controls_GridSplitter.m6(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m7(Native, (int)(value)); } }
+        public global::Acrux.Controls.GridResizeBehavior ResizeBehavior { get { return (global::Acrux.Controls.GridResizeBehavior)(__UiBridge_Acrux_Controls_GridSplitter.m8(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m9(Native, (int)(value)); } }
+        public float DragIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m10(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m11(Native, value); } }
+        public float KeyboardIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m12(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m13(Native, value); } }
+        public bool ShowsPreview { get { return __UiBridge_Acrux_Controls_GridSplitter.m14(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m15(Native, value); } }
         public GridSplitter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_GridSplitter.m18());
+            __AttachNative(__UiBridge_Acrux_Controls_GridSplitter.m16());
         }
     }
     internal static class __UiBridge_Acrux_Controls_GridSplitter
@@ -29,19 +28,17 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m3;
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
-        internal static global::System.Func<object, object> m6;
-        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, int> m6;
+        internal static global::System.Action<object, int> m7;
         internal static global::System.Func<object, int> m8;
         internal static global::System.Action<object, int> m9;
-        internal static global::System.Func<object, int> m10;
-        internal static global::System.Action<object, int> m11;
+        internal static global::System.Func<object, float> m10;
+        internal static global::System.Action<object, float> m11;
         internal static global::System.Func<object, float> m12;
         internal static global::System.Action<object, float> m13;
-        internal static global::System.Func<object, float> m14;
-        internal static global::System.Action<object, float> m15;
-        internal static global::System.Func<object, bool> m16;
-        internal static global::System.Action<object, bool> m17;
-        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object, bool> m14;
+        internal static global::System.Action<object, bool> m15;
+        internal static global::System.Func<object> m16;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_BackgroundProperty");
@@ -50,19 +47,17 @@ namespace Acrux.Controls
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_DragIncrementProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_KeyboardIncrementProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_ShowsPreviewProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.GridSplitter.get_Background");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.GridSplitter.set_Background");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeDirection");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeDirection");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeBehavior");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeBehavior");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_DragIncrement");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_DragIncrement");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_KeyboardIncrement");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_KeyboardIncrement");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.GridSplitter.get_ShowsPreview");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.GridSplitter.set_ShowsPreview");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.ctor()");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeDirection");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeDirection");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeBehavior");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeBehavior");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_DragIncrement");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_DragIncrement");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_KeyboardIncrement");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_KeyboardIncrement");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.GridSplitter.get_ShowsPreview");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.GridSplitter.set_ShowsPreview");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.ctor()");
         }
     }
 }

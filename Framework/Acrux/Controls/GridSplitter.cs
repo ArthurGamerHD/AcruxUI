@@ -40,9 +40,10 @@ namespace Acrux.Controls
     {
         static GridSplitter() { }
 
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<GridSplitter, BackgroundBrush>(
-                nameof(Background), null, UiInvalidation.Render);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+
+            TemplatedControl.BackgroundProperty.AddOwner<GridSplitter>(null, UiInvalidation.Render);
         public static readonly StyledProperty<GridResizeDirection> ResizeDirectionProperty =
             StyledProperty.Register<GridSplitter, GridResizeDirection>(
                 nameof(ResizeDirection), GridResizeDirection.Auto, UiInvalidation.None);
@@ -69,11 +70,6 @@ namespace Acrux.Controls
         float _moved;
         bool _previewing;
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
         public GridResizeDirection ResizeDirection
         {

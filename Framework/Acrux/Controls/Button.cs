@@ -64,14 +64,15 @@ namespace Acrux.Controls
         public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
             StyledProperty.Register<Button, VerticalAlignment>(
                 nameof(VerticalContentAlignment), VerticalAlignment.Center, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<Button, Vector4>(
-                nameof(CornerRadius), Vector4.Zero);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<Button, Vector4>(nameof(BorderThickness), new Vector4(1f));
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<Button, Vector4>(
-                nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<Button>(Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<Button>(new Vector4(1f), UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<Button>(Vector4.Zero, UiInvalidation.Measure);
         internal static readonly StyledProperty<Vector2> ShadowOffsetProperty =
             StyledProperty.RegisterInternal<Button, Vector2>(
                 nameof(ShadowOffset), Vector2.Zero);
@@ -89,14 +90,15 @@ namespace Acrux.Controls
             StyledProperty.RegisterInternal<Button, float>(nameof(SeparatorInset), 8f);
         internal static readonly StyledProperty<float> SeparatorThicknessProperty =
             StyledProperty.RegisterInternal<Button, float>(nameof(SeparatorThickness), 1f);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Button, BackgroundBrush>(
-                "Background", new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> ForegroundProperty =
-            StyledProperty.Register<Button, Color>(nameof(Foreground), Color.White);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<Button, Color>(
-                nameof(BorderBrush), new Color(82, 98, 107));
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<Button>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> ForegroundProperty =
+
+            TemplatedControl.ForegroundProperty.AddOwner<Button>(Color.White, UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<Button>(new Color(82, 98, 107), UiInvalidation.Render);
         internal static readonly StyledProperty<Color> ShadowProperty =
             StyledProperty.RegisterInternal<Button, Color>("Shadow", Color.Transparent);
         internal static readonly StyledProperty<Color> SeparatorProperty =
@@ -162,23 +164,8 @@ namespace Acrux.Controls
             set { SetValue(VerticalContentAlignmentProperty, value); }
         }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, value); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
         internal Vector2 ShadowOffset
         {
@@ -222,23 +209,8 @@ namespace Acrux.Controls
             set { SetValue(SeparatorThicknessProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color Foreground
-        {
-            get { return GetValue(ForegroundProperty); }
-            set { SetValue(ForegroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
         internal Color ShadowColor
         {

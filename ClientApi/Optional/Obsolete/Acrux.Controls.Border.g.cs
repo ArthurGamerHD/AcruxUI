@@ -5,76 +5,76 @@ namespace Acrux.Controls
     public sealed partial class Border 
     {
         [global::System.Obsolete("Set Background (a colour converts to a solid brush).")]
-        internal global::VRageMath.Color BackgroundColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m7, "Acrux.Controls.Border.BackgroundColor", "Set Background (a colour converts to a solid brush).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m8, "Acrux.Controls.Border.BackgroundColor", "Set Background (a colour converts to a solid brush).")(Native, value); } }
+        internal global::VRageMath.Color BackgroundColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m5, "Acrux.Controls.Border.BackgroundColor", "Set Background (a colour converts to a solid brush).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m6, "Acrux.Controls.Border.BackgroundColor", "Set Background (a colour converts to a solid brush).")(Native, value); } }
         [global::System.Obsolete("Bind Background instead.")]
-        internal global::System.Func<global::VRageMath.Color> BackgroundColorProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m9, "Acrux.Controls.Border.BackgroundColorProvider", "Bind Background instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m10, "Acrux.Controls.Border.BackgroundColorProvider", "Bind Background instead.")(Native, value); } }
+        internal global::System.Func<global::VRageMath.Color> BackgroundColorProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m7, "Acrux.Controls.Border.BackgroundColorProvider", "Bind Background instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m8, "Acrux.Controls.Border.BackgroundColorProvider", "Bind Background instead.")(Native, value); } }
         [global::System.Obsolete("Bind BorderBrush instead.")]
-        internal global::System.Func<global::VRageMath.Color> BorderColorProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m13, "Acrux.Controls.Border.BorderColorProvider", "Bind BorderBrush instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m14, "Acrux.Controls.Border.BorderColorProvider", "Bind BorderBrush instead.")(Native, value); } }
+        internal global::System.Func<global::VRageMath.Color> BorderColorProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m9, "Acrux.Controls.Border.BorderColorProvider", "Bind BorderBrush instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m10, "Acrux.Controls.Border.BorderColorProvider", "Bind BorderBrush instead.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.")]
-        internal global::VRageMath.Color ShadowColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m17, "Acrux.Controls.Border.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m18, "Acrux.Controls.Border.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.")(Native, value); } }
+        internal global::VRageMath.Color ShadowColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m11, "Acrux.Controls.Border.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m12, "Acrux.Controls.Border.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.")]
-        internal global::VRageMath.Vector2 ShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m19, "Acrux.Controls.Border.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m20, "Acrux.Controls.Border.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.")(Native, value); } }
+        internal global::VRageMath.Vector2 ShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m13, "Acrux.Controls.Border.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m14, "Acrux.Controls.Border.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.")]
-        internal bool Interactive { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m23, "Acrux.Controls.Border.Interactive", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m24, "Acrux.Controls.Border.Interactive", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.")(Native, value); } }
+        internal bool Interactive { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m17, "Acrux.Controls.Border.Interactive", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m18, "Acrux.Controls.Border.Interactive", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.")]
-        internal global::System.Action Clicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m25, "Acrux.Controls.Border.Clicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m26, "Acrux.Controls.Border.Clicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.")(Native, value); } }
+        internal global::System.Action Clicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m19, "Acrux.Controls.Border.Clicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m20, "Acrux.Controls.Border.Clicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked.")]
-        internal global::System.Action SecondaryClicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m27, "Acrux.Controls.Border.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m28, "Acrux.Controls.Border.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked.")(Native, value); } }
+        internal global::System.Action SecondaryClicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m21, "Acrux.Controls.Border.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m22, "Acrux.Controls.Border.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetSecondaryClicked.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.")]
-        internal bool UseGeneratedTexture { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m31, "Acrux.Controls.Border.UseGeneratedTexture", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m32, "Acrux.Controls.Border.UseGeneratedTexture", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.")(Native, value); } }
+        internal bool UseGeneratedTexture { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m23, "Acrux.Controls.Border.UseGeneratedTexture", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m24, "Acrux.Controls.Border.UseGeneratedTexture", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.")]
-        internal global::System.Action<global::Acrux.Rendering.PixelCanvas> CustomTexturePainter { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Rendering.PixelCanvas>>)(__d64 => __d64 == null ? null : new global::System.Action<global::Acrux.Rendering.PixelCanvas>((__p64_0) => __d64(global::Acrux.Toolkit.Ui.Native(__p64_0)))))(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m33, "Acrux.Controls.Border.CustomTexturePainter", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m34, "Acrux.Controls.Border.CustomTexturePainter", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.")(Native, ((global::System.Func<global::System.Action<global::Acrux.Rendering.PixelCanvas>, global::System.Action<object>>)(__d65 => __d65 == null ? null : new global::System.Action<object>((__p65_0) => __d65(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.PixelCanvas>(__p65_0)))))(value)); } }
+        internal global::System.Action<global::Acrux.Rendering.PixelCanvas> CustomTexturePainter { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<global::Acrux.Rendering.PixelCanvas>>)(__d64 => __d64 == null ? null : new global::System.Action<global::Acrux.Rendering.PixelCanvas>((__p64_0) => __d64(global::Acrux.Toolkit.Ui.Native(__p64_0)))))(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m25, "Acrux.Controls.Border.CustomTexturePainter", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m26, "Acrux.Controls.Border.CustomTexturePainter", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.")(Native, ((global::System.Func<global::System.Action<global::Acrux.Rendering.PixelCanvas>, global::System.Action<object>>)(__d65 => __d65 == null ? null : new global::System.Action<object>((__p65_0) => __d65(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.PixelCanvas>(__p65_0)))))(value)); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.")]
-        internal string GeneratedTextureName { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m35, "Acrux.Controls.Border.GeneratedTextureName", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m36, "Acrux.Controls.Border.GeneratedTextureName", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.")(Native, value); } }
+        internal string GeneratedTextureName { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m27, "Acrux.Controls.Border.GeneratedTextureName", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Border__Obsolete.m28, "Acrux.Controls.Border.GeneratedTextureName", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.")(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Controls_Border__Obsolete
     {
-        internal static global::System.Func<object, global::VRageMath.Color> m7;
-        internal static global::System.Action<object, global::VRageMath.Color> m8;
+        internal static global::System.Func<object, global::VRageMath.Color> m5;
+        internal static global::System.Action<object, global::VRageMath.Color> m6;
+        internal static global::System.Func<object, global::System.Func<global::VRageMath.Color>> m7;
+        internal static global::System.Action<object, global::System.Func<global::VRageMath.Color>> m8;
         internal static global::System.Func<object, global::System.Func<global::VRageMath.Color>> m9;
         internal static global::System.Action<object, global::System.Func<global::VRageMath.Color>> m10;
-        internal static global::System.Func<object, global::System.Func<global::VRageMath.Color>> m13;
-        internal static global::System.Action<object, global::System.Func<global::VRageMath.Color>> m14;
-        internal static global::System.Func<object, global::VRageMath.Color> m17;
-        internal static global::System.Action<object, global::VRageMath.Color> m18;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m19;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m20;
+        internal static global::System.Func<object, global::VRageMath.Color> m11;
+        internal static global::System.Action<object, global::VRageMath.Color> m12;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m13;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m14;
+        internal static global::System.Func<object, bool> m17;
+        internal static global::System.Action<object, bool> m18;
+        internal static global::System.Func<object, global::System.Action> m19;
+        internal static global::System.Action<object, global::System.Action> m20;
+        internal static global::System.Func<object, global::System.Action> m21;
+        internal static global::System.Action<object, global::System.Action> m22;
         internal static global::System.Func<object, bool> m23;
         internal static global::System.Action<object, bool> m24;
-        internal static global::System.Func<object, global::System.Action> m25;
-        internal static global::System.Action<object, global::System.Action> m26;
-        internal static global::System.Func<object, global::System.Action> m27;
-        internal static global::System.Action<object, global::System.Action> m28;
-        internal static global::System.Func<object, bool> m31;
-        internal static global::System.Action<object, bool> m32;
-        internal static global::System.Func<object, global::System.Action<object>> m33;
-        internal static global::System.Action<object, global::System.Action<object>> m34;
-        internal static global::System.Func<object, string> m35;
-        internal static global::System.Action<object, string> m36;
+        internal static global::System.Func<object, global::System.Action<object>> m25;
+        internal static global::System.Action<object, global::System.Action<object>> m26;
+        internal static global::System.Func<object, string> m27;
+        internal static global::System.Action<object, string> m28;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.get_BackgroundColor");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.set_BackgroundColor");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.get_BackgroundColorProvider");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.set_BackgroundColorProvider");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.get_BorderColorProvider");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.set_BorderColorProvider");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.get_ShadowColor");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.set_ShadowColor");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Border.get_ShadowOffset");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Border.set_ShadowOffset");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Border.get_Interactive");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Border.set_Interactive");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Border.get_Clicked");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Border.set_Clicked");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Border.get_SecondaryClicked");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Border.set_SecondaryClicked");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Border.get_UseGeneratedTexture");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Border.set_UseGeneratedTexture");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.Border.get_CustomTexturePainter");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.Border.set_CustomTexturePainter");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Border.get_GeneratedTextureName");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Border.set_GeneratedTextureName");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.get_BackgroundColor");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.set_BackgroundColor");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.get_BackgroundColorProvider");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.set_BackgroundColorProvider");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.get_BorderColorProvider");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.Border.set_BorderColorProvider");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.get_ShadowColor");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.set_ShadowColor");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Border.get_ShadowOffset");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Border.set_ShadowOffset");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Border.get_Interactive");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Border.set_Interactive");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Border.get_Clicked");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Border.set_Clicked");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Border.get_SecondaryClicked");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Border.set_SecondaryClicked");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Border.get_UseGeneratedTexture");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Border.set_UseGeneratedTexture");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.Border.get_CustomTexturePainter");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.Border.set_CustomTexturePainter");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Border.get_GeneratedTextureName");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Border.set_GeneratedTextureName");
         }
     }
 }

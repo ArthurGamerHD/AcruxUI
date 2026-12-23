@@ -36,17 +36,21 @@ namespace Acrux.Controls
             StyledProperty.Register<TabControl, int>(nameof(SelectedIndex), -1, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
             StyledProperty.Register<TabControl, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<TabControl, BackgroundBrush>(
-                nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<TabControl, Color>(nameof(BorderBrush), Color.Transparent);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<TabControl, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<TabControl, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> FontSizeProperty =
-            StyledProperty.Register<TabControl, float>(nameof(FontSize), float.NaN, UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<TabControl>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<TabControl>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<TabControl>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<TabControl>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<float> FontSizeProperty =
+
+            TemplatedControl.FontSizeProperty.AddOwner<TabControl>(float.NaN, UiInvalidation.Measure);
         public static readonly StyledProperty<Dock> TabStripPlacementProperty =
             StyledProperty.Register<TabControl, Dock>(nameof(TabStripPlacement), Dock.Top, UiInvalidation.Measure);
         public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
@@ -144,36 +148,10 @@ namespace Acrux.Controls
             set { SetValue(ContentTemplateProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        /// <summary>Passed down to the tabs like inherited FontSize; NaN leaves the theme's size.</summary>
-        public float FontSize
-        {
-            get { return GetValue(FontSizeProperty); }
-            set { SetValue(FontSizeProperty, value); }
-        }
 
         protected override Panel CreateDefaultItemsPanel()
         {
@@ -607,19 +585,24 @@ namespace Acrux.Controls
 
         public static readonly StyledProperty<bool> IsSelectedProperty =
             StyledProperty.Register<TabItem, bool>(nameof(IsSelected), false, UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<TabItem, BackgroundBrush>(
-                nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<TabItem, Color>(nameof(BorderBrush), Color.Transparent);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(CornerRadius), Vector4.Zero);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> FontSizeProperty =
-            StyledProperty.Register<TabItem, float>(nameof(FontSize), float.NaN, UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<TabItem>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<TabItem>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<float> FontSizeProperty =
+
+            TemplatedControl.FontSizeProperty.AddOwner<TabItem>(float.NaN, UiInvalidation.Measure);
         public static readonly StyledProperty<Dock> TabStripPlacementProperty =
             StyledProperty.Register<TabItem, Dock>(nameof(TabStripPlacement), Dock.Top, UiInvalidation.Style);
         public static readonly StyledProperty<IDataTemplate> HeaderTemplateProperty =
@@ -727,41 +710,11 @@ namespace Acrux.Controls
             set { SetValue(IsSelectedProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        public float FontSize
-        {
-            get { return GetValue(FontSizeProperty); }
-            set { SetValue(FontSizeProperty, value); }
-        }
 
         public override bool AcceptsKeyboardFocus => true;
 

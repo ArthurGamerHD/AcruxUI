@@ -9,26 +9,26 @@ namespace Acrux.Controls.Primitives
         [global::System.Obsolete("Set Background in a :pressed style.")]
         internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> PressedBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m5());
         [global::System.Obsolete("Set Background in a :pointerover style.")]
-        internal global::Acrux.Styling.BackgroundBrush PointerOverBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m8, "Acrux.Controls.Primitives.Thumb.PointerOverBackground", "Set Background in a :pointerover style.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m9, "Acrux.Controls.Primitives.Thumb.PointerOverBackground", "Set Background in a :pointerover style.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush PointerOverBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m6, "Acrux.Controls.Primitives.Thumb.PointerOverBackground", "Set Background in a :pointerover style.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m7, "Acrux.Controls.Primitives.Thumb.PointerOverBackground", "Set Background in a :pointerover style.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Set Background in a :pressed style.")]
-        internal global::Acrux.Styling.BackgroundBrush PressedBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m10, "Acrux.Controls.Primitives.Thumb.PressedBackground", "Set Background in a :pressed style.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m11, "Acrux.Controls.Primitives.Thumb.PressedBackground", "Set Background in a :pressed style.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush PressedBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m8, "Acrux.Controls.Primitives.Thumb.PressedBackground", "Set Background in a :pressed style.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete.m9, "Acrux.Controls.Primitives.Thumb.PressedBackground", "Set Background in a :pressed style.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Thumb__Obsolete
     {
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
         internal static global::System.Func<object, object> m8;
         internal static global::System.Action<object, object> m9;
-        internal static global::System.Func<object, object> m10;
-        internal static global::System.Action<object, object> m11;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_PointerOverBackgroundProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_PressedBackgroundProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_PointerOverBackground");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_PointerOverBackground");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_PressedBackground");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_PressedBackground");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_PointerOverBackground");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_PointerOverBackground");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_PressedBackground");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_PressedBackground");
         }
     }
 }

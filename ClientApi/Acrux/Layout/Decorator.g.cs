@@ -4,30 +4,25 @@ namespace Acrux.Layout
     public abstract partial class Decorator : global::Acrux.Core.TemplatedControl 
     {
         protected internal Decorator(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Layout_Decorator.m0());
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Layout_Decorator.m1(Native); } set { __UiBridge_Acrux_Layout_Decorator.m2(Native, value); } }
-        public global::Acrux.Core.VisualElement Child { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Layout_Decorator.m3(Native)); } set { __UiBridge_Acrux_Layout_Decorator.m4(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Layout_Decorator.m0());
+        public global::Acrux.Core.VisualElement Child { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Layout_Decorator.m1(Native)); } set { __UiBridge_Acrux_Layout_Decorator.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         protected Decorator() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_Decorator.m7(this));
+            __AttachNative(__UiBridge_Acrux_Layout_Decorator.m5(this));
         }
     }
     internal static class __UiBridge_Acrux_Layout_Decorator
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m1;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m2;
-        internal static global::System.Func<object, object> m3;
-        internal static global::System.Action<object, object> m4;
-        internal static global::System.Func<object, object> m7;
+        internal static global::System.Func<object, object> m1;
+        internal static global::System.Action<object, object> m2;
+        internal static global::System.Func<object, object> m5;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Decorator.field_PaddingProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Layout.Decorator.get_Padding");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Layout.Decorator.set_Padding");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Decorator.get_Child");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.Decorator.set_Child");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Decorator.ctor()#remote");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Decorator.get_Child");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.Decorator.set_Child");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.Decorator.ctor()#remote");
         }
     }
 }

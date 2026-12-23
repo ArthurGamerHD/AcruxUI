@@ -8,16 +8,12 @@ namespace Acrux.Layout
 {
     public abstract class Decorator : TemplatedControl
     {
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<Decorator, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<Decorator>(Vector4.Zero, UiInvalidation.Measure);
 
         VisualElement _child;
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
         public VisualElement Child
         {

@@ -50,16 +50,19 @@ namespace Acrux.Controls
             StyledProperty.Register<TextBox, string>(nameof(PlaceholderText), string.Empty);
         public static readonly StyledProperty<int> MaxLengthProperty =
             StyledProperty.Register<TextBox, int>(nameof(MaxLength), 128);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<TextBox, Vector4>(
-                nameof(Padding), new Vector4(10f, 0f, 10f, 0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<TextBox, Vector4>(nameof(CornerRadius), new Vector4(6f));
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<TextBox, Vector4>(nameof(BorderThickness), new Vector4(1f));
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<TextBox>(new Vector4(10f, 0f, 10f, 0f), UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<TextBox>(new Vector4(6f), UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<TextBox>(new Vector4(1f), UiInvalidation.Render);
         /// <summary>The text's size (Avalonia's TemplatedControl.FontSize), in Acrux text scale units.</summary>
-        public static readonly StyledProperty<float> FontSizeProperty =
-            StyledProperty.Register<TextBox, float>(nameof(FontSize), 0.72f, UiInvalidation.Measure);
+        public new static readonly StyledProperty<float> FontSizeProperty =
+
+            TemplatedControl.FontSizeProperty.AddOwner<TextBox>(0.72f, UiInvalidation.Measure);
         /// <summary>
         /// Where the text sits when it is narrower than the box (Avalonia's TextBox.TextAlignment); longer text
         /// scrolls as before.
@@ -70,13 +73,15 @@ namespace Acrux.Controls
         /// <summary>The former name of <see cref="FontSizeProperty"/>, kept for existing callers; not styleable.</summary>
         internal static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<TextBox, float>(nameof(TextScale), 0.72f, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<TextBox, BackgroundBrush>(
-                "Background", new SolidColorBrush(new Color(32, 38, 42, 245)));
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<TextBox, Color>(nameof(BorderBrush), new Color(82, 98, 107));
-        public static readonly StyledProperty<Color> ForegroundProperty =
-            StyledProperty.Register<TextBox, Color>(nameof(Foreground), Color.White);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<TextBox>(new SolidColorBrush(new Color(32, 38, 42, 245)), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<TextBox>(new Color(82, 98, 107), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> ForegroundProperty =
+
+            TemplatedControl.ForegroundProperty.AddOwner<TextBox>(Color.White, UiInvalidation.Render);
         public static readonly StyledProperty<Color> PlaceholderForegroundProperty =
             StyledProperty.Register<TextBox, Color>(
                 nameof(PlaceholderForeground), new Color(105, 113, 118));
@@ -341,29 +346,9 @@ namespace Acrux.Controls
             set { SetValue(MaxLengthProperty, Math.Max(0, value)); Text = Text; }
         }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, value); }
-        }
 
-        public float FontSize
-        {
-            get { return GetValue(FontSizeProperty); }
-            set { SetValue(FontSizeProperty, value); }
-        }
 
         public HorizontalAlignment TextAlignment
         {
@@ -378,23 +363,8 @@ namespace Acrux.Controls
             set { FontSize = value; }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Color Foreground
-        {
-            get { return GetValue(ForegroundProperty); }
-            set { SetValue(ForegroundProperty, value); }
-        }
 
         public Color PlaceholderForeground
         {

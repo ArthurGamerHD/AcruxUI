@@ -24,11 +24,10 @@ namespace Acrux.Controls.Primitives
         public static readonly RoutedEvent<VectorEventArgs> DragCompletedEvent =
             RoutedEvent.Register<Thumb, VectorEventArgs>(nameof(DragCompleted), RoutingStrategies.Bubble);
 
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Thumb, BackgroundBrush>(
-                nameof(Background),
-                new SolidColorBrush(new Color(56, 64, 70, 248)),
-                UiInvalidation.Render);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+
+            TemplatedControl.BackgroundProperty.AddOwner<Thumb>(new SolidColorBrush(new Color(56, 64, 70, 248)), UiInvalidation.Render);
         internal static readonly StyledProperty<BackgroundBrush> PointerOverBackgroundProperty =
             StyledProperty.RegisterInternal<Thumb, BackgroundBrush>(
                 nameof(PointerOverBackground), null, UiInvalidation.Render);
@@ -36,11 +35,6 @@ namespace Acrux.Controls.Primitives
             StyledProperty.RegisterInternal<Thumb, BackgroundBrush>(
                 nameof(PressedBackground), null, UiInvalidation.Render);
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
         internal BackgroundBrush PointerOverBackground
         {
             get { return GetValue(PointerOverBackgroundProperty); }

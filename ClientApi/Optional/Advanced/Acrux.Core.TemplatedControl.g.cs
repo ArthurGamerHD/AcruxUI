@@ -4,27 +4,27 @@ namespace Acrux.Core
 {
     public abstract partial class TemplatedControl 
     {
-        protected global::Acrux.Core.VisualElement TemplateRoot { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_TemplatedControl__Advanced.m3(Native)); } }
-        protected bool IsApplyingTemplate { get { return __UiBridge_Acrux_Core_TemplatedControl__Advanced.m4(Native); } }
-        public global::Acrux.Core.Control GetTemplateChild(string @name)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_TemplatedControl__Advanced.m6(Native, @name)); }
-        protected virtual void OnTemplateChanging()  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m8(Native); }
-        protected void ArrangeTemplate(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m9(Native, @bounds); }
+        protected global::Acrux.Core.VisualElement TemplateRoot { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_TemplatedControl__Advanced.m33(Native)); } }
+        protected bool IsApplyingTemplate { get { return __UiBridge_Acrux_Core_TemplatedControl__Advanced.m34(Native); } }
+        public global::Acrux.Core.Control GetTemplateChild(string @name)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_TemplatedControl__Advanced.m36(Native, @name)); }
+        protected virtual void OnTemplateChanging()  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m38(Native); }
+        protected void ArrangeTemplate(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m39(Native, @bounds); }
         internal void __Hook_Acrux_Core_TemplatedControl_OnTemplateChanging_220() { OnTemplateChanging(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl__Advanced
     {
-        internal static global::System.Func<object, object> m3;
-        internal static global::System.Func<object, bool> m4;
-        internal static global::System.Func<object, string, object> m6;
-        internal static global::System.Action<object> m8;
-        internal static global::System.Action<object, global::VRageMath.RectangleF> m9;
+        internal static global::System.Func<object, object> m33;
+        internal static global::System.Func<object, bool> m34;
+        internal static global::System.Func<object, string, object> m36;
+        internal static global::System.Action<object> m38;
+        internal static global::System.Action<object, global::VRageMath.RectangleF> m39;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_TemplateRoot");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.TemplatedControl.get_IsApplyingTemplate");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, object>>(api, "Acrux.Core.TemplatedControl.GetTemplateChild`0(string)");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnTemplateChanging`0()");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.TemplatedControl.ArrangeTemplate`0(global::VRageMath.RectangleF)");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_TemplateRoot");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.TemplatedControl.get_IsApplyingTemplate");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, object>>(api, "Acrux.Core.TemplatedControl.GetTemplateChild`0(string)");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnTemplateChanging`0()");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF>>(api, "Acrux.Core.TemplatedControl.ArrangeTemplate`0(global::VRageMath.RectangleF)");
         }
     }
 }

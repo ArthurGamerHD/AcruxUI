@@ -15,12 +15,12 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.Popup> FlyoutProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.Popup>.Lazy(() => __UiBridge_Acrux_Controls_Button.m8());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_Button.m9());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_Button.m10());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m11());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m12());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m13());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Button.m21());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button.m22());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button.m23());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m11());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m12());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Button.m13());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Button.m21());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button.m22());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button.m23());
         public global::Acrux.Controls.Primitives.ClickMode ClickMode { get { return (global::Acrux.Controls.Primitives.ClickMode)(__UiBridge_Acrux_Controls_Button.m28(Native)); } set { __UiBridge_Acrux_Controls_Button.m29(Native, (int)(value)); } }
         public global::Acrux.Core.Input.ICommand Command { get { return global::Acrux.Toolkit.Ui.CommandFromWire(__UiBridge_Acrux_Controls_Button.m30(Native)); } set { __UiBridge_Acrux_Controls_Button.m31(Native, global::Acrux.Toolkit.Ui.CommandToWire(value)); } }
         public object CommandParameter { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m32(Native)); } set { __UiBridge_Acrux_Controls_Button.m33(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
@@ -30,31 +30,25 @@ namespace Acrux.Controls
         public global::Acrux.Controls.Primitives.Popup Flyout { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Primitives.Popup>(__UiBridge_Acrux_Controls_Button.m40(Native)); } set { __UiBridge_Acrux_Controls_Button.m41(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_Button.m42(Native)); } set { __UiBridge_Acrux_Controls_Button.m43(Native, (int)(value)); } }
         public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_Button.m44(Native)); } set { __UiBridge_Acrux_Controls_Button.m45(Native, (int)(value)); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_Button.m46(Native); } set { __UiBridge_Acrux_Controls_Button.m47(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_Button.m48(Native); } set { __UiBridge_Acrux_Controls_Button.m49(Native, value); } }
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Controls_Button.m50(Native); } set { __UiBridge_Acrux_Controls_Button.m51(Native, value); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Button.m66(Native)); } set { __UiBridge_Acrux_Controls_Button.m67(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Controls_Button.m68(Native); } set { __UiBridge_Acrux_Controls_Button.m69(Native, value); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_Button.m70(Native); } set { __UiBridge_Acrux_Controls_Button.m71(Native, value); } }
         public Button() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.Button) ? __UiBridge_Acrux_Controls_Button.m76() : __UiBridge_Acrux_Controls_Button.m77(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.Button) ? __UiBridge_Acrux_Controls_Button.m64() : __UiBridge_Acrux_Controls_Button.m65(this));
         }
         global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> __event_Click;
         bool __event_Click_subscribed;
         public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> Click
         {
-            add { __event_Click += value; if (!__event_Click_subscribed && __UiBridge_Acrux_Controls_Button.m90 != null) { __event_Click_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d67 => __d67 == null ? null : new global::System.Action<object, object>((__p67_0, __p67_1) => __d67(global::Acrux.Toolkit.Ui.FromWire(__p67_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p67_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_Click; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Button.m90(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Click == null) return; __forward(__w0, __w1); })); } }
+            add { __event_Click += value; if (!__event_Click_subscribed && __UiBridge_Acrux_Controls_Button.m78 != null) { __event_Click_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d67 => __d67 == null ? null : new global::System.Action<object, object>((__p67_0, __p67_1) => __d67(global::Acrux.Toolkit.Ui.FromWire(__p67_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p67_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_Click; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Button.m78(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Click == null) return; __forward(__w0, __w1); })); } }
             remove { __event_Click -= value; }
         }
-        public new object Tag { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m93(Native)); } set { __UiBridge_Acrux_Controls_Button.m94(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m97(Native)); } set { __UiBridge_Acrux_Controls_Button.m98(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        internal bool IsSelected { get { return __UiBridge_Acrux_Controls_Button.m99(Native); } }
-        internal global::VRageMath.RectangleF DrawBounds { get { return __UiBridge_Acrux_Controls_Button.m100(Native); } }
-        protected virtual void OnClick()  { __UiBridge_Acrux_Controls_Button.m101(Native); }
-        protected virtual void OnFlyoutClosed()  { __UiBridge_Acrux_Controls_Button.m103(Native); }
-        internal global::VRageMath.Vector2 MeasureDrawnContent()  { return __UiBridge_Acrux_Controls_Button.m104(Native); }
-        internal void DrawPresenterContent(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Controls_Button.m105(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
+        public new object Tag { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m81(Native)); } set { __UiBridge_Acrux_Controls_Button.m82(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m85(Native)); } set { __UiBridge_Acrux_Controls_Button.m86(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        internal bool IsSelected { get { return __UiBridge_Acrux_Controls_Button.m87(Native); } }
+        internal global::VRageMath.RectangleF DrawBounds { get { return __UiBridge_Acrux_Controls_Button.m88(Native); } }
+        protected virtual void OnClick()  { __UiBridge_Acrux_Controls_Button.m89(Native); }
+        protected virtual void OnFlyoutClosed()  { __UiBridge_Acrux_Controls_Button.m91(Native); }
+        internal global::VRageMath.Vector2 MeasureDrawnContent()  { return __UiBridge_Acrux_Controls_Button.m92(Native); }
+        internal void DrawPresenterContent(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Controls_Button.m93(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
         internal void __Hook_Acrux_Controls_Button_OnClick_67() { OnClick(); }
         internal void __Hook_Acrux_Controls_Button_OnFlyoutClosed_69() { OnFlyoutClosed(); }
     }
@@ -94,31 +88,19 @@ namespace Acrux.Controls
         internal static global::System.Action<object, int> m43;
         internal static global::System.Func<object, int> m44;
         internal static global::System.Action<object, int> m45;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m46;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m47;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m48;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m49;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m50;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m51;
-        internal static global::System.Func<object, object> m66;
-        internal static global::System.Action<object, object> m67;
-        internal static global::System.Func<object, global::VRageMath.Color> m68;
-        internal static global::System.Action<object, global::VRageMath.Color> m69;
-        internal static global::System.Func<object, global::VRageMath.Color> m70;
-        internal static global::System.Action<object, global::VRageMath.Color> m71;
-        internal static global::System.Func<object> m76;
-        internal static global::System.Func<object, object> m77;
-        internal static global::System.Action<object, global::System.Action<object, object>> m90;
-        internal static global::System.Func<object, object> m93;
-        internal static global::System.Action<object, object> m94;
-        internal static global::System.Func<object, object> m97;
-        internal static global::System.Action<object, object> m98;
-        internal static global::System.Func<object, bool> m99;
-        internal static global::System.Func<object, global::VRageMath.RectangleF> m100;
-        internal static global::System.Action<object> m101;
-        internal static global::System.Action<object> m103;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m104;
-        internal static global::System.Action<object, object, global::VRageMath.RectangleF> m105;
+        internal static global::System.Func<object> m64;
+        internal static global::System.Func<object, object> m65;
+        internal static global::System.Action<object, global::System.Action<object, object>> m78;
+        internal static global::System.Func<object, object> m81;
+        internal static global::System.Action<object, object> m82;
+        internal static global::System.Func<object, object> m85;
+        internal static global::System.Action<object, object> m86;
+        internal static global::System.Func<object, bool> m87;
+        internal static global::System.Func<object, global::VRageMath.RectangleF> m88;
+        internal static global::System.Action<object> m89;
+        internal static global::System.Action<object> m91;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m92;
+        internal static global::System.Action<object, object, global::VRageMath.RectangleF> m93;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ClickEvent");
@@ -155,31 +137,19 @@ namespace Acrux.Controls
             m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Button.set_HorizontalContentAlignment");
             m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Button.get_VerticalContentAlignment");
             m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Button.set_VerticalContentAlignment");
-            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.get_CornerRadius");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.set_CornerRadius");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.get_BorderThickness");
-            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.set_BorderThickness");
-            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.get_Padding");
-            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Button.set_Padding");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.get_Background");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Button.set_Background");
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_Foreground");
-            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_Foreground");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_BorderBrush");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_BorderBrush");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.ctor()");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.ctor()#remote");
-            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Button.add_Click");
-            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.get_Tag");
-            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Button.set_Tag");
-            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.get_Content");
-            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Button.set_Content");
-            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_IsSelected");
-            m100 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.get_DrawBounds");
-            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnClick`0()");
-            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnFlyoutClosed`0()");
-            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.MeasureDrawnContent`0()");
-            m105 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.DrawPresenterContent`0(object,global::VRageMath.RectangleF)");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.ctor()");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.ctor()#remote");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Button.add_Click");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.get_Tag");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Button.set_Tag");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Button.get_Content");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Button.set_Content");
+            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_IsSelected");
+            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.get_DrawBounds");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnClick`0()");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnFlyoutClosed`0()");
+            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.MeasureDrawnContent`0()");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.DrawPresenterContent`0(object,global::VRageMath.RectangleF)");
         }
     }
 }

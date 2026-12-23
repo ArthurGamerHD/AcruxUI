@@ -79,7 +79,7 @@ namespace Acrux.Core
 
         static Control() { }
 
-        readonly PropertyStore _properties = new PropertyStore();
+        readonly PropertyStore _properties;
         readonly List<IDisposable> _lifetimes = new List<IDisposable>();
         readonly Dictionary<string, UiInvalidation> _dynamicResources =
             new Dictionary<string, UiInvalidation>(StringComparer.Ordinal);
@@ -101,6 +101,7 @@ namespace Acrux.Core
 
         protected Control()
         {
+            _properties = new PropertyStore(this);
             _pseudoClasses = new PseudoClassCollection(OnPseudoClassesChanged);
         }
 
@@ -528,7 +529,7 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (!_properties.SetValue(property, value))
                 return;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -549,7 +550,7 @@ namespace Acrux.Core
         {
             if (!_properties.SetAnimatedValue(property, value))
                 return false;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
             return true;
         }
@@ -558,7 +559,7 @@ namespace Acrux.Core
         {
             if (!_properties.ClearAnimatedValue(property))
                 return false;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
             return true;
         }
@@ -631,7 +632,7 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (!_properties.ClearValue(property))
                 return;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -648,7 +649,7 @@ namespace Acrux.Core
                 return;
             }
             _properties.SetStyleValue(property, provider);
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -680,7 +681,7 @@ namespace Acrux.Core
             {
                 if (Equals(entry.Value, entry.Key.GetValueObject(this)))
                     continue;
-                Invalidate(entry.Key.Invalidation);
+                Invalidate(StyledPropertyMetadata.InvalidationOf(entry.Key, this));
                 OnPropertyChanged(entry.Key);
             }
             batch.Clear();
@@ -693,9 +694,9 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (string.IsNullOrWhiteSpace(key))
                 throw new ArgumentException("A dynamic resource key is required.", nameof(key));
-            _properties.SetDynamicValue(property, () => ResolveDynamicResource(key, property.DefaultValue));
-            WatchDynamicResource(key, property.Invalidation);
-            Invalidate(property.Invalidation);
+            _properties.SetDynamicValue(property, () => ResolveDynamicResource(key, property.GetDefaultValue(this)));
+            WatchDynamicResource(key, StyledPropertyMetadata.InvalidationOf(property, this));
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 

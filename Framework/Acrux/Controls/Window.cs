@@ -109,14 +109,18 @@ namespace Acrux.Controls
             StyledProperty.Register<Window, bool>(nameof(IsActive), false, UiInvalidation.Arrange | UiInvalidation.Render);
         public static readonly StyledProperty<SizeToContent> SizeToContentProperty =
             StyledProperty.Register<Window, SizeToContent>(nameof(SizeToContent), SizeToContent.Manual, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Window, BackgroundBrush>(nameof(Background), null, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<Window, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<Window, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<Window, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Arrange);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<Window>(null, UiInvalidation.Arrange);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<Window>(Color.Transparent, UiInvalidation.Arrange);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<Window>(Vector4.Zero, UiInvalidation.Arrange);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<Window>(Vector4.Zero, UiInvalidation.Arrange);
 
         readonly Border _frame = new Border { StyleClass = "window-frame" };
         readonly TextBlock _title = new TextBlock { StyleClass = "window-title" };
@@ -313,29 +317,9 @@ namespace Acrux.Controls
             set { SetValue(SizeToContentProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, value); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
         /// <summary>Where the window's frame sits inside its viewport; the whole viewport when full screen.</summary>
         public RectangleF FrameBounds => _frameBounds;

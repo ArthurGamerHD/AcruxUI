@@ -1,8 +1,26 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Core.Invalidation;
 
 namespace Acrux.Core.PropertySystem
 {
+    // Per-owner metadata of a property shared by several controls (Avalonia's OverrideDefaultValue / AddOwner): what
+    // a given control type's default and invalidation are.
+    internal interface IStyledPropertyMetadata
+    {
+        UiInvalidation InvalidationFor(Control control);
+        object DefaultValueFor(Control control);
+    }
+
+    internal static class StyledPropertyMetadata
+    {
+        public static UiInvalidation InvalidationOf(IStyledProperty property, Control control)
+        {
+            var metadata = property as IStyledPropertyMetadata;
+            return metadata != null && control != null ? metadata.InvalidationFor(control) : property.Invalidation;
+        }
+    }
+
     public interface IStyledProperty
     {
         string Name { get; }
@@ -26,7 +44,7 @@ namespace Acrux.Core.PropertySystem
         bool TryGetDynamicResourceKey(object value, out string key);
     }
 
-    public sealed class StyledProperty<T> : IStyledProperty
+    public sealed class StyledProperty<T> : IStyledProperty, IStyledPropertyMetadata
     {
         internal StyledProperty(
             string name,
@@ -56,6 +74,72 @@ namespace Acrux.Core.PropertySystem
             return control != null && _matches(control);
         }
 
+        // Owner types with their own default / invalidation, and what each control type resolved to. The last matching
+        // owner wins: an owner deriving from another owner of the same property must register after it.
+        List<KeyValuePair<Func<Control, bool>, T>> _defaultOverrides;
+        List<KeyValuePair<Func<Control, bool>, UiInvalidation>> _invalidationOverrides;
+        Dictionary<Type, T> _defaultCache;
+        Dictionary<Type, UiInvalidation> _invalidationCache;
+
+        /// <summary>The same property for <typeparamref name="TOwner"/>, with its own default and invalidation (as
+        /// Avalonia's AddOwner with OverrideDefaultValue): what a control type kept when the property moved to a base.</summary>
+        internal StyledProperty<T> AddOwner<TOwner>(T defaultValue, UiInvalidation invalidation) where TOwner : Control
+        {
+            if (_defaultOverrides == null)
+            {
+                _defaultOverrides = new List<KeyValuePair<Func<Control, bool>, T>>();
+                _invalidationOverrides = new List<KeyValuePair<Func<Control, bool>, UiInvalidation>>();
+            }
+            Func<Control, bool> owns = control => control is TOwner;
+            _defaultOverrides.Add(new KeyValuePair<Func<Control, bool>, T>(owns, defaultValue));
+            _invalidationOverrides.Add(new KeyValuePair<Func<Control, bool>, UiInvalidation>(owns, invalidation));
+            _defaultCache = null;
+            _invalidationCache = null;
+            return this;
+        }
+
+        /// <summary>The default for a control: its type's own (from AddOwner), or the property's.</summary>
+        public T GetDefaultValue(Control control)
+        {
+            if (_defaultOverrides == null || control == null)
+                return DefaultValue;
+            if (_defaultCache == null)
+                _defaultCache = new Dictionary<Type, T>();
+            Type type = control.GetType();
+            T value;
+            if (_defaultCache.TryGetValue(type, out value))
+                return value;
+            value = DefaultValue;
+            foreach (KeyValuePair<Func<Control, bool>, T> entry in _defaultOverrides)
+                if (entry.Key(control))
+                    value = entry.Value;
+            _defaultCache[type] = value;
+            return value;
+        }
+
+        UiInvalidation IStyledPropertyMetadata.InvalidationFor(Control control)
+        {
+            if (_invalidationOverrides == null || control == null)
+                return Invalidation;
+            if (_invalidationCache == null)
+                _invalidationCache = new Dictionary<Type, UiInvalidation>();
+            Type type = control.GetType();
+            UiInvalidation value;
+            if (_invalidationCache.TryGetValue(type, out value))
+                return value;
+            value = Invalidation;
+            foreach (KeyValuePair<Func<Control, bool>, UiInvalidation> entry in _invalidationOverrides)
+                if (entry.Key(control))
+                    value = entry.Value;
+            _invalidationCache[type] = value;
+            return value;
+        }
+
+        object IStyledPropertyMetadata.DefaultValueFor(Control control)
+        {
+            return GetDefaultValue(control);
+        }
+
         public object GetValueObject(Control control)
         {
             if (!Matches(control))
@@ -77,14 +161,15 @@ namespace Acrux.Core.PropertySystem
             if (dependent != null)
             {
                 control.SetStyleValue(this, () => (T)dependent.Resolve(control));
-                control.WatchDynamicResource(dependent.ResourceKey, Invalidation);
+                control.WatchDynamicResource(dependent.ResourceKey, StyledPropertyMetadata.InvalidationOf(this, control));
                 return;
             }
             string resourceKey;
             if (source.TryGetDynamicResourceKey(value, out resourceKey))
             {
-                control.SetStyleValue(this, () => control.ResolveDynamicResource(resourceKey, DefaultValue));
-                control.WatchDynamicResource(resourceKey, Invalidation);
+                T fallback = GetDefaultValue(control);
+                control.SetStyleValue(this, () => control.ResolveDynamicResource(resourceKey, fallback));
+                control.WatchDynamicResource(resourceKey, StyledPropertyMetadata.InvalidationOf(this, control));
             }
             else
                 control.SetStyleValue(this, source.ConvertProvider<T>(value));

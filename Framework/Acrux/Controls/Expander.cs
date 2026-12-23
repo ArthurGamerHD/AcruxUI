@@ -51,18 +51,24 @@ namespace Acrux.Controls
         public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
             StyledProperty.Register<Expander, VerticalAlignment>(nameof(VerticalContentAlignment),
                 VerticalAlignment.Stretch, UiInvalidation.Arrange);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Expander, BackgroundBrush>(nameof(Background), null, UiInvalidation.Render);
-        public static readonly StyledProperty<Color> ForegroundProperty =
-            StyledProperty.Register<Expander, Color>(nameof(Foreground), Color.White, UiInvalidation.Render);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<Expander, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<Expander, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<Expander, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<Expander, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<Expander>(null, UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> ForegroundProperty =
+
+            TemplatedControl.ForegroundProperty.AddOwner<Expander>(Color.White, UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<Expander>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<Expander>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<Expander>(Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<Expander>(Vector4.Zero, UiInvalidation.Measure);
 
         public static readonly RoutedEvent<RoutedEventArgs> CollapsedEvent =
             RoutedEvent.Register<Expander, RoutedEventArgs>(nameof(Collapsed), RoutingStrategies.Bubble);
@@ -184,41 +190,11 @@ namespace Acrux.Controls
             }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color Foreground
-        {
-            get { return GetValue(ForegroundProperty); }
-            set { SetValue(ForegroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
         /// <summary>Raised after the content folded away.</summary>
         public event Action<object, RoutedEventArgs> Collapsed;

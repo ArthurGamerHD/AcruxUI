@@ -41,27 +41,23 @@ namespace Acrux.Controls
         GradientTextureCache.Key _gradientFailed;
         bool _hasGradientFailed;
 
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Border, BackgroundBrush>(
-                "Background", new SolidColorBrush(Color.Transparent),
-                UiInvalidation.Render);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<Border, Color>(
-                nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<Border, Vector4>(nameof(BorderThickness), new Vector4(0f), UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+
+            TemplatedControl.BackgroundProperty.AddOwner<Border>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<Border>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<Border>(new Vector4(0f), UiInvalidation.Measure);
         /// <summary>Border.BoxShadow: the shadows of the border's shape; Acrux draws the first one that is not inset.</summary>
         public static readonly StyledProperty<Acrux.Media.BoxShadows> BoxShadowProperty =
             StyledProperty.Register<Border, Acrux.Media.BoxShadows>(nameof(BoxShadow), null, UiInvalidation.Render);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<Border, Vector4>(
-                nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
+            TemplatedControl.CornerRadiusProperty.AddOwner<Border>(Vector4.Zero, UiInvalidation.Render);
+
 
         internal Color BackgroundColor
         {
@@ -75,18 +71,8 @@ namespace Acrux.Controls
 
         internal Func<Color> BackgroundColorProvider { get; set; }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
         internal Func<Color> BorderColorProvider { get; set; }
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
         bool HasBorderThickness =>
             BorderThickness.X > 0f || BorderThickness.Y > 0f || BorderThickness.Z > 0f || BorderThickness.W > 0f;
@@ -169,20 +155,6 @@ namespace Acrux.Controls
         internal Action Clicked { get; set; }
         internal Action SecondaryClicked { get; set; }
 
-        /// <summary>Top-left, top-right, bottom-right and bottom-left radii, like CornerRadius.</summary>
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set
-            {
-                Vector4 next = Vector4.Max(value, Vector4.Zero);
-                Vector4 current = CornerRadius;
-                if (Math.Abs(current.X - next.X) < 0.001f && Math.Abs(current.Y - next.Y) < 0.001f &&
-                    Math.Abs(current.Z - next.Z) < 0.001f && Math.Abs(current.W - next.W) < 0.001f)
-                    return;
-                SetValue(CornerRadiusProperty, next);
-            }
-        }
 
         internal bool UseGeneratedTexture
         {

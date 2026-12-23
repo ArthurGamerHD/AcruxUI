@@ -1324,6 +1324,16 @@ static partial class Program
         Check(Math.Abs(bar.Value - 2.5f) < 0.0001f && Math.Abs(getFraction(bar.Native) - 0.25f) < 0.0001f,
             "an old client's ProgressBar.Fraction id reaches ProgressBarExtensions (value " + bar.Value + ")");
 
+        // Shared look properties moved up to TemplatedControl: an old client's per-control ids are the base's.
+        var button = new Acrux.Controls.Button();
+        var setPadding = api["Acrux.Controls.Button.set_Padding"] as Action<object, Vector4>;
+        var getBorderBrush = api["Acrux.Controls.Button.get_BorderBrush"] as Func<object, Color>;
+        var getTextBoxFontSize = api["Acrux.Controls.TextBox.get_FontSize"] as Func<object, float>;
+        setPadding(button.Native, new Vector4(3f));
+        Check(button.Padding == new Vector4(3f) && getBorderBrush(button.Native) == new Color(82, 98, 107) &&
+              Math.Abs(getTextBoxFontSize(new Acrux.Controls.TextBox().Native) - 0.72f) < 0.0001f,
+            "old Button/TextBox ids reach the hoisted TemplatedControl properties, with each control's own default");
+
         Assembly toolkitAssembly = typeof(toolkit::Acrux.Rendering.PixelCanvas).Assembly;
         FieldInfo warningField = toolkitAssembly.GetType("Acrux.Toolkit.Server.ExternalInterop")
             .GetField("Warning", BindingFlags.Static | BindingFlags.NonPublic);

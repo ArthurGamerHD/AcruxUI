@@ -6,13 +6,13 @@ namespace Acrux.Addons
         internal KeySelector(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Input.Key> SelectedKeyProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Input.Key>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m0());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> CaptureTextProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m1());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m2());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m3());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m4());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m2());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m3());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TextScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m6());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m7());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m8());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m6());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m7());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Addons_KeySelector.m8());
         public KeySelector() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Addons_KeySelector.m9());
@@ -24,24 +24,18 @@ namespace Acrux.Addons
         public global::Acrux.Core.Input.Key SelectedKey { get { return (global::Acrux.Core.Input.Key)(__UiBridge_Acrux_Addons_KeySelector.m11(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m12(Native, (byte)(value)); } }
         public global::Acrux.Core.Input.Key SelectedValue { get { return (global::Acrux.Core.Input.Key)(__UiBridge_Acrux_Addons_KeySelector.m13(Native)); } }
         public string CaptureText { get { return __UiBridge_Acrux_Addons_KeySelector.m14(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m15(Native, value); } }
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Addons_KeySelector.m16(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m17(Native, value); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Addons_KeySelector.m18(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m19(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Addons_KeySelector.m20(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m21(Native, value); } }
-        public float TextScale { get { return __UiBridge_Acrux_Addons_KeySelector.m22(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m23(Native, value); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Addons_KeySelector.m24(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m25(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Addons_KeySelector.m26(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m27(Native, value); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Addons_KeySelector.m28(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m29(Native, value); } }
-        public bool IsOpen { get { return __UiBridge_Acrux_Addons_KeySelector.m30(Native); } }
-        public global::System.Func<global::Acrux.Core.Input.Key> KeyProvider { get { return ((global::System.Func<global::System.Func<byte>, global::System.Func<global::Acrux.Core.Input.Key>>)(__d6 => __d6 == null ? null : new global::System.Func<global::Acrux.Core.Input.Key>(() => (global::Acrux.Core.Input.Key)(__d6()))))(__UiBridge_Acrux_Addons_KeySelector.m31(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m32(Native, ((global::System.Func<global::System.Func<global::Acrux.Core.Input.Key>, global::System.Func<byte>>)(__d7 => __d7 == null ? null : new global::System.Func<byte>(() => (byte)(__d7()))))(value)); } }
-        public global::System.Action<global::Acrux.Core.Input.Key> SelectionChanged { get { return ((global::System.Func<global::System.Action<byte>, global::System.Action<global::Acrux.Core.Input.Key>>)(__d10 => __d10 == null ? null : new global::System.Action<global::Acrux.Core.Input.Key>((__p10_0) => __d10((byte)(__p10_0)))))(__UiBridge_Acrux_Addons_KeySelector.m33(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m34(Native, ((global::System.Func<global::System.Action<global::Acrux.Core.Input.Key>, global::System.Action<byte>>)(__d11 => __d11 == null ? null : new global::System.Action<byte>((__p11_0) => __d11((global::Acrux.Core.Input.Key)(__p11_0)))))(value)); } }
-        public global::System.Action<global::Acrux.Core.Input.Key> Changed { get { return ((global::System.Func<global::System.Action<byte>, global::System.Action<global::Acrux.Core.Input.Key>>)(__d14 => __d14 == null ? null : new global::System.Action<global::Acrux.Core.Input.Key>((__p14_0) => __d14((byte)(__p14_0)))))(__UiBridge_Acrux_Addons_KeySelector.m35(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m36(Native, ((global::System.Func<global::System.Action<global::Acrux.Core.Input.Key>, global::System.Action<byte>>)(__d15 => __d15 == null ? null : new global::System.Action<byte>((__p15_0) => __d15((global::Acrux.Core.Input.Key)(__p15_0)))))(value)); } }
-        public global::System.Action StateChanged { get { return __UiBridge_Acrux_Addons_KeySelector.m37(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m38(Native, value); } }
-        public void Configure(global::VRageMath.RectangleF @bounds, float @scale)  { __UiBridge_Acrux_Addons_KeySelector.m39(Native, @bounds, @scale); }
-        public void SetSelectedValue(global::Acrux.Core.Input.Key @value, bool @notify = false)  { __UiBridge_Acrux_Addons_KeySelector.m40(Native, (byte)(@value), @notify); }
-        public void Open()  { __UiBridge_Acrux_Addons_KeySelector.m41(Native); }
-        public void Close()  { __UiBridge_Acrux_Addons_KeySelector.m42(Native); }
-        public void CloseSelector()  { __UiBridge_Acrux_Addons_KeySelector.m43(Native); }
-        public static string FormatKey(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Addons_KeySelector.m44((byte)(@key)); }
+        public float TextScale { get { return __UiBridge_Acrux_Addons_KeySelector.m16(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m17(Native, value); } }
+        public bool IsOpen { get { return __UiBridge_Acrux_Addons_KeySelector.m18(Native); } }
+        public global::System.Func<global::Acrux.Core.Input.Key> KeyProvider { get { return ((global::System.Func<global::System.Func<byte>, global::System.Func<global::Acrux.Core.Input.Key>>)(__d6 => __d6 == null ? null : new global::System.Func<global::Acrux.Core.Input.Key>(() => (global::Acrux.Core.Input.Key)(__d6()))))(__UiBridge_Acrux_Addons_KeySelector.m19(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m20(Native, ((global::System.Func<global::System.Func<global::Acrux.Core.Input.Key>, global::System.Func<byte>>)(__d7 => __d7 == null ? null : new global::System.Func<byte>(() => (byte)(__d7()))))(value)); } }
+        public global::System.Action<global::Acrux.Core.Input.Key> SelectionChanged { get { return ((global::System.Func<global::System.Action<byte>, global::System.Action<global::Acrux.Core.Input.Key>>)(__d10 => __d10 == null ? null : new global::System.Action<global::Acrux.Core.Input.Key>((__p10_0) => __d10((byte)(__p10_0)))))(__UiBridge_Acrux_Addons_KeySelector.m21(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m22(Native, ((global::System.Func<global::System.Action<global::Acrux.Core.Input.Key>, global::System.Action<byte>>)(__d11 => __d11 == null ? null : new global::System.Action<byte>((__p11_0) => __d11((global::Acrux.Core.Input.Key)(__p11_0)))))(value)); } }
+        public global::System.Action<global::Acrux.Core.Input.Key> Changed { get { return ((global::System.Func<global::System.Action<byte>, global::System.Action<global::Acrux.Core.Input.Key>>)(__d14 => __d14 == null ? null : new global::System.Action<global::Acrux.Core.Input.Key>((__p14_0) => __d14((byte)(__p14_0)))))(__UiBridge_Acrux_Addons_KeySelector.m23(Native)); } set { __UiBridge_Acrux_Addons_KeySelector.m24(Native, ((global::System.Func<global::System.Action<global::Acrux.Core.Input.Key>, global::System.Action<byte>>)(__d15 => __d15 == null ? null : new global::System.Action<byte>((__p15_0) => __d15((global::Acrux.Core.Input.Key)(__p15_0)))))(value)); } }
+        public global::System.Action StateChanged { get { return __UiBridge_Acrux_Addons_KeySelector.m25(Native); } set { __UiBridge_Acrux_Addons_KeySelector.m26(Native, value); } }
+        public void Configure(global::VRageMath.RectangleF @bounds, float @scale)  { __UiBridge_Acrux_Addons_KeySelector.m27(Native, @bounds, @scale); }
+        public void SetSelectedValue(global::Acrux.Core.Input.Key @value, bool @notify = false)  { __UiBridge_Acrux_Addons_KeySelector.m28(Native, (byte)(@value), @notify); }
+        public void Open()  { __UiBridge_Acrux_Addons_KeySelector.m29(Native); }
+        public void Close()  { __UiBridge_Acrux_Addons_KeySelector.m30(Native); }
+        public void CloseSelector()  { __UiBridge_Acrux_Addons_KeySelector.m31(Native); }
+        public static string FormatKey(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Addons_KeySelector.m32((byte)(@key)); }
     }
     internal static class __UiBridge_Acrux_Addons_KeySelector
     {
@@ -61,35 +55,23 @@ namespace Acrux.Addons
         internal static global::System.Func<object, byte> m13;
         internal static global::System.Func<object, string> m14;
         internal static global::System.Action<object, string> m15;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m16;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m17;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m18;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m19;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m20;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m21;
-        internal static global::System.Func<object, float> m22;
-        internal static global::System.Action<object, float> m23;
-        internal static global::System.Func<object, object> m24;
-        internal static global::System.Action<object, object> m25;
-        internal static global::System.Func<object, global::VRageMath.Color> m26;
-        internal static global::System.Action<object, global::VRageMath.Color> m27;
-        internal static global::System.Func<object, global::VRageMath.Color> m28;
-        internal static global::System.Action<object, global::VRageMath.Color> m29;
-        internal static global::System.Func<object, bool> m30;
-        internal static global::System.Func<object, global::System.Func<byte>> m31;
-        internal static global::System.Action<object, global::System.Func<byte>> m32;
-        internal static global::System.Func<object, global::System.Action<byte>> m33;
-        internal static global::System.Action<object, global::System.Action<byte>> m34;
-        internal static global::System.Func<object, global::System.Action<byte>> m35;
-        internal static global::System.Action<object, global::System.Action<byte>> m36;
-        internal static global::System.Func<object, global::System.Action> m37;
-        internal static global::System.Action<object, global::System.Action> m38;
-        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m39;
-        internal static global::System.Action<object, byte, bool> m40;
-        internal static global::System.Action<object> m41;
-        internal static global::System.Action<object> m42;
-        internal static global::System.Action<object> m43;
-        internal static global::System.Func<byte, string> m44;
+        internal static global::System.Func<object, float> m16;
+        internal static global::System.Action<object, float> m17;
+        internal static global::System.Func<object, bool> m18;
+        internal static global::System.Func<object, global::System.Func<byte>> m19;
+        internal static global::System.Action<object, global::System.Func<byte>> m20;
+        internal static global::System.Func<object, global::System.Action<byte>> m21;
+        internal static global::System.Action<object, global::System.Action<byte>> m22;
+        internal static global::System.Func<object, global::System.Action<byte>> m23;
+        internal static global::System.Action<object, global::System.Action<byte>> m24;
+        internal static global::System.Func<object, global::System.Action> m25;
+        internal static global::System.Action<object, global::System.Action> m26;
+        internal static global::System.Action<object, global::VRageMath.RectangleF, float> m27;
+        internal static global::System.Action<object, byte, bool> m28;
+        internal static global::System.Action<object> m29;
+        internal static global::System.Action<object> m30;
+        internal static global::System.Action<object> m31;
+        internal static global::System.Func<byte, string> m32;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.KeySelector.field_SelectedKeyProperty");
@@ -108,35 +90,23 @@ namespace Acrux.Addons
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte>>(api, "Acrux.Addons.KeySelector.get_SelectedValue");
             m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Addons.KeySelector.get_CaptureText");
             m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Addons.KeySelector.set_CaptureText");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.get_Padding");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.set_Padding");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.get_CornerRadius");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.set_CornerRadius");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.get_BorderThickness");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Addons.KeySelector.set_BorderThickness");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.KeySelector.get_TextScale");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.KeySelector.set_TextScale");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Addons.KeySelector.get_Background");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Addons.KeySelector.set_Background");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.KeySelector.get_Foreground");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.KeySelector.set_Foreground");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.KeySelector.get_BorderBrush");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.KeySelector.set_BorderBrush");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.KeySelector.get_IsOpen");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<byte>>>(api, "Acrux.Addons.KeySelector.get_KeyProvider");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<byte>>>(api, "Acrux.Addons.KeySelector.set_KeyProvider");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.get_SelectionChanged");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.set_SelectionChanged");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.get_Changed");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.set_Changed");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Addons.KeySelector.get_StateChanged");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Addons.KeySelector.set_StateChanged");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Addons.KeySelector.Configure`0(global::VRageMath.RectangleF,float)");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, byte, bool>>(api, "Acrux.Addons.KeySelector.SetSelectedValue`0(byte,bool)");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.Open`0()");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.Close`0()");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.CloseSelector`0()");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<byte, string>>(api, "Acrux.Addons.KeySelector.FormatKey`0(byte)s");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.KeySelector.get_TextScale");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.KeySelector.set_TextScale");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.KeySelector.get_IsOpen");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<byte>>>(api, "Acrux.Addons.KeySelector.get_KeyProvider");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<byte>>>(api, "Acrux.Addons.KeySelector.set_KeyProvider");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.get_SelectionChanged");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.set_SelectionChanged");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.get_Changed");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<byte>>>(api, "Acrux.Addons.KeySelector.set_Changed");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Addons.KeySelector.get_StateChanged");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Addons.KeySelector.set_StateChanged");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF, float>>(api, "Acrux.Addons.KeySelector.Configure`0(global::VRageMath.RectangleF,float)");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, byte, bool>>(api, "Acrux.Addons.KeySelector.SetSelectedValue`0(byte,bool)");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.Open`0()");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.Close`0()");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Addons.KeySelector.CloseSelector`0()");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<byte, string>>(api, "Acrux.Addons.KeySelector.FormatKey`0(byte)s");
         }
     }
 }

@@ -5,12 +5,12 @@ namespace Acrux.Controls
     {
         protected internal TabItem(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsSelectedProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m0());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m1());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m2());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m3());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m4());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> FontSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m6());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m1());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m2());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m3());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m4());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m5());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> FontSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m6());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Dock> TabStripPlacementProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Dock>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m7());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> HeaderTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m8());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> IconProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m9());
@@ -22,17 +22,11 @@ namespace Acrux.Controls
         public object Header { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m19(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m20(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
         public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m21(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m22(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
         public bool IsSelected { get { return __UiBridge_Acrux_Controls_TabItem.m23(Native); } set { __UiBridge_Acrux_Controls_TabItem.m24(Native, value); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_TabItem.m25(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m26(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_TabItem.m27(Native); } set { __UiBridge_Acrux_Controls_TabItem.m28(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_TabItem.m29(Native); } set { __UiBridge_Acrux_Controls_TabItem.m30(Native, value); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_TabItem.m31(Native); } set { __UiBridge_Acrux_Controls_TabItem.m32(Native, value); } }
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Controls_TabItem.m33(Native); } set { __UiBridge_Acrux_Controls_TabItem.m34(Native, value); } }
-        public float FontSize { get { return __UiBridge_Acrux_Controls_TabItem.m35(Native); } set { __UiBridge_Acrux_Controls_TabItem.m36(Native, value); } }
-        internal global::Acrux.Controls.TabControl Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.TabControl>(__UiBridge_Acrux_Controls_TabItem.m37(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m38(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal void SetGeneratedHeader(global::Acrux.Core.VisualElement @visual, bool @isText)  { __UiBridge_Acrux_Controls_TabItem.m39(Native, global::Acrux.Toolkit.Ui.Native(@visual), @isText); }
+        internal global::Acrux.Controls.TabControl Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.TabControl>(__UiBridge_Acrux_Controls_TabItem.m25(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m26(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal void SetGeneratedHeader(global::Acrux.Core.VisualElement @visual, bool @isText)  { __UiBridge_Acrux_Controls_TabItem.m27(Native, global::Acrux.Toolkit.Ui.Native(@visual), @isText); }
         public TabItem() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.TabItem) ? __UiBridge_Acrux_Controls_TabItem.m40() : __UiBridge_Acrux_Controls_TabItem.m41(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.TabItem) ? __UiBridge_Acrux_Controls_TabItem.m28() : __UiBridge_Acrux_Controls_TabItem.m29(this));
         }
     }
     internal static class __UiBridge_Acrux_Controls_TabItem
@@ -64,21 +58,9 @@ namespace Acrux.Controls
         internal static global::System.Action<object, bool> m24;
         internal static global::System.Func<object, object> m25;
         internal static global::System.Action<object, object> m26;
-        internal static global::System.Func<object, global::VRageMath.Color> m27;
-        internal static global::System.Action<object, global::VRageMath.Color> m28;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m29;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m30;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m31;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m32;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m33;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m34;
-        internal static global::System.Func<object, float> m35;
-        internal static global::System.Action<object, float> m36;
-        internal static global::System.Func<object, object> m37;
-        internal static global::System.Action<object, object> m38;
-        internal static global::System.Action<object, object, bool> m39;
-        internal static global::System.Func<object> m40;
-        internal static global::System.Func<object, object> m41;
+        internal static global::System.Action<object, object, bool> m27;
+        internal static global::System.Func<object> m28;
+        internal static global::System.Func<object, object> m29;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_IsSelectedProperty");
@@ -106,23 +88,11 @@ namespace Acrux.Controls
             m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Content");
             m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TabItem.get_IsSelected");
             m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TabItem.set_IsSelected");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Background");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Background");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TabItem.get_BorderBrush");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TabItem.set_BorderBrush");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.get_BorderThickness");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.set_BorderThickness");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.get_CornerRadius");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.set_CornerRadius");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.get_Padding");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TabItem.set_Padding");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TabItem.get_FontSize");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TabItem.set_FontSize");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Owner");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Owner");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.TabItem.SetGeneratedHeader`0(object,bool)");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.ctor()");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.ctor()#remote");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Owner");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Owner");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.TabItem.SetGeneratedHeader`0(object,bool)");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.ctor()");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.ctor()#remote");
         }
     }
 }

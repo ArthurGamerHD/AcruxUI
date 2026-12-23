@@ -538,6 +538,9 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             // get the same reply, and the first call is logged with Hint, the replacement to use.
             public bool Direct;
             public string Hint;
+            // The member moved to a base type (a shared property hoisted for Avalonia parity): the old id is the base's
+            // under another name, served as is and not logged (clients are not asked to change anything).
+            public bool Inherited;
         }
 
         readonly List<LegacyMember> _legacy = new List<LegacyMember>();
@@ -601,6 +604,25 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     AddDirectLegacy(id, wire, owner, kind, name);
                     continue;
                 }
+                if (!stillServed)
+                {
+                    // Gone from its type but inherited from a base: serve the base's id under the old one.
+                    string inherited = InheritedId(owner, typeName, id, wire);
+                    if (inherited != null)
+                    {
+                        ISymbol baseMember = _served[inherited].Member;
+                        _legacy.Add(new LegacyMember
+                        {
+                            OldId = id,
+                            NewId = inherited,
+                            Wire = _served[inherited].Wire,
+                            OldName = typeName + "." + name,
+                            NewName = baseMember.ContainingType.ToDisplayString() + "." + baseMember.Name,
+                            Inherited = true,
+                        });
+                        continue;
+                    }
+                }
                 if (StillDeclared(owner, name, kind))
                     continue;
 
@@ -636,6 +658,20 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         // A shipped id still served by its own member, which clients are no longer meant to call: the member went
         // internal (and is not an Advanced member) with an obsolete Acrux.Extensions forwarder naming its replacement,
         // or is marked [ClientObsolete] on the type.
+        // The id of the same member on the nearest base type that serves it with the same wire, or null.
+        string InheritedId(INamedTypeSymbol owner, string typeName, string id, string wire)
+        {
+            string rest = id.Substring(typeName.Length);
+            for (INamedTypeSymbol current = owner.BaseType; current != null; current = current.BaseType)
+            {
+                string candidate = WireName(current) + rest;
+                (string Wire, ISymbol Member) served;
+                if (_served.TryGetValue(candidate, out served) && WithoutGlobal(served.Wire) == wire)
+                    return candidate;
+            }
+            return null;
+        }
+
         void AddDirectLegacy(string id, string wire, INamedTypeSymbol owner, string kind, string name)
         {
             // A client resolves its static fields when their type initializes, whether the mod uses them or not.
@@ -840,7 +876,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             foreach (var legacy in _legacy)
             {
                 // Field ids are resolved by a client's type initializers, not by the mod's own code: served, not logged.
-                if (legacy.OldId.Contains(".field_") || legacy.OldId.Contains(".setfield_"))
+                if (legacy.OldId.Contains(".field_") || legacy.OldId.Contains(".setfield_") || legacy.Inherited)
                     continue;
                 List<string> args;
                 bool returns;
@@ -894,7 +930,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             sb.AppendLine("// Members released clients may still ask for, served by the Acrux.Extensions member named after each.");
             foreach (var legacy in _legacy.OrderBy(l => l.OldId, StringComparer.Ordinal))
                 sb.Append("// legacy member ").Append(legacy.OldId).Append(" : ").Append(WithoutGlobal(legacy.Wire))
-                    .Append(" -> ").AppendLine(legacy.Direct ? "(served directly) " + legacy.Hint : legacy.NewName);
+                    .Append(" -> ").AppendLine(legacy.Direct ? "(served directly) " + legacy.Hint
+                        : legacy.Inherited ? "(inherited) " + legacy.NewName : legacy.NewName);
             foreach (var hook in _serverOnlyHooks.OrderBy(h => h.Key, StringComparer.Ordinal))
                 sb.Append("// legacy member ").Append(hook.Key).Append(" : ").Append(WithoutGlobal(hook.Value))
                     .AppendLine(" -> (hook of an obsolete virtual, for older ClientApis)");

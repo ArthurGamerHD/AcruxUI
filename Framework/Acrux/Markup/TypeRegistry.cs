@@ -374,7 +374,7 @@ namespace Acrux.Markup
                 case "Name": control.Name = value; return true;
                 case "Classes": control.StyleClass = value; return true;
                 case "Opacity": control.Opacity = (float)_converter.Convert(value, typeof(float)); return true;
-                case "IsVisible": control.Visible = (bool)_converter.Convert(value, typeof(bool)); return true;
+                case "IsVisible": control.IsVisible = (bool)_converter.Convert(value, typeof(bool)); return true;
                 case "IsEnabled": control.Enabled = (bool)_converter.Convert(value, typeof(bool)); return true;
                 case "Cursor":
                     control.Cursor = (PointerCursor)_converter.Convert(
@@ -470,7 +470,7 @@ namespace Acrux.Markup
                 // As the compiled view: a bound Classes sets the style classes (a space-separated list).
                 case "Classes": return value => control.StyleClass = value as string;
                 case "Opacity": return value => control.Opacity = (float)value;
-                case "IsVisible": return value => control.Visible = (bool)value;
+                case "IsVisible": return value => control.IsVisible = (bool)value;
                 case "IsEnabled": return value => control.Enabled = (bool)value;
                 case "Cursor": return value => control.Cursor = (PointerCursor)value;
                 case "Width": return value => control.Width = (float)value;
@@ -522,6 +522,15 @@ namespace Acrux.Markup
             if (owner == null)
                 throw new InvalidOperationException(
                     "TemplateBinding can only be used inside a ControlTemplate.");
+            // A Button keeps its content itself (text it draws, or a visual it hosts): a ContentPresenter bound to its
+            // Content becomes where it puts it, as its PART_ContentPresenter would.
+            var presenter = target as Acrux.Controls.ContentPresenter;
+            if (owner is Acrux.Controls.Button && presenter != null &&
+                (propertyName == "Content" || propertyName == "ContentTemplate"))
+            {
+                presenter.HostsTemplatedContent = true;
+                return;
+            }
             IStyledProperty source = FindStyledProperty(owner, propertyName);
             var subscription = new TemplateBindingSubscription(
                 owner, source, setter);

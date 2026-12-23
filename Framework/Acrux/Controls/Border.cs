@@ -227,13 +227,9 @@ namespace Acrux.Controls
                 if (background != null && !string.IsNullOrWhiteSpace(mask.Source))
                 {
                     Transform transform = RenderTransform;
-                    float rotation = transform == null ? 0f : transform.RotationRadians;
+                    // The rotation is the context's (VisualElement.PushRenderTransform), as for any element.
+                    const float rotation = 0f;
                     RectangleF maskBounds = ImageBrush.Arrange(Bounds, mask.Stretch);
-                    if (transform != null)
-                    {
-                        Vector2 shift = transform.RotationShift;
-                        maskBounds = new RectangleF(maskBounds.X + shift.X, maskBounds.Y + shift.Y, maskBounds.Width, maskBounds.Height);
-                    }
                     if (gradient != null && DrawMaskedGradient(context, gradient, mask.Source, maskBounds, rotation))
                         return;
                     DisposeGradientTexture();

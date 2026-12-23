@@ -340,13 +340,30 @@ namespace Acrux.Controls
         {
             _chrome = GetTemplateChild<Border>("PART_Chrome");
             _outline = GetTemplateChild<Border>("PART_Outline");
-            _presenter = GetTemplateChild<Decorator>("PART_ContentPresenter");
+            _presenter = GetTemplateChild<Decorator>("PART_ContentPresenter") ?? FindContentHost(TemplateRoot);
             if (_presenter != null && _content != null)
             {
                 VisualElement content = _content;
                 _presenter.Child = content;
                 _content = content;
             }
+        }
+
+        // A ContentPresenter of the template bound to Content ({TemplateBinding Content}), when none is named.
+        static Decorator FindContentHost(VisualElement element)
+        {
+            if (element == null)
+                return null;
+            var presenter = element as ContentPresenter;
+            if (presenter != null && presenter.HostsTemplatedContent)
+                return presenter;
+            foreach (VisualElement child in element.VisualChildren)
+            {
+                Decorator found = FindContentHost(child);
+                if (found != null)
+                    return found;
+            }
+            return null;
         }
 
         protected override void OnTemplateChanging()

@@ -15,6 +15,9 @@ namespace Acrux.Controls
     /// </summary>
     public sealed class ContentPresenter : Decorator
     {
+        // Bound to its templated parent's Content ({TemplateBinding Content}) where that parent hosts its content itself.
+        internal bool HostsTemplatedContent { get; set; }
+
         public static readonly StyledProperty<object> ContentProperty =
             StyledProperty.Register<ContentPresenter, object>(nameof(Content), null, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =

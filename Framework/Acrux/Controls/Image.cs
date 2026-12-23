@@ -52,16 +52,12 @@ namespace Acrux.Controls
             if (string.IsNullOrWhiteSpace(Source) || Bounds.Width <= 0f || Bounds.Height <= 0f)
                 return;
             Transform transform = RenderTransform;
-            float rotation = transform == null ? 0f : transform.RotationRadians;
+            // The rotation is the context's (VisualElement.PushRenderTransform), as for any element.
+            const float rotation = 0f;
             Vector2 sourceSize;
             RectangleF target = context.Textures.TryGetSize(TextureSource.FromKey(Source), out sourceSize)
                 ? ImageBrush.Arrange(Bounds, Stretch, sourceSize, StretchDirection)
                 : ImageBrush.Arrange(Bounds, Stretch);
-            if (transform != null)
-            {
-                Vector2 shift = transform.RotationShift;
-                target = new RectangleF(target.X + shift.X, target.Y + shift.Y, target.Width, target.Height);
-            }
             if (target.Width <= Bounds.Width + .01f && target.Height <= Bounds.Height + .01f)
             {
                 context.Texture(Source, target, Color.White, true, rotation);

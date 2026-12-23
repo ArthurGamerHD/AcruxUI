@@ -886,6 +886,9 @@ namespace Acrux.Core
             Vector2 offset = transform.Offset;
             if (offset != Vector2.Zero)
                 return context.PushTranslate(offset);
+            float radians = transform.RotationRadians;
+            if (radians != 0f)
+                return context.PushRotate(RenderTransformOrigin.ToPixels(Bounds) + transform.RotationCenter, radians);
             Vector2 factor = transform.ScaleFactor;
             float scale = Math.Min(factor.X, factor.Y);
             return Math.Abs(scale - 1f) < 0.0001f ? null : context.PushScale(RenderTransformOrigin.ToPixels(Bounds), Math.Max(0f, scale));
@@ -904,7 +907,7 @@ namespace Acrux.Core
                 {
                     // Like renderer, skip subtrees wholly outside the clip: a scrolled list would otherwise
                     // emit sprites for every off-screen row. Rotated or scaled children may draw beyond their bounds.
-                    if (child.RenderTransform == null && context.IsOutsideClip(child.Bounds))
+                    if (child.RenderTransform == null && !context.IsRotated && context.IsOutsideClip(child.Bounds))
                         child.ClearInvalidation(UiInvalidation.Render);
                     else
                         child.DrawTree(context);

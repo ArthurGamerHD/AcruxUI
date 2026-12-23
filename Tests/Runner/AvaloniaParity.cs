@@ -40,6 +40,7 @@ static partial class Program
         RotateCenterChecks();
         SolidBrushOpacityChecks();
         ImageBrushMarkupChecks();
+        TemplatePartStyleChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1256,6 +1257,64 @@ static partial class Program
         var unsized = Frame(new T.Controls.Border { Width = 20, Height = 20, Background = new T.Styling.ImageBrush("SquareSimple") { SourceRect = T.Styling.RelativeRect.Parse("25%,25%,50%,50%") } });
         Check(unsized.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 40f) < 1f),
             "a SourceRect in % crops without knowing the texture's size");
+    }
+
+    // A dock collapse button (the dock library's): style setters reach Path template parts when the button's class
+    // changes from code, a Path honours RenderTransform, and a ContentPresenter takes the button's content.
+    static void TemplatePartStyleChecks()
+    {
+        var sheet = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\">" +
+            "<Style Selector=\"Button.dock-collapse\"><Setter Property=\"Template\"><ControlTemplate>" +
+            "<Border Background=\"{TemplateBinding Background}\"><StackPanel>" +
+            "<Path Classes=\"dock-collapse-glyph\" Width=\"14\" Height=\"8\" Data=\"M1,1 L7,7 L13,1\" Stroke=\"{TemplateBinding Foreground}\" StrokeThickness=\"2\" />" +
+            "<Path Classes=\"dock-collapse-open\" Width=\"14\" Height=\"8\" Data=\"M1,1 L7,7 L13,1\" Stroke=\"White\" StrokeThickness=\"2\" />" +
+            "<Path Classes=\"dock-collapse-folded\" Width=\"14\" Height=\"8\" Data=\"M1,1 L7,7 L13,1\" Stroke=\"White\" StrokeThickness=\"2\" />" +
+            "</StackPanel></Border></ControlTemplate></Setter></Style>" +
+            "<Style Selector=\"Button.dock-collapse.collapsed Path.dock-collapse-glyph\"><Setter Property=\"RenderTransform\" Value=\"rotate(-90deg)\" /></Style>" +
+            "<Style Selector=\"Button.dock-collapse Path.dock-collapse-folded\"><Setter Property=\"IsVisible\" Value=\"False\" /></Style>" +
+            "<Style Selector=\"Button.dock-collapse.collapsed Path.dock-collapse-open\"><Setter Property=\"IsVisible\" Value=\"False\" /></Style>" +
+            "<Style Selector=\"Button.content-host\"><Setter Property=\"Template\"><ControlTemplate>" +
+            "<Border><ContentPresenter Content=\"{TemplateBinding Content}\" /></Border>" +
+            "</ControlTemplate></Setter></Style>" +
+            "</Styles>");
+        var button = new T.Controls.Button();
+        button.Classes.Add("dock-collapse");
+        var hosted = new T.Controls.Button { Content = "hosted text" };
+        hosted.Classes.Add("content-host");
+        var panel = new T.Layout.StackPanel { Styles = sheet };
+        panel.AddChild(button);
+        panel.AddChild(hosted);
+        var host = Host(panel, 200, 200);
+        host.Draw(new List<MySprite>());
+        Func<string, T.Controls.Shapes.Path> part = name => Descendants<T.Controls.Shapes.Path>(button).FirstOrDefault(p => p.Classes.Contains(name));
+        Check(part("dock-collapse-glyph") != null && part("dock-collapse-glyph").RenderTransform == null &&
+              part("dock-collapse-open").IsVisible && !part("dock-collapse-folded").IsVisible,
+            "descendant selectors reach Path template parts (folded hidden, open shown)");
+        button.Classes.Set("collapsed", true);
+        host.Draw(new List<MySprite>());
+        Check(part("dock-collapse-glyph").RenderTransform is T.Styling.RotateTransform && !part("dock-collapse-open").IsVisible,
+            "a class set from code restyles the template parts (glyph rotated, open hidden: " +
+            part("dock-collapse-glyph").RenderTransform + ", " + part("dock-collapse-open").IsVisible + ")");
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        // Path draws a dynamic texture through context.DrawTexture (none in this host): an Image stands in.
+        // Left-top in its 40x20 parent: center (7,4), turned 90° about the parent's center (20,10) lands at (26,-3).
+        var child = new T.Controls.Image { Width = 14, Height = 8, Source = "SquareSimple", Stretch = T.Styling.Stretch.Fill,
+            HorizontalAlignment = T.Core.HorizontalAlignment.Left, VerticalAlignment = T.Core.VerticalAlignment.Top };
+        var turned = new T.Controls.Border { Width = 40, Height = 20, Child = child, RenderTransform = new T.Styling.RotateTransform(90f),
+            HorizontalAlignment = T.Core.HorizontalAlignment.Left, VerticalAlignment = T.Core.VerticalAlignment.Top };
+        var turnedHost = Host(new T.Controls.Border { Child = turned }, 100, 100);
+        var turnedSprites = new List<MySprite>();
+        turnedHost.Draw(turnedSprites);
+        MySprite pathSprite = turnedSprites.LastOrDefault(sp => sp.Type == SpriteType.TEXTURE);
+        Check(Math.Abs(pathSprite.RotationOrScale - (float)Math.PI / 2f) < 0.01f &&
+              pathSprite.Position.HasValue && Math.Abs(pathSprite.Position.Value.X - 26f) < 1f && Math.Abs(pathSprite.Position.Value.Y + 3f) < 1f,
+            "a child turns with its rotated parent, about the parent's origin (" + pathSprite.Position + ", " + pathSprite.RotationOrScale + ")");
+        sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Count(sp => sp.Data == "hosted text") == 1,
+            "{TemplateBinding Content} on a Button's ContentPresenter shows its content once (" + sprites.Count(sp => sp.Data == "hosted text") + ")");
     }
 
     static void PointerCaptureChecks()

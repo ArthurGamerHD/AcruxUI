@@ -48,6 +48,9 @@ namespace Acrux.Core
         public static readonly StyledProperty<BackgroundBrush> OpacityMaskProperty =
             StyledProperty.Register<Control, BackgroundBrush>(
                 nameof(OpacityMask), null, UiInvalidation.Render);
+        /// <summary>Visual.IsVisible, settable by styles (a local value wins, as in Avalonia).</summary>
+        public static readonly StyledProperty<bool> IsVisibleProperty =
+            StyledProperty.Register<Control, bool>(nameof(IsVisible), true, UiInvalidation.Measure);
         public static readonly StyledProperty<Transform> RenderTransformProperty =
             StyledProperty.Register<Control, Transform>(
                 nameof(RenderTransform), null, UiInvalidation.Render);
@@ -135,7 +138,7 @@ namespace Acrux.Core
             }
         }
         /// <summary>Whether the control is shown and takes part in layout.</summary>
-        public bool IsVisible { get { return Visible; } set { Visible = value; } }
+        public bool IsVisible { get { return Visible; } set { SetValue(IsVisibleProperty, value); } }
 
         /// <summary>Whether the control takes input (false sets :disabled).</summary>
         public bool IsEnabled { get { return Enabled; } set { Enabled = value; } }
@@ -530,7 +533,7 @@ namespace Acrux.Core
             if (!_properties.SetValue(property, value))
                 return;
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
         }
 
         /// <summary>AvaloniaObject.IsSet: whether the property has a value of its own (local, style or resource).</summary>
@@ -551,7 +554,7 @@ namespace Acrux.Core
             if (!_properties.SetAnimatedValue(property, value))
                 return false;
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
             return true;
         }
 
@@ -560,7 +563,7 @@ namespace Acrux.Core
             if (!_properties.ClearAnimatedValue(property))
                 return false;
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
             return true;
         }
 
@@ -633,7 +636,7 @@ namespace Acrux.Core
             if (!_properties.ClearValue(property))
                 return;
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
         }
 
         internal void SetStyleValue<T>(StyledProperty<T> property, Func<T> provider)
@@ -650,7 +653,7 @@ namespace Acrux.Core
             }
             _properties.SetStyleValue(property, provider);
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
         }
 
         // Re-applying styles (on every pseudo-class change) clears and re-sets each style value. Inside a batch
@@ -682,7 +685,7 @@ namespace Acrux.Core
                 if (Equals(entry.Value, entry.Key.GetValueObject(this)))
                     continue;
                 Invalidate(StyledPropertyMetadata.InvalidationOf(entry.Key, this));
-                OnPropertyChanged(entry.Key);
+                RaisePropertyChanged(entry.Key);
             }
             batch.Clear();
             _styleBatchBuffer = batch;
@@ -697,7 +700,7 @@ namespace Acrux.Core
             _properties.SetDynamicValue(property, () => ResolveDynamicResource(key, property.GetDefaultValue(this)));
             WatchDynamicResource(key, StyledPropertyMetadata.InvalidationOf(property, this));
             Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
-            OnPropertyChanged(property);
+            RaisePropertyChanged(property);
         }
 
         public void WatchDynamicResource(string key, UiInvalidation invalidation)
@@ -818,7 +821,7 @@ namespace Acrux.Core
                 _properties.ClearStyleValues(CaptureStyleValue);
                 return;
             }
-            UiInvalidation invalidation = _properties.ClearStyleValues(OnPropertyChanged);
+            UiInvalidation invalidation = _properties.ClearStyleValues(RaisePropertyChanged);
             if (invalidation != UiInvalidation.None)
                 Invalidate(invalidation);
         }
@@ -828,6 +831,14 @@ namespace Acrux.Core
         /// description. Null outside diagnostics, so it costs one null check.
         /// </summary>
         public static Action<Control, string> ChangeTrace;
+
+        // Every styled-property change: keeps the visibility flag in step with IsVisibleProperty, then notifies.
+        void RaisePropertyChanged(IStyledProperty property)
+        {
+            if (ReferenceEquals(property, IsVisibleProperty))
+                Visible = GetValue(IsVisibleProperty);
+            OnPropertyChanged(property);
+        }
 
         protected virtual void OnPropertyChanged(IStyledProperty property)
         {

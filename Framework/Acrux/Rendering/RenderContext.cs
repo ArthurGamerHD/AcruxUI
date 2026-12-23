@@ -30,6 +30,64 @@ namespace Acrux.Rendering
             return _renderOffset + point * RenderScaling;
         }
 
+        // RenderTransform rotations in effect, in pixels: a point p is drawn at R(_rotation) p + _rotationOffset.
+        // Sprites turn with it (textures rotate about their center; text moves, glyphs stay upright: LCD text
+        // cannot turn). Fills and clips stay axis-aligned.
+        float _rotation;
+        Vector2 _rotationOffset;
+
+        internal bool IsRotated => _rotation != 0f;
+
+        // Turns everything drawn until disposal by radians about center (logical units).
+        internal IDisposable PushRotate(Vector2 center, float radians)
+        {
+            float previous = _rotation;
+            Vector2 previousOffset = _rotationOffset;
+            Vector2 c = ToPixels(center);
+            // outer(R(phi)(p - c) + c) = R(theta + phi) p + R(theta)(c - R(phi) c) + t
+            Vector2 turned = Rotate(c, radians);
+            _rotationOffset = previousOffset + Rotate(c - turned, previous);
+            _rotation = previous + radians;
+            return new RotateScope(this, previous, previousOffset);
+        }
+
+        static Vector2 Rotate(Vector2 point, float radians)
+        {
+            if (radians == 0f)
+                return point;
+            float cos = (float)Math.Cos(radians), sin = (float)Math.Sin(radians);
+            return new Vector2(point.X * cos - point.Y * sin, point.X * sin + point.Y * cos);
+        }
+
+        Vector2 Turn(Vector2 pixels)
+        {
+            return _rotation == 0f ? pixels : Rotate(pixels, _rotation) + _rotationOffset;
+        }
+
+        sealed class RotateScope : IDisposable
+        {
+            readonly RenderContext _context;
+            readonly float _rotation;
+            readonly Vector2 _offset;
+            bool _disposed;
+
+            public RotateScope(RenderContext context, float rotation, Vector2 offset)
+            {
+                _context = context;
+                _rotation = rotation;
+                _offset = offset;
+            }
+
+            public void Dispose()
+            {
+                if (_disposed)
+                    return;
+                _disposed = true;
+                _context._rotation = _rotation;
+                _context._rotationOffset = _offset;
+            }
+        }
+
         // Scales everything drawn until disposal by scale around origin.
         internal IDisposable PushScale(Vector2 origin, float scale)
         {
@@ -418,7 +476,14 @@ namespace Acrux.Rendering
             Color color,
             float rotation = 0f)
         {
-            _renderer.DrawTexture(texture, ToPixels(bounds), ApplyOpacity(color), rotation);
+            RectangleF pixels = ToPixels(bounds);
+            if (_rotation != 0f)
+            {
+                Vector2 center = Turn(pixels.Center);
+                pixels = new RectangleF(center - pixels.Size * .5f, pixels.Size);
+                rotation += _rotation;
+            }
+            _renderer.DrawTexture(texture, pixels, ApplyOpacity(color), rotation);
         }
 
         public void Texture(
@@ -459,7 +524,7 @@ namespace Acrux.Rendering
             _renderer.DrawText(
                 font,
                 text,
-                ToPixels(position),
+                Turn(ToPixels(position)),
                 scale * RenderScaling,
                 ApplyOpacity(color),
                 horizontalAlignment,

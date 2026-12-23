@@ -69,6 +69,7 @@ static partial class Program
         ComboBoxItemsPanelChecks();
         MenuItemsPanelChecks();
         HoldingChecks();
+        FocusChangingChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1192,6 +1193,33 @@ static partial class Program
         host.VisualTree.HandleInput(input);
         Check(states.SequenceEqual(new[] { T.Core.Input.HoldingState.Started, T.Core.Input.HoldingState.Cancelled }),
             "moving away cancels a started hold (" + string.Join(",", states) + ")");
+    }
+
+    // InputElement: LosingFocus, GettingFocus (cancel, redirect).
+    static void FocusChangingChecks()
+    {
+        var a = new T.Controls.Button { Content = "a" };
+        var b = new T.Controls.Button { Content = "b" };
+        var c = new T.Controls.Button { Content = "c" };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(a);
+        panel.Add(b);
+        panel.Add(c);
+        var host = Host(panel, 100, 100);
+        var log = new List<string>();
+        panel.LosingFocus += (sender, e) => log.Add("losing " + ((T.Controls.Button)e.OldFocusedElement).Content);
+        panel.GettingFocus += (sender, e) => log.Add("getting " + ((T.Controls.Button)e.NewFocusedElement).Content);
+        a.Focus();
+        b.Focus();
+        Check(b.IsFocused && string.Join(",", log) == "getting a,losing a,getting b", "LosingFocus then GettingFocus are raised before focus moves (" + string.Join(",", log) + ")");
+        Action<object, T.Core.Input.FocusChangingEventArgs> cancel = (sender, e) => e.Cancel = true;
+        c.GettingFocus += cancel;
+        c.Focus();
+        Check(b.IsFocused && !c.IsFocused, "Cancel in GettingFocus keeps focus where it was");
+        c.GettingFocus -= cancel;
+        b.LosingFocus += (sender, e) => { if (e.NewFocusedElement == c) e.NewFocusedElement = a; };
+        c.Focus();
+        Check(a.IsFocused && !c.IsFocused, "setting NewFocusedElement redirects focus");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

@@ -334,6 +334,12 @@ namespace Acrux.Core
             RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(DoubleTapped), RoutingStrategies.Bubble);
         public static readonly RoutedEvent<TappedEventArgs> RightTappedEvent =
             RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(RightTapped), RoutingStrategies.Bubble);
+        /// <summary>InputElement.LosingFocusEvent: before the focused element (or one inside this) loses focus.</summary>
+        public static readonly RoutedEvent<FocusChangingEventArgs> LosingFocusEvent =
+            RoutedEvent.Register<VisualElement, FocusChangingEventArgs>(nameof(LosingFocus), RoutingStrategies.Bubble);
+        /// <summary>InputElement.GettingFocusEvent: before this element (or one inside it) takes focus.</summary>
+        public static readonly RoutedEvent<FocusChangingEventArgs> GettingFocusEvent =
+            RoutedEvent.Register<VisualElement, FocusChangingEventArgs>(nameof(GettingFocus), RoutingStrategies.Bubble);
         /// <summary>Gestures.HoldingEvent: a press held without moving away (see IsHoldingEnabled, IsHoldWithMouseEnabled).</summary>
         public static readonly RoutedEvent<HoldingRoutedEventArgs> HoldingEvent =
             RoutedEvent.Register<VisualElement, HoldingRoutedEventArgs>(nameof(Holding), RoutingStrategies.Bubble);
@@ -389,6 +395,12 @@ namespace Acrux.Core
         public event Action<object, TappedEventArgs> DoubleTapped;
         /// <summary>A secondary (right) click: pressed and released on the same element.</summary>
         public event Action<object, TappedEventArgs> RightTapped;
+        /// <summary>InputElement.LosingFocus: focus is about to leave this element (or one inside it); Cancel keeps it,
+        /// NewFocusedElement redirects it.</summary>
+        public event Action<object, FocusChangingEventArgs> LosingFocus;
+        /// <summary>InputElement.GettingFocus: this element (or one inside it) is about to take focus; Cancel refuses it,
+        /// NewFocusedElement redirects it.</summary>
+        public event Action<object, FocusChangingEventArgs> GettingFocus;
         /// <summary>Gestures.Holding: a press held past the hold time (Started), then released (Completed) or moved
         /// away (Cancelled).</summary>
         public event Action<object, HoldingRoutedEventArgs> Holding;
@@ -411,6 +423,8 @@ namespace Acrux.Core
         internal static readonly Action<VisualElement, TappedEventArgs> RaiseDoubleTappedOn = (el, e) => Invoke(el.DoubleTapped, el, e);
         internal static readonly Action<VisualElement, TappedEventArgs> RaiseRightTappedOn = (el, e) => Invoke(el.RightTapped, el, e);
         internal static readonly Action<VisualElement, HoldingRoutedEventArgs> RaiseHoldingOn = (el, e) => Invoke(el.Holding, el, e);
+        internal static readonly Action<VisualElement, FocusChangingEventArgs> RaiseLosingFocusOn = (el, e) => Invoke(el.LosingFocus, el, e);
+        internal static readonly Action<VisualElement, FocusChangingEventArgs> RaiseGettingFocusOn = (el, e) => Invoke(el.GettingFocus, el, e);
 
         // Instance handlers skip an event already handled, as Avalonia's do by default.
         static void Invoke<TArgs>(Action<object, TArgs> handler, VisualElement sender, TArgs e) where TArgs : RoutedEventArgs

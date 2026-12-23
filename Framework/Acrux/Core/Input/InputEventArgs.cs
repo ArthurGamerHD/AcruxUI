@@ -59,6 +59,27 @@ namespace Acrux.Core.Input
     }
 
     /// <summary>Avalonia's GotFocusEventArgs: how the element got focus.</summary>
+    /// <summary>FocusChangingEventArgs: LosingFocus and GettingFocus, raised before focus moves. Cancel keeps focus
+    /// where it is; setting NewFocusedElement sends it elsewhere.</summary>
+    public class FocusChangingEventArgs : RoutedEventArgs
+    {
+        public FocusChangingEventArgs(RoutedEvent routedEvent, VisualElement oldFocusedElement, VisualElement newFocusedElement,
+            NavigationMethod navigationMethod, KeyModifiers modifiers)
+            : base(routedEvent)
+        {
+            OldFocusedElement = oldFocusedElement;
+            NewFocusedElement = newFocusedElement;
+            NavigationMethod = navigationMethod;
+            KeyModifiers = modifiers;
+        }
+
+        public VisualElement OldFocusedElement { get; }
+        public VisualElement NewFocusedElement { get; set; }
+        public NavigationMethod NavigationMethod { get; }
+        public KeyModifiers KeyModifiers { get; }
+        public bool Cancel { get; set; }
+    }
+
     public class GotFocusEventArgs : RoutedEventArgs
     {
         public GotFocusEventArgs()

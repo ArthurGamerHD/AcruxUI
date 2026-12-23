@@ -125,6 +125,7 @@ namespace Acrux.Core
         VisualElement _middlePressed;
         VisualElement _secondaryPressed;
         VisualElement _focused;
+        bool _changingFocus;
         readonly List<VisualElement> _pointerOverPath = new List<VisualElement>();
         readonly List<VisualElement> _nextPointerOverPath = new List<VisualElement>();
         readonly List<VisualElement> _pressedPath = new List<VisualElement>();
@@ -1148,6 +1149,50 @@ namespace Acrux.Core
                 if (_focused != null)
                     _focused.IsFocusVisible = focusVisible;
                 return;
+            }
+            // LosingFocus on the element losing focus, then GettingFocus on the one taking it: either may cancel the
+            // move or redirect it. A focus change made from inside those handlers raises them no further.
+            if (!_changingFocus)
+            {
+                var changing = new FocusChangingEventArgs(VisualElement.LosingFocusEvent, _focused, element, method,
+                    input == null ? KeyModifiers.None : Modifiers(input));
+                _changingFocus = true;
+                try
+                {
+                    if (_focused != null)
+                    {
+                        changing.Source = _focused;
+                        VisualElement.Bubble(_focused, VisualElement.LosingFocusEvent, changing, VisualElement.RaiseLosingFocusOn);
+                    }
+                    if (!changing.Cancel && changing.NewFocusedElement != null)
+                    {
+                        changing.RoutedEvent = VisualElement.GettingFocusEvent;
+                        changing.Handled = false;
+                        changing.Source = changing.NewFocusedElement;
+                        VisualElement.Bubble(changing.NewFocusedElement, VisualElement.GettingFocusEvent, changing,
+                            VisualElement.RaiseGettingFocusOn);
+                    }
+                }
+                finally
+                {
+                    _changingFocus = false;
+                }
+                if (changing.Cancel)
+                    return;
+                if (!ReferenceEquals(changing.NewFocusedElement, element))
+                {
+                    // Redirected: moved there without asking again.
+                    _changingFocus = true;
+                    try
+                    {
+                        SetFocus(changing.NewFocusedElement, focusVisible, method, input);
+                    }
+                    finally
+                    {
+                        _changingFocus = false;
+                    }
+                    return;
+                }
             }
             if (_focused != null)
             {

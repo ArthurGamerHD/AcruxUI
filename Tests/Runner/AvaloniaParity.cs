@@ -41,6 +41,7 @@ static partial class Program
         SolidBrushOpacityChecks();
         ImageBrushMarkupChecks();
         TemplatePartStyleChecks();
+        MultilineTextBoxChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -315,6 +316,78 @@ static partial class Program
         host.InvalidateFrame();
         host.Draw(frame);
         Check(frame.Any(sp => sp.Color == box.SelectionBrush), "the selection is highlighted with SelectionBrush");
+    }
+
+    // TextBox multi-line: AcceptsReturn, Up/Down, line Home/End, \r\n as one break, TextWrapping, MinLines/MaxLines.
+    static void MultilineTextBoxChecks()
+    {
+        var Key = new { Enter = T.Core.Input.Key.Enter, Up = T.Core.Input.Key.Up, Down = T.Core.Input.Key.Down,
+            Home = T.Core.Input.Key.Home, End = T.Core.Input.Key.End, Back = T.Core.Input.Key.Back, Control = T.Core.Input.Key.Control };
+        var single = new T.Controls.TextBox { Width = 150 };
+        var box = new T.Controls.TextBox { Width = 150, AcceptsReturn = true, LineHeight = 20 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(single);
+        panel.Add(box);
+        var host = Host(panel, 200, 400);
+        var input = new ScriptedInput();
+        single.Focus();
+        input.Type(host, "ab");
+        input.Press(host, Key.Enter);
+        Check(single.Text == "ab", "Enter types nothing without AcceptsReturn (" + single.Text + ")");
+        box.Focus();
+        input.Type(host, "abc");
+        input.Press(host, Key.Enter);
+        input.Type(host, "de");
+        host.Draw(new List<MySprite>());
+        Check(box.Text == "abc\nde" && box.CaretIndex == 6, "AcceptsReturn: Enter types a line break (" + box.Text.Replace("\n", "\\n") + ")");
+        Check(box.Bounds.Height > single.Bounds.Height + 5f, "a multi-line box grows with its lines (" + box.Bounds.Height + " vs " + single.Bounds.Height + ")");
+        input.Press(host, Key.Up);
+        Check(box.CaretIndex == 2, "Up moves to the same place on the line above (" + box.CaretIndex + ")");
+        input.Press(host, Key.End);
+        Check(box.CaretIndex == 3, "End goes to the end of the caret's line (" + box.CaretIndex + ")");
+        input.Press(host, Key.Down);
+        input.Press(host, Key.Home);
+        Check(box.CaretIndex == 4, "Down then Home goes to the start of the next line (" + box.CaretIndex + ")");
+        input.Held.Add(Key.Control);
+        input.Press(host, Key.End);
+        input.Held.Clear();
+        Check(box.CaretIndex == 6, "Ctrl+End goes to the end of the text (" + box.CaretIndex + ")");
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        var lineA = sprites.FirstOrDefault(sp => sp.Data == "abc");
+        var lineB = sprites.FirstOrDefault(sp => sp.Data == "de");
+        Check(lineA.Data != null && lineB.Data != null && lineB.Position.Value.Y > lineA.Position.Value.Y + 5f,
+            "each line is drawn below the one before");
+        box.Text = "a\r\nb";
+        box.CaretIndex = 3;
+        input.Press(host, Key.Back);
+        Check(box.Text == "ab", "Backspace takes a \\r\\n line break as one (" + box.Text.Replace("\r", "\\r").Replace("\n", "\\n") + ")");
+
+        float oneLine = single.Bounds.Height;
+        box.Text = "1\n2";
+        host.Draw(new List<MySprite>());
+        float twoLines = box.Bounds.Height;
+        box.MaxLines = 2;
+        box.Text = "1\n2\n3\n4";
+        host.Draw(new List<MySprite>());
+        Check(Math.Abs(box.Bounds.Height - twoLines) < 0.5f && twoLines > oneLine, "MaxLines caps the height; more lines scroll (" + box.Bounds.Height + " vs " + twoLines + ")");
+        box.MaxLines = 0;
+        box.MinLines = 3;
+        box.Text = "";
+        host.Draw(new List<MySprite>());
+        Check(box.Bounds.Height > twoLines + 5f, "MinLines keeps an empty box tall (" + box.Bounds.Height + ")");
+
+        // The test surface measures 0.6 units a character at FontSize 0.72 (about 0.43): a 40-wide box fits about 40.
+        var wrapped = new T.Controls.TextBox { Width = 40, MinWidth = 0, TextWrapping = T.Controls.TextWrapping.Wrap, LineHeight = 20,
+            Text = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen" };
+        var wrapPanel = new T.Layout.StackPanel();
+        wrapPanel.Add(wrapped);
+        var wrapHost = Host(wrapPanel, 200, 300);
+        var wrapSprites = new List<MySprite>();
+        wrapHost.Draw(wrapSprites);
+        var textLines = wrapSprites.Where(sp => sp.Type == SpriteType.TEXT && sp.Data != null && sp.Data.Contains("o")).ToList();
+        Check(textLines.Count >= 2 && wrapped.Bounds.Height > oneLine + 5f,
+            "TextWrapping wraps long text at words and the box grows (" + wrapped.Bounds + " " + string.Join(" | ", textLines.Select(sp => sp.Data)) + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

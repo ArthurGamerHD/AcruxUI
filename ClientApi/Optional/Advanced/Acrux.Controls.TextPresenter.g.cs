@@ -8,8 +8,9 @@ namespace Acrux.Controls
         public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m4(Native); } set { __UiBridge_Acrux_Controls_TextPresenter__Advanced.m5(Native, value); } }
         public float CaretWidth { get { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m10(Native); } set { __UiBridge_Acrux_Controls_TextPresenter__Advanced.m11(Native, value); } }
         public float AlignmentWidth { get { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m14(Native); } set { __UiBridge_Acrux_Controls_TextPresenter__Advanced.m15(Native, value); } }
-        public float GetCaretOffset()  { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m30(Native); }
-        public int GetCaretIndexAt(float @contentX)  { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m31(Native, @contentX); }
+        public float GetCaretOffset()  { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m41(Native); }
+        public int GetCaretIndexAt(float @contentX)  { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m43(Native, @contentX); }
+        public int GetCaretIndexAt(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Controls_TextPresenter__Advanced.m44(Native, @point); }
     }
     internal static class __UiBridge_Acrux_Controls_TextPresenter__Advanced
     {
@@ -21,8 +22,9 @@ namespace Acrux.Controls
         internal static global::System.Action<object, float> m11;
         internal static global::System.Func<object, float> m14;
         internal static global::System.Action<object, float> m15;
-        internal static global::System.Func<object, float> m30;
-        internal static global::System.Func<object, float, int> m31;
+        internal static global::System.Func<object, float> m41;
+        internal static global::System.Func<object, float, int> m43;
+        internal static global::System.Func<object, global::VRageMath.Vector2, int> m44;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_Scale");
@@ -33,8 +35,9 @@ namespace Acrux.Controls
             m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_CaretWidth");
             m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_AlignmentWidth");
             m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_AlignmentWidth");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.GetCaretOffset`0()");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, int>>(api, "Acrux.Controls.TextPresenter.GetCaretIndexAt`0(float)");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.GetCaretOffset`0()");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, int>>(api, "Acrux.Controls.TextPresenter.GetCaretIndexAt`0(float)");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, int>>(api, "Acrux.Controls.TextPresenter.GetCaretIndexAt`0(global::VRageMath.Vector2)");
         }
     }
 }

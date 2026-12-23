@@ -7,30 +7,30 @@ namespace Acrux.Controls
         [global::System.Obsolete("Use FontSizeProperty.")]
         internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TextScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_TextBox__Obsolete.m8());
         [global::System.Obsolete("Use Text.")]
-        internal string Value { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m64, "Acrux.Controls.TextBox.Value", "Use Text.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m65, "Acrux.Controls.TextBox.Value", "Use Text.")(Native, value); } }
+        internal string Value { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m82, "Acrux.Controls.TextBox.Value", "Use Text.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m83, "Acrux.Controls.TextBox.Value", "Use Text.")(Native, value); } }
         [global::System.Obsolete("Use FontSize.")]
-        internal float TextScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m72, "Acrux.Controls.TextBox.TextScale", "Use FontSize.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m73, "Acrux.Controls.TextBox.TextScale", "Use FontSize.")(Native, value); } }
+        internal float TextScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m90, "Acrux.Controls.TextBox.TextScale", "Use FontSize.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m91, "Acrux.Controls.TextBox.TextScale", "Use FontSize.")(Native, value); } }
         [global::System.Obsolete("Use TextChanged.")]
-        internal global::System.Action<string> ValueChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m84, "Acrux.Controls.TextBox.ValueChanged", "Use TextChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m85, "Acrux.Controls.TextBox.ValueChanged", "Use TextChanged.")(Native, value); } }
+        internal global::System.Action<string> ValueChanged { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m102, "Acrux.Controls.TextBox.ValueChanged", "Use TextChanged.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBox__Obsolete.m103, "Acrux.Controls.TextBox.ValueChanged", "Use TextChanged.")(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Controls_TextBox__Obsolete
     {
         internal static global::System.Func<object> m8;
-        internal static global::System.Func<object, string> m64;
-        internal static global::System.Action<object, string> m65;
-        internal static global::System.Func<object, float> m72;
-        internal static global::System.Action<object, float> m73;
-        internal static global::System.Func<object, global::System.Action<string>> m84;
-        internal static global::System.Action<object, global::System.Action<string>> m85;
+        internal static global::System.Func<object, string> m82;
+        internal static global::System.Action<object, string> m83;
+        internal static global::System.Func<object, float> m90;
+        internal static global::System.Action<object, float> m91;
+        internal static global::System.Func<object, global::System.Action<string>> m102;
+        internal static global::System.Action<object, global::System.Action<string>> m103;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_TextScaleProperty");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_Value");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_Value");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_TextScale");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextBox.set_TextScale");
-            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.get_ValueChanged");
-            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.set_ValueChanged");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_Value");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_Value");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_TextScale");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextBox.set_TextScale");
+            m102 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.get_ValueChanged");
+            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.set_ValueChanged");
         }
     }
 }

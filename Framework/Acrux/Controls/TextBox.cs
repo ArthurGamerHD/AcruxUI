@@ -8,6 +8,7 @@ using Acrux.Layout;
 using Acrux.Rendering;
 using Acrux.Styling;
 using Acrux.Core.Input;
+using Acrux.Controls.Primitives;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -43,6 +44,9 @@ namespace Acrux.Controls
         int _rightHeldFrames;
         int _backspaceHeldFrames;
         int _deleteHeldFrames;
+        int _upHeldFrames;
+        int _downHeldFrames;
+        int _enterHeldFrames;
 
         public static readonly StyledProperty<string> TextProperty =
             StyledProperty.Register<TextBox, string>(nameof(Text), string.Empty, UiInvalidation.Measure);
@@ -112,6 +116,87 @@ namespace Acrux.Controls
             StyledProperty.Register<TextBox, bool>(nameof(IsUndoEnabled), true, UiInvalidation.None);
         public static readonly StyledProperty<int> UndoLimitProperty =
             StyledProperty.Register<TextBox, int>(nameof(UndoLimit), 10, UiInvalidation.None);
+
+        /// <summary>TextBox.AcceptsReturn: Enter types <see cref="NewLine"/> (a multi-line box).</summary>
+        public static readonly StyledProperty<bool> AcceptsReturnProperty =
+            StyledProperty.Register<TextBox, bool>(nameof(AcceptsReturn), false, UiInvalidation.Measure);
+        /// <summary>TextBox.TextWrapping: Wrap breaks lines at words to fit the box's width.</summary>
+        public static readonly StyledProperty<TextWrapping> TextWrappingProperty =
+            StyledProperty.Register<TextBox, TextWrapping>(nameof(TextWrapping), TextWrapping.NoWrap, UiInvalidation.Measure);
+        /// <summary>TextBox.MinLines: the fewest lines a multi-line box is tall enough for (0: one).</summary>
+        public static readonly StyledProperty<int> MinLinesProperty =
+            StyledProperty.Register<TextBox, int>(nameof(MinLines), 0, UiInvalidation.Measure);
+        /// <summary>TextBox.MaxLines: the most lines a multi-line box grows to before it scrolls (0: no limit).</summary>
+        public static readonly StyledProperty<int> MaxLinesProperty =
+            StyledProperty.Register<TextBox, int>(nameof(MaxLines), 0, UiInvalidation.Measure);
+        /// <summary>TextBox.LineHeight: the distance between lines (layout units); NaN uses the font's.</summary>
+        public static readonly StyledProperty<float> LineHeightProperty =
+            StyledProperty.Register<TextBox, float>(nameof(LineHeight), float.NaN, UiInvalidation.Measure);
+        /// <summary>TextBox.NewLine: what Enter types when <see cref="AcceptsReturn"/> (\n; \r\n is also read as one break).</summary>
+        public static readonly StyledProperty<string> NewLineProperty =
+            StyledProperty.Register<TextBox, string>(nameof(NewLine), "\n", UiInvalidation.None);
+
+        public bool AcceptsReturn
+        {
+            get { return GetValue(AcceptsReturnProperty); }
+            set { SetValue(AcceptsReturnProperty, value); }
+        }
+
+        public TextWrapping TextWrapping
+        {
+            get { return GetValue(TextWrappingProperty); }
+            set { SetValue(TextWrappingProperty, value); }
+        }
+
+        public int MinLines
+        {
+            get { return GetValue(MinLinesProperty); }
+            set { SetValue(MinLinesProperty, Math.Max(0, value)); }
+        }
+
+        public int MaxLines
+        {
+            get { return GetValue(MaxLinesProperty); }
+            set { SetValue(MaxLinesProperty, Math.Max(0, value)); }
+        }
+
+        public float LineHeight
+        {
+            get { return GetValue(LineHeightProperty); }
+            set { SetValue(LineHeightProperty, value); }
+        }
+
+        public string NewLine
+        {
+            get { return GetValue(NewLineProperty); }
+            set { SetValue(NewLineProperty, value ?? "\n"); }
+        }
+
+        // Several lines: Enter types line breaks, or long lines wrap. Lines start at the top and the box scrolls vertically.
+        bool IsMultiline => AcceptsReturn || TextWrapping == TextWrapping.Wrap;
+
+        void UpdateScrolling()
+        {
+            if (_scroller == null)
+                return;
+            _scroller.VerticalScrollBarVisibility = IsMultiline ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
+            _scroller.HorizontalScrollBarVisibility = TextWrapping == TextWrapping.Wrap ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Hidden;
+            if (!IsMultiline)
+                _scroller.VerticalOffset = 0f;
+        }
+
+        // The presenter laid out as it is drawn (text, font, wrapping width), for measuring and hit-testing.
+        void PreparePresenter(string text)
+        {
+            _presenter.Text = text;
+            _presenter.Scale = FontSize;
+            _presenter.TextAlignment = TextAlignment;
+            _presenter.TextWrapping = TextWrapping;
+            _presenter.LineHeight = LineHeight;
+            _presenter.IsMultiline = IsMultiline;
+            if (_scroller.ViewportBounds.Width > 0f)
+                _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
+        }
 
         public TextBox()
         {
@@ -428,6 +513,7 @@ namespace Acrux.Controls
             _innerLeft = GetTemplateChild<ContentPresenter>("PART_InnerLeftContent");
             _innerRight = GetTemplateChild<ContentPresenter>("PART_InnerRightContent");
             _clearButtonHost = GetTemplateChild<Border>("PART_ClearButtonHost");
+            UpdateScrolling();
             UpdateInnerContent();
             UpdateClearButton();
         }
@@ -441,6 +527,8 @@ namespace Acrux.Controls
                 UpdateClearButton();
             else if (property == IsReadOnlyProperty)
                 PseudoClasses.Set(":readonly", IsReadOnly);
+            else if (property == AcceptsReturnProperty || property == TextWrappingProperty)
+                UpdateScrolling();
         }
 
         bool _wasFocused;
@@ -495,9 +583,21 @@ namespace Acrux.Controls
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             EnsureStyleApplied();
+            float height = 34f;
+            if (IsMultiline && _presenter != null && _scroller != null)
+            {
+                // One line's box, taller by a line for each further line, between MinLines and MaxLines.
+                if (_scroller.ViewportBounds.Width <= 0f)
+                    _presenter.AlignmentWidth = Math.Max(1f, Math.Min(availableSize.X, 260f) - Padding.X - Padding.Z - BorderThickness.X - BorderThickness.Z);
+                PreparePresenter(Text);
+                int lines = Math.Max(_presenter.LineCount, Math.Max(1, MinLines));
+                if (MaxLines > 0)
+                    lines = Math.Min(lines, Math.Max(MaxLines, Math.Max(1, MinLines)));
+                height += (lines - 1) * _presenter.ActualLineHeight;
+            }
             return new Vector2(
                 Math.Min(availableSize.X, 260f),
-                Math.Min(availableSize.Y, 34f));
+                Math.Min(availableSize.Y, height));
         }
 
         protected override bool HitTestSelf(Vector2 point) { return true; }
@@ -512,9 +612,7 @@ namespace Acrux.Controls
             if (_presenter == null || _scroller == null)
                 return;
             bool showPlaceholder = Text.Length == 0 && !IsFocused;
-            _presenter.Text = showPlaceholder ? PlaceholderText : Text;
-            _presenter.Scale = FontSize;
-            _presenter.TextAlignment = TextAlignment;
+            PreparePresenter(showPlaceholder ? PlaceholderText : Text);
             _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
             _presenter.Color = showPlaceholder ? PlaceholderForeground : Foreground;
             _presenter.ShowCaret = IsFocused;
@@ -534,7 +632,10 @@ namespace Acrux.Controls
             if (IsFocused)
                 RevealCaret();
             else if (showPlaceholder)
+            {
                 _scroller.HorizontalOffset = 0f;
+                _scroller.VerticalOffset = 0f;
+            }
         }
 
         // A press puts the caret under the pointer; dragging selects from there.
@@ -576,13 +677,12 @@ namespace Acrux.Controls
         {
             if (_presenter == null || _scroller == null)
                 return -1;
-            _presenter.Text = Text;
+            PreparePresenter(Text);
             _presenter.CaretIndex = _caretIndex;
-            _presenter.TextAlignment = TextAlignment;
-            _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
             _scroller.RefreshContentLayout();
-            float contentX = point.X - _scroller.ViewportBounds.X + _scroller.HorizontalOffset;
-            return _presenter.GetCaretIndexAt(contentX);
+            return _presenter.GetCaretIndexAt(new Vector2(
+                point.X - _scroller.ViewportBounds.X + _scroller.HorizontalOffset,
+                point.Y - _scroller.ViewportBounds.Y + _scroller.VerticalOffset));
         }
 
         internal override void KeyboardInput(IInputSource input)
@@ -633,6 +733,19 @@ namespace Acrux.Controls
                     _selectionStart = _selectionEnd = _caretIndex;
                     changed = true;
                 }
+                string newLine = NewLine;
+                if (AcceptsReturn && ShouldRepeatKey(input, Key.Enter, ref _enterHeldFrames) && newLine.Length > 0)
+                {
+                    if (HasSelection)
+                        value = DeleteSelection(value);
+                    if (MaxLength <= 0 || value.Length + newLine.Length <= MaxLength)
+                    {
+                        value = value.Insert(_caretIndex, newLine);
+                        _caretIndex += newLine.Length;
+                        _selectionStart = _selectionEnd = _caretIndex;
+                    }
+                    changed = true;
+                }
                 if (AcceptsTab && input.IsNewKeyPressed(Key.Tab) && (MaxLength <= 0 || value.Length < MaxLength || HasSelection))
                 {
                     if (HasSelection)
@@ -653,23 +766,46 @@ namespace Acrux.Controls
             }
             else if (!readOnly && back && _caretIndex > 0)
             {
-                value = value.Remove(_caretIndex - 1, 1);
-                _caretIndex--;
+                int before1 = Previous(value, _caretIndex);
+                value = value.Remove(before1, _caretIndex - before1);
+                _caretIndex = before1;
                 _selectionStart = _selectionEnd = _caretIndex;
                 changed = true;
             }
             else if (!readOnly && delete && _caretIndex < value.Length)
             {
-                value = value.Remove(_caretIndex, 1);
+                value = value.Remove(_caretIndex, Next(value, _caretIndex) - _caretIndex);
                 changed = true;
             }
             if (ShouldRepeatKey(input, Key.Left, ref _leftHeldFrames))
-                MoveCaret(HasSelection && !shift ? Math.Min(_selectionStart, _selectionEnd) : Math.Max(0, _caretIndex - 1), shift);
+                MoveCaret(HasSelection && !shift ? Math.Min(_selectionStart, _selectionEnd) : Previous(value, _caretIndex), shift);
             if (ShouldRepeatKey(input, Key.Right, ref _rightHeldFrames))
-                MoveCaret(HasSelection && !shift ? Math.Max(_selectionStart, _selectionEnd) : Math.Min(value.Length, _caretIndex + 1), shift);
-            if (input.IsNewKeyPressed(Key.Home))
+                MoveCaret(HasSelection && !shift ? Math.Max(_selectionStart, _selectionEnd) : Next(value, _caretIndex), shift);
+            bool up = ShouldRepeatKey(input, Key.Up, ref _upHeldFrames);
+            bool down = ShouldRepeatKey(input, Key.Down, ref _downHeldFrames);
+            if ((up || down) && _presenter != null && _scroller != null)
+            {
+                // The index under the caret one line up or down (the first or last line goes to the text's start or end).
+                PreparePresenter(value);
+                _presenter.CaretIndex = _caretIndex;
+                int line = _presenter.LineOf(_caretIndex);
+                int lines = _presenter.LineCount;
+                RectangleF caret = _presenter.GetCaretBounds();
+                if (up)
+                    MoveCaret(line == 0 ? 0 : _presenter.GetCaretIndexAt(new Vector2(caret.X, caret.Center.Y - _presenter.ActualLineHeight)), shift);
+                else
+                    MoveCaret(line >= lines - 1 ? value.Length : _presenter.GetCaretIndexAt(new Vector2(caret.X, caret.Center.Y + _presenter.ActualLineHeight)), shift);
+            }
+            bool home = input.IsNewKeyPressed(Key.Home), end = input.IsNewKeyPressed(Key.End);
+            if ((home || end) && !control && IsMultiline && _presenter != null && _scroller != null)
+            {
+                // Home and End keep to the caret's line; Ctrl+Home and Ctrl+End go to the text's ends.
+                PreparePresenter(value);
+                MoveCaret(home ? _presenter.GetLineStart(_caretIndex) : _presenter.GetLineEnd(_caretIndex), shift);
+            }
+            else if (home)
                 MoveCaret(0, shift);
-            if (input.IsNewKeyPressed(Key.End))
+            else if (end)
                 MoveCaret(value.Length, shift);
 
             if (changed)
@@ -679,6 +815,21 @@ namespace Acrux.Controls
                 if (TextChanged != null)
                     TextChanged(Text);
             }
+        }
+
+        // The caret index one character back or forward; a \r\n line break counts as one.
+        static int Previous(string value, int index)
+        {
+            if (index <= 0)
+                return 0;
+            return index >= 2 && value[index - 1] == '\n' && value[index - 2] == '\r' ? index - 2 : index - 1;
+        }
+
+        static int Next(string value, int index)
+        {
+            if (index >= value.Length)
+                return value.Length;
+            return index + 1 < value.Length && value[index] == '\r' && value[index + 1] == '\n' ? index + 2 : index + 1;
         }
 
         // Removes the selected text and puts the caret where it was.
@@ -728,15 +879,14 @@ namespace Acrux.Controls
         {
             if (_presenter == null || _scroller == null)
                 return;
-            _presenter.Text = Text;
+            PreparePresenter(Text);
             _presenter.CaretIndex = Math.Max(0, Math.Min(_caretIndex, Text.Length));
             _presenter.ShowCaret = true;
             _scroller.RefreshContentLayout();
-            float caretX = _presenter.GetCaretOffset();
-            _scroller.BringIntoView(
-                new RectangleF(caretX, 0f, Math.Max(1f, _presenter.CaretWidth),
-                    Math.Max(1f, _scroller.ViewportHeight)),
-                CaretRevealMargin);
+            RectangleF caret = _presenter.GetCaretBounds();
+            if (!IsMultiline)
+                caret = new RectangleF(caret.X, 0f, caret.Width, Math.Max(1f, _scroller.ViewportHeight));
+            _scroller.BringIntoView(caret, CaretRevealMargin);
         }
     }
 }

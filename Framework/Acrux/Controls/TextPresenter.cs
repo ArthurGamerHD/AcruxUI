@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Controls.Chrome;
 using Acrux.Core;
 using Acrux.Rendering;
@@ -34,62 +35,192 @@ namespace Acrux.Controls
         /// <summary>TextPresenter.ShowSelectionHighlight: whether the selection is drawn.</summary>
         public bool ShowSelectionHighlight { get; set; } = true;
 
+        /// <summary>TextPresenter.TextWrapping: Wrap breaks lines at words to fit <see cref="AlignmentWidth"/>.</summary>
+        public TextWrapping TextWrapping { get; set; }
+        /// <summary>TextPresenter.LineHeight: the distance between lines (layout units); NaN uses the font's.</summary>
+        public float LineHeight { get; set; } = float.NaN;
+        // A multi-line box: its lines start at the top. A single-line box centers its one line.
+        internal bool IsMultiline { get; set; }
+
         // Shows an up-chevron beside the caret while a host-side caps lock is on.
         internal bool ShowCapsLock { get; set; }
 
+        // One laid-out line: Length characters from Start, without the line break; Next is where the next line starts.
+        internal struct Line
+        {
+            public int Start;
+            public int Length;
+            public int Next;
+            public float Width;
+        }
+
+        readonly List<Line> _lines = new List<Line>();
+        string _laidText;
+        float _laidScale, _laidWidth;
+        TextWrapping _laidWrapping;
+        ITextMetrics _laidMetrics;
+
+        // The lines of the text: split at line breaks (\n, \r\n or \r), and with Wrap, at words to fit the width.
+        internal List<Line> Lines()
+        {
+            string text = Text ?? string.Empty;
+            float width = TextWrapping == TextWrapping.Wrap && AlignmentWidth > 0f ? AlignmentWidth : float.PositiveInfinity;
+            if (ReferenceEquals(_laidText, text) && _laidScale == Scale && _laidWidth == width &&
+                _laidWrapping == TextWrapping && ReferenceEquals(_laidMetrics, TextMetrics))
+                return _lines;
+            _laidText = text;
+            _laidScale = Scale;
+            _laidWidth = width;
+            _laidWrapping = TextWrapping;
+            _laidMetrics = TextMetrics;
+            _lines.Clear();
+            int position = 0;
+            while (true)
+            {
+                int end = position;
+                while (end < text.Length && text[end] != '\n' && text[end] != '\r')
+                    end++;
+                int next = end >= text.Length ? -1 : end + (text[end] == '\r' && end + 1 < text.Length && text[end + 1] == '\n' ? 2 : 1);
+                AddParagraph(text, position, end, next < 0 ? end : next, width);
+                if (next < 0)
+                    break;
+                position = next;
+            }
+            return _lines;
+        }
+
+        void AddParagraph(string text, int start, int end, int next, float width)
+        {
+            while (true)
+            {
+                float full = TextWidth(text, start, end - start);
+                if (full <= width || end - start <= 1)
+                {
+                    _lines.Add(new Line { Start = start, Length = end - start, Next = next, Width = full });
+                    return;
+                }
+                // The most characters that fit (at least one), then back to the last space among them.
+                int low = start + 1, high = end;
+                while (low < high)
+                {
+                    int mid = (low + high + 1) / 2;
+                    if (TextWidth(text, start, mid - start) <= width)
+                        low = mid;
+                    else
+                        high = mid - 1;
+                }
+                int cut = low;
+                for (int i = low; i > start; i--)
+                    if (text[i - 1] == ' ' || text[i - 1] == '\t')
+                    {
+                        cut = i;
+                        break;
+                    }
+                // A space at the break stays on its line (as Avalonia), so the caret can sit after it.
+                while (cut < end && text[cut] == ' ' && TextWidth(text, start, cut + 1 - start) <= width)
+                    cut++;
+                _lines.Add(new Line { Start = start, Length = cut - start, Next = cut, Width = TextWidth(text, start, cut - start) });
+                start = cut;
+            }
+        }
+
+        float TextWidth(string text, int start, int length)
+        {
+            return length <= 0 ? 0f : MeasureText(text.Substring(start, length)).X;
+        }
+
+        /// <summary>The distance between lines: <see cref="LineHeight"/>, or the font's line height.</summary>
+        internal float ActualLineHeight
+        {
+            get
+            {
+                float measured = Math.Max(1f, MeasureText("M").Y);
+                return float.IsNaN(LineHeight) || LineHeight <= 0f ? measured : LineHeight;
+            }
+        }
+
+        /// <summary>How many lines the text takes (wrapped to <see cref="AlignmentWidth"/> with Wrap).</summary>
+        internal int LineCount => Lines().Count;
+
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
-            Vector2 measured = MeasureText(Text);
-            float width = Math.Max(1f, ContentWidth(measured.X));
+            List<Line> lines = Lines();
+            float widest = 0f;
+            for (int i = 0; i < lines.Count; i++)
+                widest = Math.Max(widest, lines[i].Width);
+            float width = Math.Max(1f, ContentWidth(widest));
             // Aligned text fills the viewport, so it can sit at its center or right; longer text scrolls as before.
-            if (TextAlignment != HorizontalAlignment.Left && AlignmentWidth > width)
+            if ((TextAlignment != HorizontalAlignment.Left || TextWrapping == TextWrapping.Wrap) && AlignmentWidth > width)
                 width = AlignmentWidth;
-            float height = Math.Max(1f, measured.Y);
+            float height = lines.Count <= 1 ? Math.Max(1f, MeasureText(Text ?? string.Empty).Y) : 0f;
+            if (lines.Count > 1 || IsMultiline)
+                height = Math.Max(height, lines.Count * ActualLineHeight);
             return new Vector2(
                 Math.Min(availableSize.X, width),
                 Math.Min(availableSize.Y, height));
         }
 
+        // The vertical center of a line, relative to the presenter's top.
+        float LineCenter(int line, int count)
+        {
+            if (count <= 1 && !IsMultiline)
+                return Bounds.Height * 0.5f;
+            return (line + 0.5f) * ActualLineHeight;
+        }
+
         protected override void DrawSelf(RenderContext context)
         {
             string text = Text ?? string.Empty;
+            List<Line> lines = Lines();
             int selectionStart = Math.Max(0, Math.Min(Math.Min(SelectionStart, SelectionEnd), text.Length));
             int selectionEnd = Math.Max(0, Math.Min(Math.Max(SelectionStart, SelectionEnd), text.Length));
             bool selected = ShowSelectionHighlight && selectionEnd > selectionStart;
-            float lead = LeadOffset();
-            if (selected)
+            float selectionHeight = CaretHeight();
+            for (int i = 0; i < lines.Count; i++)
             {
-                float selectionHeight = CaretHeight();
-                float left = Bounds.X + lead + (selectionStart == 0 ? 0f : MeasureText(text.Substring(0, selectionStart)).X);
-                float right = Bounds.X + lead + MeasureText(text.Substring(0, selectionEnd)).X;
-                context.Fill(new RectangleF(left, Bounds.Center.Y - selectionHeight * 0.5f, Math.Max(1f, right - left), selectionHeight),
-                    SelectionBrush);
-            }
-            if (text.Length > 0)
-            {
-                context.Text(
-                    text,
-                    new Vector2(Bounds.X + lead, Bounds.Center.Y),
-                    Scale,
-                    Color,
-                    HorizontalAlignment.Left,
-                    VerticalAlignment.Center,
-                    TextOptions.GetDropShadow(this));
-                // Selected text in its own color: drawn again over the same glyphs.
-                if (selected && SelectionForegroundBrush.A > 0)
+                Line line = lines[i];
+                float lead = LeadOffset(line);
+                float y = Bounds.Y + LineCenter(i, lines.Count);
+                int from = Math.Max(selectionStart, line.Start);
+                int to = Math.Min(selectionEnd, line.Start + line.Length);
+                bool lineSelected = selected && (from < to || selectionEnd > line.Start + line.Length && selectionStart <= line.Start + line.Length && line.Next > line.Start + line.Length);
+                if (lineSelected)
                 {
-                    float left = Bounds.X + lead + (selectionStart == 0 ? 0f : MeasureText(text.Substring(0, selectionStart)).X);
-                    context.Text(text.Substring(selectionStart, selectionEnd - selectionStart), new Vector2(left, Bounds.Center.Y),
-                        Scale, SelectionForegroundBrush, HorizontalAlignment.Left, VerticalAlignment.Center, false);
+                    float left = Bounds.X + lead + TextWidth(text, line.Start, from - line.Start);
+                    float right = Bounds.X + lead + TextWidth(text, line.Start, Math.Max(from, to) - line.Start);
+                    // A selected line break shows as a space's width.
+                    if (selectionEnd > line.Start + line.Length && line.Next > line.Start + line.Length)
+                        right += MeasureText(" ").X;
+                    context.Fill(new RectangleF(left, y - selectionHeight * 0.5f, Math.Max(1f, right - left), selectionHeight),
+                        SelectionBrush);
+                }
+                if (line.Length > 0)
+                {
+                    context.Text(
+                        text.Substring(line.Start, line.Length),
+                        new Vector2(Bounds.X + lead, y),
+                        Scale,
+                        Color,
+                        HorizontalAlignment.Left,
+                        VerticalAlignment.Center,
+                        TextOptions.GetDropShadow(this));
+                    // Selected text in its own color: drawn again over the same glyphs.
+                    if (selected && from < to && SelectionForegroundBrush.A > 0)
+                    {
+                        float left = Bounds.X + lead + TextWidth(text, line.Start, from - line.Start);
+                        context.Text(text.Substring(from, to - from), new Vector2(left, y),
+                            Scale, SelectionForegroundBrush, HorizontalAlignment.Left, VerticalAlignment.Center, false);
+                    }
                 }
             }
 
             if (!ShowCaret)
                 return;
 
-            float x = Bounds.X + GetCaretOffset();
-            float caretHeight = CaretHeight();
-            float top = Bounds.Center.Y - caretHeight * 0.5f;
+            RectangleF caretBounds = GetCaretBounds();
+            float x = Bounds.X + caretBounds.X;
+            float caretHeight = caretBounds.Height;
+            float top = Bounds.Y + caretBounds.Y;
             Color caret = CaretBrush.A > 0 ? CaretBrush : Color;
             context.Fill(new RectangleF(x, top, Math.Max(1f, CaretWidth), caretHeight), caret);
             float height = caretHeight;
@@ -113,59 +244,102 @@ namespace Acrux.Controls
                    (ShowCaret && ShowCapsLock ? CaretHeight() * .5f : 0f);
         }
 
-        // How far the text starts from the presenter's left edge: the free width, all of it (right) or half (center).
-        float LeadOffset()
+        // How far a line starts from the presenter's left edge: the free width, all of it (right) or half (center).
+        float LeadOffset(Line line)
         {
             if (TextAlignment != HorizontalAlignment.Center && TextAlignment != HorizontalAlignment.Right)
                 return 0f;
-            float free = Bounds.Width - ContentWidth(MeasureText(Text ?? string.Empty).X);
+            float free = Bounds.Width - ContentWidth(line.Width);
             if (free <= 0f)
                 return 0f;
             return TextAlignment == HorizontalAlignment.Right ? free : free * 0.5f;
         }
 
+        /// <summary>The line holding a caret index (at a wrapped break, the line it starts).</summary>
+        internal int LineOf(int index)
+        {
+            List<Line> lines = Lines();
+            for (int i = 0; i < lines.Count - 1; i++)
+                if (index < lines[i + 1].Start)
+                    return i;
+            return lines.Count - 1;
+        }
+
+        /// <summary>The caret index at the start of the line holding <paramref name="index"/>.</summary>
+        internal int GetLineStart(int index)
+        {
+            return Lines()[LineOf(index)].Start;
+        }
+
+        /// <summary>The caret index at the end of the line holding <paramref name="index"/> (before its line break).</summary>
+        internal int GetLineEnd(int index)
+        {
+            Line line = Lines()[LineOf(index)];
+            return line.Start + line.Length;
+        }
+
         /// <summary>The caret's distance from the presenter's left edge (alignment included).</summary>
         public float GetCaretOffset()
         {
-            string text = Text ?? string.Empty;
-            int index = Math.Max(0, Math.Min(CaretIndex, text.Length));
-            float lead = LeadOffset();
-            if (index == 0)
-                return lead;
-            return lead + MeasureText(text.Substring(0, index)).X;
+            return GetCaretBounds().X;
         }
 
-        /// <summary>The caret index nearest a distance from the presenter's left edge (alignment included).</summary>
+        /// <summary>The caret's rectangle, relative to the presenter's top left (alignment included).</summary>
+        internal RectangleF GetCaretBounds()
+        {
+            string text = Text ?? string.Empty;
+            List<Line> lines = Lines();
+            int index = Math.Max(0, Math.Min(CaretIndex, text.Length));
+            int lineIndex = LineOf(index);
+            Line line = lines[lineIndex];
+            float x = LeadOffset(line) + TextWidth(text, line.Start, Math.Min(index, line.Start + line.Length) - line.Start);
+            float height = CaretHeight();
+            float center = LineCenter(lineIndex, lines.Count);
+            return new RectangleF(x, center - height * 0.5f, Math.Max(1f, CaretWidth), height);
+        }
+
+        /// <summary>The caret index nearest a distance from the presenter's left edge, on the caret's line.</summary>
         public int GetCaretIndexAt(float contentX)
         {
-            contentX -= LeadOffset();
-            string text = Text ?? string.Empty;
-            if (text.Length == 0 || contentX <= 0f)
-                return 0;
+            int line = LineOf(Math.Max(0, Math.Min(CaretIndex, (Text ?? string.Empty).Length)));
+            return IndexInLine(Lines()[line], contentX);
+        }
 
-            float fullWidth = MeasureText(text).X;
-            if (contentX >= fullWidth)
-                return text.Length;
+        /// <summary>The caret index nearest a point relative to the presenter's top left.</summary>
+        public int GetCaretIndexAt(Vector2 point)
+        {
+            List<Line> lines = Lines();
+            int line = 0;
+            if (lines.Count > 1 || IsMultiline)
+                line = Math.Max(0, Math.Min(lines.Count - 1, (int)Math.Floor(point.Y / ActualLineHeight)));
+            return IndexInLine(lines[line], point.X);
+        }
+
+        int IndexInLine(Line line, float contentX)
+        {
+            contentX -= LeadOffset(line);
+            string text = Text ?? string.Empty;
+            if (line.Length == 0 || contentX <= 0f)
+                return line.Start;
+            if (contentX >= line.Width)
+                return line.Start + line.Length;
 
             int low = 0;
-            int high = text.Length;
+            int high = line.Length;
             while (low < high)
             {
                 int mid = (low + high) / 2;
-                float width = mid == 0 ? 0f : MeasureText(text.Substring(0, mid)).X;
-                if (width < contentX)
+                if (TextWidth(text, line.Start, mid) < contentX)
                     low = mid + 1;
                 else
                     high = mid;
             }
 
-            int rightIndex = Math.Max(0, Math.Min(low, text.Length));
+            int rightIndex = Math.Max(0, Math.Min(low, line.Length));
             int leftIndex = Math.Max(0, rightIndex - 1);
-            float leftWidth = leftIndex == 0 ? 0f : MeasureText(text.Substring(0, leftIndex)).X;
-            float rightWidth = rightIndex == 0 ? 0f : MeasureText(text.Substring(0, rightIndex)).X;
-            return Math.Abs(contentX - leftWidth) <= Math.Abs(rightWidth - contentX)
-                ? leftIndex
-                : rightIndex;
+            float leftWidth = TextWidth(text, line.Start, leftIndex);
+            float rightWidth = TextWidth(text, line.Start, rightIndex);
+            return line.Start + (Math.Abs(contentX - leftWidth) <= Math.Abs(rightWidth - contentX) ? leftIndex : rightIndex);
         }
 
         Vector2 MeasureText(string value)

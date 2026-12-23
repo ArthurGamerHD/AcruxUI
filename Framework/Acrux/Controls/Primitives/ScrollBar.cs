@@ -207,7 +207,7 @@ namespace Acrux.Controls.Primitives
             PseudoClasses.Set(":horizontal", Orientation == Orientation.Horizontal);
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             if (_track != null)
                 return;
@@ -226,7 +226,7 @@ namespace Acrux.Controls.Primitives
                 : ScrollEventType.LargeIncrement);
         }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (_track != null)
                 return;
@@ -241,7 +241,7 @@ namespace Acrux.Controls.Primitives
             Commit(Minimum + (EffectiveMaximum - Minimum) * fraction, ScrollEventType.ThumbTrack);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (_track != null)
                 return;

@@ -312,7 +312,7 @@ namespace Acrux.Controls
             context.Border(Bounds, BorderColor, BorderThickness);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (clicked && Clicked != null)
                 Clicked(this);

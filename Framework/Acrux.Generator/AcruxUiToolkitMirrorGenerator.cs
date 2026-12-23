@@ -505,7 +505,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                         AdvancedMemberWhitelist.IsAllowed(type.Name, name) ||
                         // Kept on the type for released clients (a shipped hook cannot move), under a replaced name.
                         member.GetAttributes().Any(a => a.AttributeClass?.Name == "ObsoleteAttribute" ||
-                                                        a.AttributeClass?.Name == "ClientObsoleteAttribute") ||
+                                                        a.AttributeClass?.Name == "ClientObsoleteAttribute" ||
+                                                        a.AttributeClass?.Name == "LegacyBridgeAttribute") ||
                         !reported.Add(name))
                         continue;
                     Location location = member.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None;
@@ -542,6 +543,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
         readonly List<LegacyMember> _legacy = new List<LegacyMember>();
         // Hooks of obsolete virtuals: served for older ClientApis, which register them; this ClientApi does not.
         readonly List<KeyValuePair<string, string>> _serverOnlyHooks = new List<KeyValuePair<string, string>>();
+        // Ids of [LegacyBridge] members (renamed after release): served for older ClientApis; this ClientApi has none.
+        readonly List<KeyValuePair<string, string>> _serverOnlyMembers = new List<KeyValuePair<string, string>>();
 
         static string WithoutGlobal(string type) => type.Replace("global::", "");
 
@@ -895,6 +898,9 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             foreach (var hook in _serverOnlyHooks.OrderBy(h => h.Key, StringComparer.Ordinal))
                 sb.Append("// legacy member ").Append(hook.Key).Append(" : ").Append(WithoutGlobal(hook.Value))
                     .AppendLine(" -> (hook of an obsolete virtual, for older ClientApis)");
+            foreach (var member in _serverOnlyMembers.OrderBy(h => h.Key, StringComparer.Ordinal))
+                sb.Append("// legacy member ").Append(member.Key).Append(" : ").Append(WithoutGlobal(member.Value))
+                    .AppendLine(" -> (renamed after release, for older ClientApis)");
             _output.AddSource(ClientHint("Acrux.Toolkit", "LegacyMembers"), ClientGuard(sb.ToString()));
         }
 
@@ -1591,6 +1597,9 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             // The member being emitted when it is [Obsolete]: its name and the attribute's message.
             string obsoleteName = null;
             string obsoleteMessage = null;
+            // The member being emitted when it is [LegacyBridge]: the released name its ids keep. It is served for older
+            // ClientApis only; nothing of it goes to the client.
+            string legacyName = null;
             // [ClientObsolete] members also warn through Ui.Obsolete; internal old names are marked for the compiler only
             // (the toolkit logs their calls for every client, old ClientApi or new).
             bool obsoleteAtRuntime = false;
@@ -1612,6 +1621,8 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             void Server(string id, string wireDelegate, string lambda)
             {
                 _served[id] = (wireDelegate, _currentMember);
+                if (legacyName != null)
+                    _serverOnlyMembers.Add(new KeyValuePair<string, string>(id, wireDelegate));
                 server.Append("            api[").Append(Literal(id)).Append("] = new ").Append(wireDelegate).Append('(')
                     .Append(lambda).AppendLine(");");
             }
@@ -1689,6 +1700,9 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     .FirstOrDefault(a => a.AttributeClass?.ToDisplayString() == "Acrux.Core.ClientObsoleteAttribute");
                 obsoleteName = obsolete == null ? null : fullName + "." + member.Name;
                 obsoleteAtRuntime = ThrowsWhenObsolete(member);
+                legacyName = member.GetAttributes()
+                    .Where(a => a.AttributeClass?.ToDisplayString() == "Acrux.Core.LegacyBridgeAttribute")
+                    .Select(a => a.ConstructorArguments.FirstOrDefault().Value as string).FirstOrDefault();
                 _currentMember = member;
                 obsoleteMessage = obsolete == null || obsolete.ConstructorArguments.Length == 0
                     ? null
@@ -1726,7 +1740,15 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 var keepFields = clientBridgeFields;
                 var keepLoad = clientBridgeLoad;
                 string keepBridge = bridge;
-                if (target != typeModule)
+                if (legacyName != null)
+                {
+                    // Served, never mirrored: the client output is built and dropped.
+                    client = new StringBuilder();
+                    clientHooks = new StringBuilder();
+                    clientBridgeFields = new StringBuilder();
+                    clientBridgeLoad = new StringBuilder();
+                }
+                else if (target != typeModule)
                 {
                     DivertedMembers d;
                     if (!diverted.TryGetValue(target, out d))
@@ -1773,9 +1795,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 }
                 finally
                 {
-                    if (obsoleteName != null)
+                    if (obsoleteName != null && legacyName == null)
                         MarkObsolete(emittedInto, emittedFrom, obsoleteMessage);
                     obsoleteName = null;
+                    legacyName = null;
                     obsoleteMessage = null;
                     client = keepClient;
                     clientHooks = keepHooks;
@@ -2014,7 +2037,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 int arity = ps.Count + (instance ? 1 : 0);
                 if (arity > 16)
                     throw new SkipException("too many parameters");
-                string sig = m.Name + "`" + m.TypeParameters.Length + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
+                string sig = (legacyName ?? m.Name) + "`" + m.TypeParameters.Length + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
                 if (!emittedSignatures.Add(sig))
                     throw new SkipException("duplicate wire signature");
                 string id = wireName + "." + sig;
@@ -2157,7 +2180,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 wireTypes.AddRange(ins.Select(p => p.Map.Wire));
                 wireTypes.Add("object[]");
                 string del = "global::System.Func<" + string.Join(", ", wireTypes) + ">";
-                string id = wireName + "." + m.Name + "#out(" + string.Join(",", ps.Select(p => (p.RefKind == RefKind.Out ? "out " : "") + p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
+                string id = wireName + "." + (legacyName ?? m.Name) + "#out(" + string.Join(",", ps.Select(p => (p.RefKind == RefKind.Out ? "out " : "") + p.Map.Wire)) + ")" + (m.IsStatic ? "s" : "");
                 if (!emittedSignatures.Add(id))
                     throw new SkipException("duplicate wire signature");
                 bool isVoid = ret.Wire == "void";
@@ -2249,7 +2272,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     ? "global::System.Action<" + string.Join(", ", wireTypes) + ">"
                     : "global::System.Func<" + string.Join(", ", wireTypes.Concat(new[] { ret.Wire })) + ">";
                 string hookName = key + "_" + m.Name + "_" + (_lambda++);
-                string hookId = wireName + ".hook." + m.Name + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")";
+                string hookId = wireName + ".hook." + (legacyName ?? m.Name) + "(" + string.Join(",", ps.Select(p => p.Map.Wire)) + ")";
 
                 // server: one hook slot per member holding each client's handler (each casts the peer to its own
                 // mod's wrapper types), plus the override in this remote class. The shared entry serves a client that
@@ -2266,9 +2289,10 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                 // client: an obsolete virtual has no hook (old ClientApis still register theirs with the slot above), so no
                 // generated code calls it and it can be [Obsolete]: a mod overriding it gets the warning, and the toolkit
                 // no longer calls its override.
-                if (obsoleteName != null)
+                if (obsoleteName != null || legacyName != null)
                 {
-                    _serverOnlyHooks.Add(new KeyValuePair<string, string>(hookId, "global::System.Action<" + del + ">"));
+                    (legacyName != null ? _serverOnlyMembers : _serverOnlyHooks)
+                        .Add(new KeyValuePair<string, string>(hookId, "global::System.Action<" + del + ">"));
                     return;
                 }
 

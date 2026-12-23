@@ -108,7 +108,7 @@ namespace Acrux.Controls.Primitives
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             _dragStart = _dragLast = point;
             _dragging = true;
@@ -118,7 +118,7 @@ namespace Acrux.Controls.Primitives
             Raise(DragStartedEvent, DragStarted, point);
         }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             Action<Vector2, Vector2> handler = DragDeltaCallback;
             if (handler != null)
@@ -132,7 +132,7 @@ namespace Acrux.Controls.Primitives
             Raise(DragDeltaEvent, DragDelta, moved);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             Action handler = DragCompletedCallback;
             if (handler != null)
@@ -144,9 +144,9 @@ namespace Acrux.Controls.Primitives
         }
 
         // A drag that loses the pointer (the window closing, another capture) still completes.
-        internal override void PointerCaptureLost()
+        internal override void PointerCaptureLostCore()
         {
-            base.PointerCaptureLost();
+            base.PointerCaptureLostCore();
             if (!_dragging)
                 return;
             _dragging = false;

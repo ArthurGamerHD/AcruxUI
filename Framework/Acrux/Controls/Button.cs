@@ -468,13 +468,13 @@ namespace Acrux.Controls
             ApplyStyleAndLayout(Bounds);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (clicked && ClickMode == ClickMode.Release)
                 InvokeClick();
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             if (ClickMode == ClickMode.Press)
                 InvokeClick();

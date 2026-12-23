@@ -287,7 +287,7 @@ namespace Acrux.Controls
             return false;
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             MenuItem item = clicked ? _menu.TopLevelItemAt(point) : null;
             if (item != null)

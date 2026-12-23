@@ -144,7 +144,7 @@ namespace Acrux.Controls
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             if (BeginResize())
                 _pressedAt = point;
@@ -208,7 +208,7 @@ namespace Acrux.Controls
                 : GridResizeBehavior.PreviousAndNext;
         }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (_grid == null)
                 return;
@@ -285,14 +285,14 @@ namespace Acrux.Controls
             return minimum;
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (_grid != null && _previewing)
                 Resize(_moved);
             EndResize();
         }
 
-        internal override void PointerCaptureLost()
+        internal override void PointerCaptureLostCore()
         {
             // A preview dropped mid-drag resizes nothing, as Avalonia cancels it.
             EndResize();

@@ -213,7 +213,7 @@ namespace Acrux.Addons
                 _text.Text = IsOpen ? CaptureText : FormatKey(SelectedValue);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (!clicked)
                 return;

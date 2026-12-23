@@ -458,6 +458,8 @@ namespace Acrux.Core
         }
 
         // Pointer positions are tracked in root units; an element receives them in the units it is laid out in.
+        Func<VisualElement, Vector2, Vector2> _toElementPoint;
+
         Vector2 ToElementPoint(VisualElement element, Vector2 point)
         {
             List<VisualElement> path = TransformPath(element);
@@ -610,15 +612,25 @@ namespace Acrux.Core
             if (input.IsNewPrimaryButtonPressed() || input.IsNewSecondaryButtonPressed())
                 ActivateWindowAt(inputRoot as Window, hit);
 
+            if (_toElementPoint == null)
+                _toElementPoint = ToElementPoint;
+            // Avalonia's PointerMoved: on the element holding the pointer, else the one under it.
+            VisualElement moveTarget = _pressed ?? _secondaryPressed ?? _middlePressed ?? hit;
+            if (delta != Vector2.Zero && moveTarget != null)
+                VisualElement.Bubble(moveTarget, VisualElement.PointerMovedEvent,
+                    new PointerEventArgs(VisualElement.PointerMovedEvent, moveTarget, pointer, PointerProperties(input, PointerUpdateKind.Other),
+                        Modifiers(input), _toElementPoint), VisualElement.RaisePointerMovedOn);
+
             if (input.IsNewPrimaryButtonPressed())
             {
                 SetFocus(FindFocusable(hit), false, NavigationMethod.Pointer, input);
                 _pressed = hit;
                 SetPressedPath(_pressed);
                 if (_pressed != null)
-                    _pressed.PointerPressed(ToElementPoint(_pressed, pointer));
+                    _pressed.PointerPressedCore(ToElementPoint(_pressed, pointer));
                 long now = DateTime.UtcNow.Ticks;
                 _doubleTapped = hit != null && ReferenceEquals(hit, _lastTapTarget) && now - _lastTapTicks <= DoubleTapTicks;
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.LeftButtonPressed, _doubleTapped ? 2 : 1);
                 if (_doubleTapped)
                 {
                     _lastTapTarget = null;
@@ -633,7 +645,7 @@ namespace Acrux.Core
             }
 
             if (_pressed != null && input.IsPrimaryButtonPressed())
-                _pressed.PointerMoved(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
+                _pressed.PointerMovedCore(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
 
             if (input.IsNewPrimaryButtonReleased())
             {
@@ -641,12 +653,15 @@ namespace Acrux.Core
                 _pressed = null;
                 ClearPressedPath();
                 if (pressed != null)
-                    pressed.PointerReleased(ToElementPoint(pressed, pointer), ReferenceEquals(pressed, hit));
+                    pressed.PointerReleasedCore(ToElementPoint(pressed, pointer), ReferenceEquals(pressed, hit));
+                RaisePointerReleased(pressed, input, pointer, PointerUpdateKind.LeftButtonReleased, MouseButton.Left);
                 // The release that ends a double click raises no Tapped, as in Avalonia.
                 if (pressed != null && ReferenceEquals(pressed, hit) && !_doubleTapped)
                     VisualElement.Bubble(pressed, VisualElement.TappedEvent,
                         new TappedEventArgs(VisualElement.TappedEvent, pressed, pointer, Modifiers(input)), VisualElement.RaiseTappedOn);
                 _doubleTapped = false;
+                if (pressed != null)
+                    pressed.RaisePointerCaptureLost();
             }
 
             if (input.IsNewMiddleButtonPressed())
@@ -654,6 +669,7 @@ namespace Acrux.Core
                 _middlePressed = hit;
                 if (_middlePressed != null)
                     _middlePressed.MiddlePointerPressed(ToElementPoint(_middlePressed, pointer));
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.MiddleButtonPressed, 1);
             }
 
             if (_middlePressed != null && input.IsMiddleButtonPressed())
@@ -665,6 +681,9 @@ namespace Acrux.Core
                 _middlePressed = null;
                 if (middlePressed != null)
                     middlePressed.MiddlePointerReleased(ToElementPoint(middlePressed, pointer));
+                RaisePointerReleased(middlePressed, input, pointer, PointerUpdateKind.MiddleButtonReleased, MouseButton.Middle);
+                if (middlePressed != null)
+                    middlePressed.RaisePointerCaptureLost();
             }
 
             if (input.IsNewSecondaryButtonPressed())
@@ -672,6 +691,7 @@ namespace Acrux.Core
                 _secondaryPressed = hit;
                 if (_secondaryPressed != null)
                     _secondaryPressed.SecondaryPointerPressed(ToElementPoint(_secondaryPressed, pointer));
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.RightButtonPressed, 1);
             }
 
             if (_secondaryPressed != null && input.IsSecondaryButtonPressed())
@@ -684,6 +704,9 @@ namespace Acrux.Core
                 bool clicked = ReferenceEquals(secondaryPressed, hit);
                 if (secondaryPressed != null)
                     secondaryPressed.SecondaryPointerReleased(ToElementPoint(secondaryPressed, pointer), clicked);
+                RaisePointerReleased(secondaryPressed, input, pointer, PointerUpdateKind.RightButtonReleased, MouseButton.Right);
+                if (secondaryPressed != null)
+                    secondaryPressed.RaisePointerCaptureLost();
                 bool rightTapHandled = clicked && secondaryPressed != null && VisualElement.Bubble(secondaryPressed,
                     VisualElement.RightTappedEvent,
                     new TappedEventArgs(VisualElement.RightTappedEvent, secondaryPressed, pointer, Modifiers(input)),
@@ -1107,12 +1130,43 @@ namespace Acrux.Core
         void NotifyPointerCaptureLost()
         {
             if (_pressed != null)
-                _pressed.PointerCaptureLost();
+                CaptureLost(_pressed);
             if (_middlePressed != null && !ReferenceEquals(_middlePressed, _pressed))
-                _middlePressed.PointerCaptureLost();
+                CaptureLost(_middlePressed);
             if (_secondaryPressed != null && !ReferenceEquals(_secondaryPressed, _pressed) &&
                 !ReferenceEquals(_secondaryPressed, _middlePressed))
-                _secondaryPressed.PointerCaptureLost();
+                CaptureLost(_secondaryPressed);
+        }
+
+        static void CaptureLost(VisualElement element)
+        {
+            element.PointerCaptureLostCore();
+            element.RaisePointerCaptureLost();
+        }
+
+        static PointerPointProperties PointerProperties(IInputSource input, PointerUpdateKind kind)
+        {
+            return new PointerPointProperties(input.IsPrimaryButtonPressed(), input.IsSecondaryButtonPressed(), input.IsMiddleButtonPressed(), kind);
+        }
+
+        // Avalonia's PointerPressed, bubbling from the element under the pointer after its own handling.
+        void RaisePointerPressed(VisualElement hit, IInputSource input, Vector2 pointer, PointerUpdateKind kind, int clickCount)
+        {
+            if (hit == null)
+                return;
+            VisualElement.Bubble(hit, VisualElement.PointerPressedEvent,
+                new PointerPressedEventArgs(VisualElement.PointerPressedEvent, hit, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, clickCount),
+                VisualElement.RaisePointerPressedOn);
+        }
+
+        // Avalonia's PointerReleased, bubbling from the element the button went down on.
+        void RaisePointerReleased(VisualElement pressed, IInputSource input, Vector2 pointer, PointerUpdateKind kind, MouseButton button)
+        {
+            if (pressed == null)
+                return;
+            VisualElement.Bubble(pressed, VisualElement.PointerReleasedEvent,
+                new PointerReleasedEventArgs(VisualElement.PointerReleasedEvent, pressed, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, button),
+                VisualElement.RaisePointerReleasedOn);
         }
 
         // Keyboard/modal handlers can also query the pointer; all consumers must

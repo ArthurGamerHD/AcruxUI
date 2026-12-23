@@ -520,14 +520,14 @@ namespace Acrux.Controls
             }
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             _drag = DragAt(point);
             _dragStart = point;
             _dragFrame = _frameBounds;
         }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (_drag == WindowDrag.None || !IsManaged)
                 return;
@@ -557,12 +557,12 @@ namespace Acrux.Controls
                 resized();
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             _drag = WindowDrag.None;
         }
 
-        internal override void PointerCaptureLost()
+        internal override void PointerCaptureLostCore()
         {
             _drag = WindowDrag.None;
         }

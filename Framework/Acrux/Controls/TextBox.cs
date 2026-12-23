@@ -568,7 +568,7 @@ namespace Acrux.Controls
         }
 
         // A press puts the caret under the pointer; dragging selects from there.
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
             int index = IndexAt(point);
             if (index < 0)
@@ -579,7 +579,7 @@ namespace Acrux.Controls
             Invalidate(UiInvalidation.Render);
         }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (!_selectingWithPointer)
                 return;
@@ -591,12 +591,12 @@ namespace Acrux.Controls
             Invalidate(UiInvalidation.Render);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             _selectingWithPointer = false;
         }
 
-        internal override void PointerCaptureLost()
+        internal override void PointerCaptureLostCore()
         {
             _selectingWithPointer = false;
         }

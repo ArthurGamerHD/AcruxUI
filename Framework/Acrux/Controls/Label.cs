@@ -25,9 +25,9 @@ namespace Acrux.Controls
             return Target != null || base.HitTestSelf(point);
         }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
-            base.PointerPressed(point);
+            base.PointerPressedCore(point);
             VisualElement target = Target;
             if (target != null && target.IsEffectivelyEnabled)
                 target.Focus();

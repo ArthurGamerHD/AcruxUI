@@ -270,6 +270,48 @@ namespace Acrux.Core
         /// <summary>Raised on each element the pointer leaves, after IsPointerOver turns off (direct, not bubbled).</summary>
         public event Action<object, PointerEventArgs> PointerExited;
 
+        public static readonly RoutedEvent<PointerPressedEventArgs> PointerPressedEvent =
+            RoutedEvent.Register<VisualElement, PointerPressedEventArgs>(nameof(PointerPressed), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerEventArgs> PointerMovedEvent =
+            RoutedEvent.Register<VisualElement, PointerEventArgs>(nameof(PointerMoved), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerReleasedEventArgs> PointerReleasedEvent =
+            RoutedEvent.Register<VisualElement, PointerReleasedEventArgs>(nameof(PointerReleased), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerCaptureLostEventArgs> PointerCaptureLostEvent =
+            RoutedEvent.Register<VisualElement, PointerCaptureLostEventArgs>(nameof(PointerCaptureLost), RoutingStrategies.Direct);
+
+        /// <summary>
+        /// A mouse button went down over this element (or one inside it); bubbles up from the element under the pointer,
+        /// after that element's own handling. The element pressed with the left button keeps the pointer until release.
+        /// </summary>
+        public event Action<object, PointerPressedEventArgs> PointerPressed;
+        /// <summary>The pointer moved over this element, or while this element holds it; bubbles.</summary>
+        public event Action<object, PointerEventArgs> PointerMoved;
+        /// <summary>A mouse button came up; raised on the element it went down on (which held the pointer), and bubbles.</summary>
+        public event Action<object, PointerReleasedEventArgs> PointerReleased;
+        /// <summary>This element stopped holding the pointer: its button came up, or the pointer was taken away (direct).</summary>
+        public event Action<object, PointerCaptureLostEventArgs> PointerCaptureLost;
+
+        protected virtual void OnPointerPressed(PointerPressedEventArgs e) { }
+        protected virtual void OnPointerMoved(PointerEventArgs e) { }
+        protected virtual void OnPointerReleased(PointerReleasedEventArgs e) { }
+        protected virtual void OnPointerCaptureLost(PointerCaptureLostEventArgs e) { }
+
+        internal static readonly Action<VisualElement, PointerPressedEventArgs> RaisePointerPressedOn =
+            (el, e) => { el.OnPointerPressed(e); Invoke(el.PointerPressed, el, e); };
+        internal static readonly Action<VisualElement, PointerEventArgs> RaisePointerMovedOn =
+            (el, e) => { el.OnPointerMoved(e); Invoke(el.PointerMoved, el, e); };
+        internal static readonly Action<VisualElement, PointerReleasedEventArgs> RaisePointerReleasedOn =
+            (el, e) => { el.OnPointerReleased(e); Invoke(el.PointerReleased, el, e); };
+
+        // Direct: only the element that held the pointer.
+        internal void RaisePointerCaptureLost()
+        {
+            var e = new PointerCaptureLostEventArgs(PointerCaptureLostEvent, this);
+            OnPointerCaptureLost(e);
+            Invoke(PointerCaptureLost, this, e);
+            PointerCaptureLostEvent.RaiseClassHandlers(this, e);
+        }
+
         public static readonly RoutedEvent<KeyEventArgs> KeyDownEvent =
             RoutedEvent.Register<VisualElement, KeyEventArgs>(nameof(KeyDown), RoutingStrategies.Bubble);
         public static readonly RoutedEvent<KeyEventArgs> KeyUpEvent =
@@ -828,19 +870,27 @@ namespace Acrux.Core
             return Visible && Bounds.Contains(point);
         }
 
-        internal virtual void PointerPressed(Vector2 point)
+        // The hook released as PointerPressed, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerPressed")]
+        internal virtual void PointerPressedCore(Vector2 point)
         {
         }
 
-        internal virtual void PointerMoved(Vector2 point, Vector2 delta)
+        // The hook released as PointerMoved, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerMoved")]
+        internal virtual void PointerMovedCore(Vector2 point, Vector2 delta)
         {
         }
 
-        internal virtual void PointerReleased(Vector2 point, bool clicked)
+        // The hook released as PointerReleased, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerReleased")]
+        internal virtual void PointerReleasedCore(Vector2 point, bool clicked)
         {
         }
 
-        internal virtual void PointerCaptureLost()
+        // The hook released as PointerCaptureLost, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerCaptureLost")]
+        internal virtual void PointerCaptureLostCore()
         {
         }
 
@@ -901,6 +951,10 @@ namespace Acrux.Core
             var reloadable = this as Acrux.Markup.IHotReloadableView;
             if (reloadable != null)
                 Acrux.Markup.HotReload.Untrack(reloadable);
+            PointerPressed = null;
+            PointerMoved = null;
+            PointerReleased = null;
+            PointerCaptureLost = null;
             KeyDown = null;
             KeyUp = null;
             TextInput = null;

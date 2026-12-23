@@ -6,7 +6,7 @@ namespace Acrux.Styling
         internal DataTemplate(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public DataTemplate(global::System.Func<TData, global::Acrux.Core.VisualElement> @factory) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Styling_DataTemplate_TData_.m0(((global::System.Func<global::System.Func<TData, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d317 => __d317 == null ? null : new global::System.Func<object, object>((__p317_0) => global::Acrux.Toolkit.Ui.Native(__d317(global::Acrux.Toolkit.Ui.FromWire<TData>(__p317_0))))))(@factory)));
+            __AttachNative(__UiBridge_Acrux_Styling_DataTemplate_TData_.m0(((global::System.Func<global::System.Func<TData, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d347 => __d347 == null ? null : new global::System.Func<object, object>((__p347_0) => global::Acrux.Toolkit.Ui.Native(__d347(global::Acrux.Toolkit.Ui.FromWire<TData>(__p347_0))))))(@factory)));
         }
         public global::Acrux.Core.VisualElement Build(TData @value)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Styling_DataTemplate_TData_.m1(Native, global::Acrux.Toolkit.Ui.ToWire(@value))); }
         global::Acrux.Core.VisualElement global::Acrux.Styling.IDataTemplate.Build(object @value) { return new global::Acrux.Styling.__Proxy_Acrux_Styling_IDataTemplate(Native, true).Build(@value); }

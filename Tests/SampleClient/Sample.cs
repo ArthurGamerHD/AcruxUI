@@ -175,9 +175,10 @@ namespace Sample
             return true;
         }
 
-        internal override void PointerPressed(Vector2 point)
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
-            Presses++;
+            if (e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonPressed)
+                Presses++;
         }
     }
 

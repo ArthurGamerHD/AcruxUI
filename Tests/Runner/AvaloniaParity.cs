@@ -26,6 +26,7 @@ static partial class Program
         LayoutTransformParityChecks();
         ToolTipParityChecks();
         InputEventChecks();
+        PointerEventChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -638,6 +639,53 @@ static partial class Program
     }
 
     // InputElement events: KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerWheelChanged, Tapped, DoubleTapped, RightTapped.
+    static void PointerEventChecks()
+    {
+        var log = new List<string>();
+        int clicks = 0;
+        var button = new T.Controls.Button { Content = "one", Height = 30 };
+        button.Click += (sender, e) => clicks++;
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(new T.Controls.TextBlock { Text = "above", Height = 20 });
+        panel.AddChild(button);
+        button.PointerPressed += (sender, e) => log.Add("pressed " + e.GetPosition(button).X + " " + e.ClickCount + " " +
+                                                          e.GetCurrentPoint(button).Properties.PointerUpdateKind);
+        panel.PointerPressed += (sender, e) => log.Add("panel pressed " + e.GetPosition(panel).Y);
+        button.PointerMoved += (sender, e) => log.Add("moved " + e.Properties.IsLeftButtonPressed);
+        button.PointerReleased += (sender, e) => log.Add("released " + e.InitialPressMouseButton);
+        button.PointerCaptureLost += (sender, e) => log.Add("lost");
+        var host = Host(panel, 200, 200);
+
+        host.MovePointer(button.Bounds.Position + new Vector2(7, 5));
+        log.Clear();
+        host.SetPrimaryButton(true);
+        Check(string.Join(" | ", log) == "pressed 7 1 LeftButtonPressed | panel pressed 25",
+            "PointerPressed bubbles from the element under the pointer, positions relative to each (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        host.MovePointer(button.Bounds.Position + new Vector2(9, 5));
+        Check(string.Join(" | ", log) == "moved True", "PointerMoved comes to the pressed element (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        host.SetPrimaryButton(false);
+        Check(string.Join(" | ", log) == "released Left | lost" && clicks == 1,
+            "PointerReleased, then PointerCaptureLost; the button's own click still works (" + string.Join(" | ", log) + ", " + clicks + ")");
+        log.Clear();
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(log.Contains("pressed 9 2 LeftButtonPressed"), "the second press of a double click has ClickCount 2 (" + string.Join(" | ", log) + ")");
+
+        Action<object, T.Core.Input.PointerPressedEventArgs> eat = (sender, e) => e.Handled = true;
+        button.PointerPressed += eat;
+        log.Clear();
+        host.ClickSecondary();
+        Check(log.Contains("pressed 9 1 RightButtonPressed") && !log.Any(l => l.StartsWith("panel")) && log.Contains("released Right"),
+            "a right press raises PointerPressed too; handling it stops the bubbling (" + string.Join(" | ", log) + ")");
+        button.PointerPressed -= eat;
+
+        log.Clear();
+        host.MovePointer(new Vector2(5, 5));
+        Check(log.Count == 0, "a move over another element does not reach the button (" + string.Join(" | ", log) + ")");
+    }
+
     static void InputEventChecks()
     {
         var log = new List<string>();

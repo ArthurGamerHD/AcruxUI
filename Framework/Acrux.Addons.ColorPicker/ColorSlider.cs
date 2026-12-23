@@ -183,9 +183,9 @@ namespace Acrux.Addons
             ArrangeChildren(Bounds);
         }
 
-        internal override void PointerPressed(Vector2 point) { CommitFromPoint(point); }
+        internal override void PointerPressedCore(Vector2 point) { CommitFromPoint(point); }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (IsPressed)
                 CommitFromPoint(point);

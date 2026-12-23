@@ -266,6 +266,21 @@ namespace Acrux.Controls
             SyncSelectedItems();
         }
 
+        /// <summary>ListBox.Scroll: the scroll viewer the list scrolls in (the nearest one around it), or null.</summary>
+        public ScrollViewer Scroll
+        {
+            get
+            {
+                for (VisualElement current = Parent; current != null; current = current.Parent)
+                {
+                    var scroller = current as ScrollViewer;
+                    if (scroller != null)
+                        return scroller;
+                }
+                return null;
+            }
+        }
+
         // Brings the item's container into view in the nearest scroll viewer around the list.
         void ScrollIntoView(object item)
         {

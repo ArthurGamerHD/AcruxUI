@@ -73,6 +73,7 @@ static partial class Program
         SnapPointsChecks();
         WindowSizeChecks();
         LabelBorderChecks();
+        ListBoxScrollChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1290,6 +1291,15 @@ static partial class Program
         Check(Math.Abs(bordered.DesiredSize.Y - plain.DesiredSize.Y - 6f) < .01f, "a label's BorderThickness moves its text in (" + bordered.DesiredSize + " vs " + plain.DesiredSize + ")");
         Check(sprites.Any(sp => sp.Color == new Color(1, 200, 3)) && sprites.Any(sp => sp.Color == new Color(9, 9, 90)),
             "the border and background are drawn");
+    }
+
+    // ListBox.Scroll.
+    static void ListBoxScrollChecks()
+    {
+        var list = new T.Controls.ListBox { ItemsSource = new List<object> { "a" } };
+        Check(list.Scroll == null, "a list outside any scroll viewer has no Scroll");
+        var viewer = new T.Layout.ScrollViewer { Child = list };
+        Check(list.Scroll == viewer, "ListBox.Scroll is the scroll viewer around it");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

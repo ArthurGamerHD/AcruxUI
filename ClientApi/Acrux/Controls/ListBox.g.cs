@@ -30,9 +30,10 @@ namespace Acrux.Controls
             add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ListBox.m43 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d132 => __d132 == null ? null : new global::System.Action<object, object>((__p132_0, __p132_1) => __d132(global::Acrux.Toolkit.Ui.FromWire(__p132_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p132_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ListBox.m43(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
             remove { __event_SelectionChanged -= value; }
         }
+        public global::Acrux.Layout.ScrollViewer Scroll { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.ScrollViewer>(__UiBridge_Acrux_Controls_ListBox.m48(Native)); } }
         public ListBox() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ListBox.m48());
+            __AttachNative(__UiBridge_Acrux_Controls_ListBox.m49());
         }
     }
     internal static class __UiBridge_Acrux_Controls_ListBox
@@ -63,7 +64,8 @@ namespace Acrux.Controls
         internal static global::System.Func<object, bool> m41;
         internal static global::System.Action<object, bool> m42;
         internal static global::System.Action<object, global::System.Action<object, object>> m43;
-        internal static global::System.Func<object> m48;
+        internal static global::System.Func<object, object> m48;
+        internal static global::System.Func<object> m49;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_SelectionModeProperty");
@@ -92,7 +94,8 @@ namespace Acrux.Controls
             m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_AutoScrollToSelectedItem");
             m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_AutoScrollToSelectedItem");
             m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ListBox.add_SelectionChanged");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.ctor()");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_Scroll");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.ctor()");
         }
     }
 }

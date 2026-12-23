@@ -66,6 +66,7 @@ static partial class Program
         FocusAdornerChecks();
         CustomPlacementChecks();
         AccessKeyChecks();
+        ComboBoxItemsPanelChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1079,6 +1080,26 @@ static partial class Program
             "RecognizesAccessKey drops the marker and underlines the key (" + string.Join("|", texts) + ")");
         var plain = new T.Controls.ContentPresenter { Content = "_Save" };
         Check(Frame(plain).Any(sp => sp.Data == "_Save"), "without it the text shows as is");
+    }
+
+    // ComboBox.ItemsPanel.
+    static void ComboBoxItemsPanelChecks()
+    {
+        var combo = new T.Controls.ComboBox { Width = 200, ItemsSource = new List<object> { "a", "b", "c", "d" },
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.UniformGrid { Columns = 2 }) };
+        var host = Host(combo, 300, 400);
+        combo.IsDropDownOpen = true;
+        host.Draw(new List<MySprite>());
+        var items = (System.Collections.IList)typeof(T.Controls.ComboBox).GetField("_items",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(combo);
+        var first = (T.Core.VisualElement)items[0];
+        var second = (T.Core.VisualElement)items[1];
+        var third = (T.Core.VisualElement)items[2];
+        Check(Math.Abs(first.Bounds.Y - second.Bounds.Y) < .01f && second.Bounds.X > first.Bounds.X && third.Bounds.Y > first.Bounds.Y,
+            "ComboBox.ItemsPanel lays the options out in its panel (" + first.Bounds + ", " + second.Bounds + ")");
+        combo.ItemsPanel = null;
+        host.Draw(new List<MySprite>());
+        Check(second.Bounds.Y > first.Bounds.Y, "without it the options stack again");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

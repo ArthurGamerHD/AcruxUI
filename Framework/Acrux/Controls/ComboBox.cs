@@ -211,6 +211,8 @@ namespace Acrux.Controls
                 }
                 OnDropDownOpenChanged(IsDropDownOpen);
             }
+            else if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
             else if (property == ItemTemplateProperty || property == SelectionBoxItemTemplateProperty)
             {
                 OnItemTemplateChanged();
@@ -331,7 +333,37 @@ namespace Acrux.Controls
         Border _headerIndicator;
         readonly Border _popup;
         readonly ScrollViewer _popupScroller;
-        readonly StackPanel _popupPanel;
+        readonly StackPanel _defaultPopupPanel;
+        // The panel the options are in: the default stack, or one built from ItemsPanel.
+        Panel _popupPanel;
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<ComboBox, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the dropdown's options are laid out in (null: one column, each
+        /// option OptionHeight tall).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        // Moves the options into the panel ItemsPanel builds (or back into the default stack).
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? _defaultPopupPanel : template.Build() ?? _defaultPopupPanel;
+            if (ReferenceEquals(next, _popupPanel))
+                return;
+            for (int i = 0; i < _items.Count; i++)
+                _popupPanel.RemoveChild(_items[i]);
+            _popupPanel = next;
+            for (int i = 0; i < _items.Count; i++)
+                _popupPanel.Add(_items[i]);
+            _popupScroller.Child = _popupPanel;
+            if (IsOpen)
+                UpdateOverlayLayout();
+        }
         float _layoutScale = 1f;
 
         /// <summary>ItemsControl.ItemCount: the number of options.</summary>
@@ -353,7 +385,7 @@ namespace Acrux.Controls
             SelectionChangedCallback = selectionChanged;
             StateChanged = stateChanged;
 
-            _popupPanel = new StackPanel();
+            _popupPanel = _defaultPopupPanel = new StackPanel();
             _popupScroller = new ScrollViewer
             {
                 Child = _popupPanel,
@@ -546,7 +578,10 @@ namespace Acrux.Controls
             {
                 UpdateOverlayLayout();
                 int selectedIndex = SelectedIndex;
-                if (selectedIndex >= 0 && AutoScrollToSelectedItem)
+                if (selectedIndex >= 0 && selectedIndex < _items.Count && AutoScrollToSelectedItem && !ReferenceEquals(_popupPanel, _defaultPopupPanel))
+                    _popupScroller.VerticalOffset = Math.Max(0f, _items[selectedIndex].Bounds.Y - _popupPanel.Bounds.Y -
+                        _popup.Bounds.Height * 0.5f);
+                else if (selectedIndex >= 0 && AutoScrollToSelectedItem)
                     _popupScroller.VerticalOffset = Math.Max(0f,
                         selectedIndex * (OptionHeight + Spacing * _layoutScale) -
                         _popup.Bounds.Height * 0.5f);
@@ -788,12 +823,20 @@ namespace Acrux.Controls
             if (!IsOpen)
                 return;
             float spacing = Spacing * _layoutScale;
-            _popupPanel.Spacing = spacing;
+            _defaultPopupPanel.Spacing = spacing;
             for (int i = 0; i < _items.Count; i++)
                 _items[i].Height = OptionHeight;
             Vector4 popupPadding = EffectivePopupPadding;
-            float height = BorderThickness.Y + BorderThickness.W + popupPadding.Y + popupPadding.W +
-                _items.Count * OptionHeight + Math.Max(0, _items.Count - 1) * spacing;
+            float content;
+            if (ReferenceEquals(_popupPanel, _defaultPopupPanel))
+                content = _items.Count * OptionHeight + Math.Max(0, _items.Count - 1) * spacing;
+            else
+            {
+                // A custom panel: as tall as it measures across the dropdown's inner width.
+                float inner = Math.Max(1f, Bounds.Width - BorderThickness.X - BorderThickness.Z - popupPadding.X - popupPadding.Z);
+                content = _popupPanel.Measure(new Vector2(inner, float.PositiveInfinity)).Y;
+            }
+            float height = BorderThickness.Y + BorderThickness.W + popupPadding.Y + popupPadding.W + content;
             height = Math.Min(Math.Max(0f, MaxDropDownHeight), height);
             RectangleF area = ConstraintBounds();
             float below = Math.Max(0f, area.Bottom - Bounds.Bottom);

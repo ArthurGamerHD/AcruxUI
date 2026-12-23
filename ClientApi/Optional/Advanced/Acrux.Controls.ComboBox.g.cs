@@ -4,19 +4,19 @@ namespace Acrux.Controls
 {
     public partial class ComboBox 
     {
-        protected virtual void OnDropDownOpenChanged(bool @isOpen)  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m95(Native, @isOpen); }
-        protected virtual void OnItemTemplateChanged()  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m96(Native); }
+        protected virtual void OnDropDownOpenChanged(bool @isOpen)  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m98(Native, @isOpen); }
+        protected virtual void OnItemTemplateChanged()  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m99(Native); }
         internal void __Hook_Acrux_Controls_ComboBox_OnDropDownOpenChanged_91(bool __w_isOpen) { OnDropDownOpenChanged(__w_isOpen); }
         internal void __Hook_Acrux_Controls_ComboBox_OnItemTemplateChanged_92() { OnItemTemplateChanged(); }
     }
     internal static class __UiBridge_Acrux_Controls_ComboBox__Advanced
     {
-        internal static global::System.Action<object, bool> m95;
-        internal static global::System.Action<object> m96;
+        internal static global::System.Action<object, bool> m98;
+        internal static global::System.Action<object> m99;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ComboBox.OnDropDownOpenChanged`0(bool)");
-            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.OnItemTemplateChanged`0()");
+            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ComboBox.OnDropDownOpenChanged`0(bool)");
+            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.ComboBox.OnItemTemplateChanged`0()");
         }
     }
 }

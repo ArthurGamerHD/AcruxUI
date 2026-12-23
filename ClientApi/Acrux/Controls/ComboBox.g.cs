@@ -45,22 +45,24 @@ namespace Acrux.Controls
         public bool AutoScrollToSelectedItem { get { return __UiBridge_Acrux_Controls_ComboBox.m70(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m71(Native, value); } }
         public bool WrapSelection { get { return __UiBridge_Acrux_Controls_ComboBox.m72(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m73(Native, value); } }
         public object SelectedValue { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ComboBox.m74(Native)); } set { __UiBridge_Acrux_Controls_ComboBox.m75(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public int ItemCount { get { return __UiBridge_Acrux_Controls_ComboBox.m76(Native); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>> ItemsPanelProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m76());
+        public global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel> ItemsPanel { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>>(__UiBridge_Acrux_Controls_ComboBox.m77(Native)); } set { __UiBridge_Acrux_Controls_ComboBox.m78(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_ITemplate_T_.Export<global::Acrux.Layout.Panel>(value)); } }
+        public int ItemCount { get { return __UiBridge_Acrux_Controls_ComboBox.m79(Native); } }
         public ComboBox() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m77() : __UiBridge_Acrux_Controls_ComboBox.m78(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m80() : __UiBridge_Acrux_Controls_ComboBox.m81(this));
         }
         public ComboBox(global::System.Collections.IEnumerable @options, global::System.Func<object, string> @itemLabel = null, global::System.Action<object> @selectionChanged = null, global::System.Action @stateChanged = null) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m79(global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d80 => __d80 == null ? null : new global::System.Func<object, string>((__p80_0) => __d80(global::Acrux.Toolkit.Ui.FromWire(__p80_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d81 => __d81 == null ? null : new global::System.Action<object>((__p81_0) => __d81(global::Acrux.Toolkit.Ui.FromWire(__p81_0)))))(@selectionChanged), @stateChanged) : __UiBridge_Acrux_Controls_ComboBox.m80(this, global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d80 => __d80 == null ? null : new global::System.Func<object, string>((__p80_0) => __d80(global::Acrux.Toolkit.Ui.FromWire(__p80_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d81 => __d81 == null ? null : new global::System.Action<object>((__p81_0) => __d81(global::Acrux.Toolkit.Ui.FromWire(__p81_0)))))(@selectionChanged), @stateChanged));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m82(global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d80 => __d80 == null ? null : new global::System.Func<object, string>((__p80_0) => __d80(global::Acrux.Toolkit.Ui.FromWire(__p80_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d81 => __d81 == null ? null : new global::System.Action<object>((__p81_0) => __d81(global::Acrux.Toolkit.Ui.FromWire(__p81_0)))))(@selectionChanged), @stateChanged) : __UiBridge_Acrux_Controls_ComboBox.m83(this, global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d80 => __d80 == null ? null : new global::System.Func<object, string>((__p80_0) => __d80(global::Acrux.Toolkit.Ui.FromWire(__p80_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d81 => __d81 == null ? null : new global::System.Action<object>((__p81_0) => __d81(global::Acrux.Toolkit.Ui.FromWire(__p81_0)))))(@selectionChanged), @stateChanged));
         }
         static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs> __field_SelectionChangedEvent;
-        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs> SelectionChangedEvent { get { return __field_SelectionChangedEvent ?? (__field_SelectionChangedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>>(__UiBridge_Acrux_Controls_ComboBox.m86(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs> SelectionChangedEvent { get { return __field_SelectionChangedEvent ?? (__field_SelectionChangedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>>(__UiBridge_Acrux_Controls_ComboBox.m89(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
         global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> __event_SelectionChanged;
         bool __event_SelectionChanged_subscribed;
         public event global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> SelectionChanged
         {
-            add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ComboBox.m87 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d87 => __d87 == null ? null : new global::System.Action<object, object>((__p87_0, __p87_1) => __d87(global::Acrux.Toolkit.Ui.FromWire(__p87_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p87_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ComboBox.m87(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
+            add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ComboBox.m90 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d87 => __d87 == null ? null : new global::System.Action<object, object>((__p87_0, __p87_1) => __d87(global::Acrux.Toolkit.Ui.FromWire(__p87_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p87_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ComboBox.m90(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
             remove { __event_SelectionChanged -= value; }
         }
     }
@@ -124,13 +126,16 @@ namespace Acrux.Controls
         internal static global::System.Action<object, bool> m73;
         internal static global::System.Func<object, object> m74;
         internal static global::System.Action<object, object> m75;
-        internal static global::System.Func<object, int> m76;
-        internal static global::System.Func<object> m77;
-        internal static global::System.Func<object, object> m78;
-        internal static global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m79;
-        internal static global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m80;
-        internal static global::System.Func<object> m86;
-        internal static global::System.Action<object, global::System.Action<object, object>> m87;
+        internal static global::System.Func<object> m76;
+        internal static global::System.Func<object, object> m77;
+        internal static global::System.Action<object, object> m78;
+        internal static global::System.Func<object, int> m79;
+        internal static global::System.Func<object> m80;
+        internal static global::System.Func<object, object> m81;
+        internal static global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m82;
+        internal static global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m83;
+        internal static global::System.Func<object> m89;
+        internal static global::System.Action<object, global::System.Action<object, object>> m90;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_IsDropDownOpenProperty");
@@ -191,13 +196,16 @@ namespace Acrux.Controls
             m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ComboBox.set_WrapSelection");
             m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.get_SelectedValue");
             m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ComboBox.set_SelectedValue");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ComboBox.get_ItemCount");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.ctor()");
-            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.ctor()#remote");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)");
-            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)#remote");
-            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_SelectionChangedEvent");
-            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ComboBox.add_SelectionChanged");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_ItemsPanelProperty");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.get_ItemsPanel");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ComboBox.set_ItemsPanel");
+            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ComboBox.get_ItemCount");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.ctor()");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.ctor()#remote");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)#remote");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_SelectionChangedEvent");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ComboBox.add_SelectionChanged");
         }
     }
 }

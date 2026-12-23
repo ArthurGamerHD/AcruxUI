@@ -89,6 +89,11 @@ namespace Acrux.Layout
             return _scale > 0f ? _origin + (point - _origin) / _scale : point;
         }
 
+        internal override Vector2 MapPointFromChildren(Vector2 point)
+        {
+            return _scale > 0f ? _origin + (point - _origin) * _scale : point;
+        }
+
         Vector2 CalculateScaling(Vector2 destination, Vector2 source)
         {
             Stretch stretch = Stretch;

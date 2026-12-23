@@ -34,6 +34,7 @@ static partial class Program
         FlyoutParityChecks();
         DataTemplatesParityChecks();
         PointerCaptureChecks();
+        TranslateAndHitTestChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1043,6 +1044,37 @@ static partial class Program
         Check(sprites.Any(sp => sp.Data == "own 7") && T.Styling.DataTemplateExtensions.FindDataTemplate(content, "q") != null &&
               T.Styling.DataTemplateExtensions.FindDataTemplate(content, 2.5) == null,
             "ContentTemplate wins over DataTemplates; FindDataTemplate returns the match or null");
+    }
+
+    static void TranslateAndHitTestChecks()
+    {
+        var inner = new T.Controls.Button { Content = "in", Width = 50, Height = 50 };
+        var box = new T.Layout.Viewbox { Child = inner, Width = 100, Height = 100 };
+        var front = new T.Controls.Button { Content = "front", Width = 40, Height = 20 };
+        var panel = new T.Layout.StackPanel();
+        panel.AddChild(front);
+        panel.AddChild(box);
+        var host = Host(panel, 300, 300);
+        host.Draw(new List<MySprite>());
+        Vector2? inPanel = inner.TranslatePoint(new Vector2(10, 10), panel);
+        Vector2? back = panel.TranslatePoint(inPanel ?? Vector2.Zero, inner);
+        Vector2 expected = box.Bounds.Position - panel.Bounds.Position + new Vector2(20, 20);
+        Check(inPanel.HasValue && Vector2.Distance(inPanel.Value, expected) < 0.01f && back.HasValue && Vector2.Distance(back.Value, new Vector2(10, 10)) < 0.01f,
+            "TranslatePoint maps through a Viewbox's scale both ways (" + inPanel + " / " + expected + ", back " + back + ")");
+        Check(inner.TranslatePoint(Vector2.Zero, new T.Controls.Button()) == null, "TranslatePoint between two trees is null");
+        Vector2 overInner = expected + new Vector2(5, 5);
+        Check(panel.InputHitTest(overInner) == inner || IsInside(panel.InputHitTest(overInner), inner),
+            "InputHitTest finds the element under a point relative to the panel, through the scale");
+        Check(panel.InputHitTest(overInner, element => element != inner) == null &&
+              panel.InputHitTest(front.Bounds.Center - panel.Bounds.Position) != null,
+            "InputHitTest's filter skips an element and its children");
+    }
+
+    static bool IsInside(T.Core.VisualElement element, T.Core.VisualElement ancestor)
+    {
+        for (var current = element; current != null; current = current.Parent)
+            if (current == ancestor) return true;
+        return false;
     }
 
     static void PointerCaptureChecks()

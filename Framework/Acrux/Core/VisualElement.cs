@@ -754,20 +754,85 @@ namespace Acrux.Core
 
         internal VisualElement HitTest(Vector2 point)
         {
+            return HitTest(point, null);
+        }
+
+        // Skips an element the filter refuses, with its children.
+        VisualElement HitTest(Vector2 point, Func<VisualElement, bool> filter)
+        {
             EnsureStyleApplied();
             if (!Visible || !Enabled || !IsHitTestVisible || !Bounds.Contains(point))
+                return null;
+            if (filter != null && !filter(this))
                 return null;
 
             IReadOnlyList<VisualElement> children = ChildrenInZOrder();
             Vector2 childPoint = MapPointToChildren(point);
             for (int i = children.Count - 1; i >= 0; i--)
             {
-                VisualElement hit = children[i].HitTest(childPoint);
+                VisualElement hit = children[i].HitTest(childPoint, filter);
                 if (hit != null)
                     return hit;
             }
 
             return HitTestSelf(point) ? this : null;
+        }
+
+        /// <summary>
+        /// Avalonia's InputHitTest: the topmost enabled, visible, hit-testable element at <paramref name="point"/>
+        /// (relative to this element's top-left), this one or a descendant; null when none. Popups are not searched.
+        /// </summary>
+        public VisualElement InputHitTest(Vector2 point)
+        {
+            return HitTest(Bounds.Position + point, null);
+        }
+
+        /// <summary>As <see cref="InputHitTest(Vector2)"/>, skipping elements (and their children) the filter refuses,
+        /// such as the element being dragged.</summary>
+        public VisualElement InputHitTest(Vector2 point, Func<VisualElement, bool> filter)
+        {
+            return HitTest(Bounds.Position + point, filter);
+        }
+
+        /// <summary>
+        /// Avalonia's TranslatePoint: <paramref name="point"/>, relative to this element's top-left, as a point relative
+        /// to <paramref name="relativeTo"/>'s, through the scales between them. Null when the two are not in one tree.
+        /// </summary>
+        public Vector2? TranslatePoint(Vector2 point, VisualElement relativeTo)
+        {
+            if (relativeTo == null)
+                throw new ArgumentNullException(nameof(relativeTo));
+            if (!ReferenceEquals(LayoutRoot(this), LayoutRoot(relativeTo)))
+                return null;
+            Vector2 tree = LayoutToTree(Bounds.Position + point);
+            return relativeTo.TreeToLayout(tree) - relativeTo.Bounds.Position;
+        }
+
+        static VisualElement LayoutRoot(VisualElement element)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            return root;
+        }
+
+        // A point in this element's layout space, in the tree's (through its ancestors' scales).
+        internal Vector2 LayoutToTree(Vector2 point)
+        {
+            for (VisualElement current = Parent ?? OverlayOwner; current != null; current = current.Parent ?? current.OverlayOwner)
+                point = current.MapPointFromChildren(point);
+            return point;
+        }
+
+        // A tree point in this element's layout space.
+        internal Vector2 TreeToLayout(Vector2 point)
+        {
+            var path = new List<VisualElement>();
+            for (VisualElement current = Parent ?? OverlayOwner; current != null; current = current.Parent ?? current.OverlayOwner)
+                path.Add(current);
+            for (int i = path.Count - 1; i >= 0; i--)
+                point = path[i].MapPointToChildren(point);
+            return point;
         }
 
         protected virtual bool HitTestSelf(Vector2 point)
@@ -776,6 +841,12 @@ namespace Acrux.Core
         }
 
         internal virtual Vector2 MapPointToChildren(Vector2 point)
+        {
+            return point;
+        }
+
+        // The inverse of MapPointToChildren: a point in the children's space, in this element's.
+        internal virtual Vector2 MapPointFromChildren(Vector2 point)
         {
             return point;
         }

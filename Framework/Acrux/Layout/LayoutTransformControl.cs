@@ -97,5 +97,10 @@ namespace Acrux.Layout
         {
             return _origin + (point - _origin) / Scale;
         }
+
+        internal override Vector2 MapPointFromChildren(Vector2 point)
+        {
+            return _origin + (point - _origin) * Scale;
+        }
     }
 }

@@ -85,6 +85,7 @@ namespace Acrux.Toolkit
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ToolTip.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_UserControl.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_Window.Load(api);
+            global::Acrux.Controls.__UiBridge_Acrux_Controls_WindowIcon.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_WindowPlatforms.Load(api);
             global::Acrux.Core.Binding.__UiBridge_Acrux_Core_Binding_CompiledBinding_TSource__TValue_.Load(api);
             global::Acrux.Core.__UiBridge_Acrux_Core_Control.Load(api);
@@ -302,6 +303,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ToolTip", native => { var w = new global::Acrux.Controls.ToolTip(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.UserControl", native => { var w = new global::Acrux.Controls.UserControl(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Window", native => { var w = new global::Acrux.Controls.Window(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.WindowIcon", native => { var w = new global::Acrux.Controls.WindowIcon(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Binding.CompiledBinding<TSource, TValue>", native => { var w = new global::Acrux.Core.Binding.CompiledBinding<object, object>(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.IControlContainer", native => new global::Acrux.Core.__Proxy_Acrux_Core_IControlContainer(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.IInputSource", native => new global::Acrux.Core.__Proxy_Acrux_Core_IInputSource(native));
@@ -443,6 +445,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.TextTrimming", typeof(global::Acrux.Controls.TextTrimming), __v => (object)((int)(((global::Acrux.Controls.TextTrimming)__v))), __w => (object)((global::Acrux.Controls.TextTrimming)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.TextWrapping", typeof(global::Acrux.Controls.TextWrapping), __v => (object)((int)(((global::Acrux.Controls.TextWrapping)__v))), __w => (object)((global::Acrux.Controls.TextWrapping)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.WindowDecorations", typeof(global::Acrux.Controls.WindowDecorations), __v => (object)((int)(((global::Acrux.Controls.WindowDecorations)__v))), __w => (object)((global::Acrux.Controls.WindowDecorations)(((int)__w))));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.WindowIcon", typeof(global::Acrux.Controls.WindowIcon), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Controls.WindowIcon)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.WindowIcon>(((object)__w))));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.WindowStartupLocation", typeof(global::Acrux.Controls.WindowStartupLocation), __v => (object)((int)(((global::Acrux.Controls.WindowStartupLocation)__v))), __w => (object)((global::Acrux.Controls.WindowStartupLocation)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Controls.WindowState", typeof(global::Acrux.Controls.WindowState), __v => (object)((int)(((global::Acrux.Controls.WindowState)__v))), __w => (object)((global::Acrux.Controls.WindowState)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Core.HorizontalAlignment", typeof(global::Acrux.Core.HorizontalAlignment), __v => (object)((int)(((global::Acrux.Core.HorizontalAlignment)__v))), __w => (object)((global::Acrux.Core.HorizontalAlignment)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Core.Input.ICommand", typeof(global::Acrux.Core.Input.ICommand), __v => (object)(global::Acrux.Toolkit.Ui.CommandToWire(((global::Acrux.Core.Input.ICommand)__v))), __w => (object)(global::Acrux.Toolkit.Ui.CommandFromWire(((object)__w))));
@@ -651,6 +655,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.UserControl", typeof(global::Acrux.Controls.UserControl));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Window", typeof(global::Acrux.Controls.Window));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.WindowDecorations", typeof(global::Acrux.Controls.WindowDecorations));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.WindowIcon", typeof(global::Acrux.Controls.WindowIcon));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.WindowStartupLocation", typeof(global::Acrux.Controls.WindowStartupLocation));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.WindowState", typeof(global::Acrux.Controls.WindowState));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Control", typeof(global::Acrux.Core.Control));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.FrameworkElement", typeof(global::Acrux.Core.FrameworkElement));
@@ -954,6 +960,8 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.UserControl": { global::Acrux.Controls.UserControl v; return p.TryGetResource<global::Acrux.Controls.UserControl>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Window": { global::Acrux.Controls.Window v; return p.TryGetResource<global::Acrux.Controls.Window>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.WindowDecorations": { global::Acrux.Controls.WindowDecorations v; return p.TryGetResource<global::Acrux.Controls.WindowDecorations>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.WindowIcon": { global::Acrux.Controls.WindowIcon v; return p.TryGetResource<global::Acrux.Controls.WindowIcon>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.WindowStartupLocation": { global::Acrux.Controls.WindowStartupLocation v; return p.TryGetResource<global::Acrux.Controls.WindowStartupLocation>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.WindowState": { global::Acrux.Controls.WindowState v; return p.TryGetResource<global::Acrux.Controls.WindowState>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Control": { global::Acrux.Core.Control v; return p.TryGetResource<global::Acrux.Core.Control>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.FrameworkElement": { global::Acrux.Core.FrameworkElement v; return p.TryGetResource<global::Acrux.Core.FrameworkElement>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

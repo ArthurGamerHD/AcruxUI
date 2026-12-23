@@ -28,6 +28,36 @@ namespace Acrux.Controls
         Full
     }
 
+    /// <summary>WindowStartupLocation: where a window without a Position opens.</summary>
+    public enum WindowStartupLocation
+    {
+        /// <summary>Placed by its alignments and Margin.</summary>
+        Manual,
+        /// <summary>Centered in the area it opens in.</summary>
+        CenterScreen,
+        /// <summary>Centered on its owner window (on the area when it has none).</summary>
+        CenterOwner
+    }
+
+    /// <summary>WindowIcon: a texture shown before the title.</summary>
+    public sealed class WindowIcon
+    {
+        public WindowIcon(string source)
+        {
+            if (string.IsNullOrWhiteSpace(source))
+                throw new ArgumentException("A window icon requires a texture source.", nameof(source));
+            Source = source.Trim();
+        }
+
+        /// <summary>The texture (sprite or material key).</summary>
+        public string Source { get; }
+
+        public static WindowIcon Parse(string source)
+        {
+            return new WindowIcon(source);
+        }
+    }
+
     /// <summary>SizeToContent.</summary>
     public enum SizeToContent
     {
@@ -51,6 +81,10 @@ namespace Acrux.Controls
         const float MinimumManagedSize = 48f;
         static readonly Color ModalOverlay = new Color(0, 0, 0, 144);
 
+        public static readonly StyledProperty<WindowStartupLocation> WindowStartupLocationProperty =
+            StyledProperty.Register<Window, WindowStartupLocation>(nameof(WindowStartupLocation), WindowStartupLocation.Manual, UiInvalidation.Arrange);
+        public static readonly StyledProperty<WindowIcon> IconProperty =
+            StyledProperty.Register<Window, WindowIcon>(nameof(Icon), null, UiInvalidation.Arrange);
         public static readonly StyledProperty<string> TitleProperty =
             StyledProperty.Register<Window, string>(nameof(Title), string.Empty, UiInvalidation.Arrange);
         public static readonly StyledProperty<WindowState> WindowStateProperty =
@@ -86,6 +120,8 @@ namespace Acrux.Controls
 
         readonly Border _frame = new Border { StyleClass = "window-frame" };
         readonly TextBlock _title = new TextBlock { StyleClass = "window-title" };
+        readonly Image _icon = new Image { StyleClass = "window-icon", Width = 16f, Height = 16f, Visible = false, VerticalAlignment = VerticalAlignment.Center };
+        readonly Acrux.Layout.StackPanel _titleRow = new Acrux.Layout.StackPanel { Orientation = Acrux.Layout.StackOrientation.Horizontal, Spacing = 6f };
         // Shrinks a title too long for the caption bar instead of letting it run under the caption buttons.
         readonly Acrux.Layout.Viewbox _titleBox = new Acrux.Layout.Viewbox
         {
@@ -137,7 +173,9 @@ namespace Acrux.Controls
         public Window()
         {
             AddChild(_frame);
-            _titleBox.Child = _title;
+            _titleRow.AddChild(_icon);
+            _titleRow.AddChild(_title);
+            _titleBox.Child = _titleRow;
             AddChild(_titleBox);
             AddChild(_minimize);
             AddChild(_maximize);
@@ -146,6 +184,21 @@ namespace Acrux.Controls
             _minimize.Clicked = () => WindowState = WindowState.Minimized;
             _maximize.Clicked = () =>
                 WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+        }
+
+        /// <summary>Where the window opens while it has no <see cref="Position"/>: by its alignments (Manual, the
+        /// default), centered in its area, or centered on its owner.</summary>
+        public WindowStartupLocation WindowStartupLocation
+        {
+            get { return GetValue(WindowStartupLocationProperty); }
+            set { SetValue(WindowStartupLocationProperty, value); }
+        }
+
+        /// <summary>Shown before the title in the title bar.</summary>
+        public WindowIcon Icon
+        {
+            get { return GetValue(IconProperty); }
+            set { SetValue(IconProperty, value); }
         }
 
         public string Title
@@ -383,6 +436,9 @@ namespace Acrux.Controls
             if (_titleBox.Visible)
             {
                 _title.Text = Title;
+                WindowIcon icon = Icon;
+                _icon.Visible = icon != null;
+                _icon.Source = icon == null ? null : icon.Source;
                 float side = offset;
                 var slot = new RectangleF(_frameBounds.X + side, _frameBounds.Y, Math.Max(0f, _frameBounds.Width - side * 2f), bar);
                 _titleBox.Measure(slot.Size);
@@ -426,6 +482,18 @@ namespace Acrux.Controls
                 float left = Math.Max(bounds.X, Math.Min(bounds.Right - width, bounds.X + _position.X));
                 float top = Math.Max(bounds.Y, Math.Min(bounds.Bottom - height, bounds.Y + _position.Y));
                 return new RectangleF(left, top, width, height);
+            }
+            WindowStartupLocation startup = WindowStartupLocation;
+            if (startup != WindowStartupLocation.Manual)
+            {
+                RectangleF area = bounds;
+                Window owner = Owner;
+                if (startup == WindowStartupLocation.CenterOwner && owner != null && owner._hasViewport && !_modal)
+                    area = owner.IsFramed ? owner._frameBounds : owner._viewport;
+                float cx = area.X + (area.Width - width) * .5f;
+                float cy = area.Y + (area.Height - height) * .5f;
+                return new RectangleF(Math.Max(bounds.X, Math.Min(bounds.Right - width, cx)),
+                    Math.Max(bounds.Y, Math.Min(bounds.Bottom - height, cy)), width, height);
             }
             Vector4 margin = Margin;
             float x = HorizontalAlignment == HorizontalAlignment.Left ? bounds.X + margin.X

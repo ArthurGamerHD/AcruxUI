@@ -574,6 +574,24 @@ static partial class Program
             window.Show(root);
             return window;
         };
+        var centered = new toolkit::Acrux.Controls.Window
+        {
+            Title = "c", Width = 240, Height = 60,
+            HorizontalAlignment = toolkit::Acrux.Core.HorizontalAlignment.Left,
+            VerticalAlignment = toolkit::Acrux.Core.VerticalAlignment.Top,
+            WindowStartupLocation = toolkit::Acrux.Controls.WindowStartupLocation.CenterScreen,
+            Icon = new toolkit::Acrux.Controls.WindowIcon("SquareSimple")
+        };
+        centered.Show(root);
+        host.Arrange(new RectangleF(0, 0, 400, 300));
+        var iconFrame = new List<MySprite>();
+        host.Draw(iconFrame);
+        Check(centered.FrameBounds == new RectangleF(80, 120, 240, 60),
+            "WindowStartupLocation.CenterScreen centers a window with no Position, whatever its alignments (" + centered.FrameBounds + ")");
+        Check(iconFrame.Count(sp => sp.Type == SpriteType.TEXTURE && sp.Position.HasValue && sp.Position.Value.Y < 150 && sp.Position.Value.Y > 120 &&
+                                    sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 16f) < 1f) > 0,
+            "Window.Icon shows in the title bar (" + string.Join("; ", iconFrame.Select(sp => sp.Type + ":" + sp.Data + "@" + sp.Position + "x" + sp.Size)) + ")");
+        centered.Close();
         var a = make(new Vector2(10, 10));
         var b = make(new Vector2(200, 100));
         var frame = new List<MySprite>();

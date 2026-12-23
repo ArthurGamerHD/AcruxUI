@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Space Engineers Expander (the game has none: its header is the game's button). Expander: PART_ToggleButton is the header (its checked state follows IsExpanded), PART_ContentPresenter the
+     content, hidden by the control while collapsed. One template per ExpandDirection; the chevron turns on :expanded. -->
+<Styles xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Expander">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid RowDefinitions="Auto Auto">
+            <Grid >
+              <ToggleButton Name="PART_ToggleButton" Classes="expander-header" />
+              <Border Classes="expander-chevron" IsHitTestVisible="False">
+                <Border.OpacityMask>
+                  <ImageBrush Source="Triangle" />
+                </Border.OpacityMask>
+              </Border>
+            </Grid>
+            <ContentPresenter Name="PART_ContentPresenter" Grid.Row="1"
+                              Margin="{TemplateBinding Padding}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource surfaceColor}" />
+    <Setter Property="Foreground" Value="{DynamicResource onSurfaceColor}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource borderVariantColor}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12 8 12 8" />
+  </Style>
+  <Style Selector="Expander:up">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid RowDefinitions="Auto Auto">
+            <Grid Grid.Row="1">
+              <ToggleButton Name="PART_ToggleButton" Classes="expander-header" />
+              <Border Classes="expander-chevron" IsHitTestVisible="False">
+                <Border.OpacityMask>
+                  <ImageBrush Source="Triangle" />
+                </Border.OpacityMask>
+              </Border>
+            </Grid>
+            <ContentPresenter Name="PART_ContentPresenter" 
+                              Margin="{TemplateBinding Padding}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Expander:left">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="Auto Auto">
+            <Grid Grid.Column="1">
+              <ToggleButton Name="PART_ToggleButton" Classes="expander-header" />
+              <Border Classes="expander-chevron" IsHitTestVisible="False">
+                <Border.OpacityMask>
+                  <ImageBrush Source="Triangle" />
+                </Border.OpacityMask>
+              </Border>
+            </Grid>
+            <ContentPresenter Name="PART_ContentPresenter" 
+                              Margin="{TemplateBinding Padding}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Expander:right">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="Auto Auto">
+            <Grid >
+              <ToggleButton Name="PART_ToggleButton" Classes="expander-header" />
+              <Border Classes="expander-chevron" IsHitTestVisible="False">
+                <Border.OpacityMask>
+                  <ImageBrush Source="Triangle" />
+                </Border.OpacityMask>
+              </Border>
+            </Grid>
+            <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1"
+                              Margin="{TemplateBinding Padding}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Expander ToggleButton.expander-header">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="12 8 32 8" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- The Triangle texture points up: down while a downward expander is collapsed, up once it is open. -->
+  <Style Selector="Expander Border.expander-chevron">
+    <Setter Property="Width" Value="9" />
+    <Setter Property="Height" Value="9" />
+    <Setter Property="Margin" Value="0 0 12 0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="#FFDCF4FC" />
+    <Setter Property="RenderTransform" Value="rotate(180deg)" />
+  </Style>
+  <Style Selector="Expander:expanded Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(0deg)" />
+  </Style>
+  <Style Selector="Expander:up Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(0deg)" />
+  </Style>
+  <Style Selector="Expander:up:expanded Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(180deg)" />
+  </Style>
+  <Style Selector="Expander:right Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(90deg)" />
+  </Style>
+  <Style Selector="Expander:right:expanded Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(270deg)" />
+  </Style>
+  <Style Selector="Expander:left Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(270deg)" />
+  </Style>
+  <Style Selector="Expander:left:expanded Border.expander-chevron">
+    <Setter Property="RenderTransform" Value="rotate(90deg)" />
+  </Style>
+
+  <Style Selector="Expander:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource disabledColor}" />
+  </Style>
+</Styles>

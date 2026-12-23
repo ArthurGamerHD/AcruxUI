@@ -17,4 +17,5 @@
   <StyleInclude Source="./Controls/Separator.xaml" />
   <StyleInclude Source="./Controls/GridSplitter.xaml" />
   <StyleInclude Source="./Controls/ToolTip.xaml" />
+  <StyleInclude Source="./Controls/Expander.xaml" />
 </Styles>

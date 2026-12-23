@@ -5,7 +5,7 @@ namespace Acrux.Controls.Primitives
     public partial class Popup 
     {
         protected virtual void OnOpening()  { __UiBridge_Acrux_Controls_Primitives_Popup__Advanced.m61(Native); }
-        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOpening_118() { OnOpening(); }
+        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOpening_131() { OnOpening(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Popup__Advanced
     {

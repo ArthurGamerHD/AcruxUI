@@ -86,6 +86,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["RepeatButton"] = "Acrux.Controls.RepeatButton",
             ["Slider"] = "Acrux.Controls.Slider",
             ["GridSplitter"] = "Acrux.Controls.GridSplitter",
+            ["Expander"] = "Acrux.Controls.Expander",
             ["TabControl"] = "Acrux.Controls.TabControl",
             ["TabItem"] = "Acrux.Controls.TabItem",
             ["TextBlock"] = "Acrux.Controls.TextBlock",

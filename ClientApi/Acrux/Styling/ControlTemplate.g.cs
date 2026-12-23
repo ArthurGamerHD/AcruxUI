@@ -6,7 +6,7 @@ namespace Acrux.Styling
         internal ControlTemplate(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public ControlTemplate(global::System.Func<global::Acrux.Core.TemplatedControl, global::Acrux.Core.VisualElement> @factory) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Styling_ControlTemplate.m0(((global::System.Func<global::System.Func<global::Acrux.Core.TemplatedControl, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d251 => __d251 == null ? null : new global::System.Func<object, object>((__p251_0) => global::Acrux.Toolkit.Ui.Native(__d251(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplatedControl>(__p251_0))))))(@factory)));
+            __AttachNative(__UiBridge_Acrux_Styling_ControlTemplate.m0(((global::System.Func<global::System.Func<global::Acrux.Core.TemplatedControl, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d264 => __d264 == null ? null : new global::System.Func<object, object>((__p264_0) => global::Acrux.Toolkit.Ui.Native(__d264(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplatedControl>(__p264_0))))))(@factory)));
         }
         internal global::Acrux.Styling.ControlTemplateInstance BuildInstance(global::Acrux.Core.TemplatedControl @owner)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplateInstance>(__UiBridge_Acrux_Styling_ControlTemplate.m2(Native, global::Acrux.Toolkit.Ui.Native(@owner))); }
     }

@@ -112,6 +112,9 @@ static partial class Program
             "an inline UserControl.Styles style reached a descendant (" + view.InlineBoxBorder.Bounds.Width + ")");
         Check(view.ShadowedBorder.BoxShadow != null && view.ShadowedBorder.BoxShadow.Count == 1 &&
               sprites.Any(sp => sp.Color == new Color(0x10, 0x20, 0x30)), "a XAML BoxShadow literal is parsed and its shadow drawn");
+        Check(view.FoldExpander.IsExpanded && ReferenceEquals(view.FoldExpander.Content, view.FoldTextBlock) && view.FoldTextBlock.IsVisible &&
+              sprites.Any(sp => sp.Data == "More") && sprites.Any(sp => sp.Data == "folded"),
+            "a XAML Expander takes its child as content and draws header and content");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");

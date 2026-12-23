@@ -220,6 +220,21 @@ namespace Acrux.Markup
             return null;
         }
 
+        // InputElement's IsHitTestVisible, Focusable, IsTabStop and TabIndex, on VisualElement.
+        static bool SetInputProperty(VisualElement element, string propertyName, object value)
+        {
+            if (element == null)
+                return false;
+            switch (propertyName)
+            {
+                case "IsHitTestVisible": element.IsHitTestVisible = (bool)value; return true;
+                case "Focusable": element.Focusable = (bool)value; return true;
+                case "IsTabStop": element.IsTabStop = (bool)value; return true;
+                case "TabIndex": element.TabIndex = (int)value; return true;
+                default: return false;
+            }
+        }
+
         static Type GetCommonType(string propertyName)
         {
             if (ClassToggleName(propertyName) != null)
@@ -230,7 +245,14 @@ namespace Acrux.Markup
                 case "Opacity": return typeof(float);
                 case "IsVisible":
                 case "IsEnabled":
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
                 case "ClipToBounds": return typeof(bool);
+                case "TabIndex":
+                case "ZIndex": return typeof(int);
+                case "Tag": return typeof(object);
+                case "RenderTransformOrigin": return typeof(Acrux.Styling.RelativePoint);
                 case "Cursor": return typeof(PointerCursor);
                 case "Width":
                 case "Height":
@@ -362,6 +384,16 @@ namespace Acrux.Markup
                 case "MaxHeight": control.MaxHeight = (float)_converter.Convert(value, typeof(float)); return true;
                 case "Margin": control.Margin = (VRageMath.Vector4)_converter.Convert(value, typeof(VRageMath.Vector4)); return true;
                 case "ClipToBounds": control.ClipToBounds = (bool)_converter.Convert(value, typeof(bool)); return true;
+                case "ZIndex": control.ZIndex = (int)_converter.Convert(value, typeof(int)); return true;
+                case "Tag": control.Tag = value; return true;
+                case "RenderTransformOrigin":
+                    control.RenderTransformOrigin = (Acrux.Styling.RelativePoint)_converter.Convert(value, typeof(Acrux.Styling.RelativePoint));
+                    return true;
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
+                case "TabIndex":
+                    return SetInputProperty(control as VisualElement, propertyName, _converter.Convert(value, GetCommonType(propertyName)));
                 case "OpacityMask": control.OpacityMask = (Acrux.Styling.BackgroundBrush)_converter.Convert(value, typeof(Acrux.Styling.BackgroundBrush)); return true;
                 case "RenderTransform": control.RenderTransform = (Acrux.Styling.Transform)_converter.Convert(value, typeof(Acrux.Styling.Transform)); return true;
                 case "ToolTip.Tip": Acrux.Controls.ToolTip.SetTip(control, value); return true;
@@ -444,6 +476,15 @@ namespace Acrux.Markup
                     var element = control as VisualElement;
                     return element == null ? (Action<object>)null : value => element.ContextRequested = value as Action;
                 case "ClipToBounds": return value => control.ClipToBounds = (bool)value;
+                case "ZIndex": return value => control.ZIndex = (int)value;
+                case "Tag": return value => control.Tag = value;
+                case "RenderTransformOrigin": return value => control.RenderTransformOrigin = (Acrux.Styling.RelativePoint)value;
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
+                case "TabIndex":
+                    var input = control as VisualElement;
+                    return input == null ? (Action<object>)null : value => SetInputProperty(input, propertyName, value);
                 case "OpacityMask": return value => control.OpacityMask = value as Acrux.Styling.BackgroundBrush;
                 case "RenderTransform": return value => control.RenderTransform = value as Acrux.Styling.Transform;
                 case "ToolTip.Tip": return value => Acrux.Controls.ToolTip.SetTip(control, value);

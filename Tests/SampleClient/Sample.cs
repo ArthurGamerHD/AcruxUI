@@ -128,6 +128,8 @@ namespace Sample
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;
         public Acrux.Controls.Border ShadowedBorder => Shadowed;
+        public Acrux.Controls.Expander FoldExpander => Fold;
+        public Acrux.Controls.TextBlock FoldTextBlock => FoldText;
         public Acrux.Controls.Border GradientBorder => Gradient;
         public int PointerEnteredCount { get; private set; }
         public int PointerExitedCount { get; private set; }

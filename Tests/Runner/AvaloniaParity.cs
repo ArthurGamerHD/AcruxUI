@@ -21,6 +21,7 @@ static partial class Program
         ImageParityChecks();
         ThumbParityChecks();
         GridSplitterParityChecks();
+        ExpanderChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -460,5 +461,104 @@ static partial class Program
         splitter.Focus();
         input.Press(host, T.Core.Input.Key.Left);
         Check(splitter.IsFocused && Widths(grid) == "93,10,107", "the arrow keys move the split by KeyboardIncrement (" + Widths(grid) + ")");
+    }
+
+    // Expander: Header, Content, IsExpanded, ExpandDirection, Expanding/Expanded/Collapsing/Collapsed, ContentTransition.
+    static void ExpanderChecks()
+    {
+        if (T.Styling.StyleSheet.Application == null)
+            T.Styling.StyleSheet.Application = T.Styling.StyleSheet.LoadFromSource("/Data/Gui/Styles/Acrux/Fluent/FluentStyle.xaml");
+        var content = new T.Controls.Border { Height = 40 };
+        var expander = new T.Controls.Expander { Header = "Details", Content = content };
+        var events = new List<string>();
+        expander.Expanding += (sender, e) => events.Add("expanding");
+        expander.Expanded += (sender, e) => events.Add("expanded");
+        expander.Collapsing += (sender, e) => events.Add("collapsing");
+        expander.Collapsed += (sender, e) => events.Add("collapsed");
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(expander);
+        var host = Host(panel, 200, 200);
+        var toggle = expander.GetTemplateChild("PART_ToggleButton") as T.Controls.Primitives.ToggleButton;
+        float collapsed = expander.Bounds.Height;
+        Func<T.Controls.Expander, bool> shown = ex => ex.GetTemplateChild("PART_ContentPresenter").IsVisible;
+        Check(toggle != null && !expander.IsExpanded && !shown(expander) && collapsed > 0f && collapsed < 40f,
+            "a new Expander is collapsed: only its header shows (" + collapsed + ")");
+
+        Vector2 header = toggle.Bounds.Center;
+        host.MovePointer(header);
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        host.Arrange(new RectangleF(0, 0, 200, 200));
+        Check(expander.IsExpanded && toggle.IsChecked == true && shown(expander) && expander.Bounds.Height >= collapsed + 40f,
+            "clicking the header expands it and shows the content (" + expander.Bounds.Height + ")");
+        Check(string.Join(",", events) == "expanding,expanded", "Expanding then Expanded are raised (" + string.Join(",", events) + ")");
+
+        events.Clear();
+        Action<object, T.Interactivity.CancelRoutedEventArgs> cancel = (sender, e) => e.Cancel = true;
+        expander.Collapsing += cancel;
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(expander.IsExpanded && toggle.IsChecked == true && string.Join(",", events) == "collapsing",
+            "a cancelled Collapsing keeps it expanded and the header checked (" + string.Join(",", events) + ")");
+        expander.Collapsing -= cancel;
+        events.Clear();
+        expander.IsExpanded = false;
+        host.Arrange(new RectangleF(0, 0, 200, 200));
+        Check(!shown(expander) && toggle.IsChecked == false && string.Join(",", events) == "collapsing,collapsed",
+            "IsExpanded false collapses it, raising Collapsing then Collapsed (" + string.Join(",", events) + ")");
+
+        var upContent = new T.Controls.Border { Height = 30 };
+        var up = new T.Controls.Expander { Header = "Up", Content = upContent, ExpandDirection = T.Controls.ExpandDirection.Up, IsExpanded = true };
+        var upPanel = new T.Layout.StackPanel { Width = 200 };
+        upPanel.AddChild(up);
+        Host(upPanel, 200, 200);
+        var upToggle = up.GetTemplateChild("PART_ToggleButton");
+        Check(upToggle != null && upContent.Bounds.Bottom <= upToggle.Bounds.Y + .01f,
+            "ExpandDirection Up puts the content above the header (" + upContent.Bounds + ", header " + (upToggle == null ? "none" : upToggle.Bounds.ToString()) + ")");
+
+        var text = new T.Controls.Expander { Header = "Text", Content = "plain text", IsExpanded = true };
+        var textPanel = new T.Layout.StackPanel { Width = 200 };
+        textPanel.AddChild(text);
+        Check(Frame(textPanel, 200, 200).Any(sp => sp.Data == "plain text") && Frame(textPanel, 200, 200).Any(sp => sp.Data == "Text"),
+            "text Header and Content are drawn as text");
+
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var slideContent = new T.Controls.Border { Height = 60 };
+        var slide = new T.Controls.Expander { Header = "Slide", Content = slideContent,
+            ContentTransition = new T.Animation.PageSlide(TimeSpan.FromSeconds(0.5)) };
+        var slidePanel = new T.Layout.StackPanel { Width = 200 };
+        slidePanel.AddChild(slide);
+        var slideHost = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(200, 200)), slidePanel, clock);
+        slideHost.Input.KeyboardEnabled = false;
+        slideHost.Arrange(new RectangleF(0, 0, 200, 200));
+        float shut = slide.Bounds.Height;
+        slide.IsExpanded = true;
+        runTo(15);
+        slideHost.Arrange(new RectangleF(0, 0, 200, 200));
+        float midway = slide.Bounds.Height;
+        runTo(40);
+        slideHost.Arrange(new RectangleF(0, 0, 200, 200));
+        float open = slide.Bounds.Height;
+        Check(midway > shut + 1f && midway < open - 1f && open >= shut + 60f,
+            "ContentTransition slides the content open over its duration (" + shut + " -> " + midway + " -> " + open + ")");
+        slide.IsExpanded = false;
+        runTo(50);
+        slideHost.Arrange(new RectangleF(0, 0, 200, 200));
+        Check(shown(slide) && slide.Bounds.Height < open - 1f, "it slides shut with the content still shown (" + slide.Bounds.Height + ")");
+        runTo(80);
+        slideHost.Arrange(new RectangleF(0, 0, 200, 200));
+        Check(!shown(slide) && Math.Abs(slide.Bounds.Height - shut) < .5f, "and hides the content once shut (" + slide.Bounds.Height + ")");
     }
 }

@@ -6,8 +6,8 @@ namespace Acrux.Layout
     {
         protected virtual bool IsAuxiliaryChild(global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m5(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
         protected virtual global::VRageMath.Vector4 GetLayoutPadding()  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m6(Native); }
-        internal bool __Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_227(object __w_child) { return IsAuxiliaryChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
-        internal global::VRageMath.Vector4 __Hook_Acrux_Layout_Decorator_GetLayoutPadding_228() { return GetLayoutPadding(); }
+        internal bool __Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_240(object __w_child) { return IsAuxiliaryChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
+        internal global::VRageMath.Vector4 __Hook_Acrux_Layout_Decorator_GetLayoutPadding_241() { return GetLayoutPadding(); }
     }
     internal static class __UiBridge_Acrux_Layout_Decorator__Advanced
     {

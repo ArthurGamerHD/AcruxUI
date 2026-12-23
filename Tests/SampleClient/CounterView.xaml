@@ -25,6 +25,9 @@
         </Border.Background>
       </Border>
       <Border x:Name="Shadowed" Width="4" Height="4" Background="Black" BoxShadow="2 2 0 0 #FF102030" />
+      <Expander x:Name="Fold" Header="More" IsExpanded="True" ExpandDirection="Down">
+        <TextBlock x:Name="FoldText" Text="folded" />
+      </Expander>
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />
     </StackPanel>
     <ItemsControl Grid.Row="1" ItemsSource="{Binding Items}">

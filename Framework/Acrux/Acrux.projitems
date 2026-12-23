@@ -105,6 +105,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\RepeatButton.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Slider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\GridSplitter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\Expander.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBlock.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Documents\Inlines.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBox.cs" />

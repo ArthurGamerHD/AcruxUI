@@ -416,6 +416,8 @@
 // legacy member Acrux.Controls.ContextMenu.set_Opened : System.Action<object, System.Action> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Controls.ListBox.get_SelectionChanged : System.Func<object, System.Action<object>> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Controls.ListBox.set_SelectionChanged : System.Action<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.NumericUpDown.get_ValueChanged : System.Func<object, System.Action<double>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.NumericUpDown.set_ValueChanged : System.Action<object, System.Action<double>> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerCaptureLost`0() : System.Action<object> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2, VRageMath.Vector2> -> (renamed after release, for older ClientApis)
 // legacy member Acrux.Core.VisualElement.PointerPressed`0(global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2> -> (renamed after release, for older ClientApis)

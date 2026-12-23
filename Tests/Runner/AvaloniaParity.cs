@@ -30,6 +30,7 @@ static partial class Program
         ShapeParityChecks();
         ListBoxParityChecks();
         MenuParityChecks();
+        NumericUpDownParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -889,6 +890,79 @@ static partial class Program
         Check(context.IsOpen, "StaysOpenOnClick keeps a context menu open");
         context.Close();
         Check(contextLog == "opened closed ", "ContextMenu raises Closed (" + contextLog + ")");
+    }
+
+    sealed class PrefixConverter : T.Data.Converters.IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => "v=" + value;
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            string text = (string)value;
+            return text.StartsWith("v=") ? (object)double.Parse(text.Substring(2), System.Globalization.CultureInfo.InvariantCulture) : null;
+        }
+    }
+
+    static List<TElement> Descendants<TElement>(T.Core.VisualElement root) where TElement : T.Core.VisualElement
+    {
+        var found = new List<TElement>();
+        foreach (var child in root.VisualChildren)
+        {
+            if (child is TElement match) found.Add(match);
+            found.AddRange(Descendants<TElement>(child));
+        }
+        return found;
+    }
+
+    static void NumericUpDownParityChecks()
+    {
+        var log = new List<string>();
+        var number = new T.Controls.NumericUpDown { Minimum = 0, Maximum = 10, Value = 8, Increment = 5 };
+        number.ValueChanged += (sender, e) => log.Add(e.OldValue + ">" + e.NewValue);
+        var host = Host(number, 200, 40);
+        Check(number.Text == "8", "Text shows the value (" + number.Text + ")");
+        number.Value = 9;
+        Check(log.SequenceEqual(new[] { "8>9" }) && number.Text == "9", "setting Value raises ValueChanged with the old and new value; Text follows");
+        log.Clear();
+        host.MovePointer(number.Bounds.Center);
+        host.Scroll(120);
+        Check(number.Value == 9 && log.Count == 0, "without ClipValueToMinMax a step past Maximum is refused (" + number.Value + ")");
+        number.ClipValueToMinMax = true;
+        host.Scroll(120);
+        Check(number.Value == 10, "with ClipValueToMinMax a step past Maximum stops at it (" + number.Value + ")");
+        number.ClipValueToMinMax = false;
+        number.Text = "50";
+        Check(number.Value == 10 && number.Text == "10", "typed text past Maximum is refused and the text reverts (" + number.Text + ")");
+        number.Text = "3";
+        Check(number.Value == 3, "setting Text parses the value");
+        number.IsReadOnly = true;
+        host.Scroll(-120);
+        number.IsReadOnly = false;
+        number.AllowSpin = false;
+        host.Scroll(-120);
+        number.AllowSpin = true;
+        Check(number.Value == 3, "IsReadOnly and AllowSpin=false stop the wheel");
+
+        number.TextConverter = new PrefixConverter();
+        Check(number.Text == "v=3", "TextConverter makes the text (" + number.Text + ")");
+        number.Text = "v=4";
+        Check(number.Value == 4, "TextConverter parses the text back");
+        number.TextConverter = null;
+        number.NumberFormat = new System.Globalization.NumberFormatInfo { NumberDecimalSeparator = "," };
+        number.FormatString = "0.00";
+        number.Value = 1.5;
+        number.Text = "2,25";
+        Check(number.Value == 2.25 && number.Text == "2,25", "NumberFormat formats and parses (" + number.Text + ")");
+
+        number.ButtonSpinnerLocation = T.Controls.Location.Left;
+        host.Draw(new List<MySprite>());
+        var buttons = Descendants<T.Controls.Button>(number).Where(b => b.Bounds.Width > 0f).ToList();
+        var box = Descendants<T.Controls.TextBox>(number).FirstOrDefault();
+        Check(box != null && buttons.Count == 2 && buttons.All(b => b.Bounds.Right <= box.Bounds.X + 1f),
+            "ButtonSpinnerLocation Left puts both step buttons left of the text (" + string.Join(" ", buttons.Select(b => b.Bounds.ToString())) + " / " + (box == null ? "no box" : box.Bounds.ToString()) + ")");
+        number.PlaceholderText = "none";
+        number.Watermark = "empty";
+        Check(box != null && box.PlaceholderText == "empty" && number.PlaceholderText == "empty", "Watermark is PlaceholderText, passed to the text box");
     }
 
     static void PointerEventChecks()

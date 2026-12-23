@@ -9,7 +9,7 @@ namespace Acrux.Core
         public global::Acrux.Core.Control GetTemplateChild(string @name)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_TemplatedControl__Advanced.m6(Native, @name)); }
         protected virtual void OnTemplateChanging()  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m8(Native); }
         protected void ArrangeTemplate(global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Core_TemplatedControl__Advanced.m9(Native, @bounds); }
-        internal void __Hook_Acrux_Core_TemplatedControl_OnTemplateChanging_216() { OnTemplateChanging(); }
+        internal void __Hook_Acrux_Core_TemplatedControl_OnTemplateChanging_218() { OnTemplateChanging(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl__Advanced
     {

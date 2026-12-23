@@ -12,20 +12,36 @@ namespace Acrux.Styling
         {
             __AttachNative(__UiBridge_Acrux_Styling_RotateTransform.m1(@angle));
         }
-        public float Angle { get { return __UiBridge_Acrux_Styling_RotateTransform.m2(Native); } set { __UiBridge_Acrux_Styling_RotateTransform.m3(Native, value); } }
+        public RotateTransform(float @angle, float @centerX, float @centerY) : base(global::Acrux.Toolkit.Deferred.Value)
+        {
+            __AttachNative(__UiBridge_Acrux_Styling_RotateTransform.m2(@angle, @centerX, @centerY));
+        }
+        public float Angle { get { return __UiBridge_Acrux_Styling_RotateTransform.m3(Native); } set { __UiBridge_Acrux_Styling_RotateTransform.m4(Native, value); } }
+        public float CenterX { get { return __UiBridge_Acrux_Styling_RotateTransform.m5(Native); } set { __UiBridge_Acrux_Styling_RotateTransform.m6(Native, value); } }
+        public float CenterY { get { return __UiBridge_Acrux_Styling_RotateTransform.m7(Native); } set { __UiBridge_Acrux_Styling_RotateTransform.m8(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Styling_RotateTransform
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<float, object> m1;
-        internal static global::System.Func<object, float> m2;
-        internal static global::System.Action<object, float> m3;
+        internal static global::System.Func<float, float, float, object> m2;
+        internal static global::System.Func<object, float> m3;
+        internal static global::System.Action<object, float> m4;
+        internal static global::System.Func<object, float> m5;
+        internal static global::System.Action<object, float> m6;
+        internal static global::System.Func<object, float> m7;
+        internal static global::System.Action<object, float> m8;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Styling.RotateTransform.ctor()");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<float, object>>(api, "Acrux.Styling.RotateTransform.ctor(float)");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Styling.RotateTransform.get_Angle");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Styling.RotateTransform.set_Angle");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<float, float, float, object>>(api, "Acrux.Styling.RotateTransform.ctor(float,float,float)");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Styling.RotateTransform.get_Angle");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Styling.RotateTransform.set_Angle");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Styling.RotateTransform.get_CenterX");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Styling.RotateTransform.set_CenterX");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Styling.RotateTransform.get_CenterY");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Styling.RotateTransform.set_CenterY");
         }
     }
 }

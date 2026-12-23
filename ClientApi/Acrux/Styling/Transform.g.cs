@@ -6,18 +6,24 @@ namespace Acrux.Styling
         protected internal Transform(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         internal global::VRageMath.Vector2 ScaleFactor { get { return __UiBridge_Acrux_Styling_Transform.m1(Native); } }
         internal global::VRageMath.Vector2 Offset { get { return __UiBridge_Acrux_Styling_Transform.m2(Native); } }
-        public static global::Acrux.Styling.Transform Parse(string @value)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Styling_Transform.m3(@value)); }
+        internal global::VRageMath.Vector2 RotationCenter { get { return __UiBridge_Acrux_Styling_Transform.m3(Native); } }
+        internal global::VRageMath.Vector2 RotationShift { get { return __UiBridge_Acrux_Styling_Transform.m4(Native); } }
+        public static global::Acrux.Styling.Transform Parse(string @value)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Styling_Transform.m5(@value)); }
     }
     internal static class __UiBridge_Acrux_Styling_Transform
     {
         internal static global::System.Func<object, global::VRageMath.Vector2> m1;
         internal static global::System.Func<object, global::VRageMath.Vector2> m2;
-        internal static global::System.Func<string, object> m3;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m3;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m4;
+        internal static global::System.Func<string, object> m5;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Styling.Transform.get_ScaleFactor");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Styling.Transform.get_Offset");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, object>>(api, "Acrux.Styling.Transform.Parse`0(string)s");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Styling.Transform.get_RotationCenter");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Styling.Transform.get_RotationShift");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, object>>(api, "Acrux.Styling.Transform.Parse`0(string)s");
         }
     }
 }

@@ -37,6 +37,7 @@ static partial class Program
         TranslateAndHitTestChecks();
         TabControlParityChecks();
         CarouselSwipeChecks();
+        RotateCenterChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1169,6 +1170,23 @@ static partial class Program
         host.MovePointer(new Vector2(20, 50));
         host.SetPrimaryButton(false);
         Check(carousel.SelectedIndex == 0, "without IsSwipeEnabled a drag does nothing");
+    }
+
+    static void RotateCenterChecks()
+    {
+        Func<T.Styling.Transform, Vector2> spriteAt = transform =>
+        {
+            var image = new T.Controls.Image { Source = "SquareSimple", Width = 40, Height = 40, RenderTransform = transform };
+            var host = Host(new T.Controls.Border { Child = image, HorizontalAlignment = T.Core.HorizontalAlignment.Left, VerticalAlignment = T.Core.VerticalAlignment.Top }, 100, 100);
+            var sprites = new List<MySprite>();
+            host.Draw(sprites);
+            MySprite sprite = sprites.Last(sp => sp.Type == SpriteType.TEXTURE);
+            return sprite.Position ?? Vector2.Zero;
+        };
+        Vector2 plain = spriteAt(new T.Styling.RotateTransform(180f));
+        Vector2 centered = spriteAt(new T.Styling.RotateTransform(180f, 10f, 0f));
+        Check(Math.Abs(centered.X - plain.X - 20f) < 0.5f && Math.Abs(centered.Y - plain.Y) < 0.5f,
+            "RotateTransform.CenterX turns the image about a point beside its center (" + plain + " -> " + centered + ")");
     }
 
     static void PointerCaptureChecks()

@@ -409,7 +409,7 @@ namespace Acrux.Styling
                 _inverseScale = new Vector2(
                     Math.Abs(scale.X) < 1e-6f ? 0f : 1f / scale.X,
                     Math.Abs(scale.Y) < 1e-6f ? 0f : 1f / scale.Y);
-                _translate = transform.Offset;
+                _translate = transform.Offset + transform.RotationShift;
                 _transformed = rotation != 0f || scale != Vector2.One || _translate != Vector2.Zero;
             }
         }

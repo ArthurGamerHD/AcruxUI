@@ -13,6 +13,23 @@ namespace Acrux.Styling
         public abstract float RotationRadians { get; }
         internal virtual Vector2 ScaleFactor => Vector2.One;
         internal virtual Vector2 Offset => Vector2.Zero;
+        // The point rotations turn about, from the usual center (the sprite's, or the brush's TransformOrigin).
+        internal virtual Vector2 RotationCenter => Vector2.Zero;
+
+        // What turning about RotationCenter adds to turning about the usual center: c - R(c).
+        internal Vector2 RotationShift
+        {
+            get
+            {
+                Vector2 c = RotationCenter;
+                float radians = RotationRadians;
+                if (c == Vector2.Zero || radians == 0f)
+                    return Vector2.Zero;
+                float cos = (float)Math.Cos(radians);
+                float sin = (float)Math.Sin(radians);
+                return c - new Vector2(c.X * cos - c.Y * sin, c.X * sin + c.Y * cos);
+            }
+        }
 
         /// <summary>Parses transform syntax, e.g. "rotate(180deg)", "scale(0.95)" or "translateY(12px)".</summary>
         public static Transform Parse(string value)
@@ -102,18 +119,33 @@ namespace Acrux.Styling
             Angle = angle;
         }
 
+        public RotateTransform(float angle, float centerX, float centerY)
+        {
+            Angle = angle;
+            CenterX = centerX;
+            CenterY = centerY;
+        }
+
         public float Angle { get; set; }
+
+        /// <summary>The horizontal offset of the point to turn about, from the element's (or brush's) center.</summary>
+        public float CenterX { get; set; }
+
+        /// <summary>The vertical offset of the point to turn about, from the element's (or brush's) center.</summary>
+        public float CenterY { get; set; }
+
         public override float RotationRadians => (float)(Angle * Math.PI / 180d);
+        internal override Vector2 RotationCenter => new Vector2(CenterX, CenterY);
 
         public override bool Equals(object obj)
         {
             var other = obj as RotateTransform;
-            return other != null && other.Angle == Angle;
+            return other != null && other.Angle == Angle && other.CenterX == CenterX && other.CenterY == CenterY;
         }
 
         public override int GetHashCode()
         {
-            return Angle.GetHashCode();
+            return (Angle.GetHashCode() * 397 ^ CenterX.GetHashCode()) * 397 ^ CenterY.GetHashCode();
         }
     }
 

@@ -57,6 +57,7 @@ static partial class Program
         VirtualizingStackPanelChecks();
         TransitionsChecks();
         KnobTransitionsChecks();
+        MenuItemsSourceChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -859,6 +860,24 @@ static partial class Program
         instant.IsChecked = true;
         at(instant, 0);
         Check(at(instant, 1) == 1f, "empty KnobTransitions move the knob at once");
+    }
+
+    // Menu, ContextMenu, MenuItem: ItemsSource, ItemTemplate, ItemCount; ComboBox.ItemCount.
+    static void MenuItemsSourceChecks()
+    {
+        var source = new toolkit::Adk.Mvvm.ObservableList<object> { "Open", "Save" };
+        var menu = new T.Controls.Menu { ItemsSource = source };
+        Check(menu.ItemCount == 2 && Equals(menu.Items[0].Header, "Open") && Equals(menu.Items[1].DataContext, "Save"),
+            "Menu.ItemsSource makes a MenuItem per item, with the item as Header and DataContext");
+        source.Add("Quit");
+        Check(menu.ItemCount == 3, "the menu follows a collection that reports its changes");
+        var context = new T.Controls.ContextMenu { ItemTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "> " + value }),
+            ItemsSource = new List<object> { "Cut" } };
+        Check(context.ItemCount == 1 && context.Items[0].HeaderTemplate != null, "ContextMenu.ItemTemplate becomes the header template of its MenuItems");
+        var parent = new T.Controls.MenuItem { ItemsSource = new List<object> { "a", "b" } };
+        Check(parent.ItemCount == 2 && parent.HasSubMenu, "MenuItem.ItemsSource fills its submenu");
+        var combo = new T.Controls.ComboBox { ItemsSource = new List<object> { 1, 2, 3 } };
+        Check(combo.ItemCount == 3, "ComboBox.ItemCount counts its options");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

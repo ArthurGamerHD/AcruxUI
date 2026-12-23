@@ -52,6 +52,46 @@ namespace Acrux.Controls
 
         public IList<MenuItem> Items { get; }
 
+        public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
+            StyledProperty.Register<Menu, System.Collections.IEnumerable>(nameof(ItemsSource), null);
+        public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
+            StyledProperty.Register<Menu, IDataTemplate>(nameof(ItemTemplate), null);
+
+        MenuItemsSource _itemsSource;
+
+        /// <summary>ItemsControl.ItemsSource: each item becomes a MenuItem whose Header and DataContext are the item
+        /// (a MenuItem item is used as is). It replaces Items while set.</summary>
+        public System.Collections.IEnumerable ItemsSource
+        {
+            get { return GetValue(ItemsSourceProperty); }
+            set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemTemplate: the header template of the MenuItems made for ItemsSource.</summary>
+        public IDataTemplate ItemTemplate
+        {
+            get { return GetValue(ItemTemplateProperty); }
+            set { SetValue(ItemTemplateProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemCount: the number of items.</summary>
+        public int ItemCount => Items.Count;
+
+        void ItemsSourcePropertyChanged(IStyledProperty property)
+        {
+            if (property != ItemsSourceProperty && property != ItemTemplateProperty)
+                return;
+            if (_itemsSource == null)
+                _itemsSource = new MenuItemsSource(Items, () => ItemsSource, () => ItemTemplate);
+            _itemsSource.Refresh();
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            ItemsSourcePropertyChanged(property);
+        }
+
         public static readonly RoutedEvent<RoutedEventArgs> OpenedEvent =
             RoutedEvent.Register<Menu, RoutedEventArgs>(nameof(Opened), RoutingStrategies.Bubble);
         public static readonly RoutedEvent<RoutedEventArgs> ClosedEvent =
@@ -503,6 +543,41 @@ namespace Acrux.Controls
 
         public bool HasSubMenu => Items.Count > 0;
 
+        public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
+            StyledProperty.Register<MenuItem, System.Collections.IEnumerable>(nameof(ItemsSource), null);
+        public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
+            StyledProperty.Register<MenuItem, IDataTemplate>(nameof(ItemTemplate), null);
+
+        MenuItemsSource _itemsSource;
+
+        /// <summary>ItemsControl.ItemsSource: each item becomes a MenuItem whose Header and DataContext are the item
+        /// (a MenuItem item is used as is). It replaces Items while set.</summary>
+        public System.Collections.IEnumerable ItemsSource
+        {
+            get { return GetValue(ItemsSourceProperty); }
+            set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemTemplate: the header template of the MenuItems made for ItemsSource.</summary>
+        public IDataTemplate ItemTemplate
+        {
+            get { return GetValue(ItemTemplateProperty); }
+            set { SetValue(ItemTemplateProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemCount: the number of items.</summary>
+        public int ItemCount => Items.Count;
+
+        void ItemsSourcePropertyChanged(IStyledProperty property)
+        {
+            if (property != ItemsSourceProperty && property != ItemTemplateProperty)
+                return;
+            if (_itemsSource == null)
+                _itemsSource = new MenuItemsSource(Items, () => ItemsSource, () => ItemTemplate);
+            _itemsSource.Refresh();
+        }
+
+
         public bool IsTopLevel => ParentItem == null;
 
         internal MenuItem ParentItem { get; set; }
@@ -645,6 +720,7 @@ namespace Acrux.Controls
         protected override void OnPropertyChanged(IStyledProperty property)
         {
             base.OnPropertyChanged(property);
+            ItemsSourcePropertyChanged(property);
             if (property == IsSubMenuOpenProperty && _overlayCounted != IsSubMenuOpen)
             {
                 _overlayCounted = IsSubMenuOpen;

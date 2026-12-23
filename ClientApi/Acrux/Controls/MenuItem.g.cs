@@ -55,14 +55,19 @@ namespace Acrux.Controls
         public global::Acrux.Core.Input.KeyGesture InputGesture { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyGesture>(__UiBridge_Acrux_Controls_MenuItem.m32(Native)); } set { __UiBridge_Acrux_Controls_MenuItem.m33(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public bool StaysOpenOnClick { get { return __UiBridge_Acrux_Controls_MenuItem.m34(Native); } set { __UiBridge_Acrux_Controls_MenuItem.m35(Native, value); } }
         public bool HasSubMenu { get { return __UiBridge_Acrux_Controls_MenuItem.m36(Native); } }
-        public bool IsTopLevel { get { return __UiBridge_Acrux_Controls_MenuItem.m37(Native); } }
-        internal global::Acrux.Controls.MenuItem ParentItem { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.MenuItem>(__UiBridge_Acrux_Controls_MenuItem.m38(Native)); } set { __UiBridge_Acrux_Controls_MenuItem.m39(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal int Level { get { return __UiBridge_Acrux_Controls_MenuItem.m40(Native); } }
-        internal global::Acrux.Controls.Border SubMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Border>(__UiBridge_Acrux_Controls_MenuItem.m41(Native)); } }
-        internal global::Acrux.Controls.Menu OwnerMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Menu>(__UiBridge_Acrux_Controls_MenuItem.m42(Native)); } }
-        internal void ItemsChanged()  { __UiBridge_Acrux_Controls_MenuItem.m43(Native); }
-        internal void Execute()  { __UiBridge_Acrux_Controls_MenuItem.m44(Native); }
-        internal global::Acrux.Controls.ContextMenu OwnerContextMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ContextMenu>(__UiBridge_Acrux_Controls_MenuItem.m45(Native)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.IEnumerable> ItemsSourceProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.IEnumerable>.Lazy(() => __UiBridge_Acrux_Controls_MenuItem.m37());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ItemTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_MenuItem.m38());
+        public global::System.Collections.IEnumerable ItemsSource { get { return global::Acrux.Toolkit.Ui.ItemsFromWire(__UiBridge_Acrux_Controls_MenuItem.m39(Native)); } set { __UiBridge_Acrux_Controls_MenuItem.m40(Native, global::Acrux.Toolkit.Ui.ItemsToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ItemTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_MenuItem.m41(Native)); } set { __UiBridge_Acrux_Controls_MenuItem.m42(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public int ItemCount { get { return __UiBridge_Acrux_Controls_MenuItem.m43(Native); } }
+        public bool IsTopLevel { get { return __UiBridge_Acrux_Controls_MenuItem.m44(Native); } }
+        internal global::Acrux.Controls.MenuItem ParentItem { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.MenuItem>(__UiBridge_Acrux_Controls_MenuItem.m45(Native)); } set { __UiBridge_Acrux_Controls_MenuItem.m46(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal int Level { get { return __UiBridge_Acrux_Controls_MenuItem.m47(Native); } }
+        internal global::Acrux.Controls.Border SubMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Border>(__UiBridge_Acrux_Controls_MenuItem.m48(Native)); } }
+        internal global::Acrux.Controls.Menu OwnerMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Menu>(__UiBridge_Acrux_Controls_MenuItem.m49(Native)); } }
+        internal void ItemsChanged()  { __UiBridge_Acrux_Controls_MenuItem.m50(Native); }
+        internal void Execute()  { __UiBridge_Acrux_Controls_MenuItem.m51(Native); }
+        internal global::Acrux.Controls.ContextMenu OwnerContextMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ContextMenu>(__UiBridge_Acrux_Controls_MenuItem.m52(Native)); } }
     }
     internal static class __UiBridge_Acrux_Controls_MenuItem
     {
@@ -103,15 +108,22 @@ namespace Acrux.Controls
         internal static global::System.Func<object, bool> m34;
         internal static global::System.Action<object, bool> m35;
         internal static global::System.Func<object, bool> m36;
-        internal static global::System.Func<object, bool> m37;
-        internal static global::System.Func<object, object> m38;
-        internal static global::System.Action<object, object> m39;
-        internal static global::System.Func<object, int> m40;
+        internal static global::System.Func<object> m37;
+        internal static global::System.Func<object> m38;
+        internal static global::System.Func<object, object> m39;
+        internal static global::System.Action<object, object> m40;
         internal static global::System.Func<object, object> m41;
-        internal static global::System.Func<object, object> m42;
-        internal static global::System.Action<object> m43;
-        internal static global::System.Action<object> m44;
+        internal static global::System.Action<object, object> m42;
+        internal static global::System.Func<object, int> m43;
+        internal static global::System.Func<object, bool> m44;
         internal static global::System.Func<object, object> m45;
+        internal static global::System.Action<object, object> m46;
+        internal static global::System.Func<object, int> m47;
+        internal static global::System.Func<object, object> m48;
+        internal static global::System.Func<object, object> m49;
+        internal static global::System.Action<object> m50;
+        internal static global::System.Action<object> m51;
+        internal static global::System.Func<object, object> m52;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.MenuItem.field_HeaderProperty");
@@ -151,15 +163,22 @@ namespace Acrux.Controls
             m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.MenuItem.get_StaysOpenOnClick");
             m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.MenuItem.set_StaysOpenOnClick");
             m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.MenuItem.get_HasSubMenu");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.MenuItem.get_IsTopLevel");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_ParentItem");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.MenuItem.set_ParentItem");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.MenuItem.get_Level");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_SubMenu");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_OwnerMenu");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.ItemsChanged`0()");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.Execute`0()");
-            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_OwnerContextMenu");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.MenuItem.field_ItemsSourceProperty");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.MenuItem.field_ItemTemplateProperty");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_ItemsSource");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.MenuItem.set_ItemsSource");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_ItemTemplate");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.MenuItem.set_ItemTemplate");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.MenuItem.get_ItemCount");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.MenuItem.get_IsTopLevel");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_ParentItem");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.MenuItem.set_ParentItem");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.MenuItem.get_Level");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_SubMenu");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_OwnerMenu");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.ItemsChanged`0()");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.Execute`0()");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_OwnerContextMenu");
         }
     }
 }

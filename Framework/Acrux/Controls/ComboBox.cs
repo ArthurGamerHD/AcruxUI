@@ -323,6 +323,9 @@ namespace Acrux.Controls
         readonly StackPanel _popupPanel;
         float _layoutScale = 1f;
 
+        /// <summary>ItemsControl.ItemCount: the number of options.</summary>
+        public int ItemCount => _options.Count;
+
         public ComboBox()
             : this(null)
         {

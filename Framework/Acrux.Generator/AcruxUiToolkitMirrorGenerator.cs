@@ -2103,9 +2103,13 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                             : "global::System.Func<" + string.Join(", ", exportTypes.Concat(new[] { ret.Wire })) + ">";
                         string implCall = "__impl." + m.Name + "(" + string.Join(", ", ps.Select(p => p.Map.W2C(p.WireName))) + ")";
                         exportDelegates.Add("new " + exportDel + "((" + string.Join(", ", ps.Select(p => p.WireName)) + ") => " + (isVoid ? implCall : ret.C2W(implCall)) + ")");
-                        string slot = "((" + exportDel + ")_b[" + (exportDelegates.Count + 2) + "])(" + string.Join(", ", ps.Select(p => p.Map.STo(p.Name))) + ")";
+                        int slotIndex = exportDelegates.Count + 2;
+                        string slot = "((" + exportDel + ")_b[" + slotIndex + "])(" + string.Join(", ", ps.Select(p => p.Map.STo(p.Name))) + ")";
+                        // A bundle from an older ClientApi lacks members added to the interface since: they do nothing
+                        // (or return the default) for it.
+                        string missing = "if (_b.Length <= " + slotIndex + ") " + (isVoid ? "return; " : "return default(" + ret.Server + "); ");
                         implBody.Append("        public ").Append(ret.Server).Append(' ').Append(m.Name).Append('(').Append(string.Join(", ", ps.Select(p => p.ServerDecl)))
-                            .Append(") { ").Append(isVoid ? slot + ";" : "return " + ret.SFrom(slot) + ";").AppendLine(" }");
+                            .Append(") { ").Append(missing).Append(isVoid ? slot + ";" : "return " + ret.SFrom(slot) + ";").AppendLine(" }");
                         implemented.Add(m);
                     }
                     return;

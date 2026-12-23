@@ -469,7 +469,7 @@ namespace Acrux.Controls
             object header = Header;
             VisualElement visual = header as VisualElement;
             bool owns = false;
-            IDataTemplate template = HeaderTemplate;
+            IDataTemplate template = header == null || visual != null ? null : this.FindDataTemplate(header, HeaderTemplate) ?? HeaderTemplate;
             if (visual == null && header != null && template != null)
             {
                 visual = template.Build(header);
@@ -501,8 +501,8 @@ namespace Acrux.Controls
             bool owns = false;
             if (visual == null && _content != null)
             {
-                IDataTemplate template = ContentTemplate;
-                visual = template != null ? template.Build(_content) : new TextBlock { Text = _content.ToString() };
+                IDataTemplate used;
+                visual = DataTemplateExtensions.BuildContent(this, _content, ContentTemplate, out used);
                 owns = true;
             }
             SetContentVisual(visual, owns);

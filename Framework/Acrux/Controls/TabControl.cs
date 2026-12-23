@@ -152,7 +152,7 @@ namespace Acrux.Controls
         protected override VisualElement CreateContainer(object item, VisualElement content)
         {
             var tab = new TabItem();
-            tab.SetGeneratedHeader(content, ItemTemplate == null);
+            tab.SetGeneratedHeader(content, ItemTemplate == null && content is TextBlock);
             return tab;
         }
 
@@ -277,21 +277,35 @@ namespace Acrux.Controls
 
             _selectedContent = content;
             _appliedContentTemplate = template;
-            VisualElement previous = _contentHost.Content;
+            VisualElement previous = _contentHost.Content as VisualElement;
             _contentHost.Content = null;
             if (previous != null)
                 previous.Dispose();
             _contentHost.DataContext = content;
             _contentHost.Content = BuildContent(content, template);
+            _contentByLookup = template == null && content != null && !(content is VisualElement);
             Invalidate(UiInvalidation.Measure | UiInvalidation.Render);
         }
 
-        static VisualElement BuildContent(object content, IDataTemplate template)
+        // Whether the shown content came from DataTemplates or text: looked up again once the control is in a tree.
+        bool _contentByLookup;
+
+        protected override void OnLoaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+            base.OnLoaded(e);
+            if (_contentByLookup)
+            {
+                _selectedContent = null;
+                SynchronizeSelection();
+            }
+        }
+
+        VisualElement BuildContent(object content, IDataTemplate template)
         {
             if (content == null)
                 return null;
-            VisualElement root = template == null ? null : template.Build(content);
-            return root ?? new TextBlock { Text = content.ToString() };
+            IDataTemplate used;
+            return DataTemplateExtensions.BuildContent(this, content, template, out used);
         }
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)

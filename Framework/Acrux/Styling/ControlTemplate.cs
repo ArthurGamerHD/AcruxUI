@@ -320,6 +320,7 @@ namespace Acrux.Styling
                 (thumb, value) => thumb.Background = value);
 
             registry.Register<ContentPresenter>("ContentPresenter", () => new ContentPresenter());
+            registry.Register<ContentControl>("ContentControl", () => new ContentControl());
             registry.Register<ScrollViewer.ScrollContentPresenter>(
                 "ScrollContentPresenter", () => new ScrollViewer.ScrollContentPresenter());
             return registry;

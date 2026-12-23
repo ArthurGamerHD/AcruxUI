@@ -47,7 +47,7 @@ internal static class AvaloniaMembers
         "IBrush||GetServer,ToImmutable",
         "IConicGradientBrush|IGradientBrush|",
         "IControlTemplate|ITemplate,TemplateResult|",
-        "IDataTemplate|ITemplate|",
+        "IDataTemplate|ITemplate|Match",
         "IGradientBrush|IBrush|",
         "IImageBrush|ITileBrush|",
         "IInputElement||GetInputElementsAt,InputHitTest",

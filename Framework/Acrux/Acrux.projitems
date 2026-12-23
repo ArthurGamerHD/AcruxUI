@@ -89,6 +89,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\CheckBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ComboBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ContentPresenter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ContentControl.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\DropDownButton.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Label.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ItemsControl.cs" />
@@ -183,6 +184,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ControlTemplate.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\BackgroundBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplates.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\IResourceProvider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ResourceDictionary.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\Style.cs" />

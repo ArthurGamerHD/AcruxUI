@@ -32,6 +32,7 @@ static partial class Program
         MenuParityChecks();
         NumericUpDownParityChecks();
         FlyoutParityChecks();
+        DataTemplatesParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1015,6 +1016,32 @@ static partial class Program
         Check(T.Controls.Flyout.GetAttachedFlyout(target) == away && stayedNear && !away.IsOpen,
             "ShowAttachedFlyout opens the attached flyout; the move-away mode closes it only when the pointer strays far (" +
             stayedNear + " " + away.IsOpen + " " + target.Bounds + " " + away.Child.Bounds + ")");
+    }
+
+    static void DataTemplatesParityChecks()
+    {
+        var root = new T.Layout.StackPanel();
+        root.DataTemplates.Add(new T.Styling.DataTemplate<int>(value => new T.Controls.TextBlock { Text = "int " + value }));
+        root.DataTemplates.Add(new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "str " + value }, value => value is string));
+        var items = new T.Controls.ItemsControl { ItemsSource = new List<object> { 1, "a" } };
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "x" } };
+        var content = new T.Controls.ContentControl { Content = 7 };
+        root.AddChild(items);
+        root.AddChild(tabs);
+        root.AddChild(content);
+        var host = Host(root, 300, 300);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "int 1") && sprites.Any(sp => sp.Data == "str a"),
+            "ItemsControl items without ItemTemplate take the matching ancestor DataTemplates entry");
+        Check(sprites.Count(sp => sp.Data == "str x") >= 1, "TabControl content without ContentTemplate takes the matching DataTemplates entry");
+        Check(sprites.Any(sp => sp.Data == "int 7"), "ContentControl content takes the matching DataTemplates entry");
+        content.ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "own " + value });
+        sprites.Clear();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "own 7") && T.Styling.DataTemplateExtensions.FindDataTemplate(content, "q") != null &&
+              T.Styling.DataTemplateExtensions.FindDataTemplate(content, 2.5) == null,
+            "ContentTemplate wins over DataTemplates; FindDataTemplate returns the match or null");
     }
 
     static void PointerEventChecks()

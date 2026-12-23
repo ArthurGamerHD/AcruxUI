@@ -147,6 +147,17 @@ namespace Acrux.Core
         /// <summary>The control whose template created this control.</summary>
         public TemplatedControl TemplatedParent { get; internal set; }
 
+        Acrux.Styling.DataTemplates _dataTemplates;
+
+        /// <summary>Templates offered to this control's content and items and its descendants', by data type (see
+        /// <see cref="Acrux.Styling.DataTemplateExtensions.FindDataTemplate"/>).</summary>
+        public Acrux.Styling.DataTemplates DataTemplates
+        {
+            get { return _dataTemplates ?? (_dataTemplates = new Acrux.Styling.DataTemplates()); }
+        }
+
+        internal Acrux.Styling.DataTemplates DataTemplatesOrNull => _dataTemplates;
+
         protected PseudoClassCollection PseudoClasses => _pseudoClasses;
 
         internal override bool Enabled

@@ -6,19 +6,29 @@ namespace Acrux.Styling
         internal DataTemplate(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public DataTemplate(global::System.Func<TData, global::Acrux.Core.VisualElement> @factory) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Styling_DataTemplate_TData_.m0(((global::System.Func<global::System.Func<TData, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d377 => __d377 == null ? null : new global::System.Func<object, object>((__p377_0) => global::Acrux.Toolkit.Ui.Native(__d377(global::Acrux.Toolkit.Ui.FromWire<TData>(__p377_0))))))(@factory)));
+            __AttachNative(__UiBridge_Acrux_Styling_DataTemplate_TData_.m0(((global::System.Func<global::System.Func<TData, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d383 => __d383 == null ? null : new global::System.Func<object, object>((__p383_0) => global::Acrux.Toolkit.Ui.Native(__d383(global::Acrux.Toolkit.Ui.FromWire<TData>(__p383_0))))))(@factory)));
         }
-        public global::Acrux.Core.VisualElement Build(TData @value)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Styling_DataTemplate_TData_.m1(Native, global::Acrux.Toolkit.Ui.ToWire(@value))); }
+        public DataTemplate(global::System.Func<TData, global::Acrux.Core.VisualElement> @factory, global::System.Func<object, bool> @match) : base(global::Acrux.Toolkit.Deferred.Value)
+        {
+            __AttachNative(__UiBridge_Acrux_Styling_DataTemplate_TData_.m1(((global::System.Func<global::System.Func<TData, global::Acrux.Core.VisualElement>, global::System.Func<object, object>>)(__d388 => __d388 == null ? null : new global::System.Func<object, object>((__p388_0) => global::Acrux.Toolkit.Ui.Native(__d388(global::Acrux.Toolkit.Ui.FromWire<TData>(__p388_0))))))(@factory), ((global::System.Func<global::System.Func<object, bool>, global::System.Func<object, bool>>)(__d389 => __d389 == null ? null : new global::System.Func<object, bool>((__p389_0) => __d389(global::Acrux.Toolkit.Ui.FromWire(__p389_0)))))(@match)));
+        }
+        public bool Match(object @data)  { return __UiBridge_Acrux_Styling_DataTemplate_TData_.m2(Native, global::Acrux.Toolkit.Ui.ToWire(@data)); }
+        public global::Acrux.Core.VisualElement Build(TData @value)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Styling_DataTemplate_TData_.m3(Native, global::Acrux.Toolkit.Ui.ToWire(@value))); }
         global::Acrux.Core.VisualElement global::Acrux.Styling.IDataTemplate.Build(object @value) { return new global::Acrux.Styling.__Proxy_Acrux_Styling_IDataTemplate(Native, true).Build(@value); }
+        bool global::Acrux.Styling.IDataTemplate.Match(object @data) { return new global::Acrux.Styling.__Proxy_Acrux_Styling_IDataTemplate(Native, true).Match(@data); }
     }
     internal static class __UiBridge_Acrux_Styling_DataTemplate_TData_
     {
         internal static global::System.Func<global::System.Func<object, object>, object> m0;
-        internal static global::System.Func<object, object, object> m1;
+        internal static global::System.Func<global::System.Func<object, object>, global::System.Func<object, bool>, object> m1;
+        internal static global::System.Func<object, object, bool> m2;
+        internal static global::System.Func<object, object, object> m3;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Func<object, object>, object>>(api, "Acrux.Styling.DataTemplate<TData>.ctor(global::System.Func<object, object>)");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Styling.DataTemplate<TData>.Build`0(object)");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Func<object, object>, global::System.Func<object, bool>, object>>(api, "Acrux.Styling.DataTemplate<TData>.ctor(global::System.Func<object, object>,global::System.Func<object, bool>)");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Styling.DataTemplate<TData>.Match`0(object)");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Styling.DataTemplate<TData>.Build`0(object)");
         }
     }
 }

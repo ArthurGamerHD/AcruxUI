@@ -76,6 +76,8 @@ namespace Sample
             return false;
         }
 
+        public CounterItem Selected { get; } = new CounterItem { Label = "picked" };
+
         public System.Collections.Generic.List<CounterItem> Items { get; } =
             new System.Collections.Generic.List<CounterItem> { new CounterItem { Label = "item A" }, new CounterItem { Label = "item B" } };
 
@@ -132,6 +134,8 @@ namespace Sample
         public Acrux.Controls.TextBlock FoldTextBlock => FoldText;
         public Acrux.Controls.Border GradientBorder => Gradient;
         public Acrux.Layout.Canvas BoardCanvas => Board;
+        public Acrux.Controls.ContentControl ShownControl => Shown;
+        public Acrux.Controls.ContentControl LocatedControl => Located;
         public Acrux.Controls.Border PlacedBorder => Placed;
         public ReversedRow ReversedControl => Reversed;
         public Acrux.Controls.Border FirstCellBorder => FirstCell;
@@ -210,6 +214,13 @@ namespace Sample
     }
 
     /// <summary>A client control with its own styled property, measure and render override.</summary>
+    /// <summary>A client-written IDataTemplate (a view locator's shape): shows ints as "#n".</summary>
+    public sealed class IntLocator : Acrux.Styling.IDataTemplate
+    {
+        public VisualElement Build(object value) => new TextBlock { Text = "#" + value };
+        public bool Match(object data) => data is int;
+    }
+
     /// <summary>A client panel laying out with Avalonia's ArrangeOverride: children in a row, last first.</summary>
     public sealed class ReversedRow : Acrux.Layout.Panel
     {

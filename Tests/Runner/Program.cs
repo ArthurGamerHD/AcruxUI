@@ -122,6 +122,10 @@ static partial class Program
         Check(view.SecondCellBorder.Bounds.X == row.X + 1f && view.FirstCellBorder.Bounds.X == row.X + 14f,
             "a client ArrangeOverride places children with rectangles relative to the panel, margins applied (" +
             view.SecondCellBorder.Bounds + " " + view.FirstCellBorder.Bounds + " in " + row + ")");
+        Check(sprites.Any(sp => sp.Data == "picked") && view.ShownControl.Content is CounterItem,
+            "a ContentControl's view model content takes the matching x:DataType template of its DataTemplates");
+        Check(sprites.Any(sp => sp.Data == "#0"),
+            "a client IDataTemplate in the root's DataTemplates matched an int content down the tree (Match crossed the bridge)");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");

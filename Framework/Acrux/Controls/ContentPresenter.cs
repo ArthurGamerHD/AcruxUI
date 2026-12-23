@@ -4,12 +4,22 @@ using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Layout;
 using Acrux.Rendering;
+using Acrux.Styling;
 using VRageMath;
 
 namespace Acrux.Controls
 {
+    /// <summary>
+    /// Avalonia's ContentPresenter: shows a Content in a template, as <see cref="ContentControl"/> does (a visual as is,
+    /// a value through ContentTemplate or a matching DataTemplates entry, else as text).
+    /// </summary>
     public sealed class ContentPresenter : Decorator
     {
+        public static readonly StyledProperty<object> ContentProperty =
+            StyledProperty.Register<ContentPresenter, object>(nameof(Content), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ContentPresenter, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+
         public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
             StyledProperty.Register<ContentPresenter, HorizontalAlignment>(
                 nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
@@ -17,10 +27,30 @@ namespace Acrux.Controls
             StyledProperty.Register<ContentPresenter, VerticalAlignment>(
                 nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
 
-        public Acrux.Core.VisualElement Content
+        readonly ContentSlot _slot;
+
+        public ContentPresenter()
         {
-            get { return Child; }
-            set { Child = value; }
+            _slot = new ContentSlot(this, visual => Child = visual, () => Child);
+        }
+
+        public object Content
+        {
+            get { return GetValue(ContentProperty); }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            if (property == ContentProperty || property == ContentTemplateProperty)
+                _slot.Changed(Content);
         }
 
         public HorizontalAlignment HorizontalContentAlignment
@@ -37,6 +67,7 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            _slot.Ensure(Content, ContentTemplate);
             Vector2 size = base.MeasureOverride(availableSize);
             var button = TemplatedParent as Button;
             if (button == null || Child != null)

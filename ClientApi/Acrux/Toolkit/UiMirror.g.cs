@@ -28,6 +28,7 @@ namespace Acrux.Toolkit
             global::Acrux.Controls.Chrome.__UiBridge_Acrux_Controls_Chrome_CaptionGlyphs.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ClassesInternal.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ComboBox.Load(api);
+            global::Acrux.Controls.__UiBridge_Acrux_Controls_ContentControl.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ContentPresenter.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ContextMenu.Load(api);
             global::Acrux.Controls.Documents.__UiBridge_Acrux_Controls_Documents_Bold.Load(api);
@@ -204,6 +205,8 @@ namespace Acrux.Toolkit
             global::Acrux.Styling.__UiBridge_Acrux_Styling_ControlTemplateInstance.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_DataTemplate.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_DataTemplate_TData_.Load(api);
+            global::Acrux.Styling.__UiBridge_Acrux_Styling_DataTemplateExtensions.Load(api);
+            global::Acrux.Styling.__UiBridge_Acrux_Styling_DataTemplates.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_GradientBrush.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_GradientStop.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_GradientStops.Load(api);
@@ -247,6 +250,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Chrome.CaptionButton", native => { var w = new global::Acrux.Controls.Chrome.CaptionButton(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Classes", native => { var w = new global::Acrux.Controls.ClassesInternal(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ComboBox", native => { var w = new global::Acrux.Controls.ComboBox(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ContentControl", native => { var w = new global::Acrux.Controls.ContentControl(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ContentPresenter", native => { var w = new global::Acrux.Controls.ContentPresenter(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ContextMenu", native => { var w = new global::Acrux.Controls.ContextMenu(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Documents.Bold", native => { var w = new global::Acrux.Controls.Documents.Bold(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -366,6 +370,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.ControlTemplateInstance", native => { var w = new global::Acrux.Styling.ControlTemplateInstance(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.DataTemplate", native => { var w = new global::Acrux.Styling.DataTemplate(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.DataTemplate<TData>", native => { var w = new global::Acrux.Styling.DataTemplate<object>(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.DataTemplates", native => { var w = new global::Acrux.Styling.DataTemplates(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.GradientStop", native => { var w = new global::Acrux.Styling.GradientStop(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.GradientStops", native => { var w = new global::Acrux.Styling.GradientStops(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.IDataTemplate", native => new global::Acrux.Styling.__Proxy_Acrux_Styling_IDataTemplate(native));
@@ -560,6 +565,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ClassesInternal", typeof(global::Acrux.Controls.ClassesInternal));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ComboBox", typeof(global::Acrux.Controls.ComboBox));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ComboBoxOpenDirection", typeof(global::Acrux.Controls.ComboBoxOpenDirection));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContentControl", typeof(global::Acrux.Controls.ContentControl));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContentPresenter", typeof(global::Acrux.Controls.ContentPresenter));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContextMenu", typeof(global::Acrux.Controls.ContextMenu));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.Bold", typeof(global::Acrux.Controls.Documents.Bold));
@@ -739,6 +745,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.ControlTemplate", typeof(global::Acrux.Styling.ControlTemplate));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.ControlTemplateInstance", typeof(global::Acrux.Styling.ControlTemplateInstance));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.DataTemplate", typeof(global::Acrux.Styling.DataTemplate));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.DataTemplates", typeof(global::Acrux.Styling.DataTemplates));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.GradientBrush", typeof(global::Acrux.Styling.GradientBrush));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.GradientSpreadMethod", typeof(global::Acrux.Styling.GradientSpreadMethod));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.GradientStop", typeof(global::Acrux.Styling.GradientStop));
@@ -858,6 +865,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.ClassesInternal": { global::Acrux.Controls.ClassesInternal v; return p.TryGetResource<global::Acrux.Controls.ClassesInternal>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ComboBox": { global::Acrux.Controls.ComboBox v; return p.TryGetResource<global::Acrux.Controls.ComboBox>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ComboBoxOpenDirection": { global::Acrux.Controls.ComboBoxOpenDirection v; return p.TryGetResource<global::Acrux.Controls.ComboBoxOpenDirection>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.ContentControl": { global::Acrux.Controls.ContentControl v; return p.TryGetResource<global::Acrux.Controls.ContentControl>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ContentPresenter": { global::Acrux.Controls.ContentPresenter v; return p.TryGetResource<global::Acrux.Controls.ContentPresenter>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ContextMenu": { global::Acrux.Controls.ContextMenu v; return p.TryGetResource<global::Acrux.Controls.ContextMenu>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.Bold": { global::Acrux.Controls.Documents.Bold v; return p.TryGetResource<global::Acrux.Controls.Documents.Bold>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -1037,6 +1045,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Styling.ControlTemplate": { global::Acrux.Styling.ControlTemplate v; return p.TryGetResource<global::Acrux.Styling.ControlTemplate>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.ControlTemplateInstance": { global::Acrux.Styling.ControlTemplateInstance v; return p.TryGetResource<global::Acrux.Styling.ControlTemplateInstance>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.DataTemplate": { global::Acrux.Styling.DataTemplate v; return p.TryGetResource<global::Acrux.Styling.DataTemplate>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Styling.DataTemplates": { global::Acrux.Styling.DataTemplates v; return p.TryGetResource<global::Acrux.Styling.DataTemplates>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.GradientBrush": { global::Acrux.Styling.GradientBrush v; return p.TryGetResource<global::Acrux.Styling.GradientBrush>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.GradientSpreadMethod": { global::Acrux.Styling.GradientSpreadMethod v; return p.TryGetResource<global::Acrux.Styling.GradientSpreadMethod>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.GradientStop": { global::Acrux.Styling.GradientStop v; return p.TryGetResource<global::Acrux.Styling.GradientStop>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

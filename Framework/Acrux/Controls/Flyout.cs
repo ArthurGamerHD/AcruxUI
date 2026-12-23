@@ -135,6 +135,9 @@ namespace Acrux.Controls
             VisualElement target = PlacementTarget;
             if (target != null)
                 InheritDataContext(target.DataContext);
+            // A value's DataTemplates lookup goes through the target, now known.
+            if (Content != null && !(Content is VisualElement) && ContentTemplate == null)
+                UpdatePresenterContent();
             // Standard takes focus at the first pass once open, when the content is in the tree.
             _focusPending = ShowMode == FlyoutShowMode.Standard;
             VisualTree openTree = TreeOf(target);
@@ -208,14 +211,16 @@ namespace Acrux.Controls
         void UpdatePresenterContent()
         {
             object content = Content;
-            var visual = content as VisualElement;
-            if (visual == null && content != null)
-            {
-                IDataTemplate template = ContentTemplate;
-                visual = template != null ? template.Build(content) : new TextBlock { Text = content.ToString() };
-            }
+            IDataTemplate used;
+            VisualElement previous = _presenter.Child;
+            VisualElement visual = DataTemplateExtensions.BuildContent(this, content, ContentTemplate, out used);
             _presenter.Child = visual;
+            if (previous != null && !ReferenceEquals(previous, visual) && !ReferenceEquals(previous, content) && _ownsPresented)
+                previous.Dispose();
+            _ownsPresented = visual != null && !ReferenceEquals(visual, content);
         }
+
+        bool _ownsPresented;
 
         protected override void OnPropertyChanged(IStyledProperty property)
         {

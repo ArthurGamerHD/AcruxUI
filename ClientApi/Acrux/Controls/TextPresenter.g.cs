@@ -8,10 +8,16 @@ namespace Acrux.Controls
         public bool ShowCaret { get { return __UiBridge_Acrux_Controls_TextPresenter.m6(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m7(Native, value); } }
         public int CaretIndex { get { return __UiBridge_Acrux_Controls_TextPresenter.m8(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m9(Native, value); } }
         public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_TextPresenter.m12(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m13(Native, (int)(value)); } }
-        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m16(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m17(Native, value); } }
+        public int SelectionStart { get { return __UiBridge_Acrux_Controls_TextPresenter.m16(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m17(Native, value); } }
+        public int SelectionEnd { get { return __UiBridge_Acrux_Controls_TextPresenter.m18(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m19(Native, value); } }
+        public global::VRageMath.Color SelectionBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m20(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m21(Native, value); } }
+        public global::VRageMath.Color SelectionForegroundBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m22(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m23(Native, value); } }
+        public global::VRageMath.Color CaretBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m24(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m25(Native, value); } }
+        public bool ShowSelectionHighlight { get { return __UiBridge_Acrux_Controls_TextPresenter.m26(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m27(Native, value); } }
+        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m28(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m29(Native, value); } }
         public TextPresenter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m20());
+            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m32());
         }
     }
     internal static class __UiBridge_Acrux_Controls_TextPresenter
@@ -24,9 +30,21 @@ namespace Acrux.Controls
         internal static global::System.Action<object, int> m9;
         internal static global::System.Func<object, int> m12;
         internal static global::System.Action<object, int> m13;
-        internal static global::System.Func<object, bool> m16;
-        internal static global::System.Action<object, bool> m17;
-        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object, int> m16;
+        internal static global::System.Action<object, int> m17;
+        internal static global::System.Func<object, int> m18;
+        internal static global::System.Action<object, int> m19;
+        internal static global::System.Func<object, global::VRageMath.Color> m20;
+        internal static global::System.Action<object, global::VRageMath.Color> m21;
+        internal static global::System.Func<object, global::VRageMath.Color> m22;
+        internal static global::System.Action<object, global::VRageMath.Color> m23;
+        internal static global::System.Func<object, global::VRageMath.Color> m24;
+        internal static global::System.Action<object, global::VRageMath.Color> m25;
+        internal static global::System.Func<object, bool> m26;
+        internal static global::System.Action<object, bool> m27;
+        internal static global::System.Func<object, bool> m28;
+        internal static global::System.Action<object, bool> m29;
+        internal static global::System.Func<object> m32;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextPresenter.get_Text");
@@ -37,9 +55,21 @@ namespace Acrux.Controls
             m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_CaretIndex");
             m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_TextAlignment");
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_TextAlignment");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_SelectionStart");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_SelectionStart");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_SelectionEnd");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_SelectionEnd");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.get_SelectionBrush");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.set_SelectionBrush");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.get_SelectionForegroundBrush");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.set_SelectionForegroundBrush");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.get_CaretBrush");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.set_CaretBrush");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowSelectionHighlight");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowSelectionHighlight");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
         }
     }
 }

@@ -18,27 +18,59 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> PlaceholderForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m12());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> InnerLeftContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m13());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> InnerRightContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m14());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> WatermarkProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m15());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> WatermarkForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m16());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsReadOnlyProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m17());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AcceptsTabProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m18());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> CaretBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m19());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> SelectionBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m20());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> SelectionForegroundBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m21());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ClearSelectionOnLostFocusProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m22());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsInactiveSelectionHighlightEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m23());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsUndoEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m24());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> UndoLimitProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_TextBox.m25());
         public TextBox() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_TextBox.m15());
+            __AttachNative(__UiBridge_Acrux_Controls_TextBox.m26());
         }
-        public string Text { get { return __UiBridge_Acrux_Controls_TextBox.m16(Native); } set { __UiBridge_Acrux_Controls_TextBox.m17(Native, value); } }
-        public string PlaceholderText { get { return __UiBridge_Acrux_Controls_TextBox.m20(Native); } set { __UiBridge_Acrux_Controls_TextBox.m21(Native, value); } }
-        public int MaxLength { get { return __UiBridge_Acrux_Controls_TextBox.m22(Native); } set { __UiBridge_Acrux_Controls_TextBox.m23(Native, value); } }
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Controls_TextBox.m24(Native); } set { __UiBridge_Acrux_Controls_TextBox.m25(Native, value); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_TextBox.m26(Native); } set { __UiBridge_Acrux_Controls_TextBox.m27(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_TextBox.m28(Native); } set { __UiBridge_Acrux_Controls_TextBox.m29(Native, value); } }
-        public float FontSize { get { return __UiBridge_Acrux_Controls_TextBox.m30(Native); } set { __UiBridge_Acrux_Controls_TextBox.m31(Native, value); } }
-        public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_TextBox.m32(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m33(Native, (int)(value)); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_TextBox.m36(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m37(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_TextBox.m38(Native); } set { __UiBridge_Acrux_Controls_TextBox.m39(Native, value); } }
-        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Controls_TextBox.m40(Native); } set { __UiBridge_Acrux_Controls_TextBox.m41(Native, value); } }
-        public global::VRageMath.Color PlaceholderForeground { get { return __UiBridge_Acrux_Controls_TextBox.m42(Native); } set { __UiBridge_Acrux_Controls_TextBox.m43(Native, value); } }
-        public object InnerLeftContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TextBox.m44(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m45(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public object InnerRightContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TextBox.m46(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m47(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        internal bool CapsLockShown { get { return __UiBridge_Acrux_Controls_TextBox.m48(Native); } set { __UiBridge_Acrux_Controls_TextBox.m49(Native, value); } }
-        public global::System.Action<string> TextChanged { get { return __UiBridge_Acrux_Controls_TextBox.m50(Native); } set { __UiBridge_Acrux_Controls_TextBox.m51(Native, value); } }
-        public void Clear()  { __UiBridge_Acrux_Controls_TextBox.m55(Native); }
+        public string Text { get { return __UiBridge_Acrux_Controls_TextBox.m27(Native); } set { __UiBridge_Acrux_Controls_TextBox.m28(Native, value); } }
+        public string Watermark { get { return __UiBridge_Acrux_Controls_TextBox.m29(Native); } set { __UiBridge_Acrux_Controls_TextBox.m30(Native, value); } }
+        public global::VRageMath.Color WatermarkForeground { get { return __UiBridge_Acrux_Controls_TextBox.m31(Native); } set { __UiBridge_Acrux_Controls_TextBox.m32(Native, value); } }
+        public bool IsReadOnly { get { return __UiBridge_Acrux_Controls_TextBox.m33(Native); } set { __UiBridge_Acrux_Controls_TextBox.m34(Native, value); } }
+        public bool AcceptsTab { get { return __UiBridge_Acrux_Controls_TextBox.m35(Native); } set { __UiBridge_Acrux_Controls_TextBox.m36(Native, value); } }
+        public global::VRageMath.Color CaretBrush { get { return __UiBridge_Acrux_Controls_TextBox.m37(Native); } set { __UiBridge_Acrux_Controls_TextBox.m38(Native, value); } }
+        public global::VRageMath.Color SelectionBrush { get { return __UiBridge_Acrux_Controls_TextBox.m39(Native); } set { __UiBridge_Acrux_Controls_TextBox.m40(Native, value); } }
+        public global::VRageMath.Color SelectionForegroundBrush { get { return __UiBridge_Acrux_Controls_TextBox.m41(Native); } set { __UiBridge_Acrux_Controls_TextBox.m42(Native, value); } }
+        public bool ClearSelectionOnLostFocus { get { return __UiBridge_Acrux_Controls_TextBox.m43(Native); } set { __UiBridge_Acrux_Controls_TextBox.m44(Native, value); } }
+        public bool IsInactiveSelectionHighlightEnabled { get { return __UiBridge_Acrux_Controls_TextBox.m45(Native); } set { __UiBridge_Acrux_Controls_TextBox.m46(Native, value); } }
+        public bool IsUndoEnabled { get { return __UiBridge_Acrux_Controls_TextBox.m47(Native); } set { __UiBridge_Acrux_Controls_TextBox.m48(Native, value); } }
+        public int UndoLimit { get { return __UiBridge_Acrux_Controls_TextBox.m49(Native); } set { __UiBridge_Acrux_Controls_TextBox.m50(Native, value); } }
+        public bool CanUndo { get { return __UiBridge_Acrux_Controls_TextBox.m51(Native); } }
+        public bool CanRedo { get { return __UiBridge_Acrux_Controls_TextBox.m52(Native); } }
+        public int CaretIndex { get { return __UiBridge_Acrux_Controls_TextBox.m53(Native); } set { __UiBridge_Acrux_Controls_TextBox.m54(Native, value); } }
+        public int SelectionStart { get { return __UiBridge_Acrux_Controls_TextBox.m55(Native); } set { __UiBridge_Acrux_Controls_TextBox.m56(Native, value); } }
+        public int SelectionEnd { get { return __UiBridge_Acrux_Controls_TextBox.m57(Native); } set { __UiBridge_Acrux_Controls_TextBox.m58(Native, value); } }
+        public string SelectedText { get { return __UiBridge_Acrux_Controls_TextBox.m59(Native); } }
+        public void SelectAll()  { __UiBridge_Acrux_Controls_TextBox.m60(Native); }
+        public void ClearSelection()  { __UiBridge_Acrux_Controls_TextBox.m61(Native); }
+        public void Undo()  { __UiBridge_Acrux_Controls_TextBox.m62(Native); }
+        public void Redo()  { __UiBridge_Acrux_Controls_TextBox.m63(Native); }
+        public string PlaceholderText { get { return __UiBridge_Acrux_Controls_TextBox.m66(Native); } set { __UiBridge_Acrux_Controls_TextBox.m67(Native, value); } }
+        public int MaxLength { get { return __UiBridge_Acrux_Controls_TextBox.m68(Native); } set { __UiBridge_Acrux_Controls_TextBox.m69(Native, value); } }
+        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Controls_TextBox.m70(Native); } set { __UiBridge_Acrux_Controls_TextBox.m71(Native, value); } }
+        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_TextBox.m72(Native); } set { __UiBridge_Acrux_Controls_TextBox.m73(Native, value); } }
+        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_TextBox.m74(Native); } set { __UiBridge_Acrux_Controls_TextBox.m75(Native, value); } }
+        public float FontSize { get { return __UiBridge_Acrux_Controls_TextBox.m76(Native); } set { __UiBridge_Acrux_Controls_TextBox.m77(Native, value); } }
+        public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_TextBox.m78(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m79(Native, (int)(value)); } }
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_TextBox.m82(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m83(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_TextBox.m84(Native); } set { __UiBridge_Acrux_Controls_TextBox.m85(Native, value); } }
+        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Controls_TextBox.m86(Native); } set { __UiBridge_Acrux_Controls_TextBox.m87(Native, value); } }
+        public global::VRageMath.Color PlaceholderForeground { get { return __UiBridge_Acrux_Controls_TextBox.m88(Native); } set { __UiBridge_Acrux_Controls_TextBox.m89(Native, value); } }
+        public object InnerLeftContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TextBox.m90(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m91(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object InnerRightContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TextBox.m92(Native)); } set { __UiBridge_Acrux_Controls_TextBox.m93(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        internal bool CapsLockShown { get { return __UiBridge_Acrux_Controls_TextBox.m94(Native); } set { __UiBridge_Acrux_Controls_TextBox.m95(Native, value); } }
+        public global::System.Action<string> TextChanged { get { return __UiBridge_Acrux_Controls_TextBox.m96(Native); } set { __UiBridge_Acrux_Controls_TextBox.m97(Native, value); } }
+        public void Clear()  { __UiBridge_Acrux_Controls_TextBox.m101(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_TextBox
     {
@@ -57,39 +89,85 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m13;
         internal static global::System.Func<object> m14;
         internal static global::System.Func<object> m15;
-        internal static global::System.Func<object, string> m16;
-        internal static global::System.Action<object, string> m17;
-        internal static global::System.Func<object, string> m20;
-        internal static global::System.Action<object, string> m21;
-        internal static global::System.Func<object, int> m22;
-        internal static global::System.Action<object, int> m23;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m24;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m25;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m26;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m27;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m28;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m29;
-        internal static global::System.Func<object, float> m30;
-        internal static global::System.Action<object, float> m31;
-        internal static global::System.Func<object, int> m32;
-        internal static global::System.Action<object, int> m33;
-        internal static global::System.Func<object, object> m36;
-        internal static global::System.Action<object, object> m37;
-        internal static global::System.Func<object, global::VRageMath.Color> m38;
-        internal static global::System.Action<object, global::VRageMath.Color> m39;
-        internal static global::System.Func<object, global::VRageMath.Color> m40;
-        internal static global::System.Action<object, global::VRageMath.Color> m41;
-        internal static global::System.Func<object, global::VRageMath.Color> m42;
-        internal static global::System.Action<object, global::VRageMath.Color> m43;
-        internal static global::System.Func<object, object> m44;
-        internal static global::System.Action<object, object> m45;
-        internal static global::System.Func<object, object> m46;
-        internal static global::System.Action<object, object> m47;
-        internal static global::System.Func<object, bool> m48;
-        internal static global::System.Action<object, bool> m49;
-        internal static global::System.Func<object, global::System.Action<string>> m50;
-        internal static global::System.Action<object, global::System.Action<string>> m51;
-        internal static global::System.Action<object> m55;
+        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m17;
+        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object> m21;
+        internal static global::System.Func<object> m22;
+        internal static global::System.Func<object> m23;
+        internal static global::System.Func<object> m24;
+        internal static global::System.Func<object> m25;
+        internal static global::System.Func<object> m26;
+        internal static global::System.Func<object, string> m27;
+        internal static global::System.Action<object, string> m28;
+        internal static global::System.Func<object, string> m29;
+        internal static global::System.Action<object, string> m30;
+        internal static global::System.Func<object, global::VRageMath.Color> m31;
+        internal static global::System.Action<object, global::VRageMath.Color> m32;
+        internal static global::System.Func<object, bool> m33;
+        internal static global::System.Action<object, bool> m34;
+        internal static global::System.Func<object, bool> m35;
+        internal static global::System.Action<object, bool> m36;
+        internal static global::System.Func<object, global::VRageMath.Color> m37;
+        internal static global::System.Action<object, global::VRageMath.Color> m38;
+        internal static global::System.Func<object, global::VRageMath.Color> m39;
+        internal static global::System.Action<object, global::VRageMath.Color> m40;
+        internal static global::System.Func<object, global::VRageMath.Color> m41;
+        internal static global::System.Action<object, global::VRageMath.Color> m42;
+        internal static global::System.Func<object, bool> m43;
+        internal static global::System.Action<object, bool> m44;
+        internal static global::System.Func<object, bool> m45;
+        internal static global::System.Action<object, bool> m46;
+        internal static global::System.Func<object, bool> m47;
+        internal static global::System.Action<object, bool> m48;
+        internal static global::System.Func<object, int> m49;
+        internal static global::System.Action<object, int> m50;
+        internal static global::System.Func<object, bool> m51;
+        internal static global::System.Func<object, bool> m52;
+        internal static global::System.Func<object, int> m53;
+        internal static global::System.Action<object, int> m54;
+        internal static global::System.Func<object, int> m55;
+        internal static global::System.Action<object, int> m56;
+        internal static global::System.Func<object, int> m57;
+        internal static global::System.Action<object, int> m58;
+        internal static global::System.Func<object, string> m59;
+        internal static global::System.Action<object> m60;
+        internal static global::System.Action<object> m61;
+        internal static global::System.Action<object> m62;
+        internal static global::System.Action<object> m63;
+        internal static global::System.Func<object, string> m66;
+        internal static global::System.Action<object, string> m67;
+        internal static global::System.Func<object, int> m68;
+        internal static global::System.Action<object, int> m69;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m70;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m71;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m72;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m73;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m74;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m75;
+        internal static global::System.Func<object, float> m76;
+        internal static global::System.Action<object, float> m77;
+        internal static global::System.Func<object, int> m78;
+        internal static global::System.Action<object, int> m79;
+        internal static global::System.Func<object, object> m82;
+        internal static global::System.Action<object, object> m83;
+        internal static global::System.Func<object, global::VRageMath.Color> m84;
+        internal static global::System.Action<object, global::VRageMath.Color> m85;
+        internal static global::System.Func<object, global::VRageMath.Color> m86;
+        internal static global::System.Action<object, global::VRageMath.Color> m87;
+        internal static global::System.Func<object, global::VRageMath.Color> m88;
+        internal static global::System.Action<object, global::VRageMath.Color> m89;
+        internal static global::System.Func<object, object> m90;
+        internal static global::System.Action<object, object> m91;
+        internal static global::System.Func<object, object> m92;
+        internal static global::System.Action<object, object> m93;
+        internal static global::System.Func<object, bool> m94;
+        internal static global::System.Action<object, bool> m95;
+        internal static global::System.Func<object, global::System.Action<string>> m96;
+        internal static global::System.Action<object, global::System.Action<string>> m97;
+        internal static global::System.Action<object> m101;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_TextProperty");
@@ -106,40 +184,86 @@ namespace Acrux.Controls
             m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_PlaceholderForegroundProperty");
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_InnerLeftContentProperty");
             m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_InnerRightContentProperty");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.ctor()");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_Text");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_Text");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_PlaceholderText");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_PlaceholderText");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_MaxLength");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_MaxLength");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_Padding");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_Padding");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_CornerRadius");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_CornerRadius");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_BorderThickness");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_BorderThickness");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_FontSize");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextBox.set_FontSize");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_TextAlignment");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_TextAlignment");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_Background");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_Background");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_BorderBrush");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_BorderBrush");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_Foreground");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_Foreground");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_PlaceholderForeground");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_PlaceholderForeground");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_InnerLeftContent");
-            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_InnerLeftContent");
-            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_InnerRightContent");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_InnerRightContent");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_CapsLockShown");
-            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_CapsLockShown");
-            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.get_TextChanged");
-            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.set_TextChanged");
-            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.Clear`0()");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_WatermarkProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_WatermarkForegroundProperty");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_IsReadOnlyProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_AcceptsTabProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_CaretBrushProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_SelectionBrushProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_SelectionForegroundBrushProperty");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_ClearSelectionOnLostFocusProperty");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_IsInactiveSelectionHighlightEnabledProperty");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_IsUndoEnabledProperty");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.field_UndoLimitProperty");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBox.ctor()");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_Text");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_Text");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_Watermark");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_Watermark");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_WatermarkForeground");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_WatermarkForeground");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_IsReadOnly");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_IsReadOnly");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_AcceptsTab");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_AcceptsTab");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_CaretBrush");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_CaretBrush");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_SelectionBrush");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_SelectionBrush");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_SelectionForegroundBrush");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_SelectionForegroundBrush");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_ClearSelectionOnLostFocus");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_ClearSelectionOnLostFocus");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_IsInactiveSelectionHighlightEnabled");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_IsInactiveSelectionHighlightEnabled");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_IsUndoEnabled");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_IsUndoEnabled");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_UndoLimit");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_UndoLimit");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_CanUndo");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_CanRedo");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_CaretIndex");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_CaretIndex");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_SelectionStart");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_SelectionStart");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_SelectionEnd");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_SelectionEnd");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_SelectedText");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.SelectAll`0()");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.ClearSelection`0()");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.Undo`0()");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.Redo`0()");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextBox.get_PlaceholderText");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.TextBox.set_PlaceholderText");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_MaxLength");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_MaxLength");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_Padding");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_Padding");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_CornerRadius");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_CornerRadius");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.get_BorderThickness");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.TextBox.set_BorderThickness");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextBox.get_FontSize");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextBox.set_FontSize");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBox.get_TextAlignment");
+            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBox.set_TextAlignment");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_Background");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_Background");
+            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_BorderBrush");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_BorderBrush");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_Foreground");
+            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_Foreground");
+            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.get_PlaceholderForeground");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextBox.set_PlaceholderForeground");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_InnerLeftContent");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_InnerLeftContent");
+            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextBox.get_InnerRightContent");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextBox.set_InnerRightContent");
+            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextBox.get_CapsLockShown");
+            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextBox.set_CapsLockShown");
+            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.get_TextChanged");
+            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<string>>>(api, "Acrux.Controls.TextBox.set_TextChanged");
+            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.TextBox.Clear`0()");
         }
     }
 }

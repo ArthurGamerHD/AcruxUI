@@ -15,6 +15,7 @@ static partial class Program
         VisualParityChecks();
         InputElementParityChecks();
         TextBlockParityChecks();
+        TextBoxParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -63,6 +64,14 @@ static partial class Program
             foreach (var key in keys) New.Add(key);
             host.VisualTree.HandleInput(this);
             New.Clear();
+        }
+
+        // One pass typing the text.
+        public void Type(T.Lcd.LcdGuiHost host, string text)
+        {
+            Text = text;
+            host.VisualTree.HandleInput(this);
+            Text = "";
         }
     }
 
@@ -227,5 +236,59 @@ static partial class Program
 
         var backed = new T.Controls.TextBlock { Text = "bg", Background = new T.Styling.SolidColorBrush(Color.Purple) };
         Check(Frame(backed).Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == Color.Purple), "Background fills behind the text");
+    }
+
+    // TextBox: selection, IsReadOnly, undo and redo, AcceptsTab, CaretIndex, Watermark.
+    static void TextBoxParityChecks()
+    {
+        var K = new { Left = T.Core.Input.Key.Left, Shift = T.Core.Input.Key.Shift, Control = T.Core.Input.Key.Control };
+        var box = new T.Controls.TextBox { Width = 150 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(box);
+        panel.Add(new T.Controls.Button { Content = "next" });
+        var host = Host(panel, 200, 80);
+        var input = new ScriptedInput();
+        box.Focus();
+        input.Type(host, "abc");
+        Check(box.Text == "abc" && box.CaretIndex == 3, "typing fills the box (" + box.Text + ")");
+        input.Held.Add(K.Shift);
+        input.Press(host, K.Left);
+        input.Press(host, K.Left);
+        input.Held.Clear();
+        Check(box.SelectedText == "bc" && box.SelectionStart == 3 && box.SelectionEnd == 1, "Shift+Left selects back from the caret (" + box.SelectedText + ")");
+        input.Type(host, "X");
+        Check(box.Text == "aX", "typing replaces the selection (" + box.Text + ")");
+        input.Held.Add(K.Control);
+        input.Press(host, T.Core.Input.Key.Z);
+        Check(box.Text == "abc" && box.CanRedo, "Ctrl+Z takes the edit back (" + box.Text + ")");
+        input.Press(host, T.Core.Input.Key.Y);
+        Check(box.Text == "aX", "Ctrl+Y does it again (" + box.Text + ")");
+        input.Press(host, T.Core.Input.Key.A);
+        input.Held.Clear();
+        Check(box.SelectedText == "aX", "Ctrl+A selects everything");
+        input.Press(host, T.Core.Input.Key.Back);
+        Check(box.Text == "", "Backspace deletes the selection");
+        box.IsReadOnly = true;
+        input.Type(host, "no");
+        Check(box.Text == "", "a read-only box refuses typing");
+        box.IsReadOnly = false;
+        box.Text = "hello";
+        box.CaretIndex = 2;
+        input.Type(host, "-");
+        Check(box.Text == "he-llo", "CaretIndex places typing (" + box.Text + ")");
+        input.Press(host, T.Core.Input.Key.Tab);
+        Check(!box.IsFocused, "Tab leaves a box that does not accept tabs");
+        box.Focus();
+        box.AcceptsTab = true;
+        box.CaretIndex = 0;
+        input.Press(host, T.Core.Input.Key.Tab);
+        Check(box.IsFocused && box.Text == "\the-llo", "a box with AcceptsTab types a tab and keeps focus");
+        box.Watermark = "hint";
+        Check(box.PlaceholderText == "hint", "Watermark is PlaceholderText");
+        box.SelectAll();
+        var frame = new List<MySprite>();
+        host.InvalidateFrame();
+        host.Draw(frame);
+        Check(frame.Any(sp => sp.Color == box.SelectionBrush), "the selection is highlighted with SelectionBrush");
     }
 }

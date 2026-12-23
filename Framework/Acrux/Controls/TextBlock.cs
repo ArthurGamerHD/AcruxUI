@@ -190,6 +190,10 @@ namespace Acrux.Controls
         }
 
         /// <summary>Vertical text alignment using the same primitive as layout.</summary>
+        // The alignments the text is drawn with (a Label's content alignments may replace them).
+        internal virtual HorizontalAlignment DrawnTextAlignment => TextAlignment;
+        internal virtual VerticalAlignment DrawnVerticalAlignment => VerticalTextAlignment;
+
         internal VerticalAlignment VerticalTextAlignment
         {
             get { return GetValue(VerticalTextAlignmentProperty); }
@@ -384,8 +388,8 @@ namespace Acrux.Controls
             }
             string text = TextProvider != null ? TextProvider() : Text;
             text = GetDisplayText(text, DrawWrapWidth());
-            HorizontalAlignment horizontal = NormalizeHorizontal(TextAlignment);
-            VerticalAlignment vertical = NormalizeVertical(VerticalTextAlignment);
+            HorizontalAlignment horizontal = NormalizeHorizontal(DrawnTextAlignment);
+            VerticalAlignment vertical = NormalizeVertical(DrawnVerticalAlignment);
             Color color = ColorProvider?.Invoke() ?? Foreground;
             if (UsesLineLayout && !string.IsNullOrEmpty(text))
             {
@@ -904,7 +908,7 @@ namespace Acrux.Controls
         void FinishLine(int start, int end, float lineWidth, float lineHeight, float maximumWidth)
         {
             float shift = 0f;
-            HorizontalAlignment alignment = NormalizeHorizontal(TextAlignment);
+            HorizontalAlignment alignment = NormalizeHorizontal(DrawnTextAlignment);
             if (!float.IsPositiveInfinity(maximumWidth) && alignment != HorizontalAlignment.Left)
                 shift = alignment == HorizontalAlignment.Center
                     ? (maximumWidth - lineWidth) * .5f

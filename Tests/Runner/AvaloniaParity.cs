@@ -50,6 +50,7 @@ static partial class Program
         ToolTipContentChecks();
         ItemAndScrollContentChecks();
         TabItemContentChecks();
+        LabelContentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -657,6 +658,21 @@ static partial class Program
         sprites = Frame(tab);
         MySprite header = sprites.FirstOrDefault(sp => sp.Data == "hd");
         Check(header.Data != null && header.Position.Value.X > 60f, "TabItem.HorizontalContentAlignment=Right puts the header at the right (" + header.Position + ")");
+    }
+
+    // Label: Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void LabelContentChecks()
+    {
+        var label = new T.Controls.Label { Content = "Name:", Width = 100, Height = 20 };
+        Check(label.Text == "Name:" && Equals(label.Content, "Name:"), "Label.Content text is the label's text");
+        var templated = new T.Controls.Label { Content = 9, Width = 100, Height = 20,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "nine " + value }) };
+        Check(Frame(templated).Any(sp => sp.Data == "nine 9"), "Label.ContentTemplate builds the view of a value Content");
+        var right = new T.Controls.Label { Content = "r", Width = 100, Height = 20, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        MySprite drawn = Frame(right).FirstOrDefault(sp => sp.Data == "r");
+        Check(drawn.Data != null && drawn.Position.Value.X > 80f, "Label.HorizontalContentAlignment=Right puts the text at the right (" + drawn.Position + ")");
+        var legacy = new T.Controls.Label { Text = "old" };
+        Check(Equals(legacy.Content, "old"), "a Label's Text set on its own is its Content");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

@@ -16,7 +16,7 @@ namespace Acrux.Core
     /// Retained visual node shared by renderer hosts. It owns children, bindings,
     /// hit testing, and routed input while drawing through RenderContext.
     /// </summary>
-    public abstract class VisualElement : Control, IControlContainer
+    public abstract partial class VisualElement : Control, IControlContainer
     {
         readonly List<VisualElement> _logicalChildren = new List<VisualElement>();
         readonly List<IBind> _bindings = new List<IBind>();

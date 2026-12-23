@@ -49,6 +49,13 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             var compilation = input.Left;
             if (!compilation.Assembly.GetAttributes().Any(a => a.AttributeClass?.Name == "AcruxUiToolkitExportAttribute"))
                 return;
+            // Rider's design-time builds add AcruxIntellisense's shims (obj/acrux-intellisense/, Tools/AcruxIntellisense):
+            // members on the Framework's own types for its XAML engine. The client API is mirrored without them.
+            var intellisenseShims = compilation.SyntaxTrees
+                .Where(t => t.FilePath.Replace('\\', '/').IndexOf("/acrux-intellisense/", StringComparison.OrdinalIgnoreCase) >= 0)
+                .ToArray();
+            if (intellisenseShims.Length > 0)
+                compilation = compilation.RemoveSyntaxTrees(intellisenseShims);
             var sharedFiles = new List<string>();
             var mirrorRoots = new List<string> { "Acrux" };
             var optional = new Dictionary<string, List<string>>(StringComparer.Ordinal);

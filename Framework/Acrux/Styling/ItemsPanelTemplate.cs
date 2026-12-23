@@ -11,7 +11,7 @@ namespace Acrux.Styling
     }
 
     /// <summary>A fresh layout panel for each items presenter.</summary>
-    public sealed class ItemsPanelTemplate : ITemplate<Panel>
+    public sealed partial class ItemsPanelTemplate : ITemplate<Panel>
     {
         readonly Func<Panel> _factory;
         readonly UiXmlLoader.Node _root;

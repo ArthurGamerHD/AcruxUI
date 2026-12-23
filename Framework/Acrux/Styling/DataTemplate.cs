@@ -14,7 +14,7 @@ namespace Acrux.Styling
         bool Match(object data);
     }
 
-    public sealed class DataTemplate : IDataTemplate
+    public sealed partial class DataTemplate : IDataTemplate
     {
         readonly Func<object, VisualElement> _factory;
         readonly Func<object, bool> _match;
@@ -46,7 +46,7 @@ namespace Acrux.Styling
         }
     }
 
-    public sealed class DataTemplate<TData> : IDataTemplate
+    public sealed partial class DataTemplate<TData> : IDataTemplate
     {
         readonly Func<TData, VisualElement> _factory;
         readonly Func<object, bool> _match;

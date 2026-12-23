@@ -27,7 +27,7 @@ namespace Acrux.Styling
     }
 
     /// <summary>An immutable factory for one control's style-owned visual tree.</summary>
-    public sealed class ControlTemplate
+    public sealed partial class ControlTemplate
     {
         internal static readonly TypeRegistry TemplateTypes = CreateTypeRegistry();
         readonly UiXmlLoader.Node _root;
@@ -371,7 +371,7 @@ namespace Acrux.Styling
     }
 
     /// <summary>Strongly typed code-template compatibility wrapper.</summary>
-    public sealed class ControlTemplate<TControl> where TControl : TemplatedControl
+    public sealed partial class ControlTemplate<TControl> where TControl : TemplatedControl
     {
         readonly Func<TControl, VisualElement> _factory;
 

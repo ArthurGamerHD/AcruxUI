@@ -37,6 +37,9 @@
     <Import Project="..\External\Adk\Adk.CodeGeneration.props" />
     <Import Project="..\Framework\Acrux.Generator\Acrux.Generator.props" />
     <Import Project="..\Tools\AcruxIntellisense\AcruxIntellisense.props" />
+    <!-- The Rider preview for the toolkit's own views (Dialogs/*.xaml). Debug builds write obj/acrux-preview.properties;
+         the host renders the views with its own Framework (the toolkit has no client bridge to load). -->
+    <Import Project="..\Tools\AcruxPreviewHost\AcruxPreview.props" Condition="'$(Configuration)' == 'Debug'" />
     <Import Project="..\External\Adk\Adk.Mvvm\Adk.Mvvm.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux\Acrux.projitems" Label="Shared" />
     <Import Project="..\Framework\Acrux.Lcd\Acrux.Lcd.projitems" Label="Shared" />
@@ -49,6 +52,9 @@
     <Import Project="..\External\SE-Procedural-Voxel-Cubemap-Api\ClientApi\ClientApi.projitems" Label="Shared" />
     <ItemGroup>
         <Compile Include="..\External\SE-Water\API\WaterModAPI.cs" Link="Cartography\Api\WaterModAPI.cs" />
+        <Compile Update="Dialogs\FilePickerView.cs">
+          <DependentUpon>FilePickerView.xaml</DependentUpon>
+        </Compile>
     </ItemGroup>
 
     <ItemGroup>

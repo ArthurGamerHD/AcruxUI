@@ -22,6 +22,9 @@
     <!-- Client mods: their ClientApi wrappers are partial classes; the toolkit's own types are not. -->
     <_AcruxIntellisenseSource Include="$(_AcruxIntellisenseDir)AcruxClientDesign.AcruxDesign.cs"
                               Condition="'$(AssemblyName)' != 'AcruxUiToolkit'" />
+    <!-- The toolkit: its Acrux types are the Framework's own (partial for this file); the mirror generator drops it. -->
+    <_AcruxIntellisenseSource Include="$(_AcruxIntellisenseDir)AcruxToolkitIntellisense.cs"
+                              Condition="'$(AssemblyName)' == 'AcruxUiToolkit'" />
   </ItemGroup>
 
   <Target Name="_AcruxIntellisenseAddSources" BeforeTargets="CoreCompile"

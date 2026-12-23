@@ -9,7 +9,7 @@ using VRageMath;
 
 namespace Acrux.Styling
 {
-    public sealed class Setter
+    public sealed partial class Setter
     {
         public Setter(string property, object value)
         {
@@ -23,7 +23,7 @@ namespace Acrux.Styling
         public object Value { get; }
     }
 
-    public sealed class Style
+    public sealed partial class Style
     {
         readonly List<Setter> _setters = new List<Setter>();
 
@@ -43,7 +43,7 @@ namespace Acrux.Styling
     /// Generic runtime-parsed styles. Entries whose control metadata has not been
     /// registered remain cached and resolve when StyledProperty.Register publishes it.
     /// </summary>
-    public sealed class StyleSheet
+    public sealed partial class StyleSheet
     {
         static readonly StyleSheet EmptySheet = new StyleSheet(
             StylePropertyRegistry.Global,

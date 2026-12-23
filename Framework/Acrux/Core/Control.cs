@@ -521,6 +521,14 @@ namespace Acrux.Core
             OnPropertyChanged(property);
         }
 
+        /// <summary>AvaloniaObject.IsSet: whether the property has a value of its own (local, style or resource).</summary>
+        public bool IsSet(IStyledProperty property)
+        {
+            if (property == null)
+                throw new ArgumentNullException(nameof(property));
+            return _properties.IsSet(property);
+        }
+
         internal T GetBaseValue<T>(StyledProperty<T> property)
         {
             return _properties.GetBaseValue(property);

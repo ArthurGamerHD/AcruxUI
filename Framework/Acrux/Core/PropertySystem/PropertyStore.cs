@@ -67,6 +67,13 @@ namespace Acrux.Core.PropertySystem
             return _animatedValues != null && _animatedValues.Remove(property);
         }
 
+        // Whether the property has a value of its own: local, dynamic resource or style (not only its default).
+        public bool IsSet(IStyledProperty property)
+        {
+            return _localValues.ContainsKey(property) || _dynamicValues.ContainsKey(property) ||
+                   _styleValues.ContainsKey(property);
+        }
+
         public bool ClearValue<T>(StyledProperty<T> property)
         {
             return _localValues.Remove(property);

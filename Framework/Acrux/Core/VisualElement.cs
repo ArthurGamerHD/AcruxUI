@@ -4,6 +4,7 @@ using Acrux.Animation;
 using Acrux.Core.Binding;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
+using Acrux.Core.PropertySystem;
 using Acrux.Interactivity;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -321,6 +322,56 @@ namespace Acrux.Core
             }
         }
         public virtual bool AcceptsKeyboardFocus => false;
+
+        /// <summary>InputElement.Focusable: whether the element can take keyboard focus. While unset, the control's own default.</summary>
+        public static readonly StyledProperty<bool> FocusableProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(Focusable), false, UiInvalidation.None);
+        /// <summary>InputElement.IsHitTestVisible: false lets the pointer pass through the element and its children.</summary>
+        public static readonly StyledProperty<bool> IsHitTestVisibleProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsHitTestVisible), true, UiInvalidation.None);
+        /// <summary>InputElement.IsTabStop: whether Tab moves focus to the element.</summary>
+        public static readonly StyledProperty<bool> IsTabStopProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsTabStop), true, UiInvalidation.None);
+        /// <summary>InputElement.TabIndex: the order Tab visits elements in; lower first, equal ones in tree order.</summary>
+        public static readonly StyledProperty<int> TabIndexProperty =
+            StyledProperty.Register<VisualElement, int>(nameof(TabIndex), int.MaxValue, UiInvalidation.None);
+
+        /// <summary>
+        /// Whether the element can take keyboard focus (a click or Tab gives it focus). Until set, the control's own
+        /// default: true for controls that take keyboard input (buttons, text boxes, sliders, lists), false otherwise.
+        /// </summary>
+        public bool Focusable
+        {
+            get { return IsSet(FocusableProperty) ? GetValue(FocusableProperty) : AcceptsKeyboardFocus; }
+            set { SetValue(FocusableProperty, value); }
+        }
+
+        /// <summary>Whether the element and its children take the pointer; false lets it through to what lies below.</summary>
+        public bool IsHitTestVisible
+        {
+            get { return GetValue(IsHitTestVisibleProperty); }
+            set { SetValue(IsHitTestVisibleProperty, value); }
+        }
+
+        /// <summary>Whether Tab and Shift+Tab move focus to this element (when it is <see cref="Focusable"/>).</summary>
+        public bool IsTabStop
+        {
+            get { return GetValue(IsTabStopProperty); }
+            set { SetValue(IsTabStopProperty, value); }
+        }
+
+        /// <summary>The order Tab visits focusable elements in: lower first; equal ones (the default) in tree order.</summary>
+        public int TabIndex
+        {
+            get { return GetValue(TabIndexProperty); }
+            set { SetValue(TabIndexProperty, value); }
+        }
+
+        /// <summary>InputElement.IsKeyboardFocusWithin: whether this element or one inside it has keyboard focus.</summary>
+        public bool IsKeyboardFocusWithin => IsFocusWithin;
+
+        // Whether the focused element takes Tab itself (a text box accepting tabs), so it does not move focus.
+        internal virtual bool HandlesTabKey => false;
         public bool IsEffectivelyEnabled
         {
             get
@@ -580,7 +631,7 @@ namespace Acrux.Core
         internal VisualElement HitTest(Vector2 point)
         {
             EnsureStyleApplied();
-            if (!Visible || !Enabled || !Bounds.Contains(point))
+            if (!Visible || !Enabled || !IsHitTestVisible || !Bounds.Contains(point))
                 return null;
 
             IReadOnlyList<VisualElement> children = ChildrenInZOrder();

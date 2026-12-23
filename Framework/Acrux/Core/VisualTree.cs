@@ -319,7 +319,7 @@ namespace Acrux.Core
 
         static Control FindToolTipTarget(VisualElement element, Vector2 point)
         {
-            if (element == null || !element.Visible || !element.Bounds.Contains(point))
+            if (element == null || !element.Visible || !element.IsHitTestVisible || !element.Bounds.Contains(point))
                 return null;
             IReadOnlyList<VisualElement> children = element.ChildrenInZOrder();
             Vector2 childPoint = element.MapPointToChildren(point);
@@ -733,7 +733,53 @@ namespace Acrux.Core
             }
 
             if (_focused != null && _focused.Visible && _focused.IsEffectivelyEnabled)
+            {
+                // Tab and Shift+Tab move focus between tab stops, unless the focused control takes Tab itself. Only from
+                // an element that has focus: a Tab meant for the game must not make the screen take the keyboard.
+                if (!_focused.HandlesTabKey && input.IsNewKeyPressed(Key.Tab))
+                {
+                    MoveFocus(!input.IsKeyPressed(Key.Shift) && !input.IsKeyPressed(Key.LeftShift) &&
+                              !input.IsKeyPressed(Key.RightShift));
+                    return;
+                }
                 _focused.KeyboardInput(input);
+            }
+        }
+
+        // Moves focus to the next (or previous) tab stop of the input root, by TabIndex and then tree order, wrapping.
+        void MoveFocus(bool forward)
+        {
+            var stops = new List<VisualElement>();
+            CollectTabStops(ResolveInputRoot(), stops);
+            if (stops.Count == 0)
+                return;
+            var order = new List<KeyValuePair<int, VisualElement>>(stops.Count);
+            for (int i = 0; i < stops.Count; i++)
+                order.Add(new KeyValuePair<int, VisualElement>(i, stops[i]));
+            order.Sort((a, b) =>
+            {
+                int index = a.Value.TabIndex.CompareTo(b.Value.TabIndex);
+                return index != 0 ? index : a.Key.CompareTo(b.Key);
+            });
+            int current = -1;
+            for (int i = 0; i < order.Count; i++)
+                if (ReferenceEquals(order[i].Value, _focused))
+                    current = i;
+            int next = current < 0
+                ? (forward ? 0 : order.Count - 1)
+                : (current + (forward ? 1 : order.Count - 1)) % order.Count;
+            SetFocus(order[next].Value, true);
+        }
+
+        static void CollectTabStops(VisualElement element, List<VisualElement> stops)
+        {
+            if (element == null || !element.Visible || !element.Enabled)
+                return;
+            if (element.Focusable && element.IsTabStop)
+                stops.Add(element);
+            IReadOnlyList<VisualElement> children = element.VisualChildren;
+            for (int i = 0; i < children.Count; i++)
+                CollectTabStops(children[i], stops);
         }
 
         static int _openOverlayFlags;
@@ -821,7 +867,7 @@ namespace Acrux.Core
         {
             for (VisualElement current = element; current != null; current = current.Parent)
             {
-                if (current.AcceptsKeyboardFocus)
+                if (current.Focusable)
                     return current;
             }
             return null;
@@ -836,7 +882,7 @@ namespace Acrux.Core
                 if (!ReferenceEquals(ancestor, ResolveInputRoot())) return false;
             }
             if (element != null && (!element.Visible || !element.IsEffectivelyEnabled ||
-                                    !element.AcceptsKeyboardFocus))
+                                    !element.Focusable))
                 return false;
             SetFocus(element, focusVisible);
             return true;

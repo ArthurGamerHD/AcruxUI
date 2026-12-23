@@ -146,6 +146,7 @@ namespace Sample
         public ComboBox PickerBox => Picker;
         public TextBox BlinkingBox => Blinking;
         public Border FadingBorder => Fading;
+        public GridSplitter PreviewingSplitter => Previewing;
         public TextBlock LocPositionalBlock => LocPositional;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;

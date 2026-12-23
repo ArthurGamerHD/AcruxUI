@@ -1710,6 +1710,11 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 EmitBrush(builder, target, property, values[0], indent);
                 return;
             }
+            if (values.Length == 1 && values[0].Name.LocalName == "Template")
+            {
+                EmitControlFactoryTemplate(builder, target, property, values[0], dataType, indent);
+                return;
+            }
             if (values.Length == 1 && values[0].Name.LocalName == "Transitions")
             {
                 EmitTransitions(builder, target, targetType, property, values[0], indent);
@@ -2335,6 +2340,31 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     .Append(templateDataType.WithNullableAnnotation(NullableAnnotation.NotAnnotated)
                         .ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
             builder.Append(')').AppendLine(suffix);
+        }
+
+        // <Template> (Avalonia's): a control built afresh each time, for an ITemplate<Control> property.
+        void EmitControlFactoryTemplate(StringBuilder builder, string target, IPropertySymbol property,
+            XElement template, ITypeSymbol dataType, int indent)
+        {
+            XElement[] children = GetVisualChildren(template).ToArray();
+            if (children.Length != 1)
+            {
+                Error(InvalidView, "Template requires exactly one control root.");
+                return;
+            }
+            AppendIndent(builder, indent);
+            builder.Append(target).Append('.').Append(property.Name);
+            builder.AppendLine(" = new global::Acrux.Styling.Template(delegate()");
+            AppendIndent(builder, indent);
+            builder.AppendLine("{");
+            EmittedNode root = EmitVisual(builder, children[0], dataType, true, indent + 1);
+            if (root != null)
+            {
+                AppendIndent(builder, indent + 1);
+                builder.Append("return ").Append(root.Variable).AppendLine(";");
+            }
+            AppendIndent(builder, indent);
+            builder.AppendLine("});");
         }
 
         void EmitItemsPanelTemplate(StringBuilder builder, string target, IPropertySymbol property,

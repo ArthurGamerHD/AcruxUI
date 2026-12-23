@@ -59,6 +59,53 @@ namespace Acrux.Controls
         public static readonly StyledProperty<bool> ShowsPreviewProperty =
             StyledProperty.Register<GridSplitter, bool>(nameof(ShowsPreview), false, UiInvalidation.None);
 
+        /// <summary>GridSplitter.PreviewContent: the control shown at the split while a ShowsPreview drag moves it, in
+        /// place of the default gray bar.</summary>
+        public static readonly StyledProperty<ITemplate<VisualElement>> PreviewContentProperty =
+            StyledProperty.Register<GridSplitter, ITemplate<VisualElement>>(nameof(PreviewContent), null, UiInvalidation.None);
+
+        public ITemplate<VisualElement> PreviewContent
+        {
+            get { return GetValue(PreviewContentProperty); }
+            set { SetValue(PreviewContentProperty, value); }
+        }
+
+        VisualElement _previewContent;
+        ITemplate<VisualElement> _previewBuiltFrom;
+
+        // Shows or hides the preview content, built from PreviewContent the first time it is shown (again when the
+        // template changes).
+        void ShowPreviewContent(bool show)
+        {
+            ITemplate<VisualElement> template = PreviewContent;
+            if (show && !ReferenceEquals(template, _previewBuiltFrom))
+            {
+                if (_previewContent != null)
+                    RemoveChild(_previewContent);
+                _previewBuiltFrom = template;
+                _previewContent = template == null ? null : template.Build();
+                if (_previewContent != null)
+                {
+                    _previewContent.IsHitTestVisible = false;
+                    AddChild(_previewContent);
+                }
+            }
+            if (_previewContent == null)
+                return;
+            _previewContent.IsVisible = show && template != null;
+            Invalidate(UiInvalidation.Arrange | UiInvalidation.Render);
+        }
+
+        protected override void ArrangeChildren(RectangleF bounds)
+        {
+            base.ArrangeChildren(bounds);
+            if (_previewContent == null || !_previewContent.IsVisible)
+                return;
+            Vector2 offset = _columns ? new Vector2(_moved, 0f) : new Vector2(0f, _moved);
+            _previewContent.Measure(bounds.Size);
+            _previewContent.Arrange(new RectangleF(bounds.Position + offset, bounds.Size));
+        }
+
         static readonly Color PreviewColor = new Color(128, 128, 128, 160);
 
         Grid _grid;
@@ -130,7 +177,7 @@ namespace Acrux.Controls
 
         void DrawPreview(RenderContext context)
         {
-            if (!_previewing || _grid == null)
+            if (!_previewing || _grid == null || (_previewContent != null && _previewContent.IsVisible))
                 return;
             Vector2 offset = _columns ? new Vector2(_moved, 0f) : new Vector2(0f, _moved);
             context.Fill(new RectangleF(Bounds.Position + offset, Bounds.Size), PreviewColor);
@@ -259,6 +306,7 @@ namespace Acrux.Controls
             if (ShowsPreview)
             {
                 _previewing = true;
+                ShowPreviewContent(true);
                 Invalidate(UiInvalidation.Render);
                 return;
             }
@@ -342,6 +390,7 @@ namespace Acrux.Controls
         {
             if (_previewing)
                 Invalidate(UiInvalidation.Render);
+            ShowPreviewContent(false);
             _grid = null;
             _startDefinitions = null;
             _previewing = false;

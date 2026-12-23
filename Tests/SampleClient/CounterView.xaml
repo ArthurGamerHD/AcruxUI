@@ -63,6 +63,13 @@
           </Transitions>
         </Border.Transitions>
       </Border>
+      <GridSplitter x:Name="Previewing" ShowsPreview="True" Width="4" Height="10">
+        <GridSplitter.PreviewContent>
+          <Template>
+            <Border Background="#FF0000" />
+          </Template>
+        </GridSplitter.PreviewContent>
+      </GridSplitter>
       <TextBlock x:Name="LocNamed" Text="{loc:loc key='Sample_Hello', fallback=&quot;Hi there&quot;}" />
       <TextBlock x:Name="LocPositional" Text="{loc:loc Sample_Bye}" />
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />

@@ -38,6 +38,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Toolkit\GeneratedTexturePool.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\ContextValueConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ItemsPanelTemplate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Styling\Template.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ImageBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\GradientBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Markup\GradientBrushMarkup.cs" />

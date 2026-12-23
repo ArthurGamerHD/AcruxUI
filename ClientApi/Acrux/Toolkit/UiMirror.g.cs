@@ -247,6 +247,7 @@ namespace Acrux.Toolkit
             global::Acrux.Styling.__UiBridge_Acrux_Styling_StylePropertyRegistry.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_StyleSetterContext.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_StyleSheet.Load(api);
+            global::Acrux.Styling.__UiBridge_Acrux_Styling_Template.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TextureBrush.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_Transform.Load(api);
             global::Acrux.Styling.__UiBridge_Acrux_Styling_TranslateTransform.Load(api);
@@ -426,6 +427,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.StylePropertyRegistry", native => { var w = new global::Acrux.Styling.StylePropertyRegistry(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.StyleSetterContext", native => { var w = new global::Acrux.Styling.StyleSetterContext(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.StyleSheet", native => { var w = new global::Acrux.Styling.StyleSheet(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.Template", native => { var w = new global::Acrux.Styling.Template(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.TextureBrush", native => { var w = new global::Acrux.Styling.TextureBrush(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Styling.TranslateTransform", native => { var w = new global::Acrux.Styling.TranslateTransform(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Documents.Inline", native => { var w = new global::Acrux.Toolkit.__Base_Acrux_Controls_Documents_Inline(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -495,6 +497,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.BackgroundBrush", typeof(global::Acrux.Styling.BackgroundBrush), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Styling.BackgroundBrush)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.ControlTemplate", typeof(global::Acrux.Styling.ControlTemplate), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Styling.ControlTemplate)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplate>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.IDataTemplate", typeof(global::Acrux.Styling.IDataTemplate), __v => (object)(global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(((global::Acrux.Styling.IDataTemplate)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(((object)__w))));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>", typeof(global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>), __v => (object)(global::Acrux.Styling.__UiBridge_Acrux_Styling_ITemplate_T_.Export<global::Acrux.Core.VisualElement>(((global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>", typeof(global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>), __v => (object)(global::Acrux.Styling.__UiBridge_Acrux_Styling_ITemplate_T_.Export<global::Acrux.Layout.Panel>(((global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ITemplate<global::Acrux.Layout.Panel>>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.RelativePoint", typeof(global::Acrux.Styling.RelativePoint), __v => (object)(new global::VRageMath.Vector3((((global::Acrux.Styling.RelativePoint)__v)).Point, (float)(int)(((global::Acrux.Styling.RelativePoint)__v)).Unit)), __w => (object)(new global::Acrux.Styling.RelativePoint((((global::VRageMath.Vector3)__w)).X, (((global::VRageMath.Vector3)__w)).Y, (global::Acrux.Styling.RelativeUnit)(int)(((global::VRageMath.Vector3)__w)).Z)));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.Stretch", typeof(global::Acrux.Styling.Stretch), __v => (object)((int)(((global::Acrux.Styling.Stretch)__v))), __w => (object)((global::Acrux.Styling.Stretch)(((int)__w))));
@@ -840,6 +843,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.StylePropertyRegistry", typeof(global::Acrux.Styling.StylePropertyRegistry));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.StyleSetterContext", typeof(global::Acrux.Styling.StyleSetterContext));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.StyleSheet", typeof(global::Acrux.Styling.StyleSheet));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.Template", typeof(global::Acrux.Styling.Template));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.TextureBrush", typeof(global::Acrux.Styling.TextureBrush));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.TileMode", typeof(global::Acrux.Styling.TileMode));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Styling.Transform", typeof(global::Acrux.Styling.Transform));
@@ -1165,6 +1169,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Styling.StylePropertyRegistry": { global::Acrux.Styling.StylePropertyRegistry v; return p.TryGetResource<global::Acrux.Styling.StylePropertyRegistry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.StyleSetterContext": { global::Acrux.Styling.StyleSetterContext v; return p.TryGetResource<global::Acrux.Styling.StyleSetterContext>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.StyleSheet": { global::Acrux.Styling.StyleSheet v; return p.TryGetResource<global::Acrux.Styling.StyleSheet>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Styling.Template": { global::Acrux.Styling.Template v; return p.TryGetResource<global::Acrux.Styling.Template>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.TextureBrush": { global::Acrux.Styling.TextureBrush v; return p.TryGetResource<global::Acrux.Styling.TextureBrush>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.TileMode": { global::Acrux.Styling.TileMode v; return p.TryGetResource<global::Acrux.Styling.TileMode>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Styling.Transform": { global::Acrux.Styling.Transform v; return p.TryGetResource<global::Acrux.Styling.Transform>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

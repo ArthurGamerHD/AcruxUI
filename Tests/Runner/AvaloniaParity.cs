@@ -1137,6 +1137,23 @@ static partial class Program
         Check(during == "100,10,100" && previewDrawn && Widths(grid) == "120,10,80",
             "ShowsPreview draws a preview while dragging and resizes on release (" + during + " -> " + Widths(grid) + ", preview " + previewDrawn + ")");
 
+        // PreviewContent replaces the gray bar with the template's control, placed at the split.
+        T.Controls.Border previewBorder = null;
+        SplitterGrid(out grid, out splitter, out host, sp => { sp.ShowsPreview = true;
+            sp.PreviewContent = new T.Styling.Template(() => previewBorder = new T.Controls.Border { Background = new T.Styling.SolidColorBrush(new Color(200, 10, 10)) }); });
+        bool contentDrawn = false, grayDrawn = true;
+        T.Lcd.LcdGuiHost contentHost = host;
+        Drag(host, new Vector2(105, 25), 20, () =>
+        {
+            var sprites = new List<MySprite>();
+            contentHost.InvalidateFrame();
+            contentHost.Draw(sprites);
+            contentDrawn = sprites.Any(sp => sp.Color == new Color(200, 10, 10) && sp.Position.HasValue && sp.Position.Value.X > 115);
+            grayDrawn = sprites.Any(sp => sp.Color == new Color(128, 128, 128, 160));
+        });
+        Check(contentDrawn && !grayDrawn && previewBorder != null && !previewBorder.IsVisible && Widths(grid) == "120,10,80",
+            "PreviewContent shows its control at the split while dragging, then hides it (" + contentDrawn + ", gray " + grayDrawn + ")");
+
         SplitterGrid(out grid, out splitter, out host, sp => sp.KeyboardIncrement = 7);
         var input = new ScriptedInput();
         splitter.Focus();

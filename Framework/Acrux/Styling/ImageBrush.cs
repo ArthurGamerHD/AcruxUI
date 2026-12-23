@@ -42,6 +42,11 @@ namespace Acrux.Styling
         public Stretch Stretch { get; set; } = Stretch.Fill;
         public TileMode TileMode { get; set; }
         public RelativeRect DestinationRect { get; set; } = RelativeRect.Fill;
+
+        /// <summary>The part of the texture to show (in % of it, or in texture pixels where the texture's size is known,
+        /// as in the preview; the whole texture by default): it is stretched into <see cref="DestinationRect"/> and the
+        /// rest is clipped away. Without the size a % part fills the destination whatever the Stretch.</summary>
+        public RelativeRect SourceRect { get; set; } = RelativeRect.Fill;
         public Transform Transform { get; set; }
         public RelativePoint TransformOrigin { get; set; } = RelativePoint.TopLeft;
 
@@ -56,6 +61,41 @@ namespace Acrux.Styling
 
         public override Color FallbackColor => Color.Transparent;
 
+        /// <summary>Sets one markup attribute (Source, Stretch, TileMode, DestinationRect, Transform, TransformOrigin,
+        /// Opacity) from its text; false for an unknown name.</summary>
+        internal static bool TrySetMarkupProperty(ImageBrush brush, string name, string value)
+        {
+            switch (name)
+            {
+                case "Source":
+                    brush.Source = value;
+                    return true;
+                case "Stretch":
+                    brush.Stretch = (Stretch)Enum.Parse(typeof(Stretch), value.Trim(), true);
+                    return true;
+                case "TileMode":
+                    brush.TileMode = (TileMode)Enum.Parse(typeof(TileMode), value.Trim(), true);
+                    return true;
+                case "DestinationRect":
+                    brush.DestinationRect = RelativeRect.Parse(value);
+                    return true;
+                case "SourceRect":
+                    brush.SourceRect = RelativeRect.Parse(value);
+                    return true;
+                case "Transform":
+                    brush.Transform = Transform.Parse(value);
+                    return true;
+                case "TransformOrigin":
+                    brush.TransformOrigin = RelativePoint.Parse(value);
+                    return true;
+                case "Opacity":
+                    brush.Opacity = float.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         internal ImageBrush WithOpacity(float opacity)
         {
             return new ImageBrush(Source)
@@ -63,6 +103,7 @@ namespace Acrux.Styling
                 Stretch = Stretch,
                 TileMode = TileMode,
                 DestinationRect = DestinationRect,
+                SourceRect = SourceRect,
                 Transform = Transform,
                 TransformOrigin = TransformOrigin,
                 Opacity = opacity
@@ -76,6 +117,7 @@ namespace Acrux.Styling
                    Stretch == brush.Stretch &&
                    TileMode == brush.TileMode &&
                    DestinationRect.Equals(brush.DestinationRect) &&
+                   SourceRect.Equals(brush.SourceRect) &&
                    Equals(Transform, brush.Transform) &&
                    TransformOrigin.Equals(brush.TransformOrigin) &&
                    Opacity.Equals(brush.Opacity);
@@ -89,6 +131,7 @@ namespace Acrux.Styling
                 hash = hash * 397 ^ (int)Stretch;
                 hash = hash * 397 ^ (int)TileMode;
                 hash = hash * 397 ^ DestinationRect.GetHashCode();
+                hash = hash * 397 ^ SourceRect.GetHashCode();
                 hash = hash * 397 ^ (Transform == null ? 0 : Transform.GetHashCode());
                 hash = hash * 397 ^ TransformOrigin.GetHashCode();
                 return hash * 397 ^ Opacity.GetHashCode();
@@ -118,6 +161,21 @@ namespace Acrux.Styling
             bool sized = context.Textures.TryGetSize(texture, out sourceSize);
             RectangleF tile = DestinationRect.ToPixels(bounds);
             RectangleF content = sized ? Arrange(tile, Stretch, sourceSize) : Arrange(tile, Stretch);
+            // A SourceRect in % works without the texture's size (filling the destination); one in pixels needs it.
+            bool cropped = !SourceRect.Equals(RelativeRect.Fill) && (sized || SourceRect.Unit == RelativeUnit.Relative);
+            if (cropped)
+            {
+                // Sprites cannot crop a texture: draw it whole, placed so the source part lands where it belongs, and
+                // clip to that part.
+                Vector2 whole = sized ? sourceSize : Vector2.One;
+                RectangleF part = SourceRect.ToPixels(new RectangleF(0f, 0f, whole.X, whole.Y));
+                if (part.Width <= 0f || part.Height <= 0f)
+                    return;
+                RectangleF shown = sized ? Arrange(tile, Stretch, part.Size) : tile;
+                Vector2 scale = shown.Size / part.Size;
+                content = new RectangleF(shown.Position - part.Position * scale, whole * scale);
+                tile = Intersect(tile, shown);
+            }
             if (Transform != null)
             {
                 Vector2 origin = TransformOrigin.ToPixels(bounds);
@@ -147,9 +205,23 @@ namespace Acrux.Styling
                 for (int column = 0; column < columns; column++)
                 {
                     var offset = new Vector2((firstColumn + column) * tile.Width, (firstRow + row) * tile.Height);
-                    context.DrawTexture(texture, new RectangleF(content.Position + offset, content.Size), Color.White);
+                    var placed = new RectangleF(content.Position + offset, content.Size);
+                    if (!cropped)
+                    {
+                        context.DrawTexture(texture, placed, Color.White);
+                        continue;
+                    }
+                    using (context.PushClip(new RectangleF(tile.Position + offset, tile.Size)))
+                        context.DrawTexture(texture, placed, Color.White);
                 }
             }
+        }
+
+        static RectangleF Intersect(RectangleF a, RectangleF b)
+        {
+            float left = Math.Max(a.X, b.X), top = Math.Max(a.Y, b.Y);
+            float right = Math.Min(a.Right, b.Right), bottom = Math.Min(a.Bottom, b.Bottom);
+            return new RectangleF(left, top, Math.Max(0f, right - left), Math.Max(0f, bottom - top));
         }
 
         // With Image.StretchDirection: UpOnly never shrinks the source, DownOnly never grows it.

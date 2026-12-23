@@ -39,6 +39,7 @@ static partial class Program
         CarouselSwipeChecks();
         RotateCenterChecks();
         SolidBrushOpacityChecks();
+        ImageBrushMarkupChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1208,6 +1209,53 @@ static partial class Program
             "SolidColorBrush.Opacity multiplies the color's alpha");
         Check(!new T.Styling.SolidColorBrush(Color.Red, 0.5f).Equals(new T.Styling.SolidColorBrush(Color.Red)),
             "brushes of different opacity are not equal");
+    }
+
+    static void ImageBrushMarkupChecks()
+    {
+        const string brush = "<ImageBrush Source=\"SquareSimple\" DestinationRect=\"-5.6,-7.8,25.6,25.6\" TileMode=\"None\" TransformOrigin=\"50%,50%\" Transform=\"scale(2)\" />";
+        var sheet = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\">" +
+            "<Style Selector=\"Border.arrow\"><Setter Property=\"Background\">" + brush + "</Setter></Style>" +
+            "<Style Selector=\"ContentControl.arrow\"><Setter Property=\"Template\"><ControlTemplate>" +
+            "<Border Width=\"14.4\" Height=\"10\" ClipToBounds=\"True\"><Border.Background>" + brush + "</Border.Background></Border>" +
+            "</ControlTemplate></Setter></Style></Styles>");
+        var styled = new T.Controls.Border { Width = 14.4f, Height = 10f, ClipToBounds = true };
+        styled.Classes.Add("arrow");
+        var templated = new T.Controls.ContentControl();
+        templated.Classes.Add("arrow");
+        var panel = new T.Layout.StackPanel { Styles = sheet };
+        panel.AddChild(styled);
+        panel.AddChild(templated);
+        var sprites = Frame(panel);
+        var expected = new T.Styling.RelativeRect(-5.6f, -7.8f, 25.6f, 25.6f, T.Styling.RelativeUnit.Absolute);
+        var fromSetter = styled.Background as T.Styling.ImageBrush;
+        var inner = Descendants<T.Controls.Border>(templated).FirstOrDefault();
+        var fromTemplate = inner == null ? null : inner.Background as T.Styling.ImageBrush;
+        Check(fromSetter != null && fromSetter.DestinationRect.Equals(expected) && fromSetter.Transform is T.Styling.ScaleTransform &&
+              fromTemplate != null && fromTemplate.DestinationRect.Equals(expected),
+            "ImageBrush DestinationRect, TileMode, Transform and TransformOrigin parse in style setters and templates");
+        Check(sprites.Any(sp => sp.Type == SpriteType.CLIP_RECT && sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 14.4f) < 1f),
+            "an ImageBrush drawn past its element is clipped to the element's bounds (" + string.Join("; ", sprites.Select(sp => sp.Type + ":" + sp.Data + "@" + sp.Position + "x" + sp.Size)) + ")");
+        var cropBrush = new T.Styling.ImageBrush("SquareSimple") { SourceRect = T.Styling.RelativeRect.Parse("25%,25%,50%,50%") };
+        var crop = new T.Controls.Border { Width = 20, Height = 20, Background = cropBrush };
+        var previousSize = T.Lcd.LcdTextureResolver.TextureSize;
+        T.Lcd.LcdTextureResolver.TextureSize = name => new Vector2(64, 64);
+        List<MySprite> cropSprites;
+        try
+        {
+            cropSprites = Frame(crop);
+        }
+        finally
+        {
+            T.Lcd.LcdTextureResolver.TextureSize = previousSize;
+        }
+        Check(T.Styling.RelativeRect.Parse("25%,25%,50%,50%").Equals(new T.Styling.RelativeRect(.25f, .25f, .5f, .5f, T.Styling.RelativeUnit.Relative)) &&
+              cropSprites.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 40f) < 1f),
+            "ImageBrush.SourceRect stretches the texture's part over the element (" + string.Join("; ", cropSprites.Select(sp => sp.Type + "@" + sp.Position + "x" + sp.Size)) + ")");
+        var unsized = Frame(new T.Controls.Border { Width = 20, Height = 20, Background = new T.Styling.ImageBrush("SquareSimple") { SourceRect = T.Styling.RelativeRect.Parse("25%,25%,50%,50%") } });
+        Check(unsized.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 40f) < 1f),
+            "a SourceRect in % crops without knowing the texture's size");
     }
 
     static void PointerCaptureChecks()

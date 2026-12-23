@@ -1847,6 +1847,24 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                         setters.Add("Source = " + SymbolDisplay.FormatLiteral(attribute.Value, true));
                     else if (attribute.Name.LocalName == "Stretch")
                         setters.Add("Stretch = global::Acrux.Styling.Stretch." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "TileMode")
+                        setters.Add("TileMode = global::Acrux.Styling.TileMode." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "SourceRect")
+                        setters.Add("SourceRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "DestinationRect")
+                        setters.Add("DestinationRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "Transform")
+                        setters.Add("Transform = global::Acrux.Styling.Transform.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "TransformOrigin")
+                    {
+                        string origin = RelativePointLiteral(attribute.Value);
+                        if (origin == null)
+                        {
+                            Error(UnsupportedMarkup, "Invalid ImageBrush.TransformOrigin '" + attribute.Value + "'.");
+                            return;
+                        }
+                        setters.Add("TransformOrigin = " + origin);
+                    }
                     else if (attribute.Name.LocalName == "Opacity")
                     {
                         float opacity;

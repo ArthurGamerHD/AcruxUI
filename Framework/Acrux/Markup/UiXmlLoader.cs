@@ -94,11 +94,7 @@ namespace Acrux.Markup
                     var image = new Acrux.Styling.ImageBrush();
                     foreach (Attribute attribute in node.Attributes)
                     {
-                        if (attribute.Name == "Source")
-                            image.Source = attribute.Value;
-                        else if (attribute.Name == "Stretch")
-                            image.Stretch = (Acrux.Styling.Stretch)converter.Convert(attribute.Value, typeof(Acrux.Styling.Stretch));
-                        else
+                        if (!Acrux.Styling.ImageBrush.TrySetMarkupProperty(image, attribute.Name, attribute.Value))
                             throw new FormatException("Unknown property 'ImageBrush." + attribute.Name + "'.");
                     }
                     return image;

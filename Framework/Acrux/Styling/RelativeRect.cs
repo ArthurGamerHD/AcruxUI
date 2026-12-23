@@ -127,6 +127,26 @@ namespace Acrux.Styling
         public RectangleF Rect { get; }
         public RelativeUnit Unit { get; }
 
+        /// <summary>Parses "x,y,width,height" (absolute units) or "x%,y%,width%,height%" (relative).</summary>
+        public static RelativeRect Parse(string value)
+        {
+            string[] parts = (value ?? string.Empty).Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length != 4)
+                throw new FormatException("Invalid RelativeRect '" + value + "'; expected \"x,y,width,height\" or all four in %.");
+            bool percent = parts[0].EndsWith("%", StringComparison.Ordinal);
+            var numbers = new float[4];
+            for (int i = 0; i < 4; i++)
+            {
+                if (parts[i].EndsWith("%", StringComparison.Ordinal) != percent)
+                    throw new FormatException("Invalid RelativeRect '" + value + "'; give all four in % or none.");
+                numbers[i] = float.Parse(parts[i].TrimEnd('%'), CultureInfo.InvariantCulture);
+                if (percent)
+                    numbers[i] /= 100f;
+            }
+            return new RelativeRect(numbers[0], numbers[1], numbers[2], numbers[3],
+                percent ? RelativeUnit.Relative : RelativeUnit.Absolute);
+        }
+
         public RectangleF ToPixels(RectangleF bounds)
         {
             return Unit == RelativeUnit.Absolute

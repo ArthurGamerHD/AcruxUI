@@ -127,8 +127,14 @@
 // legacy member Acrux.Controls.Primitives.ScrollBar.set_ThumbBackground : System.Action<object, object> -> (served directly) Style the template's Thumb instead.
 // legacy member Acrux.Controls.Primitives.ScrollBar.set_TrackBackground : System.Action<object, object> -> (served directly) Style the template's Track and Thumb instead.
 // legacy member Acrux.Controls.Primitives.ScrollEventArgs.get_Type : System.Func<object, int> -> (served directly) Use ScrollEventType.
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragCompleted : System.Func<object, System.Action> -> Acrux.Extensions.ThumbExtensions.GetDragCompleted
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragDelta : System.Func<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.GetDragDelta
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragStarted : System.Func<object, System.Action<VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.GetDragStarted
 // legacy member Acrux.Controls.Primitives.Thumb.get_PointerOverBackground : System.Func<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Controls.Primitives.Thumb.get_PressedBackground : System.Func<object, object> -> (served directly) Set Background in a :pressed style.
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragCompleted : System.Action<object, System.Action> -> Acrux.Extensions.ThumbExtensions.SetDragCompleted
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragDelta : System.Action<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.SetDragDelta
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragStarted : System.Action<object, System.Action<VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.SetDragStarted
 // legacy member Acrux.Controls.Primitives.Thumb.set_PointerOverBackground : System.Action<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Controls.Primitives.Thumb.set_PressedBackground : System.Action<object, object> -> (served directly) Set Background in a :pressed style.
 // legacy member Acrux.Controls.Primitives.ToggleButton.get_CheckedChanged : System.Func<object, System.Action<bool?>> -> (served directly) Handle IsCheckedChanged.

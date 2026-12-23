@@ -19,6 +19,7 @@ static partial class Program
         GridParityChecks();
         BorderParityChecks();
         ImageParityChecks();
+        ThumbParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -370,5 +371,27 @@ static partial class Program
             T.Lcd.LcdTextureResolver.TextureSize = previous;
             T.Lcd.LcdTextureResolver.IsTextureDefined = previousDefined;
         }
+    }
+
+    // Thumb: DragStarted, DragDelta, DragCompleted.
+    static void ThumbParityChecks()
+    {
+        var thumb = new T.Controls.Primitives.Thumb { Width = 20, Height = 20 };
+        var events = new List<string>();
+        thumb.DragStarted += (sender, e) => events.Add("start " + e.Vector.X + "," + e.Vector.Y);
+        thumb.DragDelta += (sender, e) => events.Add("delta " + e.Vector.X + "," + e.Vector.Y);
+        thumb.DragCompleted += (sender, e) => events.Add("done " + e.Vector.X + "," + e.Vector.Y);
+        var panel = new T.Layout.StackPanel();
+        panel.AddChild(thumb);
+        var host = Host(panel, 100, 100);
+        Vector2 at = thumb.Bounds.Position + new Vector2(10, 10);
+        host.MovePointer(at);
+        host.SetPrimaryButton(true);
+        host.MovePointer(at + new Vector2(5, 2));
+        host.MovePointer(at + new Vector2(15, 10));
+        host.SetPrimaryButton(false);
+        string log = string.Join(" | ", events);
+        Check(log == "start " + at.X + "," + at.Y + " | delta 5,2 | delta 10,8 | done 15,10",
+            "Thumb raises DragStarted, DragDelta per move and DragCompleted with the whole movement (" + log + ")");
     }
 }

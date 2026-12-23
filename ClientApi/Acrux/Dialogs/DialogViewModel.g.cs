@@ -23,10 +23,10 @@ namespace Acrux.Dialogs
         public virtual void OnClosed()  { __UiBridge_Acrux_Dialogs_DialogViewModel.m18(Native); }
         protected string Loc(string @key)  { return __UiBridge_Acrux_Dialogs_DialogViewModel.m19(Native, @key); }
         protected string Loc(string @key, object @argument)  { return __UiBridge_Acrux_Dialogs_DialogViewModel.m20(Native, @key, global::Acrux.Toolkit.Ui.ToWire(@argument)); }
-        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnLocalizerChanged_197() { OnLocalizerChanged(); }
-        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnFontSizeChanged_198() { OnFontSizeChanged(); }
-        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnCompactChanged_199() { OnCompactChanged(); }
-        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnClosed_200() { OnClosed(); }
+        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnLocalizerChanged_203() { OnLocalizerChanged(); }
+        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnFontSizeChanged_204() { OnFontSizeChanged(); }
+        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnCompactChanged_205() { OnCompactChanged(); }
+        internal void __Hook_Acrux_Dialogs_DialogViewModel_OnClosed_206() { OnClosed(); }
     }
     internal static class __UiBridge_Acrux_Dialogs_DialogViewModel
     {

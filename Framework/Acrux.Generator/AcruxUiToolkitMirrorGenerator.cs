@@ -598,7 +598,7 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
                     AddDirectLegacy(id, wire, owner, kind, name);
                     continue;
                 }
-                if (StillDeclared(owner, name))
+                if (StillDeclared(owner, name, kind))
                     continue;
 
                 var matches = new List<string>();
@@ -753,12 +753,29 @@ public sealed class AcruxUiToolkitMirrorGenerator : IIncrementalGenerator
             type.AllInterfaces.SelectMany(i => i.GetMembers())
                 .Any(m => SymbolEqualityComparer.Default.Equals(type.FindImplementationForInterfaceMember(m), member));
 
-        static bool StillDeclared(INamedTypeSymbol type, string name)
+        // Whether the type still declares the member an id names, of its kind: a get_/set_ id needs a property and an
+        // add_/remove_ id an event, so an Avalonia event taking an old callback property's name does not hide its ids.
+        static bool StillDeclared(INamedTypeSymbol type, string name, string kind)
         {
             for (INamedTypeSymbol current = type; current != null; current = current.BaseType)
-                if (current.GetMembers(name).Any(IsAccessible))
+                if (current.GetMembers(name).Any(m => IsAccessible(m) && OfKind(m, kind)))
                     return true;
             return false;
+        }
+
+        static bool OfKind(ISymbol member, string kind)
+        {
+            switch (kind)
+            {
+                case "get":
+                case "set":
+                    return member is IPropertySymbol;
+                case "add":
+                case "remove":
+                    return member is IEventSymbol;
+                default:
+                    return true;
+            }
         }
 
         static bool Replaces(ISymbol member, INamedTypeSymbol owner, string kind, string name)

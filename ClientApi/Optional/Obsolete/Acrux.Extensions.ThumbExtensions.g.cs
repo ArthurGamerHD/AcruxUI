@@ -8,31 +8,55 @@ namespace Acrux.Extensions
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> PointerOverBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m0());
         [global::System.Obsolete("Set Background in a :pressed style.")]
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> PressedBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m1());
+        [global::System.Obsolete("Handle the DragStarted event.")]
+        public static global::System.Action<global::VRageMath.Vector2> GetDragStarted(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m2, "Acrux.Extensions.ThumbExtensions.GetDragStarted", "Handle the DragStarted event.")(global::Acrux.Toolkit.Ui.Native(@thumb)); }
+        [global::System.Obsolete("Handle the DragStarted event.")]
+        public static void SetDragStarted(global::Acrux.Controls.Primitives.Thumb @thumb, global::System.Action<global::VRageMath.Vector2> @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m3, "Acrux.Extensions.ThumbExtensions.SetDragStarted", "Handle the DragStarted event.")(global::Acrux.Toolkit.Ui.Native(@thumb), @value); }
+        [global::System.Obsolete("Handle the DragDelta event.")]
+        public static global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2> GetDragDelta(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m4, "Acrux.Extensions.ThumbExtensions.GetDragDelta", "Handle the DragDelta event.")(global::Acrux.Toolkit.Ui.Native(@thumb)); }
+        [global::System.Obsolete("Handle the DragDelta event.")]
+        public static void SetDragDelta(global::Acrux.Controls.Primitives.Thumb @thumb, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2> @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m5, "Acrux.Extensions.ThumbExtensions.SetDragDelta", "Handle the DragDelta event.")(global::Acrux.Toolkit.Ui.Native(@thumb), @value); }
+        [global::System.Obsolete("Handle the DragCompleted event.")]
+        public static global::System.Action GetDragCompleted(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m6, "Acrux.Extensions.ThumbExtensions.GetDragCompleted", "Handle the DragCompleted event.")(global::Acrux.Toolkit.Ui.Native(@thumb)); }
+        [global::System.Obsolete("Handle the DragCompleted event.")]
+        public static void SetDragCompleted(global::Acrux.Controls.Primitives.Thumb @thumb, global::System.Action @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m7, "Acrux.Extensions.ThumbExtensions.SetDragCompleted", "Handle the DragCompleted event.")(global::Acrux.Toolkit.Ui.Native(@thumb), @value); }
         [global::System.Obsolete("Set Background in a :pointerover style.")]
-        public static global::Acrux.Styling.BackgroundBrush GetPointerOverBackground(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m2, "Acrux.Extensions.ThumbExtensions.GetPointerOverBackground", "Set Background in a :pointerover style.")(global::Acrux.Toolkit.Ui.Native(@thumb))); }
+        public static global::Acrux.Styling.BackgroundBrush GetPointerOverBackground(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m8, "Acrux.Extensions.ThumbExtensions.GetPointerOverBackground", "Set Background in a :pointerover style.")(global::Acrux.Toolkit.Ui.Native(@thumb))); }
         [global::System.Obsolete("Set Background in a :pointerover style.")]
-        public static void SetPointerOverBackground(global::Acrux.Controls.Primitives.Thumb @thumb, global::Acrux.Styling.BackgroundBrush @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m3, "Acrux.Extensions.ThumbExtensions.SetPointerOverBackground", "Set Background in a :pointerover style.")(global::Acrux.Toolkit.Ui.Native(@thumb), global::Acrux.Toolkit.Ui.Native(@value)); }
+        public static void SetPointerOverBackground(global::Acrux.Controls.Primitives.Thumb @thumb, global::Acrux.Styling.BackgroundBrush @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m9, "Acrux.Extensions.ThumbExtensions.SetPointerOverBackground", "Set Background in a :pointerover style.")(global::Acrux.Toolkit.Ui.Native(@thumb), global::Acrux.Toolkit.Ui.Native(@value)); }
         [global::System.Obsolete("Set Background in a :pressed style.")]
-        public static global::Acrux.Styling.BackgroundBrush GetPressedBackground(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m4, "Acrux.Extensions.ThumbExtensions.GetPressedBackground", "Set Background in a :pressed style.")(global::Acrux.Toolkit.Ui.Native(@thumb))); }
+        public static global::Acrux.Styling.BackgroundBrush GetPressedBackground(global::Acrux.Controls.Primitives.Thumb @thumb)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m10, "Acrux.Extensions.ThumbExtensions.GetPressedBackground", "Set Background in a :pressed style.")(global::Acrux.Toolkit.Ui.Native(@thumb))); }
         [global::System.Obsolete("Set Background in a :pressed style.")]
-        public static void SetPressedBackground(global::Acrux.Controls.Primitives.Thumb @thumb, global::Acrux.Styling.BackgroundBrush @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m5, "Acrux.Extensions.ThumbExtensions.SetPressedBackground", "Set Background in a :pressed style.")(global::Acrux.Toolkit.Ui.Native(@thumb), global::Acrux.Toolkit.Ui.Native(@value)); }
+        public static void SetPressedBackground(global::Acrux.Controls.Primitives.Thumb @thumb, global::Acrux.Styling.BackgroundBrush @value)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete.m11, "Acrux.Extensions.ThumbExtensions.SetPressedBackground", "Set Background in a :pressed style.")(global::Acrux.Toolkit.Ui.Native(@thumb), global::Acrux.Toolkit.Ui.Native(@value)); }
     }
     internal static class __UiBridge_Acrux_Extensions_ThumbExtensions__Obsolete
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m1;
-        internal static global::System.Func<object, object> m2;
-        internal static global::System.Action<object, object> m3;
-        internal static global::System.Func<object, object> m4;
-        internal static global::System.Action<object, object> m5;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2>> m2;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2>> m3;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m4;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m5;
+        internal static global::System.Func<object, global::System.Action> m6;
+        internal static global::System.Action<object, global::System.Action> m7;
+        internal static global::System.Func<object, object> m8;
+        internal static global::System.Action<object, object> m9;
+        internal static global::System.Func<object, object> m10;
+        internal static global::System.Action<object, object> m11;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Extensions.ThumbExtensions.field_PointerOverBackgroundProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Extensions.ThumbExtensions.field_PressedBackgroundProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Extensions.ThumbExtensions.GetPointerOverBackground`0(object)s");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Extensions.ThumbExtensions.SetPointerOverBackground`0(object,object)s");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Extensions.ThumbExtensions.GetPressedBackground`0(object)s");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Extensions.ThumbExtensions.SetPressedBackground`0(object,object)s");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Extensions.ThumbExtensions.GetDragStarted`0(object)s");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Extensions.ThumbExtensions.SetDragStarted`0(object,global::System.Action<global::VRageMath.Vector2>)s");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Extensions.ThumbExtensions.GetDragDelta`0(object)s");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Extensions.ThumbExtensions.SetDragDelta`0(object,global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>)s");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Extensions.ThumbExtensions.GetDragCompleted`0(object)s");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Extensions.ThumbExtensions.SetDragCompleted`0(object,global::System.Action)s");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Extensions.ThumbExtensions.GetPointerOverBackground`0(object)s");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Extensions.ThumbExtensions.SetPointerOverBackground`0(object,object)s");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Extensions.ThumbExtensions.GetPressedBackground`0(object)s");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Extensions.ThumbExtensions.SetPressedBackground`0(object,object)s");
         }
     }
 }

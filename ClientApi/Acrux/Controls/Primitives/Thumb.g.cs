@@ -4,40 +4,79 @@ namespace Acrux.Controls.Primitives
     public sealed partial class Thumb : global::Acrux.Core.TemplatedControl 
     {
         internal Thumb(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Thumb.m0());
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Primitives_Thumb.m3(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m4(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal global::System.Action<global::VRageMath.Vector2> DragStarted { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m9(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m10(Native, value); } }
-        internal global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2> DragDelta { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m11(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m12(Native, value); } }
-        internal global::System.Action DragCompleted { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m13(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m14(Native, value); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragStartedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragStartedEvent { get { return __field_DragStartedEvent ?? (__field_DragStartedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_Primitives_Thumb.m0(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragDeltaEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragDeltaEvent { get { return __field_DragDeltaEvent ?? (__field_DragDeltaEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_Primitives_Thumb.m1(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragCompletedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragCompletedEvent { get { return __field_DragCompletedEvent ?? (__field_DragCompletedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_Primitives_Thumb.m2(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Thumb.m3());
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Primitives_Thumb.m6(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m7(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::System.Action<global::VRageMath.Vector2> DragStartedCallback { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m12(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m13(Native, value); } }
+        internal global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2> DragDeltaCallback { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m14(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m15(Native, value); } }
+        internal global::System.Action DragCompletedCallback { get { return __UiBridge_Acrux_Controls_Primitives_Thumb.m16(Native); } set { __UiBridge_Acrux_Controls_Primitives_Thumb.m17(Native, value); } }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragStarted;
+        bool __event_DragStarted_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragStarted
+        {
+            add { __event_DragStarted += value; if (!__event_DragStarted_subscribed && __UiBridge_Acrux_Controls_Primitives_Thumb.m18 != null) { __event_DragStarted_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d125 => __d125 == null ? null : new global::System.Action<object, object>((__p125_0, __p125_1) => __d125(global::Acrux.Toolkit.Ui.FromWire(__p125_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p125_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragStarted; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_Thumb.m18(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragStarted == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragStarted -= value; }
+        }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragDelta;
+        bool __event_DragDelta_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragDelta
+        {
+            add { __event_DragDelta += value; if (!__event_DragDelta_subscribed && __UiBridge_Acrux_Controls_Primitives_Thumb.m19 != null) { __event_DragDelta_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d127 => __d127 == null ? null : new global::System.Action<object, object>((__p127_0, __p127_1) => __d127(global::Acrux.Toolkit.Ui.FromWire(__p127_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p127_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragDelta; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_Thumb.m19(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragDelta == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragDelta -= value; }
+        }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragCompleted;
+        bool __event_DragCompleted_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragCompleted
+        {
+            add { __event_DragCompleted += value; if (!__event_DragCompleted_subscribed && __UiBridge_Acrux_Controls_Primitives_Thumb.m20 != null) { __event_DragCompleted_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d129 => __d129 == null ? null : new global::System.Action<object, object>((__p129_0, __p129_1) => __d129(global::Acrux.Toolkit.Ui.FromWire(__p129_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p129_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragCompleted; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_Thumb.m20(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragCompleted == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragCompleted -= value; }
+        }
         public Thumb() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Primitives_Thumb.m15());
+            __AttachNative(__UiBridge_Acrux_Controls_Primitives_Thumb.m21());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Thumb
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object, object> m3;
-        internal static global::System.Action<object, object> m4;
-        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2>> m9;
-        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2>> m10;
-        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m11;
-        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m12;
-        internal static global::System.Func<object, global::System.Action> m13;
-        internal static global::System.Action<object, global::System.Action> m14;
-        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2>> m12;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2>> m13;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m14;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>> m15;
+        internal static global::System.Func<object, global::System.Action> m16;
+        internal static global::System.Action<object, global::System.Action> m17;
+        internal static global::System.Action<object, global::System.Action<object, object>> m18;
+        internal static global::System.Action<object, global::System.Action<object, object>> m19;
+        internal static global::System.Action<object, global::System.Action<object, object>> m20;
+        internal static global::System.Func<object> m21;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_BackgroundProperty");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_Background");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_Background");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.get_DragStarted");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.set_DragStarted");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.get_DragDelta");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.set_DragDelta");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Thumb.get_DragCompleted");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Thumb.set_DragCompleted");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_DragStartedEvent");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_DragDeltaEvent");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_DragCompletedEvent");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.field_BackgroundProperty");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Thumb.get_Background");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Thumb.set_Background");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.get_DragStartedCallback");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.set_DragStartedCallback");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.get_DragDeltaCallback");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>>>(api, "Acrux.Controls.Primitives.Thumb.set_DragDeltaCallback");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Thumb.get_DragCompletedCallback");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Thumb.set_DragCompletedCallback");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Primitives.Thumb.add_DragStarted");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Primitives.Thumb.add_DragDelta");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.Primitives.Thumb.add_DragCompleted");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Thumb.ctor()");
         }
     }
 }

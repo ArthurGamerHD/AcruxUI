@@ -59,6 +59,7 @@ static partial class Program
         KnobTransitionsChecks();
         MenuItemsSourceChecks();
         FloatingPlaceholderChecks();
+        TextDecorationStrokeChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -896,6 +897,26 @@ static partial class Program
             "UseFloatingWatermark is UseFloatingPlaceholder, and it takes a strip above the box (" + floating.Bounds.Height + " vs " + plain.Bounds.Height + ")");
         Check(sprites.Count(sp => sp.Data == "Name") == 1 && sprites.Any(sp => sp.Data == "Name" && sp.Position.Value.Y < floating.Bounds.Y + 12f),
             "with text, the floating placeholder shows above it (and the plain one not at all)");
+    }
+
+    // TextDecoration: Stroke, StrokeThickness(+Unit), StrokeOffset, StrokeDashArray; Overline.
+    static void TextDecorationStrokeChecks()
+    {
+        var red = new Color(255, 0, 0);
+        var text = new T.Controls.TextBlock { Text = "decorated", TextDecorations = new T.Controls.Documents.TextDecorationCollection {
+            new T.Controls.Documents.TextDecoration { Location = T.Controls.Documents.TextDecorationLocation.Underline, Stroke = red,
+                StrokeThickness = 3, StrokeThicknessUnit = T.Controls.Documents.TextDecorationUnit.Pixel, StrokeOffset = 2,
+                StrokeOffsetUnit = T.Controls.Documents.TextDecorationUnit.Pixel } } };
+        var sprites = Frame(text);
+        var line = sprites.Where(sp => sp.Type == SpriteType.TEXTURE && sp.Color == red).ToList();
+        Check(line.Count == 1 && Math.Abs(line[0].Size.Value.Y - 3f) < .01f, "a decoration's Stroke and pixel StrokeThickness draw the line (" + line.Count + ")");
+
+        var dashed = new T.Controls.TextBlock { Text = "dashed text here", FontSize = 4f, TextDecorations = new T.Controls.Documents.TextDecorationCollection {
+            new T.Controls.Documents.TextDecoration { Location = T.Controls.Documents.TextDecorationLocation.Overline, Stroke = red,
+                StrokeThickness = 1, StrokeThicknessUnit = T.Controls.Documents.TextDecorationUnit.Pixel,
+                StrokeDashArray = new List<double> { 2, 2 } } } };
+        var dashes = Frame(dashed).Where(sp => sp.Type == SpriteType.TEXTURE && sp.Color == red).ToList();
+        Check(dashes.Count > 3, "StrokeDashArray draws the line as dashes (" + dashes.Count + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

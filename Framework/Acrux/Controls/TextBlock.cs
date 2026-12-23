@@ -126,8 +126,8 @@ namespace Acrux.Controls
             public bool ColorSet;
             public FontWeight Weight;
             public FontStyle Style;
-            public bool Underline;
-            public bool Strikethrough;
+            // The decorations in effect: the block's, then each enclosing inline's added.
+            public List<TextDecoration> Decorations;
         }
 
         sealed class InlinePiece
@@ -426,23 +426,21 @@ namespace Acrux.Controls
                 : horizontal == HorizontalAlignment.Right ? content.Right : content.X;
             bool shadow = TextOptions.GetDropShadow(this);
             TextDecorationCollection decorations = TextDecorations;
-            bool underline = decorations != null && decorations.Has(TextDecorationLocation.Underline);
-            bool strikethrough = decorations != null && decorations.Has(TextDecorationLocation.Strikethrough);
+            bool decorated = decorations != null && decorations.Count > 0;
             float thickness = Math.Max(1f, FontSize * 2f);
             for (int i = 0; i < lines.Length; i++)
             {
                 float lineTop = top + i * advance + (slot - fontLine) * .5f;
                 context.Text(font, lines[i], new Vector2(anchor, lineTop), FontSize, color, horizontal, VerticalAlignment.Top, shadow);
-                if ((!underline && !strikethrough) || TextMetrics == null || lines[i].Length == 0)
+                if (!decorated || TextMetrics == null || lines[i].Length == 0)
                     continue;
                 float width = TextMetrics.Measure(font, lines[i].TrimEnd(), FontSize).X;
                 float left = horizontal == HorizontalAlignment.Center
                     ? anchor - width * .5f
                     : horizontal == HorizontalAlignment.Right ? anchor - width : anchor;
-                if (underline)
-                    context.FillRectangle(new RectangleF(left, lineTop + fontLine - thickness, width, thickness), color);
-                if (strikethrough)
-                    context.FillRectangle(new RectangleF(left, lineTop + fontLine * .5f - thickness * .5f, width, thickness), color);
+                foreach (TextDecoration decoration in decorations)
+                    if (decoration != null)
+                        decoration.Draw(context, left, width, lineTop, fontLine, thickness, color);
             }
         }
 
@@ -721,10 +719,10 @@ namespace Acrux.Controls
                     HorizontalAlignment.Left, VerticalAlignment.Top, shadow);
                 float thickness = Math.Max(1f, piece.Style.Size * 2f);
                 float width = TextMetrics == null ? rect.Width : TextMetrics.Measure(piece.Style.Family, piece.Text.TrimEnd(), piece.Style.Size).X;
-                if (piece.Style.Underline)
-                    context.FillRectangle(new RectangleF(rect.X, rect.Bottom - thickness, width, thickness), color);
-                if (piece.Style.Strikethrough)
-                    context.FillRectangle(new RectangleF(rect.X, rect.Center.Y - thickness * .5f, width, thickness), color);
+                if (piece.Style.Decorations != null)
+                    foreach (TextDecoration decoration in piece.Style.Decorations)
+                        if (decoration != null)
+                            decoration.Draw(context, rect.X, width, rect.Y, rect.Height, thickness, color);
             }
         }
 
@@ -746,11 +744,8 @@ namespace Acrux.Controls
                 Style = FontStyle
             };
             TextDecorationCollection decorations = TextDecorations;
-            if (decorations != null)
-            {
-                root.Underline = decorations.Has(TextDecorationLocation.Underline);
-                root.Strikethrough = decorations.Has(TextDecorationLocation.Strikethrough);
-            }
+            if (decorations != null && decorations.Count > 0)
+                root.Decorations = new List<TextDecoration>(decorations);
             Collect(_inlines, root, children);
             for (int i = _inlineChildren.Count - 1; i >= 0; i--)
                 if (!children.Contains(_inlineChildren[i]))
@@ -835,10 +830,13 @@ namespace Acrux.Controls
                 style.Weight = inline.FontWeight.Value;
             if (inline.FontStyle.HasValue)
                 style.Style = inline.FontStyle.Value;
-            if (inline.TextDecorations != null)
+            if (inline.TextDecorations != null && inline.TextDecorations.Count > 0)
             {
-                style.Underline |= inline.TextDecorations.Has(TextDecorationLocation.Underline);
-                style.Strikethrough |= inline.TextDecorations.Has(TextDecorationLocation.Strikethrough);
+                var combined = style.Decorations == null ? new List<TextDecoration>() : new List<TextDecoration>(style.Decorations);
+                foreach (TextDecoration decoration in inline.TextDecorations)
+                    if (!combined.Exists(d => d.Location == decoration.Location))
+                        combined.Add(decoration);
+                style.Decorations = combined;
             }
             return style;
         }

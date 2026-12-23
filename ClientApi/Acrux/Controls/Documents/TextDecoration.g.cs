@@ -5,21 +5,64 @@ namespace Acrux.Controls.Documents
     {
         internal TextDecoration(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public global::Acrux.Controls.Documents.TextDecorationLocation Location { get { return (global::Acrux.Controls.Documents.TextDecorationLocation)(__UiBridge_Acrux_Controls_Documents_TextDecoration.m0(Native)); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m1(Native, (int)(value)); } }
+        public global::VRageMath.Color? Stroke { get { return __UiBridge_Acrux_Controls_Documents_TextDecoration.m2(Native); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m3(Native, value); } }
+        public double StrokeThickness { get { return __UiBridge_Acrux_Controls_Documents_TextDecoration.m4(Native); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m5(Native, value); } }
+        public global::Acrux.Controls.Documents.TextDecorationUnit StrokeThicknessUnit { get { return (global::Acrux.Controls.Documents.TextDecorationUnit)(__UiBridge_Acrux_Controls_Documents_TextDecoration.m6(Native)); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m7(Native, (int)(value)); } }
+        public double StrokeOffset { get { return __UiBridge_Acrux_Controls_Documents_TextDecoration.m8(Native); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m9(Native, value); } }
+        public global::Acrux.Controls.Documents.TextDecorationUnit StrokeOffsetUnit { get { return (global::Acrux.Controls.Documents.TextDecorationUnit)(__UiBridge_Acrux_Controls_Documents_TextDecoration.m10(Native)); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m11(Native, (int)(value)); } }
+        public global::System.Collections.Generic.List<double> StrokeDashArray { get { return __UiBridge_Acrux_Controls_Documents_TextDecoration.m12(Native); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m13(Native, value); } }
+        public double StrokeDashOffset { get { return __UiBridge_Acrux_Controls_Documents_TextDecoration.m14(Native); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m15(Native, value); } }
+        public global::Acrux.Controls.Shapes.PenLineCap StrokeLineCap { get { return (global::Acrux.Controls.Shapes.PenLineCap)(__UiBridge_Acrux_Controls_Documents_TextDecoration.m16(Native)); } set { __UiBridge_Acrux_Controls_Documents_TextDecoration.m17(Native, (int)(value)); } }
+        internal void Draw(global::Acrux.Rendering.RenderContext @context, float @left, float @width, float @top, float @height, float @recommended, global::VRageMath.Color @textColor)  { __UiBridge_Acrux_Controls_Documents_TextDecoration.m18(Native, global::Acrux.Toolkit.Ui.Native(@context), @left, @width, @top, @height, @recommended, @textColor); }
         public TextDecoration() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Documents_TextDecoration.m2());
+            __AttachNative(__UiBridge_Acrux_Controls_Documents_TextDecoration.m19());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Documents_TextDecoration
     {
         internal static global::System.Func<object, int> m0;
         internal static global::System.Action<object, int> m1;
-        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object, global::VRageMath.Color?> m2;
+        internal static global::System.Action<object, global::VRageMath.Color?> m3;
+        internal static global::System.Func<object, double> m4;
+        internal static global::System.Action<object, double> m5;
+        internal static global::System.Func<object, int> m6;
+        internal static global::System.Action<object, int> m7;
+        internal static global::System.Func<object, double> m8;
+        internal static global::System.Action<object, double> m9;
+        internal static global::System.Func<object, int> m10;
+        internal static global::System.Action<object, int> m11;
+        internal static global::System.Func<object, global::System.Collections.Generic.List<double>> m12;
+        internal static global::System.Action<object, global::System.Collections.Generic.List<double>> m13;
+        internal static global::System.Func<object, double> m14;
+        internal static global::System.Action<object, double> m15;
+        internal static global::System.Func<object, int> m16;
+        internal static global::System.Action<object, int> m17;
+        internal static global::System.Action<object, object, float, float, float, float, float, global::VRageMath.Color> m18;
+        internal static global::System.Func<object> m19;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.get_Location");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.set_Location");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecoration.ctor()");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color?>>(api, "Acrux.Controls.Documents.TextDecoration.get_Stroke");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color?>>(api, "Acrux.Controls.Documents.TextDecoration.set_Stroke");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeThickness");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeThickness");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeThicknessUnit");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeThicknessUnit");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeOffset");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeOffset");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeOffsetUnit");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeOffsetUnit");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.List<double>>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeDashArray");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Collections.Generic.List<double>>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeDashArray");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeDashOffset");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeDashOffset");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.get_StrokeLineCap");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Documents.TextDecoration.set_StrokeLineCap");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, float, float, float, float, float, global::VRageMath.Color>>(api, "Acrux.Controls.Documents.TextDecoration.Draw`0(object,float,float,float,float,float,global::VRageMath.Color)");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecoration.ctor()");
         }
     }
 }

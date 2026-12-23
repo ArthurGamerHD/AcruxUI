@@ -636,6 +636,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.TextDecoration", typeof(global::Acrux.Controls.Documents.TextDecoration));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.TextDecorationCollection", typeof(global::Acrux.Controls.Documents.TextDecorationCollection));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.TextDecorationLocation", typeof(global::Acrux.Controls.Documents.TextDecorationLocation));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.TextDecorationUnit", typeof(global::Acrux.Controls.Documents.TextDecorationUnit));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.Underline", typeof(global::Acrux.Controls.Documents.Underline));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.DropDownButton", typeof(global::Acrux.Controls.DropDownButton));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ExpandDirection", typeof(global::Acrux.Controls.ExpandDirection));
@@ -959,6 +960,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.Documents.TextDecoration": { global::Acrux.Controls.Documents.TextDecoration v; return p.TryGetResource<global::Acrux.Controls.Documents.TextDecoration>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.TextDecorationCollection": { global::Acrux.Controls.Documents.TextDecorationCollection v; return p.TryGetResource<global::Acrux.Controls.Documents.TextDecorationCollection>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.TextDecorationLocation": { global::Acrux.Controls.Documents.TextDecorationLocation v; return p.TryGetResource<global::Acrux.Controls.Documents.TextDecorationLocation>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.Documents.TextDecorationUnit": { global::Acrux.Controls.Documents.TextDecorationUnit v; return p.TryGetResource<global::Acrux.Controls.Documents.TextDecorationUnit>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.Underline": { global::Acrux.Controls.Documents.Underline v; return p.TryGetResource<global::Acrux.Controls.Documents.Underline>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.DropDownButton": { global::Acrux.Controls.DropDownButton v; return p.TryGetResource<global::Acrux.Controls.DropDownButton>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ExpandDirection": { global::Acrux.Controls.ExpandDirection v; return p.TryGetResource<global::Acrux.Controls.ExpandDirection>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

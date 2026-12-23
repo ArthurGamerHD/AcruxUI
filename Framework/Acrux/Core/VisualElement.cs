@@ -451,6 +451,34 @@ namespace Acrux.Core
         }
         public virtual bool AcceptsKeyboardFocus => false;
 
+        /// <summary>Control.FocusAdorner: the control drawn over the element (at its bounds, above its window's
+        /// content and popups) while it has visible keyboard focus (:focus-visible). Null: none.</summary>
+        public static readonly StyledProperty<ITemplate<VisualElement>> FocusAdornerProperty =
+            StyledProperty.Register<VisualElement, ITemplate<VisualElement>>(nameof(FocusAdorner), null, UiInvalidation.Render);
+
+        public ITemplate<VisualElement> FocusAdorner
+        {
+            get { return GetValue(FocusAdornerProperty); }
+            set { SetValue(FocusAdornerProperty, value); }
+        }
+
+        VisualElement _focusAdorner;
+        ITemplate<VisualElement> _focusAdornerFrom;
+
+        // The adorner built from FocusAdorner, kept until the template changes.
+        internal VisualElement GetFocusAdorner()
+        {
+            ITemplate<VisualElement> template = FocusAdorner;
+            if (template == null)
+                return null;
+            if (!ReferenceEquals(template, _focusAdornerFrom))
+            {
+                _focusAdornerFrom = template;
+                _focusAdorner = template.Build();
+            }
+            return _focusAdorner;
+        }
+
         /// <summary>InputElement.Focusable: whether the element can take keyboard focus. While unset, the control's own default.</summary>
         public static readonly StyledProperty<bool> FocusableProperty =
             StyledProperty.Register<VisualElement, bool>(nameof(Focusable), false, UiInvalidation.None);

@@ -1240,6 +1240,8 @@ namespace Acrux.Styling
                     return ItemsPanelTemplate.Parse(ReadElementXml("ItemsPanelTemplate"), _namespaces);
                 if (PeekElement("ControlTemplate"))
                     return ControlTemplate.Parse(ReadElementXml("ControlTemplate"), _namespaces);
+                if (PeekElement("Template"))
+                    return Template.Parse(ReadElementXml("Template"), _namespaces);
                 if (PeekElement("SolidColorBrush"))
                 {
                     var attributes = new Dictionary<string, string>(StringComparer.Ordinal);

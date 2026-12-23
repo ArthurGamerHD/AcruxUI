@@ -480,11 +480,35 @@ namespace Acrux.Core
                     _drawnOverlays.Add(element);
                 }
             }
+            DrawFocusAdorner(root, context);
             var window = root as Window;
             if (window != null)
                 foreach (var dialog in new List<Window>(window.OwnedWindows))
                     if (dialog.WindowState != WindowState.Minimized)
                         DrawWindow(dialog, context);
+        }
+
+        // The focused element's FocusAdorner, over the window holding it while its focus is visible: laid out at the
+        // element's bounds and drawn through its ancestors' transforms.
+        void DrawFocusAdorner(VisualElement root, RenderContext context)
+        {
+            VisualElement focused = _focused;
+            if (focused == null || !focused.IsFocusVisible || !focused.Visible)
+                return;
+            VisualElement top = focused;
+            while ((top.Parent ?? top.OverlayOwner) != null)
+                top = top.Parent ?? top.OverlayOwner;
+            if (!ReferenceEquals(top, root))
+                return;
+            VisualElement adorner = focused.GetFocusAdorner();
+            if (adorner == null)
+                return;
+            adorner.OverlayOwner = focused.Parent ?? focused.OverlayOwner;
+            if (!ReferenceEquals(adorner.AttachedTextMetrics, _renderer.TextMetrics))
+                adorner.AttachTextMetrics(_renderer.TextMetrics);
+            adorner.Measure(focused.Bounds.Size);
+            adorner.Arrange(focused.Bounds);
+            DrawOverlay(adorner, context);
         }
 
         // An overlay is laid out in its owner's units, so it is drawn through the scales of the owner's ancestors (a

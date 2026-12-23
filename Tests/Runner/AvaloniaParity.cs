@@ -63,6 +63,7 @@ static partial class Program
         MenuChromeChecks();
         InlineElementChecks();
         TextPresenterChecks();
+        FocusAdornerChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1002,6 +1003,39 @@ static partial class Program
         Frame(box);
         var inner = Descendants<T.Controls.TextPresenter>(box).FirstOrDefault();
         Check(inner != null && inner.CaretBlinkInterval == TimeSpan.FromMilliseconds(300), "a TextBox keeps its CaretBlinkInterval on its presenter");
+    }
+
+    // Control.FocusAdorner: drawn over the element while its focus is visible; set in code or by a style.
+    static void FocusAdornerChecks()
+    {
+        var ring = new Color(250, 0, 250);
+        var first = new T.Controls.Button { Content = "one", FocusAdorner = new T.Styling.Template(() =>
+            new T.Controls.Border { BorderBrush = ring, BorderThickness = new Vector4(2) }) };
+        var second = new T.Controls.Button { Content = "two" };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(first);
+        panel.Add(second);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(!sprites.Any(sp => sp.Color == ring), "no focus adorner without focus");
+        host.VisualTree.Focus(first, true);
+        sprites.Clear();
+        host.InvalidateFrame();
+        host.Draw(sprites);
+        Check(first.IsFocused && first.IsFocusVisible && sprites.Any(sp => sp.Color == ring && sp.Position.HasValue &&
+                sp.Position.Value.Y < first.Bounds.Bottom + 1f),
+            "visible focus shows the FocusAdorner over the focused control (" + first.IsFocused + ", " + first.IsFocusVisible + ")");
+
+        var styled = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\"><Style Selector=\"Button\"><Setter Property=\"FocusAdorner\">" +
+            "<Template><Border BorderBrush=\"#0A0B0C\" BorderThickness=\"1\" /></Template></Setter></Style></Styles>");
+        var styledButton = new T.Controls.Button { Content = "s" };
+        var styledPanel = new T.Layout.StackPanel { Styles = styled };
+        styledPanel.Add(styledButton);
+        Host(styledPanel, 100, 100);
+        var built = styledButton.FocusAdorner == null ? null : styledButton.FocusAdorner.Build() as T.Controls.Border;
+        Check(built != null && built.BorderBrush == new Color(10, 11, 12), "a style setter's <Template> sets FocusAdorner");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

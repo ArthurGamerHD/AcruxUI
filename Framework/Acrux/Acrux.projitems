@@ -84,10 +84,12 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Shape.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Arc.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Path.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Media\BoxShadow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\Geometry.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\CheckBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ComboBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ContentPresenter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ContentControl.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\DropDownButton.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Label.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ItemsControl.cs" />
@@ -104,6 +106,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\RepeatButton.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Slider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\GridSplitter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\Expander.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBlock.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Documents\Inlines.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBox.cs" />
@@ -136,6 +139,12 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core\Input\ICommand.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Input\PointerCursor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Input\PointerEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Input\InputEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\LegacyBridgeAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Media\DashArray.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\SelectionChangedEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Input\KeyGesture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Rendering\StrokeRasterizer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Invalidation\UiInvalidation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\PropertySystem\PropertyStore.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\PropertySystem\StyledProperty.cs" />
@@ -149,6 +158,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Layout\Panel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\ScrollViewer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\WrapPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Layout\Canvas.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\UniformGrid.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\VirtualizingCarouselPanel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Layout\VirtualizingStackPanel.cs" />
@@ -174,6 +184,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ControlTemplate.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\BackgroundBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplates.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Markup\GeneratedViewLocatorAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\IResourceProvider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ResourceDictionary.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\Style.cs" />

@@ -51,16 +51,35 @@ namespace Acrux.Core
         public static readonly StyledProperty<Transform> RenderTransformProperty =
             StyledProperty.Register<Control, Transform>(
                 nameof(RenderTransform), null, UiInvalidation.Render);
+        /// <summary>Visual.RenderTransformOrigin: the point a RenderTransform scales around (the center by default).</summary>
+        public static readonly StyledProperty<RelativePoint> RenderTransformOriginProperty =
+            StyledProperty.Register<Control, RelativePoint>(
+                nameof(RenderTransformOrigin), RelativePoint.Center, UiInvalidation.Render);
+        /// <summary>Visual.ZIndex: siblings with a higher ZIndex are drawn above (and hit before) the others.</summary>
+        public static readonly StyledProperty<int> ZIndexProperty =
+            StyledProperty.Register<Control, int>(
+                nameof(ZIndex), 0, UiInvalidation.Render);
         public static readonly StyledProperty<PointerCursor> CursorProperty =
             StyledProperty.Register<Control, PointerCursor>(
                 nameof(Cursor), PointerCursor.Inherit, UiInvalidation.Render);
 
         public static readonly StyledProperty<Acrux.Controls.ContextMenu> ContextMenuProperty =
             StyledProperty.Register<Control, Acrux.Controls.ContextMenu>(nameof(ContextMenu), null, UiInvalidation.None);
+        /// <summary>Control.ContextFlyout: the flyout a secondary click on the control opens (when it has no ContextMenu).</summary>
+        public static readonly StyledProperty<Acrux.Controls.Flyout> ContextFlyoutProperty =
+            StyledProperty.Register<Control, Acrux.Controls.Flyout>(nameof(ContextFlyout), null, UiInvalidation.None);
+        /// <summary>Control.Tag: any value the app wants to keep with the control.</summary>
+        public static readonly StyledProperty<object> TagProperty =
+            StyledProperty.Register<Control, object>(nameof(Tag), null, UiInvalidation.None);
+
+        public static readonly Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> LoadedEvent =
+            Acrux.Interactivity.RoutedEvent.Register<Control, Acrux.Interactivity.RoutedEventArgs>(nameof(Loaded), Acrux.Interactivity.RoutingStrategies.Direct);
+        public static readonly Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> UnloadedEvent =
+            Acrux.Interactivity.RoutedEvent.Register<Control, Acrux.Interactivity.RoutedEventArgs>(nameof(Unloaded), Acrux.Interactivity.RoutingStrategies.Direct);
 
         static Control() { }
 
-        readonly PropertyStore _properties = new PropertyStore();
+        readonly PropertyStore _properties;
         readonly List<IDisposable> _lifetimes = new List<IDisposable>();
         readonly Dictionary<string, UiInvalidation> _dynamicResources =
             new Dictionary<string, UiInvalidation>(StringComparer.Ordinal);
@@ -82,6 +101,7 @@ namespace Acrux.Core
 
         protected Control()
         {
+            _properties = new PropertyStore(this);
             _pseudoClasses = new PseudoClassCollection(OnPseudoClassesChanged);
         }
 
@@ -127,6 +147,17 @@ namespace Acrux.Core
 
         /// <summary>The control whose template created this control.</summary>
         public TemplatedControl TemplatedParent { get; internal set; }
+
+        Acrux.Styling.DataTemplates _dataTemplates;
+
+        /// <summary>Templates offered to this control's content and items and its descendants', by data type (see
+        /// <see cref="Acrux.Styling.DataTemplateExtensions.FindDataTemplate"/>).</summary>
+        public Acrux.Styling.DataTemplates DataTemplates
+        {
+            get { return _dataTemplates ?? (_dataTemplates = new Acrux.Styling.DataTemplates()); }
+        }
+
+        internal Acrux.Styling.DataTemplates DataTemplatesOrNull => _dataTemplates;
 
         protected PseudoClassCollection PseudoClasses => _pseudoClasses;
 
@@ -215,6 +246,26 @@ namespace Acrux.Core
             set { SetValue(RenderTransformProperty, value); }
         }
 
+        /// <summary>
+        /// The point <see cref="RenderTransform"/> scales around, relative to the control's bounds ("50%,50%", the
+        /// default) or in layout units from its top-left corner ("8,8").
+        /// </summary>
+        public RelativePoint RenderTransformOrigin
+        {
+            get { return GetValue(RenderTransformOriginProperty); }
+            set { SetValue(RenderTransformOriginProperty, value); }
+        }
+
+        /// <summary>
+        /// The control's order among its siblings: a higher ZIndex is drawn above and takes the pointer first; equal ones
+        /// keep the order they were added in.
+        /// </summary>
+        public int ZIndex
+        {
+            get { return GetValue(ZIndexProperty); }
+            set { SetValue(ZIndexProperty, value); }
+        }
+
         public bool ClipToBounds
         {
             get { return GetValue(ClipToBoundsProperty); }
@@ -249,6 +300,64 @@ namespace Acrux.Core
         {
             get { return GetValue(ContextMenuProperty); }
             set { SetValue(ContextMenuProperty, value); }
+        }
+
+        /// <summary>The flyout a secondary click on the control opens, placed against it (Control.ContextFlyout).</summary>
+        public Acrux.Controls.Flyout ContextFlyout
+        {
+            get { return GetValue(ContextFlyoutProperty); }
+            set { SetValue(ContextFlyoutProperty, value); }
+        }
+
+        /// <summary>Any value the app keeps with the control; the framework never reads it (Control.Tag).</summary>
+        public object Tag
+        {
+            get { return GetValue(TagProperty); }
+            set { SetValue(TagProperty, value); }
+        }
+
+        bool _isLoaded;
+
+        /// <summary>
+        /// Control.IsLoaded: whether the control is in a tree a host draws (attached, through its parents, popup owners
+        /// and window owners, to a root a VisualTree hosts).
+        /// </summary>
+        public bool IsLoaded => _isLoaded;
+
+        /// <summary>
+        /// Control.Loaded: raised when the control joins a tree a host draws. Unlike Avalonia it is raised at once, before
+        /// the next layout pass. Handlers are (sender, e) actions, as SE's script whitelist forbids EventHandler&lt;T&gt;.
+        /// </summary>
+        public event Action<object, Acrux.Interactivity.RoutedEventArgs> Loaded;
+
+        /// <summary>Control.Unloaded: raised when the control leaves the tree a host draws.</summary>
+        public event Action<object, Acrux.Interactivity.RoutedEventArgs> Unloaded;
+
+        /// <summary>Called when the control joins a hosted tree, before <see cref="Loaded"/> is raised.</summary>
+        protected virtual void OnLoaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+        }
+
+        /// <summary>Called when the control leaves the hosted tree, before <see cref="Unloaded"/> is raised.</summary>
+        protected virtual void OnUnloaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+        }
+
+        internal void SetLoaded(bool loaded)
+        {
+            if (_isLoaded == loaded)
+                return;
+            _isLoaded = loaded;
+            Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> routed = loaded ? LoadedEvent : UnloadedEvent;
+            var e = new Acrux.Interactivity.RoutedEventArgs(routed, this);
+            if (loaded)
+                OnLoaded(e);
+            else
+                OnUnloaded(e);
+            Action<object, Acrux.Interactivity.RoutedEventArgs> handler = loaded ? Loaded : Unloaded;
+            if (handler != null)
+                handler(this, e);
+            routed.RaiseClassHandlers(this, e);
         }
 
         internal string StyleClass
@@ -420,8 +529,16 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (!_properties.SetValue(property, value))
                 return;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
+        }
+
+        /// <summary>AvaloniaObject.IsSet: whether the property has a value of its own (local, style or resource).</summary>
+        public bool IsSet(IStyledProperty property)
+        {
+            if (property == null)
+                throw new ArgumentNullException(nameof(property));
+            return _properties.IsSet(property);
         }
 
         internal T GetBaseValue<T>(StyledProperty<T> property)
@@ -433,7 +550,7 @@ namespace Acrux.Core
         {
             if (!_properties.SetAnimatedValue(property, value))
                 return false;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
             return true;
         }
@@ -442,7 +559,7 @@ namespace Acrux.Core
         {
             if (!_properties.ClearAnimatedValue(property))
                 return false;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
             return true;
         }
@@ -515,7 +632,7 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (!_properties.ClearValue(property))
                 return;
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -532,7 +649,7 @@ namespace Acrux.Core
                 return;
             }
             _properties.SetStyleValue(property, provider);
-            Invalidate(property.Invalidation);
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -564,7 +681,7 @@ namespace Acrux.Core
             {
                 if (Equals(entry.Value, entry.Key.GetValueObject(this)))
                     continue;
-                Invalidate(entry.Key.Invalidation);
+                Invalidate(StyledPropertyMetadata.InvalidationOf(entry.Key, this));
                 OnPropertyChanged(entry.Key);
             }
             batch.Clear();
@@ -577,9 +694,9 @@ namespace Acrux.Core
                 throw new ArgumentNullException(nameof(property));
             if (string.IsNullOrWhiteSpace(key))
                 throw new ArgumentException("A dynamic resource key is required.", nameof(key));
-            _properties.SetDynamicValue(property, () => ResolveDynamicResource(key, property.DefaultValue));
-            WatchDynamicResource(key, property.Invalidation);
-            Invalidate(property.Invalidation);
+            _properties.SetDynamicValue(property, () => ResolveDynamicResource(key, property.GetDefaultValue(this)));
+            WatchDynamicResource(key, StyledPropertyMetadata.InvalidationOf(property, this));
+            Invalidate(StyledPropertyMetadata.InvalidationOf(property, this));
             OnPropertyChanged(property);
         }
 
@@ -756,6 +873,8 @@ namespace Acrux.Core
             _lifetimes.Clear();
             StyledPropertyChanged = null;
             ResourcesChanged = null;
+            Loaded = null;
+            Unloaded = null;
             base.Dispose();
         }
     }

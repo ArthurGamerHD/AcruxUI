@@ -11,7 +11,7 @@ namespace Acrux.Controls
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.GetSelectedBackground.")]
         internal global::Acrux.Styling.BackgroundBrush SelectedBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m13, "Acrux.Controls.ListBoxItem.SelectedBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.GetSelectedBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m14, "Acrux.Controls.ListBoxItem.SelectedBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.GetSelectedBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Use BorderBrush.")]
-        internal global::VRageMath.Color BorderColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m17, "Acrux.Controls.ListBoxItem.BorderColor", "Use BorderBrush.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m18, "Acrux.Controls.ListBoxItem.BorderColor", "Use BorderBrush.")(Native, value); } }
+        internal global::VRageMath.Color BorderColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m15, "Acrux.Controls.ListBoxItem.BorderColor", "Use BorderBrush.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBoxItem__Obsolete.m16, "Acrux.Controls.ListBoxItem.BorderColor", "Use BorderBrush.")(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Controls_ListBoxItem__Obsolete
     {
@@ -19,16 +19,16 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m3;
         internal static global::System.Func<object, object> m13;
         internal static global::System.Action<object, object> m14;
-        internal static global::System.Func<object, global::VRageMath.Color> m17;
-        internal static global::System.Action<object, global::VRageMath.Color> m18;
+        internal static global::System.Func<object, global::VRageMath.Color> m15;
+        internal static global::System.Action<object, global::VRageMath.Color> m16;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.field_SelectedBackgroundProperty");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBoxItem.field_BorderProperty");
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBoxItem.get_SelectedBackground");
             m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBoxItem.set_SelectedBackground");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.get_BorderColor");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.set_BorderColor");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.get_BorderColor");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBoxItem.set_BorderColor");
         }
     }
 }

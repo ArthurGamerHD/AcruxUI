@@ -8,27 +8,43 @@ namespace Acrux.Addons
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel> ColorModelProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorModel>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorComponent> ColorComponentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Addons.ColorComponent>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsPerceptiveProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m3());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsAlphaVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m4());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsRoundingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m5());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation> OrientationProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsDirectionReversedProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsSnapToTickEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m8());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TickFrequencyProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.TickPlacement> TickPlacementProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.TickPlacement>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.Generic.IList<float>> TicksProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.Generic.IList<float>>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m11());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.TrackHeightProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackHeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m4());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackHeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m12());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.TrackInsetProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m5());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TrackInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m13());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.ThumbSizeProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ThumbSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m6());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ThumbSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Addons_ColorSlider.m14());
         public ColorSlider() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Addons_ColorSlider.m7());
+            __AttachNative(__UiBridge_Acrux_Addons_ColorSlider.m15());
         }
-        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Addons_ColorSlider.m8(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m9(Native, value); } }
-        public global::Acrux.Addons.ColorModel ColorModel { get { return (global::Acrux.Addons.ColorModel)(__UiBridge_Acrux_Addons_ColorSlider.m10(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m11(Native, (int)(value)); } }
-        public global::Acrux.Addons.ColorComponent ColorComponent { get { return (global::Acrux.Addons.ColorComponent)(__UiBridge_Acrux_Addons_ColorSlider.m12(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m13(Native, (int)(value)); } }
-        public bool IsPerceptive { get { return __UiBridge_Acrux_Addons_ColorSlider.m14(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m15(Native, value); } }
+        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Addons_ColorSlider.m16(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m17(Native, value); } }
+        public global::Acrux.Addons.ColorModel ColorModel { get { return (global::Acrux.Addons.ColorModel)(__UiBridge_Acrux_Addons_ColorSlider.m18(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m19(Native, (int)(value)); } }
+        public global::Acrux.Addons.ColorComponent ColorComponent { get { return (global::Acrux.Addons.ColorComponent)(__UiBridge_Acrux_Addons_ColorSlider.m20(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m21(Native, (int)(value)); } }
+        public bool IsPerceptive { get { return __UiBridge_Acrux_Addons_ColorSlider.m22(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m23(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")]
-        internal float TrackHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m16, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m17, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native, value); } }
+        internal float TrackHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m24, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m25, "Acrux.Addons.ColorSlider.TrackHeight", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackHeight.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")]
-        internal float TrackInset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m18, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m19, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native, value); } }
+        internal float TrackInset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m26, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m27, "Acrux.Addons.ColorSlider.TrackInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetTrackInset.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")]
-        internal float ThumbSize { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m20, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m21, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native, value); } }
-        public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorSlider.m22(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m23(Native, value); } }
+        internal float ThumbSize { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m28, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Addons_ColorSlider.m29, "Acrux.Addons.ColorSlider.ThumbSize", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersColorSlider.GetThumbSize.")(Native, value); } }
+        public bool IsAlphaVisible { get { return __UiBridge_Acrux_Addons_ColorSlider.m30(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m31(Native, value); } }
+        public bool IsRoundingEnabled { get { return __UiBridge_Acrux_Addons_ColorSlider.m32(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m33(Native, value); } }
+        public global::Acrux.Core.Orientation Orientation { get { return (global::Acrux.Core.Orientation)(__UiBridge_Acrux_Addons_ColorSlider.m34(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m35(Native, (int)(value)); } }
+        public bool IsDirectionReversed { get { return __UiBridge_Acrux_Addons_ColorSlider.m36(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m37(Native, value); } }
+        public bool IsSnapToTickEnabled { get { return __UiBridge_Acrux_Addons_ColorSlider.m38(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m39(Native, value); } }
+        public float TickFrequency { get { return __UiBridge_Acrux_Addons_ColorSlider.m40(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m41(Native, value); } }
+        public global::Acrux.Controls.Primitives.TickPlacement TickPlacement { get { return (global::Acrux.Controls.Primitives.TickPlacement)(__UiBridge_Acrux_Addons_ColorSlider.m42(Native)); } set { __UiBridge_Acrux_Addons_ColorSlider.m43(Native, (int)(value)); } }
+        public global::System.Collections.Generic.IList<float> Ticks { get { return __UiBridge_Acrux_Addons_ColorSlider.m44(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m45(Native, value); } }
+        public global::System.Action<global::VRageMath.Color> ColorChanged { get { return __UiBridge_Acrux_Addons_ColorSlider.m46(Native); } set { __UiBridge_Acrux_Addons_ColorSlider.m47(Native, value); } }
     }
     internal static class __UiBridge_Acrux_Addons_ColorSlider
     {
@@ -40,48 +56,96 @@ namespace Acrux.Addons
         internal static global::System.Func<object> m5;
         internal static global::System.Func<object> m6;
         internal static global::System.Func<object> m7;
-        internal static global::System.Func<object, global::VRageMath.Color> m8;
-        internal static global::System.Action<object, global::VRageMath.Color> m9;
-        internal static global::System.Func<object, int> m10;
-        internal static global::System.Action<object, int> m11;
-        internal static global::System.Func<object, int> m12;
-        internal static global::System.Action<object, int> m13;
-        internal static global::System.Func<object, bool> m14;
-        internal static global::System.Action<object, bool> m15;
-        internal static global::System.Func<object, float> m16;
-        internal static global::System.Action<object, float> m17;
-        internal static global::System.Func<object, float> m18;
-        internal static global::System.Action<object, float> m19;
-        internal static global::System.Func<object, float> m20;
-        internal static global::System.Action<object, float> m21;
-        internal static global::System.Func<object, global::System.Action<global::VRageMath.Color>> m22;
-        internal static global::System.Action<object, global::System.Action<global::VRageMath.Color>> m23;
+        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object, global::VRageMath.Color> m16;
+        internal static global::System.Action<object, global::VRageMath.Color> m17;
+        internal static global::System.Func<object, int> m18;
+        internal static global::System.Action<object, int> m19;
+        internal static global::System.Func<object, int> m20;
+        internal static global::System.Action<object, int> m21;
+        internal static global::System.Func<object, bool> m22;
+        internal static global::System.Action<object, bool> m23;
+        internal static global::System.Func<object, float> m24;
+        internal static global::System.Action<object, float> m25;
+        internal static global::System.Func<object, float> m26;
+        internal static global::System.Action<object, float> m27;
+        internal static global::System.Func<object, float> m28;
+        internal static global::System.Action<object, float> m29;
+        internal static global::System.Func<object, bool> m30;
+        internal static global::System.Action<object, bool> m31;
+        internal static global::System.Func<object, bool> m32;
+        internal static global::System.Action<object, bool> m33;
+        internal static global::System.Func<object, int> m34;
+        internal static global::System.Action<object, int> m35;
+        internal static global::System.Func<object, bool> m36;
+        internal static global::System.Action<object, bool> m37;
+        internal static global::System.Func<object, bool> m38;
+        internal static global::System.Action<object, bool> m39;
+        internal static global::System.Func<object, float> m40;
+        internal static global::System.Action<object, float> m41;
+        internal static global::System.Func<object, int> m42;
+        internal static global::System.Action<object, int> m43;
+        internal static global::System.Func<object, global::System.Collections.Generic.IList<float>> m44;
+        internal static global::System.Action<object, global::System.Collections.Generic.IList<float>> m45;
+        internal static global::System.Func<object, global::System.Action<global::VRageMath.Color>> m46;
+        internal static global::System.Action<object, global::System.Action<global::VRageMath.Color>> m47;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_ColorProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_ColorModelProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_ColorComponentProperty");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_IsPerceptiveProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TrackHeightProperty");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TrackInsetProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_ThumbSizeProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.ctor()");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorSlider.get_Color");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorSlider.set_Color");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_ColorModel");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_ColorModel");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_ColorComponent");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_ColorComponent");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsPerceptive");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsPerceptive");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_TrackHeight");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_TrackHeight");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_TrackInset");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_TrackInset");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_ThumbSize");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_ThumbSize");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorSlider.get_ColorChanged");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorSlider.set_ColorChanged");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_IsAlphaVisibleProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_IsRoundingEnabledProperty");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_OrientationProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_IsDirectionReversedProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_IsSnapToTickEnabledProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TickFrequencyProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TickPlacementProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TicksProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TrackHeightProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_TrackInsetProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.field_ThumbSizeProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Addons.ColorSlider.ctor()");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorSlider.get_Color");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Addons.ColorSlider.set_Color");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_ColorModel");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_ColorModel");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_ColorComponent");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_ColorComponent");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsPerceptive");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsPerceptive");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_TrackHeight");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_TrackHeight");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_TrackInset");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_TrackInset");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_ThumbSize");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_ThumbSize");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsAlphaVisible");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsAlphaVisible");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsRoundingEnabled");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsRoundingEnabled");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_Orientation");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_Orientation");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsDirectionReversed");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsDirectionReversed");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Addons.ColorSlider.get_IsSnapToTickEnabled");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Addons.ColorSlider.set_IsSnapToTickEnabled");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Addons.ColorSlider.get_TickFrequency");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Addons.ColorSlider.set_TickFrequency");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Addons.ColorSlider.get_TickPlacement");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Addons.ColorSlider.set_TickPlacement");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.IList<float>>>(api, "Acrux.Addons.ColorSlider.get_Ticks");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Collections.Generic.IList<float>>>(api, "Acrux.Addons.ColorSlider.set_Ticks");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorSlider.get_ColorChanged");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<global::VRageMath.Color>>>(api, "Acrux.Addons.ColorSlider.set_ColorChanged");
         }
     }
 }

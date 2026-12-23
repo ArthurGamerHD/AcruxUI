@@ -9,7 +9,7 @@ namespace Acrux.Styling
             __AttachNative(__UiBridge_Acrux_Styling_Style.m0(@selector));
         }
         public string Selector { get { return __UiBridge_Acrux_Styling_Style.m1(Native); } }
-        public global::System.Collections.Generic.IList<global::Acrux.Styling.Setter> Setters { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<global::Acrux.Styling.Setter>(__UiBridge_Acrux_Styling_Style.m2(Native), __x137 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Setter>(((object)__x137)), __x138 => (object)global::Acrux.Toolkit.Ui.Native(__x138)); } }
+        public global::System.Collections.Generic.IList<global::Acrux.Styling.Setter> Setters { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<global::Acrux.Styling.Setter>(__UiBridge_Acrux_Styling_Style.m2(Native), __x159 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Setter>(((object)__x159)), __x160 => (object)global::Acrux.Toolkit.Ui.Native(__x160)); } }
     }
     internal static class __UiBridge_Acrux_Styling_Style
     {

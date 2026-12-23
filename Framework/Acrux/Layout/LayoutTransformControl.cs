@@ -18,6 +18,8 @@ namespace Acrux.Layout
         public static readonly StyledProperty<Transform> LayoutTransformProperty =
             StyledProperty.Register<LayoutTransformControl, Transform>(nameof(LayoutTransform), null,
                 UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> UseRenderTransformProperty =
+            StyledProperty.Register<LayoutTransformControl, bool>(nameof(UseRenderTransform), false, UiInvalidation.Measure);
 
         Vector2 _origin;
 
@@ -25,6 +27,16 @@ namespace Acrux.Layout
         {
             get { return GetValue(LayoutTransformProperty); }
             set { SetValue(LayoutTransformProperty, value); }
+        }
+
+        /// <summary>
+        /// When true the transform only scales the child's rendering (around its centre), as a RenderTransform would: the
+        /// child is laid out at its own size.
+        /// </summary>
+        public bool UseRenderTransform
+        {
+            get { return GetValue(UseRenderTransformProperty); }
+            set { SetValue(UseRenderTransformProperty, value); }
         }
 
         float Scale
@@ -45,6 +57,8 @@ namespace Acrux.Layout
             VisualElement child = Child;
             if (child == null || !child.Visible)
                 return Vector2.Zero;
+            if (UseRenderTransform)
+                return child.Measure(availableSize);
             float scale = Scale;
             Vector2 childSize = child.Measure(new Vector2(availableSize.X / scale, availableSize.Y / scale));
             return childSize * scale;
@@ -55,6 +69,13 @@ namespace Acrux.Layout
             VisualElement child = Child;
             if (child == null || !child.Visible)
                 return;
+            if (UseRenderTransform)
+            {
+                // Scaled about the centre, which a scale leaves in place.
+                _origin = bounds.Center;
+                child.ArrangeInSlot(bounds);
+                return;
+            }
             float scale = Scale;
             _origin = bounds.Position;
             Vector2 size = bounds.Size / scale;
@@ -75,6 +96,11 @@ namespace Acrux.Layout
         internal override Vector2 MapPointToChildren(Vector2 point)
         {
             return _origin + (point - _origin) / Scale;
+        }
+
+        internal override Vector2 MapPointFromChildren(Vector2 point)
+        {
+            return _origin + (point - _origin) * Scale;
         }
     }
 }

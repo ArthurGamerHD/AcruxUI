@@ -14,6 +14,7 @@ Acrux/Animation/AnimationState.cs
 Acrux/Data/Converters/IValueConverter.cs
 Acrux/Extensions/ContextValueConverter.cs
 Acrux/Styling/IResourceProvider.cs
+Acrux/Markup/GeneratedViewLocatorAttribute.cs
 # ADK's observable types (Adk.Mvvm), the base of every view model: each mod compiles its own copy and bindings
 # meet through the BCL INotifyPropertyChanged. Paths are relative to Framework/, as above.
 ../External/Adk/Adk.Mvvm/INotifyCollectionChanged.cs

@@ -4,19 +4,19 @@ namespace Acrux.Layout
 {
     public abstract partial class Decorator 
     {
-        protected virtual bool IsAuxiliaryChild(global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m5(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
-        protected virtual global::VRageMath.Vector4 GetLayoutPadding()  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m6(Native); }
-        internal bool __Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_214(object __w_child) { return IsAuxiliaryChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
-        internal global::VRageMath.Vector4 __Hook_Acrux_Layout_Decorator_GetLayoutPadding_215() { return GetLayoutPadding(); }
+        protected virtual bool IsAuxiliaryChild(global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m3(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
+        protected virtual global::VRageMath.Vector4 GetLayoutPadding()  { return __UiBridge_Acrux_Layout_Decorator__Advanced.m4(Native); }
+        internal bool __Hook_Acrux_Layout_Decorator_IsAuxiliaryChild_347(object __w_child) { return IsAuxiliaryChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
+        internal global::VRageMath.Vector4 __Hook_Acrux_Layout_Decorator_GetLayoutPadding_348() { return GetLayoutPadding(); }
     }
     internal static class __UiBridge_Acrux_Layout_Decorator__Advanced
     {
-        internal static global::System.Func<object, object, bool> m5;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m6;
+        internal static global::System.Func<object, object, bool> m3;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m4;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Layout.Decorator.IsAuxiliaryChild`0(object)");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Layout.Decorator.GetLayoutPadding`0()");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Layout.Decorator.IsAuxiliaryChild`0(object)");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Layout.Decorator.GetLayoutPadding`0()");
         }
     }
 }

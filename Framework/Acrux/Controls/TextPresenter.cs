@@ -21,6 +21,19 @@ namespace Acrux.Controls
         /// <summary>The width the text is aligned in (the box's viewport); 0 leaves it at the left.</summary>
         public float AlignmentWidth { get; set; }
 
+        /// <summary>TextPresenter.SelectionStart: one end of the highlighted range (either order).</summary>
+        public int SelectionStart { get; set; }
+        /// <summary>TextPresenter.SelectionEnd: the other end of the highlighted range.</summary>
+        public int SelectionEnd { get; set; }
+        /// <summary>The color behind selected text.</summary>
+        public Color SelectionBrush { get; set; } = new Color(0, 120, 215, 160);
+        /// <summary>The color of selected text; transparent (the default) keeps the text's own color.</summary>
+        public Color SelectionForegroundBrush { get; set; } = Color.Transparent;
+        /// <summary>The caret's color; transparent (the default) uses the text's color.</summary>
+        public Color CaretBrush { get; set; } = Color.Transparent;
+        /// <summary>TextPresenter.ShowSelectionHighlight: whether the selection is drawn.</summary>
+        public bool ShowSelectionHighlight { get; set; } = true;
+
         // Shows an up-chevron beside the caret while a host-side caps lock is on.
         internal bool ShowCapsLock { get; set; }
 
@@ -39,30 +52,52 @@ namespace Acrux.Controls
 
         protected override void DrawSelf(RenderContext context)
         {
-            if (!string.IsNullOrEmpty(Text))
+            string text = Text ?? string.Empty;
+            int selectionStart = Math.Max(0, Math.Min(Math.Min(SelectionStart, SelectionEnd), text.Length));
+            int selectionEnd = Math.Max(0, Math.Min(Math.Max(SelectionStart, SelectionEnd), text.Length));
+            bool selected = ShowSelectionHighlight && selectionEnd > selectionStart;
+            float lead = LeadOffset();
+            if (selected)
+            {
+                float selectionHeight = CaretHeight();
+                float left = Bounds.X + lead + (selectionStart == 0 ? 0f : MeasureText(text.Substring(0, selectionStart)).X);
+                float right = Bounds.X + lead + MeasureText(text.Substring(0, selectionEnd)).X;
+                context.Fill(new RectangleF(left, Bounds.Center.Y - selectionHeight * 0.5f, Math.Max(1f, right - left), selectionHeight),
+                    SelectionBrush);
+            }
+            if (text.Length > 0)
             {
                 context.Text(
-                    Text,
-                    new Vector2(Bounds.X + LeadOffset(), Bounds.Center.Y),
+                    text,
+                    new Vector2(Bounds.X + lead, Bounds.Center.Y),
                     Scale,
                     Color,
                     HorizontalAlignment.Left,
                     VerticalAlignment.Center,
                     TextOptions.GetDropShadow(this));
+                // Selected text in its own color: drawn again over the same glyphs.
+                if (selected && SelectionForegroundBrush.A > 0)
+                {
+                    float left = Bounds.X + lead + (selectionStart == 0 ? 0f : MeasureText(text.Substring(0, selectionStart)).X);
+                    context.Text(text.Substring(selectionStart, selectionEnd - selectionStart), new Vector2(left, Bounds.Center.Y),
+                        Scale, SelectionForegroundBrush, HorizontalAlignment.Left, VerticalAlignment.Center, false);
+                }
             }
 
             if (!ShowCaret)
                 return;
 
             float x = Bounds.X + GetCaretOffset();
-            float height = CaretHeight();
-            float top = Bounds.Center.Y - height * 0.5f;
-            context.Fill(new RectangleF(x, top, Math.Max(1f, CaretWidth), height), Color);
+            float caretHeight = CaretHeight();
+            float top = Bounds.Center.Y - caretHeight * 0.5f;
+            Color caret = CaretBrush.A > 0 ? CaretBrush : Color;
+            context.Fill(new RectangleF(x, top, Math.Max(1f, CaretWidth), caretHeight), caret);
+            float height = caretHeight;
             TextureSource chevron;
             if (ShowCapsLock && CaptionGlyphs.TryGet(context, CaptionGlyph.Maximize, false, out chevron))
             {
                 float side = height * .9f;
-                context.DrawTexture(chevron, new RectangleF(x - side * .2f, top + height * .25f - side * .5f, side, side), Color);
+                context.DrawTexture(chevron, new RectangleF(x - side * .2f, top + height * .25f - side * .5f, side, side), caret);
             }
         }
 

@@ -14,12 +14,12 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> TextProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m8());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> SelectionBoxItemTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m9());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ItemTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m10());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m13());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m14());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m15());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m19());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m20());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m21());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m13());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m14());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m15());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m19());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m20());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m21());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.IEnumerable> ItemsSourceProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Collections.IEnumerable>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m22());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> SelectedIndexProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m23());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> SelectedItemProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_ComboBox.m24());
@@ -37,21 +37,23 @@ namespace Acrux.Controls
         public int SelectedIndex { get { return __UiBridge_Acrux_Controls_ComboBox.m49(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m50(Native, value); } }
         public object SelectedItem { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ComboBox.m51(Native)); } set { __UiBridge_Acrux_Controls_ComboBox.m52(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
         public object SelectionBoxItem { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ComboBox.m53(Native)); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_ComboBox.m58(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m59(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_ComboBox.m60(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m61(Native, value); } }
-        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Controls_ComboBox.m62(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m63(Native, value); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ComboBox.m70(Native)); } set { __UiBridge_Acrux_Controls_ComboBox.m71(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Controls_ComboBox.m72(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m73(Native, value); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_ComboBox.m74(Native); } set { __UiBridge_Acrux_Controls_ComboBox.m75(Native, value); } }
         public ComboBox() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m76() : __UiBridge_Acrux_Controls_ComboBox.m77(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m64() : __UiBridge_Acrux_Controls_ComboBox.m65(this));
         }
         public ComboBox(global::System.Collections.IEnumerable @options, global::System.Func<object, string> @itemLabel = null, global::System.Action<object> @selectionChanged = null, global::System.Action @stateChanged = null) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m78(global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d77 => __d77 == null ? null : new global::System.Func<object, string>((__p77_0) => __d77(global::Acrux.Toolkit.Ui.FromWire(__p77_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d78 => __d78 == null ? null : new global::System.Action<object>((__p78_0) => __d78(global::Acrux.Toolkit.Ui.FromWire(__p78_0)))))(@selectionChanged), @stateChanged) : __UiBridge_Acrux_Controls_ComboBox.m79(this, global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d77 => __d77 == null ? null : new global::System.Func<object, string>((__p77_0) => __d77(global::Acrux.Toolkit.Ui.FromWire(__p77_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d78 => __d78 == null ? null : new global::System.Action<object>((__p78_0) => __d78(global::Acrux.Toolkit.Ui.FromWire(__p78_0)))))(@selectionChanged), @stateChanged));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.ComboBox) ? __UiBridge_Acrux_Controls_ComboBox.m66(global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d77 => __d77 == null ? null : new global::System.Func<object, string>((__p77_0) => __d77(global::Acrux.Toolkit.Ui.FromWire(__p77_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d78 => __d78 == null ? null : new global::System.Action<object>((__p78_0) => __d78(global::Acrux.Toolkit.Ui.FromWire(__p78_0)))))(@selectionChanged), @stateChanged) : __UiBridge_Acrux_Controls_ComboBox.m67(this, global::Acrux.Toolkit.Ui.ItemsToWire(@options), ((global::System.Func<global::System.Func<object, string>, global::System.Func<object, string>>)(__d77 => __d77 == null ? null : new global::System.Func<object, string>((__p77_0) => __d77(global::Acrux.Toolkit.Ui.FromWire(__p77_0)))))(@itemLabel), ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d78 => __d78 == null ? null : new global::System.Action<object>((__p78_0) => __d78(global::Acrux.Toolkit.Ui.FromWire(__p78_0)))))(@selectionChanged), @stateChanged));
         }
-        public global::System.Action<object> SelectionChanged { get { return ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d85 => __d85 == null ? null : new global::System.Action<object>((__p85_0) => __d85(global::Acrux.Toolkit.Ui.ToWire(__p85_0)))))(__UiBridge_Acrux_Controls_ComboBox.m85(Native)); } set { __UiBridge_Acrux_Controls_ComboBox.m86(Native, ((global::System.Func<global::System.Action<object>, global::System.Action<object>>)(__d86 => __d86 == null ? null : new global::System.Action<object>((__p86_0) => __d86(global::Acrux.Toolkit.Ui.FromWire(__p86_0)))))(value)); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs> __field_SelectionChangedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs> SelectionChangedEvent { get { return __field_SelectionChangedEvent ?? (__field_SelectionChangedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>>(__UiBridge_Acrux_Controls_ComboBox.m73(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.SelectionChangedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> __event_SelectionChanged;
+        bool __event_SelectionChanged_subscribed;
+        public event global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> SelectionChanged
+        {
+            add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ComboBox.m74 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d84 => __d84 == null ? null : new global::System.Action<object, object>((__p84_0, __p84_1) => __d84(global::Acrux.Toolkit.Ui.FromWire(__p84_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p84_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ComboBox.m74(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_SelectionChanged -= value; }
+        }
     }
     internal static class __UiBridge_Acrux_Controls_ComboBox
     {
@@ -101,24 +103,12 @@ namespace Acrux.Controls
         internal static global::System.Func<object, object> m51;
         internal static global::System.Action<object, object> m52;
         internal static global::System.Func<object, object> m53;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m58;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m59;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m60;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m61;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m62;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m63;
-        internal static global::System.Func<object, object> m70;
-        internal static global::System.Action<object, object> m71;
-        internal static global::System.Func<object, global::VRageMath.Color> m72;
-        internal static global::System.Action<object, global::VRageMath.Color> m73;
-        internal static global::System.Func<object, global::VRageMath.Color> m74;
-        internal static global::System.Action<object, global::VRageMath.Color> m75;
-        internal static global::System.Func<object> m76;
-        internal static global::System.Func<object, object> m77;
-        internal static global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m78;
-        internal static global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m79;
-        internal static global::System.Func<object, global::System.Action<object>> m85;
-        internal static global::System.Action<object, global::System.Action<object>> m86;
+        internal static global::System.Func<object> m64;
+        internal static global::System.Func<object, object> m65;
+        internal static global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m66;
+        internal static global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object> m67;
+        internal static global::System.Func<object> m73;
+        internal static global::System.Action<object, global::System.Action<object, object>> m74;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_IsDropDownOpenProperty");
@@ -167,24 +157,12 @@ namespace Acrux.Controls
             m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.get_SelectedItem");
             m52 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ComboBox.set_SelectedItem");
             m53 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.get_SelectionBoxItem");
-            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.get_CornerRadius");
-            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.set_CornerRadius");
-            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.get_BorderThickness");
-            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.set_BorderThickness");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.get_Padding");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ComboBox.set_Padding");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.get_Background");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ComboBox.set_Background");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ComboBox.get_Foreground");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ComboBox.set_Foreground");
-            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ComboBox.get_BorderBrush");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ComboBox.set_BorderBrush");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.ctor()");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.ctor()#remote");
-            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)#remote");
-            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.ComboBox.get_SelectionChanged");
-            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.ComboBox.set_SelectionChanged");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.ctor()");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ComboBox.ctor()#remote");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.Func<object, string>, global::System.Action<object>, global::System.Action, object>>(api, "Acrux.Controls.ComboBox.ctor(object,global::System.Func<object, string>,global::System.Action<object>,global::System.Action)#remote");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ComboBox.field_SelectionChangedEvent");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ComboBox.add_SelectionChanged");
         }
     }
 }

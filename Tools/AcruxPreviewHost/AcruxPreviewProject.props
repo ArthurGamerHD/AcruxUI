@@ -64,12 +64,17 @@
   </ItemGroup>
   <ItemGroup Condition="'$(AcruxPreviewRedistributable)' == 'true'">
     <None Include="$(AcruxRoot)Acrux/Styles/**/*" LinkBase="toolkit/Framework/Acrux/Styles" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AcruxRoot)Acrux.Addons.ColorPicker/Styles/**/*" LinkBase="toolkit/Framework/Acrux.Addons.ColorPicker/Styles" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AcruxRoot)Acrux.Addons.KeySelector/Styles/**/*" LinkBase="toolkit/Framework/Acrux.Addons.KeySelector/Styles" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="$(AcruxPreviewToolkitRoot)AcruxUiToolkit/Content/**/*" LinkBase="toolkit/AcruxUiToolkit/Content" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="$(AdkRoot)Adk.Mvvm/Adk.Mvvm.projitems" />
   <Import Project="$(AcruxRoot)Acrux/Acrux.projitems" />
   <Import Project="$(AcruxRoot)Acrux.Lcd/Acrux.Lcd.projitems" />
   <Import Project="$(AcruxRoot)Acrux.ScreenSpace/Acrux.ScreenSpace.projitems" />
+  <!-- The addons the toolkit mod ships, so compiled views that use them build in the preview. -->
+  <Import Project="$(AcruxRoot)Acrux.Addons.KeySelector/Acrux.Addons.KeySelector.projitems" />
+  <Import Project="$(AcruxRoot)Acrux.Addons.ColorPicker/Acrux.Addons.ColorPicker.projitems" />
   <!-- Decodes the game's DDS textures (fonts, sprites). -->
   <Import Project="$(AdkRoot)Adk.Compression/Adk.Compression.projitems" />
   <Import Project="$(AdkRoot)Adk.Image/Adk.Image.projitems" />

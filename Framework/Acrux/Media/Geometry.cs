@@ -21,6 +21,49 @@ namespace Acrux.Media
         {
             return StreamGeometry.Parse(data);
         }
+
+        /// <summary>Applied to the geometry's points (about the origin; a RotateTransform's CenterX/Y are in geometry
+        /// units) before the shape lays it out.</summary>
+        public Acrux.Styling.Transform Transform { get; set; }
+
+        GeometryFigure[] _transformedFrom;
+        Acrux.Styling.Transform _transformedBy;
+        GeometryFigure[] _transformed;
+
+        /// <summary>The figures with <see cref="Transform"/> applied.</summary>
+        internal GeometryFigure[] TransformedFigures
+        {
+            get
+            {
+                GeometryFigure[] figures = Figures;
+                Acrux.Styling.Transform transform = Transform;
+                if (transform == null)
+                    return figures;
+                if (ReferenceEquals(figures, _transformedFrom) && Equals(transform, _transformedBy) && _transformed != null)
+                    return _transformed;
+                Vector2 scale = transform.ScaleFactor;
+                Vector2 offset = transform.Offset;
+                Vector2 center = transform.RotationCenter;
+                float radians = transform.RotationRadians;
+                float cos = (float)Math.Cos(radians), sin = (float)Math.Sin(radians);
+                var result = new GeometryFigure[figures.Length];
+                for (int f = 0; f < figures.Length; f++)
+                {
+                    Vector2[] source = figures[f].Points;
+                    var points = new Vector2[source.Length];
+                    for (int i = 0; i < source.Length; i++)
+                    {
+                        Vector2 p = source[i] * scale - center;
+                        points[i] = new Vector2(p.X * cos - p.Y * sin, p.X * sin + p.Y * cos) + center + offset;
+                    }
+                    result[f] = new GeometryFigure(points, figures[f].IsClosed);
+                }
+                _transformedFrom = figures;
+                _transformedBy = transform;
+                _transformed = result;
+                return result;
+            }
+        }
     }
 
     /// <summary>One figure of a geometry: its points (curves flattened) and whether it closes back to its start.</summary>

@@ -8,10 +8,10 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsIndeterminateProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowProgressTextProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> ProgressTextFormatProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m3());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m6());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m5());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m6());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> PercentageProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m7());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m8());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ProgressBar.m8());
         public ProgressBar() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Controls_ProgressBar.m9());
@@ -21,9 +21,7 @@ namespace Acrux.Controls
         public bool ShowProgressText { get { return __UiBridge_Acrux_Controls_ProgressBar.m14(Native); } set { __UiBridge_Acrux_Controls_ProgressBar.m15(Native, value); } }
         public string ProgressTextFormat { get { return __UiBridge_Acrux_Controls_ProgressBar.m16(Native); } set { __UiBridge_Acrux_Controls_ProgressBar.m17(Native, value); } }
         public float Percentage { get { return __UiBridge_Acrux_Controls_ProgressBar.m18(Native); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_ProgressBar.m21(Native); } set { __UiBridge_Acrux_Controls_ProgressBar.m22(Native, value); } }
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ProgressBar.m23(Native)); } set { __UiBridge_Acrux_Controls_ProgressBar.m24(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::Acrux.Styling.BackgroundBrush Foreground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ProgressBar.m25(Native)); } set { __UiBridge_Acrux_Controls_ProgressBar.m26(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public new global::Acrux.Styling.BackgroundBrush Foreground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_ProgressBar.m21(Native)); } set { __UiBridge_Acrux_Controls_ProgressBar.m22(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
     }
     internal static class __UiBridge_Acrux_Controls_ProgressBar
     {
@@ -45,12 +43,8 @@ namespace Acrux.Controls
         internal static global::System.Func<object, string> m16;
         internal static global::System.Action<object, string> m17;
         internal static global::System.Func<object, float> m18;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m21;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m22;
-        internal static global::System.Func<object, object> m23;
-        internal static global::System.Action<object, object> m24;
-        internal static global::System.Func<object, object> m25;
-        internal static global::System.Action<object, object> m26;
+        internal static global::System.Func<object, object> m21;
+        internal static global::System.Action<object, object> m22;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ProgressBar.field_OrientationProperty");
@@ -71,12 +65,8 @@ namespace Acrux.Controls
             m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.ProgressBar.get_ProgressTextFormat");
             m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.ProgressBar.set_ProgressTextFormat");
             m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ProgressBar.get_Percentage");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ProgressBar.get_CornerRadius");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ProgressBar.set_CornerRadius");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ProgressBar.get_Background");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ProgressBar.set_Background");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ProgressBar.get_Foreground");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ProgressBar.set_Foreground");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ProgressBar.get_Foreground");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ProgressBar.set_Foreground");
         }
     }
 }

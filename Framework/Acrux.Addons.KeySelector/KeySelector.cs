@@ -31,23 +31,26 @@ namespace Acrux.Addons
         public static readonly StyledProperty<string> CaptureTextProperty =
             StyledProperty.Register<KeySelector, string>(
                 nameof(CaptureText), "Press a key…", UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<KeySelector, Vector4>(
-                nameof(Padding), new Vector4(12f, 0f, 12f, 0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<KeySelector, Vector4>(nameof(CornerRadius), new Vector4(6f));
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<KeySelector, Vector4>(nameof(BorderThickness), new Vector4(1f));
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<KeySelector>(new Vector4(12f, 0f, 12f, 0f), UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<KeySelector>(new Vector4(6f), UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<KeySelector>(new Vector4(1f), UiInvalidation.Render);
         public static readonly StyledProperty<float> TextScaleProperty =
             StyledProperty.RegisterInternal<KeySelector, float>(nameof(TextScale), 0.68f, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<KeySelector, BackgroundBrush>(
-                "Background", new SolidColorBrush(new Color(32, 38, 42, 245)));
-        public static readonly StyledProperty<Color> ForegroundProperty =
-            StyledProperty.Register<KeySelector, Color>(nameof(Foreground), Color.White);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<KeySelector, Color>(
-                nameof(BorderBrush), new Color(82, 98, 107));
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<KeySelector>(new SolidColorBrush(new Color(32, 38, 42, 245)), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> ForegroundProperty =
+
+            TemplatedControl.ForegroundProperty.AddOwner<KeySelector>(Color.White, UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<KeySelector>(new Color(82, 98, 107), UiInvalidation.Render);
 
         /// <summary>For XAML: bind <see cref="SelectedKey"/> (two-way) instead of passing callbacks.</summary>
         public KeySelector()
@@ -80,23 +83,8 @@ namespace Acrux.Addons
             set { SetValue(CaptureTextProperty, value ?? string.Empty); }
         }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, value); }
-        }
 
         public float TextScale
         {
@@ -104,23 +92,8 @@ namespace Acrux.Addons
             set { SetValue(TextScaleProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color Foreground
-        {
-            get { return GetValue(ForegroundProperty); }
-            set { SetValue(ForegroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
         public bool IsOpen { get; private set; }
         public Func<Key> KeyProvider { get; set; }
@@ -213,7 +186,7 @@ namespace Acrux.Addons
                 _text.Text = IsOpen ? CaptureText : FormatKey(SelectedValue);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (!clicked)
                 return;

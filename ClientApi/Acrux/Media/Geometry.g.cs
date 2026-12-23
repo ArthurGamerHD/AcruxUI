@@ -6,15 +6,20 @@ namespace Acrux.Media
         protected internal Geometry(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         internal global::VRageMath.Vector2[] Points { get { return __UiBridge_Acrux_Media_Geometry.m0(Native); } }
         public static global::Acrux.Media.Geometry Parse(string @data)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Media.Geometry>(__UiBridge_Acrux_Media_Geometry.m1(@data)); }
+        public global::Acrux.Styling.Transform Transform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Media_Geometry.m2(Native)); } set { __UiBridge_Acrux_Media_Geometry.m3(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
     }
     internal static class __UiBridge_Acrux_Media_Geometry
     {
         internal static global::System.Func<object, global::VRageMath.Vector2[]> m0;
         internal static global::System.Func<string, object> m1;
+        internal static global::System.Func<object, object> m2;
+        internal static global::System.Action<object, object> m3;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2[]>>(api, "Acrux.Media.Geometry.get_Points");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, object>>(api, "Acrux.Media.Geometry.Parse`0(string)s");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Media.Geometry.get_Transform");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Media.Geometry.set_Transform");
         }
     }
 }

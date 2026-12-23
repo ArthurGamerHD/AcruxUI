@@ -1244,8 +1244,11 @@ namespace Acrux.Styling
                 {
                     var attributes = new Dictionary<string, string>(StringComparer.Ordinal);
                     ParseStartTag("SolidColorBrush", attributes, true);
-                    return new SolidColorBrush(ParseColor(
-                        GetRequired(attributes, "Color")));
+                    string solidOpacity;
+                    return new SolidColorBrush(ParseColor(GetRequired(attributes, "Color")),
+                        attributes.TryGetValue("Opacity", out solidOpacity)
+                            ? float.Parse(solidOpacity, System.Globalization.CultureInfo.InvariantCulture)
+                            : 1f);
                 }
                 if (PeekElement("PageSlide"))
                 {
@@ -1264,7 +1267,6 @@ namespace Acrux.Styling
                 {
                     var attributes = new Dictionary<string, string>(StringComparer.Ordinal);
                     ParseStartTag("ImageBrush", attributes, true);
-                    string stretch;
                     string opacity;
                     string opacityKey = null;
                     bool dynamicOpacity = false;
@@ -1272,15 +1274,14 @@ namespace Acrux.Styling
                     if (hasOpacity && StyleSetterContext.TryParseResource(opacity, out opacityKey, out dynamicOpacity) &&
                         !dynamicOpacity)
                         Fail("ImageBrush.Opacity takes a number or a {DynamicResource}.");
-                    var imageBrush = new ImageBrush(GetRequired(attributes, "Source"))
+                    var imageBrush = new ImageBrush(GetRequired(attributes, "Source"));
+                    foreach (KeyValuePair<string, string> attribute in attributes)
                     {
-                        Stretch = attributes.TryGetValue("Stretch", out stretch)
-                            ? (Stretch)Enum.Parse(typeof(Stretch), stretch, true)
-                            : Stretch.Fill,
-                        Opacity = hasOpacity && !dynamicOpacity
-                            ? float.Parse(opacity, System.Globalization.CultureInfo.InvariantCulture)
-                            : 1f
-                    };
+                        if (attribute.Key == "Opacity" && dynamicOpacity)
+                            continue;
+                        if (!ImageBrush.TrySetMarkupProperty(imageBrush, attribute.Key, attribute.Value))
+                            Fail("Unknown property 'ImageBrush." + attribute.Key + "'.");
+                    }
                     // Avalonia brushes are styled objects, so their properties take {DynamicResource}; here the
                     // setter resolves it per control instead.
                     if (dynamicOpacity)

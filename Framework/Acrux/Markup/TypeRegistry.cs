@@ -220,6 +220,21 @@ namespace Acrux.Markup
             return null;
         }
 
+        // InputElement's IsHitTestVisible, Focusable, IsTabStop and TabIndex, on VisualElement.
+        static bool SetInputProperty(VisualElement element, string propertyName, object value)
+        {
+            if (element == null)
+                return false;
+            switch (propertyName)
+            {
+                case "IsHitTestVisible": element.IsHitTestVisible = (bool)value; return true;
+                case "Focusable": element.Focusable = (bool)value; return true;
+                case "IsTabStop": element.IsTabStop = (bool)value; return true;
+                case "TabIndex": element.TabIndex = (int)value; return true;
+                default: return false;
+            }
+        }
+
         static Type GetCommonType(string propertyName)
         {
             if (ClassToggleName(propertyName) != null)
@@ -230,7 +245,14 @@ namespace Acrux.Markup
                 case "Opacity": return typeof(float);
                 case "IsVisible":
                 case "IsEnabled":
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
                 case "ClipToBounds": return typeof(bool);
+                case "TabIndex":
+                case "ZIndex": return typeof(int);
+                case "Tag": return typeof(object);
+                case "RenderTransformOrigin": return typeof(Acrux.Styling.RelativePoint);
                 case "Cursor": return typeof(PointerCursor);
                 case "Width":
                 case "Height":
@@ -247,7 +269,11 @@ namespace Acrux.Markup
                 case "ToolTip.Placement": return typeof(Acrux.Controls.Primitives.PlacementMode);
                 case "ToolTip.ShowDelay": return typeof(int);
                 case "ToolTip.HorizontalOffset":
-                case "ToolTip.VerticalOffset": return typeof(float);
+                case "ToolTip.VerticalOffset":
+                case "Canvas.Left":
+                case "Canvas.Top":
+                case "Canvas.Right":
+                case "Canvas.Bottom": return typeof(float);
                 case "HorizontalAlignment": return typeof(HorizontalAlignment);
                 case "VerticalAlignment": return typeof(VerticalAlignment);
                 default: return null;
@@ -362,6 +388,16 @@ namespace Acrux.Markup
                 case "MaxHeight": control.MaxHeight = (float)_converter.Convert(value, typeof(float)); return true;
                 case "Margin": control.Margin = (VRageMath.Vector4)_converter.Convert(value, typeof(VRageMath.Vector4)); return true;
                 case "ClipToBounds": control.ClipToBounds = (bool)_converter.Convert(value, typeof(bool)); return true;
+                case "ZIndex": control.ZIndex = (int)_converter.Convert(value, typeof(int)); return true;
+                case "Tag": control.Tag = value; return true;
+                case "RenderTransformOrigin":
+                    control.RenderTransformOrigin = (Acrux.Styling.RelativePoint)_converter.Convert(value, typeof(Acrux.Styling.RelativePoint));
+                    return true;
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
+                case "TabIndex":
+                    return SetInputProperty(control as VisualElement, propertyName, _converter.Convert(value, GetCommonType(propertyName)));
                 case "OpacityMask": control.OpacityMask = (Acrux.Styling.BackgroundBrush)_converter.Convert(value, typeof(Acrux.Styling.BackgroundBrush)); return true;
                 case "RenderTransform": control.RenderTransform = (Acrux.Styling.Transform)_converter.Convert(value, typeof(Acrux.Styling.Transform)); return true;
                 case "ToolTip.Tip": Acrux.Controls.ToolTip.SetTip(control, value); return true;
@@ -379,6 +415,10 @@ namespace Acrux.Markup
                 case "ToolTip.VerticalOffset":
                     Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)_converter.Convert(value, typeof(float)));
                     return true;
+                case "Canvas.Left": Acrux.Layout.Canvas.SetLeft(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Top": Acrux.Layout.Canvas.SetTop(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Right": Acrux.Layout.Canvas.SetRight(control, (float)_converter.Convert(value, typeof(float))); return true;
+                case "Canvas.Bottom": Acrux.Layout.Canvas.SetBottom(control, (float)_converter.Convert(value, typeof(float))); return true;
                 case "HorizontalAlignment":
                     control.HorizontalAlignment = (HorizontalAlignment)_converter.Convert(
                         value, typeof(HorizontalAlignment));
@@ -444,6 +484,15 @@ namespace Acrux.Markup
                     var element = control as VisualElement;
                     return element == null ? (Action<object>)null : value => element.ContextRequested = value as Action;
                 case "ClipToBounds": return value => control.ClipToBounds = (bool)value;
+                case "ZIndex": return value => control.ZIndex = (int)value;
+                case "Tag": return value => control.Tag = value;
+                case "RenderTransformOrigin": return value => control.RenderTransformOrigin = (Acrux.Styling.RelativePoint)value;
+                case "IsHitTestVisible":
+                case "Focusable":
+                case "IsTabStop":
+                case "TabIndex":
+                    var input = control as VisualElement;
+                    return input == null ? (Action<object>)null : value => SetInputProperty(input, propertyName, value);
                 case "OpacityMask": return value => control.OpacityMask = value as Acrux.Styling.BackgroundBrush;
                 case "RenderTransform": return value => control.RenderTransform = value as Acrux.Styling.Transform;
                 case "ToolTip.Tip": return value => Acrux.Controls.ToolTip.SetTip(control, value);
@@ -452,6 +501,10 @@ namespace Acrux.Markup
                 case "ToolTip.ShowDelay": return value => Acrux.Controls.ToolTip.SetShowDelay(control, (int)value);
                 case "ToolTip.HorizontalOffset": return value => Acrux.Controls.ToolTip.SetHorizontalOffset(control, (float)value);
                 case "ToolTip.VerticalOffset": return value => Acrux.Controls.ToolTip.SetVerticalOffset(control, (float)value);
+                case "Canvas.Left": return value => Acrux.Layout.Canvas.SetLeft(control, (float)value);
+                case "Canvas.Top": return value => Acrux.Layout.Canvas.SetTop(control, (float)value);
+                case "Canvas.Right": return value => Acrux.Layout.Canvas.SetRight(control, (float)value);
+                case "Canvas.Bottom": return value => Acrux.Layout.Canvas.SetBottom(control, (float)value);
                 case "HorizontalAlignment":
                     return value => control.HorizontalAlignment = (HorizontalAlignment)value;
                 case "VerticalAlignment":

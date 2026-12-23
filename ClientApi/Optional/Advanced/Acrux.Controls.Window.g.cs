@@ -4,25 +4,25 @@ namespace Acrux.Controls
 {
     public partial class Window 
     {
-        public global::VRageMath.RectangleF FrameBounds { get { return __UiBridge_Acrux_Controls_Window__Advanced.m56(Native); } }
-        public global::Acrux.Controls.IWindowPlatform Platform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.IWindowPlatform>(__UiBridge_Acrux_Controls_Window__Advanced.m66(Native)); } set { __UiBridge_Acrux_Controls_Window__Advanced.m67(Native, global::Acrux.Controls.__UiBridge_Acrux_Controls_IWindowPlatform.Export(value)); } }
-        public global::Acrux.Controls.Window BindOpen(global::Acrux.Core.Input.Key @key)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window__Advanced.m75(Native, (byte)(@key))); }
-        public bool UnbindOpen(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Controls_Window__Advanced.m76(Native, (byte)(@key)); }
+        public global::VRageMath.RectangleF FrameBounds { get { return __UiBridge_Acrux_Controls_Window__Advanced.m54(Native); } }
+        public global::Acrux.Controls.IWindowPlatform Platform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.IWindowPlatform>(__UiBridge_Acrux_Controls_Window__Advanced.m64(Native)); } set { __UiBridge_Acrux_Controls_Window__Advanced.m65(Native, global::Acrux.Controls.__UiBridge_Acrux_Controls_IWindowPlatform.Export(value)); } }
+        public global::Acrux.Controls.Window BindOpen(global::Acrux.Core.Input.Key @key)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Window>(__UiBridge_Acrux_Controls_Window__Advanced.m73(Native, (byte)(@key))); }
+        public bool UnbindOpen(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Controls_Window__Advanced.m74(Native, (byte)(@key)); }
     }
     internal static class __UiBridge_Acrux_Controls_Window__Advanced
     {
-        internal static global::System.Func<object, global::VRageMath.RectangleF> m56;
-        internal static global::System.Func<object, object> m66;
-        internal static global::System.Action<object, object> m67;
-        internal static global::System.Func<object, byte, object> m75;
-        internal static global::System.Func<object, byte, bool> m76;
+        internal static global::System.Func<object, global::VRageMath.RectangleF> m54;
+        internal static global::System.Func<object, object> m64;
+        internal static global::System.Action<object, object> m65;
+        internal static global::System.Func<object, byte, object> m73;
+        internal static global::System.Func<object, byte, bool> m74;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Window.get_FrameBounds");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_Platform");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.set_Platform");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, object>>(api, "Acrux.Controls.Window.BindOpen`0(byte)");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, bool>>(api, "Acrux.Controls.Window.UnbindOpen`0(byte)");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Window.get_FrameBounds");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Window.get_Platform");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Window.set_Platform");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, object>>(api, "Acrux.Controls.Window.BindOpen`0(byte)");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, byte, bool>>(api, "Acrux.Controls.Window.UnbindOpen`0(byte)");
         }
     }
 }

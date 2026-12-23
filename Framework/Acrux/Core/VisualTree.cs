@@ -5,6 +5,7 @@ using Acrux.Animation;
 using Acrux.Controls;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
+using Acrux.Interactivity;
 using Acrux.Rendering;
 using VRageMath;
 
@@ -39,11 +40,88 @@ namespace Acrux.Core
         readonly ToolTip _toolTip = new ToolTip();
         Control _toolTipTarget;
         long _toolTipSince;
+        // The keys held at the last keyboard pass, for KeyDown/KeyUp.
+        readonly HashSet<Key> _heldKeys = new HashSet<Key>();
+        readonly List<Key> _pressedKeys = new List<Key>();
+        // The last press, for DoubleTapped: a second press on the same element within DoubleTapTicks.
+        VisualElement _lastTapTarget;
+        long _lastTapTicks;
+        bool _doubleTapped;
+        static readonly long DoubleTapTicks = TimeSpan.FromMilliseconds(500).Ticks;
+        // When the last tip closed because the pointer left its control, for ToolTip.BetweenShowDelay.
+        long _toolTipClosedAt = long.MinValue;
         bool _toolTipOpen;
         bool _toolTipSuppressed;
         bool _toolTipChanged;
         Vector2 _toolTipPointer;
         VisualElement _pressed;
+        // The element the pointer is captured to (Avalonia's IPointer.Captured): pressed implicitly, or by Capture.
+        VisualElement _captured;
+        Pointer _pointerDevice;
+
+        internal Pointer PointerDevice => _pointerDevice ?? (_pointerDevice = new Pointer(this));
+
+        internal VisualElement CapturedElement => _captured;
+
+        /// <summary>Captures the pointer to an element (null releases it); the element losing it gets
+        /// PointerCaptureLost.</summary>
+        internal void CapturePointer(VisualElement element)
+        {
+            if (ReferenceEquals(element, _captured))
+                return;
+            VisualElement previous = _captured;
+            _captured = element;
+            if (previous != null)
+                previous.RaisePointerCaptureLost();
+        }
+
+        // An element taken out of this tree loses the capture and its presses (no more moves or releases go to it).
+        void DropDetachedCapture(VisualElement inputRoot)
+        {
+            if (_pressed != null && Detached(_pressed, inputRoot))
+            {
+                VisualElement pressed = _pressed;
+                _pressed = null;
+                ClearPressedPath();
+                DropPress(pressed);
+            }
+            if (_middlePressed != null && Detached(_middlePressed, inputRoot))
+            {
+                VisualElement pressed = _middlePressed;
+                _middlePressed = null;
+                DropPress(pressed);
+            }
+            if (_secondaryPressed != null && Detached(_secondaryPressed, inputRoot))
+            {
+                VisualElement pressed = _secondaryPressed;
+                _secondaryPressed = null;
+                DropPress(pressed);
+            }
+            if (_captured != null && Detached(_captured, inputRoot))
+                CapturePointer(null);
+        }
+
+        void DropPress(VisualElement pressed)
+        {
+            pressed.PointerCaptureLostCore();
+            // The captured element hears it once, when the capture goes.
+            if (!ReferenceEquals(pressed, _captured))
+                pressed.RaisePointerCaptureLost();
+        }
+
+        bool Detached(VisualElement element, VisualElement inputRoot)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            return !ReferenceEquals(root, inputRoot) && !ReferenceEquals(root, _root) && !(root is Window);
+        }
+
+        T WithPointer<T>(T e) where T : PointerEventArgs
+        {
+            e.Pointer = PointerDevice;
+            return e;
+        }
         VisualElement _middlePressed;
         VisualElement _secondaryPressed;
         VisualElement _focused;
@@ -209,6 +287,8 @@ namespace Acrux.Core
             long now = DateTime.UtcNow.Ticks;
             if (!ReferenceEquals(target, _toolTipTarget))
             {
+                if (_toolTipOpen)
+                    _toolTipClosedAt = now;
                 CloseToolTip();
                 _toolTipTarget = target;
                 _toolTipSince = now;
@@ -232,6 +312,10 @@ namespace Acrux.Core
                 return;
             }
             long delay = Math.Max(0, ToolTip.GetShowDelay(target)) * TimeSpan.TicksPerMillisecond;
+            // Moving straight on from another tip shows this one at once.
+            if (_toolTipClosedAt != long.MinValue &&
+                _toolTipSince - _toolTipClosedAt < Math.Max(0, ToolTip.GetBetweenShowDelay(target)) * TimeSpan.TicksPerMillisecond)
+                delay = 0;
             if (now - _toolTipSince < delay)
                 return;
             _toolTip.Content = tip;
@@ -319,9 +403,10 @@ namespace Acrux.Core
 
         static Control FindToolTipTarget(VisualElement element, Vector2 point)
         {
-            if (element == null || !element.Visible || !element.Bounds.Contains(point))
+            if (element == null || !element.Visible || !element.IsHitTestVisible || !element.Bounds.Contains(point) ||
+                !ToolTip.GetServiceEnabled(element))
                 return null;
-            IReadOnlyList<VisualElement> children = element.VisualChildren;
+            IReadOnlyList<VisualElement> children = element.ChildrenInZOrder();
             Vector2 childPoint = element.MapPointToChildren(point);
             for (int i = children.Count - 1; i >= 0; i--)
             {
@@ -329,7 +414,9 @@ namespace Acrux.Core
                 if (found != null)
                     return found;
             }
-            return ToolTip.GetTip(element) != null ? element : null;
+            return ToolTip.GetTip(element) != null && (element.IsEffectivelyEnabled || ToolTip.GetShowOnDisabled(element))
+                ? element
+                : null;
         }
 
         /// <summary>
@@ -438,6 +525,15 @@ namespace Acrux.Core
         }
 
         // Pointer positions are tracked in root units; an element receives them in the units it is laid out in.
+        Func<VisualElement, Vector2, Vector2> _toElementPoint;
+
+        /// <summary>Where the pointer was at the last input pass, in the tree's units.</summary>
+        internal bool TryGetLastPointer(out Vector2 point)
+        {
+            point = _lastPointer;
+            return _hasLastPointer;
+        }
+
         Vector2 ToElementPoint(VisualElement element, Vector2 point)
         {
             List<VisualElement> path = TransformPath(element);
@@ -590,17 +686,44 @@ namespace Acrux.Core
             if (input.IsNewPrimaryButtonPressed() || input.IsNewSecondaryButtonPressed())
                 ActivateWindowAt(inputRoot as Window, hit);
 
+            if (_toElementPoint == null)
+                _toElementPoint = ToElementPoint;
+            DropDetachedCapture(inputRoot);
+            // Avalonia's PointerMoved: on the element holding the pointer, else the one under it.
+            VisualElement moveTarget = _captured ?? _pressed ?? _secondaryPressed ?? _middlePressed ?? hit;
+            if (delta != Vector2.Zero && moveTarget != null)
+                VisualElement.Bubble(moveTarget, VisualElement.PointerMovedEvent,
+                    WithPointer(new PointerEventArgs(VisualElement.PointerMovedEvent, moveTarget, pointer, PointerProperties(input, PointerUpdateKind.Other),
+                        Modifiers(input), _toElementPoint)), VisualElement.RaisePointerMovedOn);
+
             if (input.IsNewPrimaryButtonPressed())
             {
-                SetFocus(FindFocusable(hit), false);
+                SetFocus(FindFocusable(hit), false, NavigationMethod.Pointer, input);
                 _pressed = hit;
                 SetPressedPath(_pressed);
                 if (_pressed != null)
-                    _pressed.PointerPressed(ToElementPoint(_pressed, pointer));
+                    _pressed.PointerPressedCore(ToElementPoint(_pressed, pointer));
+                long now = DateTime.UtcNow.Ticks;
+                _doubleTapped = hit != null && ReferenceEquals(hit, _lastTapTarget) && now - _lastTapTicks <= DoubleTapTicks;
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.LeftButtonPressed, _doubleTapped ? 2 : 1);
+                // Avalonia's implicit capture: the pressed element, unless a handler captured another.
+                if (_captured == null && hit != null)
+                    _captured = hit;
+                if (_doubleTapped)
+                {
+                    _lastTapTarget = null;
+                    VisualElement.Bubble(hit, VisualElement.DoubleTappedEvent,
+                        new TappedEventArgs(VisualElement.DoubleTappedEvent, hit, pointer, Modifiers(input), _toElementPoint), VisualElement.RaiseDoubleTappedOn);
+                }
+                else
+                {
+                    _lastTapTarget = hit;
+                    _lastTapTicks = now;
+                }
             }
 
             if (_pressed != null && input.IsPrimaryButtonPressed())
-                _pressed.PointerMoved(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
+                _pressed.PointerMovedCore(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
 
             if (input.IsNewPrimaryButtonReleased())
             {
@@ -608,7 +731,18 @@ namespace Acrux.Core
                 _pressed = null;
                 ClearPressedPath();
                 if (pressed != null)
-                    pressed.PointerReleased(ToElementPoint(pressed, pointer), ReferenceEquals(pressed, hit));
+                    pressed.PointerReleasedCore(ToElementPoint(pressed, pointer), ReferenceEquals(pressed, hit));
+                RaisePointerReleased(_captured ?? pressed, input, pointer, PointerUpdateKind.LeftButtonReleased, MouseButton.Left);
+                // The release that ends a double click raises no Tapped, as in Avalonia.
+                if (pressed != null && ReferenceEquals(pressed, hit) && !_doubleTapped)
+                    VisualElement.Bubble(pressed, VisualElement.TappedEvent,
+                        new TappedEventArgs(VisualElement.TappedEvent, pressed, pointer, Modifiers(input), _toElementPoint), VisualElement.RaiseTappedOn);
+                _doubleTapped = false;
+                // Releasing the button releases the capture (the pressed element's, or the one a handler took).
+                VisualElement lost = _captured ?? pressed;
+                _captured = null;
+                if (lost != null)
+                    lost.RaisePointerCaptureLost();
             }
 
             if (input.IsNewMiddleButtonPressed())
@@ -616,6 +750,7 @@ namespace Acrux.Core
                 _middlePressed = hit;
                 if (_middlePressed != null)
                     _middlePressed.MiddlePointerPressed(ToElementPoint(_middlePressed, pointer));
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.MiddleButtonPressed, 1);
             }
 
             if (_middlePressed != null && input.IsMiddleButtonPressed())
@@ -627,6 +762,9 @@ namespace Acrux.Core
                 _middlePressed = null;
                 if (middlePressed != null)
                     middlePressed.MiddlePointerReleased(ToElementPoint(middlePressed, pointer));
+                RaisePointerReleased(middlePressed, input, pointer, PointerUpdateKind.MiddleButtonReleased, MouseButton.Middle);
+                if (middlePressed != null)
+                    middlePressed.RaisePointerCaptureLost();
             }
 
             if (input.IsNewSecondaryButtonPressed())
@@ -634,6 +772,7 @@ namespace Acrux.Core
                 _secondaryPressed = hit;
                 if (_secondaryPressed != null)
                     _secondaryPressed.SecondaryPointerPressed(ToElementPoint(_secondaryPressed, pointer));
+                RaisePointerPressed(hit, input, pointer, PointerUpdateKind.RightButtonPressed, 1);
             }
 
             if (_secondaryPressed != null && input.IsSecondaryButtonPressed())
@@ -646,13 +785,24 @@ namespace Acrux.Core
                 bool clicked = ReferenceEquals(secondaryPressed, hit);
                 if (secondaryPressed != null)
                     secondaryPressed.SecondaryPointerReleased(ToElementPoint(secondaryPressed, pointer), clicked);
-                if (clicked)
+                RaisePointerReleased(secondaryPressed, input, pointer, PointerUpdateKind.RightButtonReleased, MouseButton.Right);
+                if (secondaryPressed != null)
+                    secondaryPressed.RaisePointerCaptureLost();
+                bool rightTapHandled = clicked && secondaryPressed != null && VisualElement.Bubble(secondaryPressed,
+                    VisualElement.RightTappedEvent,
+                    new TappedEventArgs(VisualElement.RightTappedEvent, secondaryPressed, pointer, Modifiers(input), _toElementPoint),
+                    VisualElement.RaiseRightTappedOn);
+                if (clicked && !rightTapHandled)
                     OpenContextMenu(secondaryPressed, pointer);
             }
 
             int wheel = input.DeltaMouseScrollWheelValue();
             bool wheelHandled = false;
             if (wheel != 0 && hit != null)
+                wheelHandled = VisualElement.Bubble(hit, VisualElement.PointerWheelChangedEvent,
+                    new PointerWheelEventArgs(VisualElement.PointerWheelChangedEvent, hit, new Vector2(0f, wheel / 120f)),
+                    VisualElement.RaisePointerWheelChangedOn);
+            if (wheel != 0 && hit != null && !wheelHandled)
             {
                 for (VisualElement current = hit; current != null; current = current.Parent)
                 {
@@ -711,6 +861,7 @@ namespace Acrux.Core
 
         void HandleKeyboardInput(IInputSource input, IOverlayProvider overlay)
         {
+            bool keyHandled = RaiseKeyboardEvents(input);
             if (overlay != null && input.IsNewKeyPressed(Key.Escape))
             {
                 overlay.CloseOverlay();
@@ -732,8 +883,56 @@ namespace Acrux.Core
                 return;
             }
 
+            if (keyHandled)
+                return;
             if (_focused != null && _focused.Visible && _focused.IsEffectivelyEnabled)
+            {
+                // Tab and Shift+Tab move focus between tab stops, unless the focused control takes Tab itself. Only from
+                // an element that has focus: a Tab meant for the game must not make the screen take the keyboard.
+                if (!_focused.HandlesTabKey && input.IsNewKeyPressed(Key.Tab))
+                {
+                    MoveFocus(!input.IsKeyPressed(Key.Shift) && !input.IsKeyPressed(Key.LeftShift) &&
+                              !input.IsKeyPressed(Key.RightShift));
+                    return;
+                }
                 _focused.KeyboardInput(input);
+            }
+        }
+
+        // Moves focus to the next (or previous) tab stop of the input root, by TabIndex and then tree order, wrapping.
+        void MoveFocus(bool forward)
+        {
+            var stops = new List<VisualElement>();
+            CollectTabStops(ResolveInputRoot(), stops);
+            if (stops.Count == 0)
+                return;
+            var order = new List<KeyValuePair<int, VisualElement>>(stops.Count);
+            for (int i = 0; i < stops.Count; i++)
+                order.Add(new KeyValuePair<int, VisualElement>(i, stops[i]));
+            order.Sort((a, b) =>
+            {
+                int index = a.Value.TabIndex.CompareTo(b.Value.TabIndex);
+                return index != 0 ? index : a.Key.CompareTo(b.Key);
+            });
+            int current = -1;
+            for (int i = 0; i < order.Count; i++)
+                if (ReferenceEquals(order[i].Value, _focused))
+                    current = i;
+            int next = current < 0
+                ? (forward ? 0 : order.Count - 1)
+                : (current + (forward ? 1 : order.Count - 1)) % order.Count;
+            SetFocus(order[next].Value, true, NavigationMethod.Tab, null);
+        }
+
+        static void CollectTabStops(VisualElement element, List<VisualElement> stops)
+        {
+            if (element == null || !element.Visible || !element.Enabled)
+                return;
+            if (element.Focusable && element.IsTabStop)
+                stops.Add(element);
+            IReadOnlyList<VisualElement> children = element.VisualChildren;
+            for (int i = 0; i < children.Count; i++)
+                CollectTabStops(children[i], stops);
         }
 
         static int _openOverlayFlags;
@@ -796,6 +995,12 @@ namespace Acrux.Core
                     contextMenu.Open(current, pointer);
                     return;
                 }
+                Flyout contextFlyout = current.ContextFlyout;
+                if (contextFlyout != null && current.IsEffectivelyEnabled)
+                {
+                    contextFlyout.ShowAt(current);
+                    return;
+                }
             }
         }
 
@@ -815,7 +1020,7 @@ namespace Acrux.Core
         {
             for (VisualElement current = element; current != null; current = current.Parent)
             {
-                if (current.AcceptsKeyboardFocus)
+                if (current.Focusable)
                     return current;
             }
             return null;
@@ -830,13 +1035,32 @@ namespace Acrux.Core
                 if (!ReferenceEquals(ancestor, ResolveInputRoot())) return false;
             }
             if (element != null && (!element.Visible || !element.IsEffectivelyEnabled ||
-                                    !element.AcceptsKeyboardFocus))
+                                    !element.Focusable))
                 return false;
-            SetFocus(element, focusVisible);
+            SetFocus(element, focusVisible, NavigationMethod.Unspecified, null);
+            return true;
+        }
+
+        /// <summary>Focuses an element inside an open overlay (a flyout's content), which Focus refuses as it is outside the
+        /// tree: its owner chain must still reach the input root.</summary>
+        internal bool FocusOverlayContent(VisualElement element)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            if (!ReferenceEquals(root, ResolveInputRoot()) || !element.Visible || !element.IsEffectivelyEnabled || !element.Focusable)
+                return false;
+            SetFocus(element, false, NavigationMethod.Unspecified, null);
             return true;
         }
 
         void SetFocus(VisualElement element, bool focusVisible)
+        {
+            SetFocus(element, focusVisible, NavigationMethod.Unspecified, null);
+        }
+
+        // Moves focus, raising LostFocus on the element that had it and GotFocus on the one taking it (both bubbling).
+        void SetFocus(VisualElement element, bool focusVisible, NavigationMethod method, IInputSource input)
         {
             if (ReferenceEquals(_focused, element))
             {
@@ -849,6 +1073,7 @@ namespace Acrux.Core
                 _focused.IsFocused = false;
                 _focused.IsFocusVisible = false;
             }
+            VisualElement lost = _focused;
             ClearFocusWithinPath();
             _focused = element;
             if (_focused != null)
@@ -857,6 +1082,58 @@ namespace Acrux.Core
                 _focused.IsFocusVisible = focusVisible;
                 SetFocusWithinPath(_focused);
             }
+            if (lost != null)
+                VisualElement.Bubble(lost, VisualElement.LostFocusEvent, new RoutedEventArgs(VisualElement.LostFocusEvent, lost),
+                    VisualElement.RaiseLostFocusOn);
+            if (element != null && ReferenceEquals(_focused, element))
+                VisualElement.Bubble(element, VisualElement.GotFocusEvent,
+                    new GotFocusEventArgs(VisualElement.GotFocusEvent, element, method, input == null ? KeyModifiers.None : Modifiers(input)),
+                    VisualElement.RaiseGotFocusOn);
+        }
+
+        static KeyModifiers Modifiers(IInputSource input)
+        {
+            KeyModifiers modifiers = KeyModifiers.None;
+            if (input.IsKeyPressed(Key.Shift) || input.IsKeyPressed(Key.LeftShift) || input.IsKeyPressed(Key.RightShift))
+                modifiers |= KeyModifiers.Shift;
+            if (input.IsKeyPressed(Key.Control) || input.IsKeyPressed(Key.LeftControl) || input.IsKeyPressed(Key.RightControl))
+                modifiers |= KeyModifiers.Control;
+            if (input.IsKeyPressed(Key.Alt) || input.IsKeyPressed(Key.LeftAlt) || input.IsKeyPressed(Key.RightAlt))
+                modifiers |= KeyModifiers.Alt;
+            return modifiers;
+        }
+
+        // Raises KeyUp for the keys released since the last pass and KeyDown for the ones newly pressed, then TextInput,
+        // on the focused element; true when a handler handled one (the control then skips this pass's keys).
+        bool RaiseKeyboardEvents(IInputSource input)
+        {
+            _pressedKeys.Clear();
+            input.GetPressedKeys(_pressedKeys);
+            VisualElement focused = _focused != null && _focused.Visible && _focused.IsEffectivelyEnabled ? _focused : null;
+            bool handled = false;
+            KeyModifiers modifiers = Modifiers(input);
+            if (focused != null)
+            {
+                foreach (Key key in _heldKeys)
+                    if (!_pressedKeys.Contains(key))
+                        VisualElement.Bubble(focused, VisualElement.KeyUpEvent,
+                            new KeyEventArgs(VisualElement.KeyUpEvent, focused, key, modifiers), VisualElement.RaiseKeyUpOn);
+                for (int i = 0; i < _pressedKeys.Count; i++)
+                    if (!_heldKeys.Contains(_pressedKeys[i]))
+                        handled |= VisualElement.Bubble(focused, VisualElement.KeyDownEvent,
+                            new KeyEventArgs(VisualElement.KeyDownEvent, focused, _pressedKeys[i], modifiers), VisualElement.RaiseKeyDownOn);
+                var text = new System.Text.StringBuilder();
+                foreach (char character in input.TextInput)
+                    if (!char.IsControl(character))
+                        text.Append(character);
+                if (text.Length > 0)
+                    handled |= VisualElement.Bubble(focused, VisualElement.TextInputEvent,
+                        new TextInputEventArgs(VisualElement.TextInputEvent, focused, text.ToString()), VisualElement.RaiseTextInputOn);
+            }
+            _heldKeys.Clear();
+            for (int i = 0; i < _pressedKeys.Count; i++)
+                _heldKeys.Add(_pressedKeys[i]);
+            return handled;
         }
 
         // Moves :pointerover to the path under element, touching only the elements the pointer left or entered, like
@@ -946,13 +1223,49 @@ namespace Acrux.Core
 
         void NotifyPointerCaptureLost()
         {
+            VisualElement captured = _captured;
+            _captured = null;
+            if (captured != null && !ReferenceEquals(captured, _pressed) && !ReferenceEquals(captured, _middlePressed) &&
+                !ReferenceEquals(captured, _secondaryPressed))
+                captured.RaisePointerCaptureLost();
             if (_pressed != null)
-                _pressed.PointerCaptureLost();
+                CaptureLost(_pressed);
             if (_middlePressed != null && !ReferenceEquals(_middlePressed, _pressed))
-                _middlePressed.PointerCaptureLost();
+                CaptureLost(_middlePressed);
             if (_secondaryPressed != null && !ReferenceEquals(_secondaryPressed, _pressed) &&
                 !ReferenceEquals(_secondaryPressed, _middlePressed))
-                _secondaryPressed.PointerCaptureLost();
+                CaptureLost(_secondaryPressed);
+        }
+
+        static void CaptureLost(VisualElement element)
+        {
+            element.PointerCaptureLostCore();
+            element.RaisePointerCaptureLost();
+        }
+
+        static PointerPointProperties PointerProperties(IInputSource input, PointerUpdateKind kind)
+        {
+            return new PointerPointProperties(input.IsPrimaryButtonPressed(), input.IsSecondaryButtonPressed(), input.IsMiddleButtonPressed(), kind);
+        }
+
+        // Avalonia's PointerPressed, bubbling from the element under the pointer after its own handling.
+        void RaisePointerPressed(VisualElement hit, IInputSource input, Vector2 pointer, PointerUpdateKind kind, int clickCount)
+        {
+            if (hit == null)
+                return;
+            VisualElement.Bubble(hit, VisualElement.PointerPressedEvent,
+                WithPointer(new PointerPressedEventArgs(VisualElement.PointerPressedEvent, hit, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, clickCount)),
+                VisualElement.RaisePointerPressedOn);
+        }
+
+        // Avalonia's PointerReleased, bubbling from the element the button went down on.
+        void RaisePointerReleased(VisualElement pressed, IInputSource input, Vector2 pointer, PointerUpdateKind kind, MouseButton button)
+        {
+            if (pressed == null)
+                return;
+            VisualElement.Bubble(pressed, VisualElement.PointerReleasedEvent,
+                WithPointer(new PointerReleasedEventArgs(VisualElement.PointerReleasedEvent, pressed, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, button)),
+                VisualElement.RaisePointerReleasedOn);
         }
 
         // Keyboard/modal handlers can also query the pointer; all consumers must

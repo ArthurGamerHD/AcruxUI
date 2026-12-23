@@ -9,7 +9,71 @@ namespace Acrux.Layout
 {
     public sealed class Grid : Panel
     {
-        protected override void DrawSelf(Acrux.Rendering.RenderContext context) { DrawBackground(context); }
+        /// <summary>Grid.ColumnSpacing: the gap between columns, in layout units.</summary>
+        public static readonly StyledProperty<float> ColumnSpacingProperty =
+            StyledProperty.Register<Grid, float>(nameof(ColumnSpacing), 0f, UiInvalidation.Measure);
+        /// <summary>Grid.RowSpacing: the gap between rows, in layout units.</summary>
+        public static readonly StyledProperty<float> RowSpacingProperty =
+            StyledProperty.Register<Grid, float>(nameof(RowSpacing), 0f, UiInvalidation.Measure);
+        /// <summary>Grid.ShowGridLines: draws the column and row boundaries, to debug a layout.</summary>
+        public static readonly StyledProperty<bool> ShowGridLinesProperty =
+            StyledProperty.Register<Grid, bool>(nameof(ShowGridLines), false, UiInvalidation.Render);
+
+        static readonly Color GridLineColor = new Color(255, 255, 0, 200);
+        float[] _columnEdges;
+        float[] _rowEdges;
+
+        /// <summary>The gap between columns; a child spanning columns covers the gaps between them.</summary>
+        public float ColumnSpacing
+        {
+            get { return GetValue(ColumnSpacingProperty); }
+            set { SetValue(ColumnSpacingProperty, Math.Max(0f, value)); }
+        }
+
+        /// <summary>The gap between rows; a child spanning rows covers the gaps between them.</summary>
+        public float RowSpacing
+        {
+            get { return GetValue(RowSpacingProperty); }
+            set { SetValue(RowSpacingProperty, Math.Max(0f, value)); }
+        }
+
+        /// <summary>Whether the column and row boundaries are drawn (dashed yellow lines), to see a layout.</summary>
+        public bool ShowGridLines
+        {
+            get { return GetValue(ShowGridLinesProperty); }
+            set { SetValue(ShowGridLinesProperty, value); }
+        }
+
+        int ColumnCount => _columnLayout != null ? _columnLayout.Length : Columns.Length;
+        int RowCount => _rowLayout != null ? _rowLayout.Length : Rows.Length;
+        float ColumnGaps => Math.Max(0, ColumnCount - 1) * ColumnSpacing;
+        float RowGaps => Math.Max(0, RowCount - 1) * RowSpacing;
+
+        protected override void DrawSelf(Acrux.Rendering.RenderContext context)
+        {
+            DrawBackground(context);
+            if (!ShowGridLines)
+                return;
+            RectangleF bounds = Bounds;
+            DrawGridLines(context, _columnEdges, true, bounds);
+            DrawGridLines(context, _rowEdges, false, bounds);
+        }
+
+        static void DrawGridLines(Acrux.Rendering.RenderContext context, float[] edges, bool vertical, RectangleF bounds)
+        {
+            if (edges == null)
+                return;
+            const float Dash = 4f;
+            float length = vertical ? bounds.Height : bounds.Width;
+            for (int i = 0; i < edges.Length; i++)
+                for (float at = 0f; at < length; at += Dash * 2f)
+                {
+                    float dash = Math.Min(Dash, length - at);
+                    context.FillRectangle(vertical
+                        ? new RectangleF(edges[i], bounds.Y + at, 1f, dash)
+                        : new RectangleF(bounds.X + at, edges[i], dash, 1f), GridLineColor);
+                }
+        }
         sealed class Placement
         {
             public int Column;
@@ -127,6 +191,17 @@ namespace Acrux.Layout
         /// </summary>
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            // The cells are measured in the room the gaps leave, and the gaps added back.
+            float columnGaps = ColumnGaps;
+            float rowGaps = RowGaps;
+            if (columnGaps <= 0f && rowGaps <= 0f)
+                return MeasureCells(availableSize);
+            Vector2 cells = MeasureCells(new Vector2(Math.Max(0f, availableSize.X - columnGaps), Math.Max(0f, availableSize.Y - rowGaps)));
+            return new Vector2(Math.Min(availableSize.X, cells.X + columnGaps), Math.Min(availableSize.Y, cells.Y + rowGaps));
+        }
+
+        Vector2 MeasureCells(Vector2 availableSize)
+        {
             if (_columnLayout != null || _rowLayout != null)
                 return MeasureDefinitions(availableSize);
 
@@ -186,6 +261,9 @@ namespace Acrux.Layout
 
         protected override void ArrangeChildren(RectangleF bounds)
         {
+            float columnSpacing = ColumnSpacing;
+            float rowSpacing = RowSpacing;
+            bounds = new RectangleF(bounds.X, bounds.Y, Math.Max(0f, bounds.Width - ColumnGaps), Math.Max(0f, bounds.Height - RowGaps));
             float[] resolvedColumns = _columnLayout == null
                 ? null
                 : ResolveDefinitionSizes(
@@ -202,15 +280,40 @@ namespace Acrux.Layout
                 if (!child.Visible)
                     continue;
                 Placement placement = GetPlacement(child, i);
-                child.ArrangeInSlot(GetCellBounds(
+                RectangleF cell = GetCellBounds(
                     bounds,
                     placement.Column,
                     placement.Row,
                     placement.ColumnSpan,
                     placement.RowSpan,
                     resolvedColumns,
-                    resolvedRows));
+                    resolvedRows);
+                // Each cell moves past the gaps before it; a span covers the gaps inside it.
+                int columns = Math.Max(1, Math.Min(placement.ColumnSpan, ColumnCount - placement.Column));
+                int rows = Math.Max(1, Math.Min(placement.RowSpan, RowCount - placement.Row));
+                cell.X += placement.Column * columnSpacing;
+                cell.Y += placement.Row * rowSpacing;
+                cell.Width += (columns - 1) * columnSpacing;
+                cell.Height += (rows - 1) * rowSpacing;
+                child.ArrangeInSlot(cell);
             }
+            _columnEdges = Edges(ColumnCount, columnSpacing, index =>
+                resolvedColumns == null ? GetSegmentStart(bounds.X, bounds.Width, Columns, index) : GetAbsoluteSegmentStart(bounds.X, resolvedColumns, index));
+            _rowEdges = Edges(RowCount, rowSpacing, index =>
+                resolvedRows == null ? GetSegmentStart(bounds.Y, bounds.Height, Rows, index) : GetAbsoluteSegmentStart(bounds.Y, resolvedRows, index));
+            if (ShowGridLines)
+                Invalidate(UiInvalidation.Render);
+        }
+
+        // The boundaries between definitions, in the middle of the gaps.
+        static float[] Edges(int count, float spacing, Func<int, float> start)
+        {
+            if (count <= 1)
+                return null;
+            var edges = new float[count - 1];
+            for (int i = 1; i < count; i++)
+                edges[i - 1] = start(i) + i * spacing - spacing * .5f;
+            return edges;
         }
 
         Vector2 MeasureDefinitions(Vector2 availableSize)

@@ -5,6 +5,7 @@ using Acrux.Core;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Rendering;
+using Acrux.Styling;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -91,6 +92,24 @@ namespace Acrux.Controls
         public static readonly StyledProperty<TextTrimming> TextTrimmingProperty =
             StyledProperty.Register<TextBlock, TextTrimming>(
                 nameof(TextTrimming), TextTrimming.None, UiInvalidation.Measure);
+        /// <summary>TextBlock.FontWeight: Bold uses the family's "-Bold" variant (Space Engineers has no synthetic bold).</summary>
+        public static readonly StyledProperty<FontWeight> FontWeightProperty =
+            StyledProperty.Register<TextBlock, FontWeight>(nameof(FontWeight), FontWeight.Normal, UiInvalidation.Measure);
+        /// <summary>TextBlock.FontStyle: Italic uses the family's "-Italic" variant.</summary>
+        public static readonly StyledProperty<FontStyle> FontStyleProperty =
+            StyledProperty.Register<TextBlock, FontStyle>(nameof(FontStyle), FontStyle.Normal, UiInvalidation.Measure);
+        public static readonly StyledProperty<TextDecorationCollection> TextDecorationsProperty =
+            StyledProperty.Register<TextBlock, TextDecorationCollection>(nameof(TextDecorations), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+            StyledProperty.Register<TextBlock, BackgroundBrush>(nameof(Background), null, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> PaddingProperty =
+            StyledProperty.Register<TextBlock, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<float> LineHeightProperty =
+            StyledProperty.Register<TextBlock, float>(nameof(LineHeight), float.NaN, UiInvalidation.Measure);
+        public static readonly StyledProperty<float> LineSpacingProperty =
+            StyledProperty.Register<TextBlock, float>(nameof(LineSpacing), 0f, UiInvalidation.Measure);
+        public static readonly StyledProperty<int> MaxLinesProperty =
+            StyledProperty.Register<TextBlock, int>(nameof(MaxLines), 0, UiInvalidation.Measure);
         const string Ellipsis = "\u2026";
 
         InlineCollection _inlines;
@@ -123,6 +142,8 @@ namespace Acrux.Controls
         string _wrappedText;
         string _wrappedSource;
         string _wrappedFont;
+        int _wrappedMaxLines;
+        int _trimmedMaxLines;
         float _wrappedScale = -1f;
         float _wrappedWidth = -1f;
         float _measureWrapWidth = -1f;
@@ -187,6 +208,87 @@ namespace Acrux.Controls
             set { SetValue(TextTrimmingProperty, value); }
         }
 
+        public FontWeight FontWeight
+        {
+            get { return GetValue(FontWeightProperty); }
+            set { SetValue(FontWeightProperty, value); }
+        }
+
+        public FontStyle FontStyle
+        {
+            get { return GetValue(FontStyleProperty); }
+            set { SetValue(FontStyleProperty, value); }
+        }
+
+        /// <summary>Lines drawn under or through the text (TextDecorations.Underline, TextDecorations.Strikethrough).</summary>
+        public TextDecorationCollection TextDecorations
+        {
+            get { return GetValue(TextDecorationsProperty); }
+            set { SetValue(TextDecorationsProperty, value); }
+        }
+
+        /// <summary>The brush filling the text block's bounds behind the text.</summary>
+        public BackgroundBrush Background
+        {
+            get { return GetValue(BackgroundProperty); }
+            set { SetValue(BackgroundProperty, value); }
+        }
+
+        /// <summary>Space between the bounds and the text: left, top, right, bottom.</summary>
+        public Vector4 Padding
+        {
+            get { return GetValue(PaddingProperty); }
+            set { SetValue(PaddingProperty, value); }
+        }
+
+        /// <summary>The height of each line, in layout units; NaN (the default) uses the font's own line height.</summary>
+        public float LineHeight
+        {
+            get { return GetValue(LineHeightProperty); }
+            set { SetValue(LineHeightProperty, value); }
+        }
+
+        /// <summary>Extra space between lines, in layout units (0 by default).</summary>
+        public float LineSpacing
+        {
+            get { return GetValue(LineSpacingProperty); }
+            set { SetValue(LineSpacingProperty, value); }
+        }
+
+        /// <summary>
+        /// The most lines shown (0, the default, for no limit); with <see cref="TextTrimming"/>, the last line shown ends
+        /// with an ellipsis when text was cut.
+        /// </summary>
+        public int MaxLines
+        {
+            get { return GetValue(MaxLinesProperty); }
+            set { SetValue(MaxLinesProperty, value); }
+        }
+
+        // The font text is measured and drawn with: the family's variant for FontWeight and FontStyle.
+        string RenderFont => FontResolver.Resolve(FontFamily, FontWeight, FontStyle);
+
+        RectangleF ContentBounds
+        {
+            get
+            {
+                Vector4 padding = Padding;
+                RectangleF bounds = Bounds;
+                return new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
+                    Math.Max(0f, bounds.Width - padding.X - padding.Z), Math.Max(0f, bounds.Height - padding.Y - padding.W));
+            }
+        }
+
+        // Plain text is drawn one sprite per line when lines need placing themselves (a line height, spacing, decorations).
+        bool UsesLineLayout
+        {
+            get
+            {
+                TextDecorationCollection decorations = TextDecorations;
+                return !float.IsNaN(LineHeight) || LineSpacing != 0f || decorations != null && decorations.Count > 0;
+            }
+        }
+
         /// <summary>TextBlock.Inlines: styled runs laid out as one wrapping text flow, replacing Text.</summary>
         public InlineCollection Inlines
         {
@@ -209,23 +311,72 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            Vector4 padding = Padding;
+            float paddingWidth = padding.X + padding.Z;
+            float paddingHeight = padding.Y + padding.W;
+            var inner = new Vector2(Math.Max(0f, availableSize.X - paddingWidth), Math.Max(0f, availableSize.Y - paddingHeight));
+            Vector2 content;
             if (HasInlines)
-                return MeasureInlines(availableSize);
-            string text = TextProvider != null ? TextProvider() : Text;
-            if (string.IsNullOrEmpty(text))
+                content = MeasureInlines(inner);
+            else
+            {
+                string text = TextProvider != null ? TextProvider() : Text;
+                if (string.IsNullOrEmpty(text))
+                    content = Vector2.Zero;
+                else
+                {
+                    text = GetDisplayText(text, inner.X);
+                    Vector2 measured = MeasureBlock(text);
+                    content = new Vector2(
+                        Math.Min(inner.X, Math.Max(0f, measured.X)),
+                        Math.Min(inner.Y, Math.Max(0f, measured.Y)));
+                    _measureWrapWidth = inner.X;
+                    _measuredTextWidth = content.X;
+                }
+            }
+            if (content == Vector2.Zero && paddingWidth == 0f && paddingHeight == 0f)
                 return Vector2.Zero;
-            text = GetDisplayText(text, availableSize.X);
-            Vector2 measured = TextMetrics?.Measure(FontFamily, text, FontSize) ?? Vector2.Zero;
-            var desired = new Vector2(
-                Math.Min(availableSize.X, Math.Max(0f, measured.X)),
-                Math.Min(availableSize.Y, Math.Max(0f, measured.Y)));
-            _measureWrapWidth = availableSize.X;
-            _measuredTextWidth = desired.X;
-            return desired;
+            return new Vector2(Math.Min(availableSize.X, content.X + paddingWidth), Math.Min(availableSize.Y, content.Y + paddingHeight));
+        }
+
+        // The size of display text: one measurement of the whole text, or line by line with LineHeight/LineSpacing.
+        Vector2 MeasureBlock(string text)
+        {
+            if (TextMetrics == null)
+                return Vector2.Zero;
+            string font = RenderFont;
+            if (!UsesLineLayout)
+                return TextMetrics.Measure(font, text, FontSize);
+            string[] lines = text.Split('\n');
+            float width = 0f;
+            for (int i = 0; i < lines.Length; i++)
+                width = Math.Max(width, TextMetrics.Measure(font, lines[i], FontSize).X);
+            return new Vector2(width, lines.Length * LineAdvance(font) - LineGap());
+        }
+
+        float FontLineHeight(string font)
+        {
+            return TextMetrics == null ? 0f : TextMetrics.Measure(font, "X", FontSize).Y;
+        }
+
+        // The distance from one line's top to the next one's.
+        float LineAdvance(string font)
+        {
+            float lineHeight = LineHeight;
+            return (float.IsNaN(lineHeight) || lineHeight <= 0f ? FontLineHeight(font) : lineHeight) + LineSpacing;
+        }
+
+        // The spacing after the last line, which takes no room.
+        float LineGap()
+        {
+            return LineSpacing;
         }
 
         protected override void DrawSelf(RenderContext context)
         {
+            BackgroundBrush background = Background;
+            if (background != null)
+                context.Fill(Bounds, background);
             if (HasInlines)
             {
                 DrawInlines(context);
@@ -235,10 +386,15 @@ namespace Acrux.Controls
             text = GetDisplayText(text, DrawWrapWidth());
             HorizontalAlignment horizontal = NormalizeHorizontal(TextAlignment);
             VerticalAlignment vertical = NormalizeVertical(VerticalTextAlignment);
-            Vector2 position = ResolveTextPosition(horizontal, vertical);
             Color color = ColorProvider?.Invoke() ?? Foreground;
+            if (UsesLineLayout && !string.IsNullOrEmpty(text))
+            {
+                DrawLines(context, text, horizontal, vertical, color);
+                return;
+            }
+            Vector2 position = ResolveTextPosition(horizontal, vertical);
             context.Text(
-                FontFamily,
+                RenderFont,
                 text,
                 position,
                 FontSize,
@@ -248,12 +404,50 @@ namespace Acrux.Controls
                 TextOptions.GetDropShadow(this));
         }
 
+        // Draws each line at its own place (LineHeight, LineSpacing), with its decorations.
+        void DrawLines(RenderContext context, string text, HorizontalAlignment horizontal, VerticalAlignment vertical, Color color)
+        {
+            string font = RenderFont;
+            string[] lines = text.Split('\n');
+            float advance = LineAdvance(font);
+            float fontLine = FontLineHeight(font);
+            float slot = advance - LineSpacing;
+            float blockHeight = lines.Length * advance - LineGap();
+            RectangleF content = ContentBounds;
+            float top = vertical == VerticalAlignment.Center
+                ? content.Center.Y - blockHeight * .5f
+                : vertical == VerticalAlignment.Bottom ? content.Bottom - blockHeight : content.Y;
+            float anchor = horizontal == HorizontalAlignment.Center
+                ? content.Center.X
+                : horizontal == HorizontalAlignment.Right ? content.Right : content.X;
+            bool shadow = TextOptions.GetDropShadow(this);
+            TextDecorationCollection decorations = TextDecorations;
+            bool underline = decorations != null && decorations.Has(TextDecorationLocation.Underline);
+            bool strikethrough = decorations != null && decorations.Has(TextDecorationLocation.Strikethrough);
+            float thickness = Math.Max(1f, FontSize * 2f);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                float lineTop = top + i * advance + (slot - fontLine) * .5f;
+                context.Text(font, lines[i], new Vector2(anchor, lineTop), FontSize, color, horizontal, VerticalAlignment.Top, shadow);
+                if ((!underline && !strikethrough) || TextMetrics == null || lines[i].Length == 0)
+                    continue;
+                float width = TextMetrics.Measure(font, lines[i].TrimEnd(), FontSize).X;
+                float left = horizontal == HorizontalAlignment.Center
+                    ? anchor - width * .5f
+                    : horizontal == HorizontalAlignment.Right ? anchor - width : anchor;
+                if (underline)
+                    context.FillRectangle(new RectangleF(left, lineTop + fontLine - thickness, width, thickness), color);
+                if (strikethrough)
+                    context.FillRectangle(new RectangleF(left, lineTop + fontLine * .5f - thickness * .5f, width, thickness), color);
+            }
+        }
+
         // Wrapped text arranged at its own measured width (a tooltip, a left-aligned block) keeps the lines it was
         // measured with: wrapping again at that width can break one line more by a rounding of the widest line, and
         // the extra line, centred, spills over the padding.
         float DrawWrapWidth()
         {
-            float width = Bounds.Width;
+            float width = ContentBounds.Width;
             if (TextWrapping == TextWrapping.Wrap && _measuredTextWidth >= 0f && width < _measureWrapWidth &&
                 width >= _measuredTextWidth - 1f)
                 return _measureWrapWidth;
@@ -267,19 +461,23 @@ namespace Acrux.Controls
                 return GetTrimmedText(text, width);
             if (TextMetrics == null ||
                 float.IsPositiveInfinity(width) || width >= float.MaxValue * 0.5f)
-                return text;
+                return LimitLines(text, width);
             width = Math.Max(1f, width);
+            string font = RenderFont;
+            int maxLines = MaxLines;
             if (string.Equals(_wrappedSource, text, StringComparison.Ordinal) &&
-                string.Equals(_wrappedFont, FontFamily, StringComparison.Ordinal) &&
+                string.Equals(_wrappedFont, font, StringComparison.Ordinal) &&
+                _wrappedMaxLines == maxLines &&
                 Math.Abs(_wrappedScale - FontSize) < 0.0001f &&
                 Math.Abs(_wrappedWidth - width) < 0.5f)
                 return _wrappedText ?? string.Empty;
 
             _wrappedSource = text;
-            _wrappedFont = FontFamily;
+            _wrappedFont = font;
+            _wrappedMaxLines = maxLines;
             _wrappedScale = FontSize;
             _wrappedWidth = width;
-            _wrappedText = Wrap(text, width);
+            _wrappedText = LimitLines(Wrap(text, width), width);
             return _wrappedText;
         }
 
@@ -288,22 +486,45 @@ namespace Acrux.Controls
             TextTrimming trimming = TextTrimming;
             if (trimming == TextTrimming.None || TextMetrics == null || text.Length == 0 ||
                 float.IsPositiveInfinity(width) || width >= float.MaxValue * 0.5f)
-                return text;
+                return LimitLines(text, width);
             width = Math.Max(0f, width);
+            string font = RenderFont;
+            int maxLines = MaxLines;
             if (string.Equals(_trimmedSource, text, StringComparison.Ordinal) &&
-                string.Equals(_trimmedFont, FontFamily, StringComparison.Ordinal) &&
+                string.Equals(_trimmedFont, font, StringComparison.Ordinal) &&
+                _trimmedMaxLines == maxLines &&
                 _trimmedMode == trimming &&
                 Math.Abs(_trimmedScale - FontSize) < 0.0001f &&
                 Math.Abs(_trimmedWidth - width) < 0.5f)
                 return _trimmedText ?? string.Empty;
 
             _trimmedSource = text;
-            _trimmedFont = FontFamily;
+            _trimmedFont = font;
+            _trimmedMaxLines = maxLines;
             _trimmedMode = trimming;
             _trimmedScale = FontSize;
             _trimmedWidth = width;
-            _trimmedText = Trim(text, width, trimming);
+            _trimmedText = LimitLines(Trim(text, width, trimming), width);
             return _trimmedText;
+        }
+
+        // Keeps the first MaxLines lines; with trimming on, the last one kept ends with an ellipsis.
+        string LimitLines(string text, float width)
+        {
+            int maxLines = MaxLines;
+            if (maxLines <= 0 || string.IsNullOrEmpty(text))
+                return text;
+            string[] lines = text.Split('\n');
+            if (lines.Length <= maxLines)
+                return text;
+            string last = lines[maxLines - 1];
+            if (TextTrimming != TextTrimming.None && TextMetrics != null && !float.IsPositiveInfinity(width))
+            {
+                string cut = Trim(last + " " + lines[maxLines], Math.Max(0f, width), TextTrimming);
+                last = cut.EndsWith(Ellipsis, StringComparison.Ordinal) ? cut : last.TrimEnd() + Ellipsis;
+            }
+            lines[maxLines - 1] = last;
+            return string.Join("\n", lines, 0, maxLines);
         }
 
         const float FitTolerance = 0.05f;
@@ -415,33 +636,34 @@ namespace Acrux.Controls
 
         float MeasureWidth(string value)
         {
-            return TextMetrics.Measure(FontFamily, value, FontSize).X;
+            return TextMetrics.Measure(RenderFont, value, FontSize).X;
         }
 
         Vector2 ResolveTextPosition(
             HorizontalAlignment horizontalAlignment,
             VerticalAlignment verticalAlignment)
         {
-            float x = Bounds.X;
-            float y = Bounds.Y;
+            RectangleF content = ContentBounds;
+            float x = content.X;
+            float y = content.Y;
 
             switch (horizontalAlignment)
             {
                 case HorizontalAlignment.Center:
-                    x = Bounds.Center.X;
+                    x = content.Center.X;
                     break;
                 case HorizontalAlignment.Right:
-                    x = Bounds.Right;
+                    x = content.Right;
                     break;
             }
 
             switch (verticalAlignment)
             {
                 case VerticalAlignment.Center:
-                    y = Bounds.Center.Y;
+                    y = content.Center.Y;
                     break;
                 case VerticalAlignment.Bottom:
-                    y = Bounds.Bottom;
+                    y = content.Bottom;
                     break;
             }
 
@@ -469,6 +691,7 @@ namespace Acrux.Controls
                 base.ArrangeChildren(bounds);
                 return;
             }
+            bounds = ContentBounds;
             if (Math.Abs(_inlineLayoutWidth - bounds.Width) > 0.5f)
                 LayoutPieces(TextWrapping == TextWrapping.Wrap ? bounds.Width : float.PositiveInfinity);
             for (int i = 0; i < _pieces.Count; i++)
@@ -488,7 +711,7 @@ namespace Acrux.Controls
                 InlinePiece piece = _pieces[i];
                 if (piece.Text == null)
                     continue;
-                RectangleF rect = Offset(piece.Rect, Bounds.Position);
+                RectangleF rect = Offset(piece.Rect, ContentBounds.Position);
                 Color color = piece.Style.ColorSet ? piece.Style.Color : foreground;
                 context.Text(piece.Style.Family, piece.Text, rect.Position, piece.Style.Size, color,
                     HorizontalAlignment.Left, VerticalAlignment.Top, shadow);
@@ -515,9 +738,15 @@ namespace Acrux.Controls
                 Family = FontFamily,
                 Size = FontSize,
                 Color = Foreground,
-                Weight = FontWeight.Normal,
-                Style = FontStyle.Normal
+                Weight = FontWeight,
+                Style = FontStyle
             };
+            TextDecorationCollection decorations = TextDecorations;
+            if (decorations != null)
+            {
+                root.Underline = decorations.Has(TextDecorationLocation.Underline);
+                root.Strikethrough = decorations.Has(TextDecorationLocation.Strikethrough);
+            }
             Collect(_inlines, root, children);
             for (int i = _inlineChildren.Count - 1; i >= 0; i--)
                 if (!children.Contains(_inlineChildren[i]))

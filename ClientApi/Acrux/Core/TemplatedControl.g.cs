@@ -5,31 +5,111 @@ namespace Acrux.Core
     {
         protected internal TemplatedControl(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ControlTemplate> TemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ControlTemplate>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m0());
-        public global::Acrux.Styling.ControlTemplate Template { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplate>(__UiBridge_Acrux_Core_TemplatedControl.m1(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal void EnsureTemplateApplied()  { __UiBridge_Acrux_Core_TemplatedControl.m5(Native); }
-        protected virtual void OnApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m7(Native); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m3());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m4());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> PaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m5());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> FontSizeProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FontFamilyProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m8());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Documents.FontWeight> FontWeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Documents.FontWeight>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Documents.FontStyle> FontStyleProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Documents.FontStyle>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m10());
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Core_TemplatedControl.m11(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m12(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Core_TemplatedControl.m13(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m14(Native, value); } }
+        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Core_TemplatedControl.m15(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m16(Native, value); } }
+        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Core_TemplatedControl.m17(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m18(Native, value); } }
+        public global::VRageMath.Vector4 Padding { get { return __UiBridge_Acrux_Core_TemplatedControl.m19(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m20(Native, value); } }
+        public global::VRageMath.Color Foreground { get { return __UiBridge_Acrux_Core_TemplatedControl.m21(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m22(Native, value); } }
+        public float FontSize { get { return __UiBridge_Acrux_Core_TemplatedControl.m23(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m24(Native, value); } }
+        public string FontFamily { get { return __UiBridge_Acrux_Core_TemplatedControl.m25(Native); } set { __UiBridge_Acrux_Core_TemplatedControl.m26(Native, value); } }
+        public global::Acrux.Controls.Documents.FontWeight FontWeight { get { return (global::Acrux.Controls.Documents.FontWeight)(__UiBridge_Acrux_Core_TemplatedControl.m27(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m28(Native, (int)(value)); } }
+        public global::Acrux.Controls.Documents.FontStyle FontStyle { get { return (global::Acrux.Controls.Documents.FontStyle)(__UiBridge_Acrux_Core_TemplatedControl.m29(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m30(Native, (int)(value)); } }
+        public global::Acrux.Styling.ControlTemplate Template { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplate>(__UiBridge_Acrux_Core_TemplatedControl.m31(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m32(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal void EnsureTemplateApplied()  { __UiBridge_Acrux_Core_TemplatedControl.m35(Native); }
+        protected virtual void OnApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m37(Native); }
         protected TemplatedControl() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m10(this));
+            __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m40(this));
         }
-        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_152() { OnApplyTemplate(); }
+        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_219() { OnApplyTemplate(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object, object> m1;
-        internal static global::System.Action<object, object> m2;
-        internal static global::System.Action<object> m5;
-        internal static global::System.Action<object> m7;
-        internal static global::System.Func<object, object> m10;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object> m5;
+        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object> m7;
+        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object, object> m11;
+        internal static global::System.Action<object, object> m12;
+        internal static global::System.Func<object, global::VRageMath.Color> m13;
+        internal static global::System.Action<object, global::VRageMath.Color> m14;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m15;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m16;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m17;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m18;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m19;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m20;
+        internal static global::System.Func<object, global::VRageMath.Color> m21;
+        internal static global::System.Action<object, global::VRageMath.Color> m22;
+        internal static global::System.Func<object, float> m23;
+        internal static global::System.Action<object, float> m24;
+        internal static global::System.Func<object, string> m25;
+        internal static global::System.Action<object, string> m26;
+        internal static global::System.Func<object, int> m27;
+        internal static global::System.Action<object, int> m28;
+        internal static global::System.Func<object, int> m29;
+        internal static global::System.Action<object, int> m30;
+        internal static global::System.Func<object, object> m31;
+        internal static global::System.Action<object, object> m32;
+        internal static global::System.Action<object> m35;
+        internal static global::System.Action<object> m37;
+        internal static global::System.Func<object, object> m40;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_TemplateProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_Template");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.TemplatedControl.set_Template");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.EnsureTemplateApplied`0()");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnApplyTemplate`0()");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.ctor()#remote");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_BackgroundProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_BorderBrushProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_BorderThicknessProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_CornerRadiusProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_PaddingProperty");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_ForegroundProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_FontSizeProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_FontFamilyProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_FontWeightProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_FontStyleProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_Background");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.TemplatedControl.set_Background");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Core.TemplatedControl.get_BorderBrush");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Core.TemplatedControl.set_BorderBrush");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.get_BorderThickness");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.set_BorderThickness");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.get_CornerRadius");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.set_CornerRadius");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.get_Padding");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Core.TemplatedControl.set_Padding");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Core.TemplatedControl.get_Foreground");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Core.TemplatedControl.set_Foreground");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Core.TemplatedControl.get_FontSize");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Core.TemplatedControl.set_FontSize");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Core.TemplatedControl.get_FontFamily");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Core.TemplatedControl.set_FontFamily");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.TemplatedControl.get_FontWeight");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.TemplatedControl.set_FontWeight");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.TemplatedControl.get_FontStyle");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.TemplatedControl.set_FontStyle");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_Template");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.TemplatedControl.set_Template");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.EnsureTemplateApplied`0()");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnApplyTemplate`0()");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.ctor()#remote");
         }
     }
 }

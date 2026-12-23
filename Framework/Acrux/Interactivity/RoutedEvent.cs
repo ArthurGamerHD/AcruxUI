@@ -36,6 +36,38 @@ namespace Acrux.Interactivity
         public object Source { get; set; }
     }
 
+    /// <summary>Avalonia's CancelRoutedEventArgs: a routed event a handler can cancel.</summary>
+    public class CancelRoutedEventArgs : RoutedEventArgs
+    {
+        public CancelRoutedEventArgs()
+        {
+        }
+
+        public CancelRoutedEventArgs(RoutedEvent routedEvent, object source)
+            : base(routedEvent, source)
+        {
+        }
+
+        /// <summary>Set by a handler to cancel what the event announces.</summary>
+        public bool Cancel { get; set; }
+    }
+
+    /// <summary>Avalonia's VectorEventArgs: a routed event's vector (a Thumb drag's start point or movement).</summary>
+    public class VectorEventArgs : RoutedEventArgs
+    {
+        public VectorEventArgs()
+        {
+        }
+
+        public VectorEventArgs(RoutedEvent routedEvent, object source, VRageMath.Vector2 vector)
+            : base(routedEvent, source)
+        {
+            Vector = vector;
+        }
+
+        public VRageMath.Vector2 Vector { get; set; }
+    }
+
     /// <summary>
     /// RoutedEvent subset: events are raised on their source only (no tunnelling or bubbling yet), and class
     /// handlers see every raise of the event.

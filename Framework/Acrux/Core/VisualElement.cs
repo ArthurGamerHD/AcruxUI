@@ -4,6 +4,7 @@ using Acrux.Animation;
 using Acrux.Core.Binding;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
+using Acrux.Core.PropertySystem;
 using Acrux.Interactivity;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -35,15 +36,96 @@ namespace Acrux.Core
         IResourceProvider _resourceProvider;
         public VisualElement Parent { get; private set; }
 
+        /// <summary>Visual.VisualParent: the element this one is drawn in; for Acrux elements, its <see cref="Parent"/>.</summary>
+        public VisualElement VisualParent => Parent;
+
+        // The visual children in drawing order: by ZIndex, then in their own order. The list itself while no child sets a
+        // ZIndex, so the common case allocates nothing.
+        internal IReadOnlyList<VisualElement> ChildrenInZOrder()
+        {
+            IReadOnlyList<VisualElement> children = VisualChildren;
+            bool ordered = true;
+            for (int i = 0; i < children.Count && ordered; i++)
+                ordered = children[i].ZIndex == 0;
+            if (ordered)
+                return children;
+            var sorted = new List<KeyValuePair<int, VisualElement>>(children.Count);
+            for (int i = 0; i < children.Count; i++)
+                sorted.Add(new KeyValuePair<int, VisualElement>(i, children[i]));
+            sorted.Sort((a, b) =>
+            {
+                int z = a.Value.ZIndex.CompareTo(b.Value.ZIndex);
+                return z != 0 ? z : a.Key.CompareTo(b.Key);
+            });
+            var result = new List<VisualElement>(sorted.Count);
+            for (int i = 0; i < sorted.Count; i++)
+                result.Add(sorted[i].Value);
+            return result;
+        }
+
         // For overlay roots (popups, dropdowns, dialogs) that have no visual parent: the control that owns them, whose
         // styles and resources they inherit, like popup placement target.
-        internal VisualElement OverlayOwner { get; set; }
+        internal VisualElement OverlayOwner
+        {
+            get { return _overlayOwner; }
+            set
+            {
+                if (ReferenceEquals(_overlayOwner, value))
+                    return;
+                _overlayOwner = value;
+                RefreshLoaded();
+            }
+        }
+        VisualElement _overlayOwner;
 
         // The flyout last shown at this element (Flyout.ShowAt): the tree finds it here while it is open.
         internal Acrux.Controls.Primitives.Popup AttachedFlyout { get; set; }
 
         // The tree this element is the root of, set by VisualTree.
-        internal VisualTree RootTree { get; set; }
+        internal VisualTree RootTree
+        {
+            get { return _rootTree; }
+            set
+            {
+                if (ReferenceEquals(_rootTree, value))
+                    return;
+                _rootTree = value;
+                RefreshLoaded();
+            }
+        }
+        VisualTree _rootTree;
+
+        // Whether a VisualTree hosts this element: through its parents, the owners of the overlays it sits in and the
+        // owners of the windows it sits in.
+        bool ComputeLoaded()
+        {
+            for (VisualElement current = this; current != null;
+                 current = current.Parent ?? current._overlayOwner ?? (current as Acrux.Controls.Window)?.Owner)
+                if (current._rootTree != null)
+                    return true;
+            return false;
+        }
+
+        // Updates IsLoaded here and below, raising Loaded and Unloaded where it changes.
+        internal void RefreshLoaded()
+        {
+            SetLoadedTree(ComputeLoaded());
+        }
+
+        void SetLoadedTree(bool loaded)
+        {
+            if (IsLoaded == loaded && (_logicalChildren.Count == 0 || _logicalChildren[0].IsLoaded == loaded))
+                return;
+            SetLoaded(loaded);
+            for (int i = 0; i < _logicalChildren.Count; i++)
+                _logicalChildren[i].SetLoadedTree(loaded);
+            OnLoadedTreeChanged(loaded);
+        }
+
+        // Elements this one hosts outside its logical children (a window's owned windows).
+        internal virtual void OnLoadedTreeChanged(bool loaded)
+        {
+        }
 
         /// <summary>
         /// InputElement.Focus: gives this element keyboard focus in the tree that hosts it, through popups
@@ -188,6 +270,130 @@ namespace Acrux.Core
         /// <summary>Raised on each element the pointer leaves, after IsPointerOver turns off (direct, not bubbled).</summary>
         public event Action<object, PointerEventArgs> PointerExited;
 
+        public static readonly RoutedEvent<PointerPressedEventArgs> PointerPressedEvent =
+            RoutedEvent.Register<VisualElement, PointerPressedEventArgs>(nameof(PointerPressed), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerEventArgs> PointerMovedEvent =
+            RoutedEvent.Register<VisualElement, PointerEventArgs>(nameof(PointerMoved), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerReleasedEventArgs> PointerReleasedEvent =
+            RoutedEvent.Register<VisualElement, PointerReleasedEventArgs>(nameof(PointerReleased), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerCaptureLostEventArgs> PointerCaptureLostEvent =
+            RoutedEvent.Register<VisualElement, PointerCaptureLostEventArgs>(nameof(PointerCaptureLost), RoutingStrategies.Direct);
+
+        /// <summary>
+        /// A mouse button went down over this element (or one inside it); bubbles up from the element under the pointer,
+        /// after that element's own handling. The element pressed with the left button keeps the pointer until release.
+        /// </summary>
+        public event Action<object, PointerPressedEventArgs> PointerPressed;
+        /// <summary>The pointer moved over this element, or while this element holds it; bubbles.</summary>
+        public event Action<object, PointerEventArgs> PointerMoved;
+        /// <summary>A mouse button came up; raised on the element it went down on (which held the pointer), and bubbles.</summary>
+        public event Action<object, PointerReleasedEventArgs> PointerReleased;
+        /// <summary>This element stopped holding the pointer: its button came up, or the pointer was taken away (direct).</summary>
+        public event Action<object, PointerCaptureLostEventArgs> PointerCaptureLost;
+
+        protected virtual void OnPointerPressed(PointerPressedEventArgs e) { }
+        protected virtual void OnPointerMoved(PointerEventArgs e) { }
+        protected virtual void OnPointerReleased(PointerReleasedEventArgs e) { }
+        protected virtual void OnPointerCaptureLost(PointerCaptureLostEventArgs e) { }
+
+        internal static readonly Action<VisualElement, PointerPressedEventArgs> RaisePointerPressedOn =
+            (el, e) => { el.OnPointerPressed(e); Invoke(el.PointerPressed, el, e); };
+        internal static readonly Action<VisualElement, PointerEventArgs> RaisePointerMovedOn =
+            (el, e) => { el.OnPointerMoved(e); Invoke(el.PointerMoved, el, e); };
+        internal static readonly Action<VisualElement, PointerReleasedEventArgs> RaisePointerReleasedOn =
+            (el, e) => { el.OnPointerReleased(e); Invoke(el.PointerReleased, el, e); };
+
+        // Direct: only the element that held the pointer.
+        internal void RaisePointerCaptureLost()
+        {
+            var e = new PointerCaptureLostEventArgs(PointerCaptureLostEvent, this);
+            OnPointerCaptureLost(e);
+            Invoke(PointerCaptureLost, this, e);
+            PointerCaptureLostEvent.RaiseClassHandlers(this, e);
+        }
+
+        public static readonly RoutedEvent<KeyEventArgs> KeyDownEvent =
+            RoutedEvent.Register<VisualElement, KeyEventArgs>(nameof(KeyDown), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<KeyEventArgs> KeyUpEvent =
+            RoutedEvent.Register<VisualElement, KeyEventArgs>(nameof(KeyUp), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TextInputEventArgs> TextInputEvent =
+            RoutedEvent.Register<VisualElement, TextInputEventArgs>(nameof(TextInput), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<GotFocusEventArgs> GotFocusEvent =
+            RoutedEvent.Register<VisualElement, GotFocusEventArgs>(nameof(GotFocus), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> LostFocusEvent =
+            RoutedEvent.Register<VisualElement, RoutedEventArgs>(nameof(LostFocus), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerWheelEventArgs> PointerWheelChangedEvent =
+            RoutedEvent.Register<VisualElement, PointerWheelEventArgs>(nameof(PointerWheelChanged), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> TappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(Tapped), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> DoubleTappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(DoubleTapped), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<TappedEventArgs> RightTappedEvent =
+            RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(RightTapped), RoutingStrategies.Bubble);
+
+        /// <summary>
+        /// A key went down while this element (or one inside it) has focus; bubbles up from the focused element. Marking
+        /// it Handled keeps the key from the focused control's own handling (and Tab from moving focus).
+        /// </summary>
+        public event Action<object, KeyEventArgs> KeyDown;
+        /// <summary>A key came up while this element (or one inside it) has focus; bubbles up from the focused element.</summary>
+        public event Action<object, KeyEventArgs> KeyUp;
+        /// <summary>Text was typed while this element (or one inside it) has focus; Handled keeps it from the control.</summary>
+        public event Action<object, TextInputEventArgs> TextInput;
+        /// <summary>This element, or one inside it, took keyboard focus.</summary>
+        public event Action<object, GotFocusEventArgs> GotFocus;
+        /// <summary>This element, or one inside it, lost keyboard focus.</summary>
+        public event Action<object, RoutedEventArgs> LostFocus;
+        /// <summary>The mouse wheel turned over this element; Handled keeps scroll viewers from scrolling.</summary>
+        public event Action<object, PointerWheelEventArgs> PointerWheelChanged;
+        /// <summary>A click: pressed and released on the same element (not the second click of a double click).</summary>
+        public event Action<object, TappedEventArgs> Tapped;
+        /// <summary>A second press on the same element within half a second of the first.</summary>
+        public event Action<object, TappedEventArgs> DoubleTapped;
+        /// <summary>A secondary (right) click: pressed and released on the same element.</summary>
+        public event Action<object, TappedEventArgs> RightTapped;
+
+        protected virtual void OnKeyDown(KeyEventArgs e) { }
+        protected virtual void OnKeyUp(KeyEventArgs e) { }
+        protected virtual void OnTextInput(TextInputEventArgs e) { }
+        protected virtual void OnGotFocus(GotFocusEventArgs e) { }
+        protected virtual void OnLostFocus(RoutedEventArgs e) { }
+        protected virtual void OnPointerWheelChanged(PointerWheelEventArgs e) { }
+
+        internal static readonly Action<VisualElement, KeyEventArgs> RaiseKeyDownOn = (el, e) => { el.OnKeyDown(e); Invoke(el.KeyDown, el, e); };
+        internal static readonly Action<VisualElement, KeyEventArgs> RaiseKeyUpOn = (el, e) => { el.OnKeyUp(e); Invoke(el.KeyUp, el, e); };
+        internal static readonly Action<VisualElement, TextInputEventArgs> RaiseTextInputOn = (el, e) => { el.OnTextInput(e); Invoke(el.TextInput, el, e); };
+        internal static readonly Action<VisualElement, GotFocusEventArgs> RaiseGotFocusOn = (el, e) => { el.OnGotFocus(e); Invoke(el.GotFocus, el, e); };
+        internal static readonly Action<VisualElement, RoutedEventArgs> RaiseLostFocusOn = (el, e) => { el.OnLostFocus(e); Invoke(el.LostFocus, el, e); };
+        internal static readonly Action<VisualElement, PointerWheelEventArgs> RaisePointerWheelChangedOn =
+            (el, e) => { el.OnPointerWheelChanged(e); Invoke(el.PointerWheelChanged, el, e); };
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseTappedOn = (el, e) => Invoke(el.Tapped, el, e);
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseDoubleTappedOn = (el, e) => Invoke(el.DoubleTapped, el, e);
+        internal static readonly Action<VisualElement, TappedEventArgs> RaiseRightTappedOn = (el, e) => Invoke(el.RightTapped, el, e);
+
+        // Instance handlers skip an event already handled, as Avalonia's do by default.
+        static void Invoke<TArgs>(Action<object, TArgs> handler, VisualElement sender, TArgs e) where TArgs : RoutedEventArgs
+        {
+            if (handler != null && !e.Handled)
+                handler(sender, e);
+        }
+
+        /// <summary>
+        /// Raises a bubbling input event from source up its parents (and through popups to their owners) until handled:
+        /// on each, its On* method, its handlers and the event's class handlers. True when handled.
+        /// </summary>
+        internal static bool Bubble<TArgs>(VisualElement source, RoutedEvent<TArgs> routedEvent, TArgs e,
+            Action<VisualElement, TArgs> raiseOn) where TArgs : RoutedEventArgs
+        {
+            for (VisualElement current = source; current != null && !e.Handled;
+                 current = current.Parent ?? current.OverlayOwner)
+            {
+                raiseOn(current, e);
+                routedEvent.RaiseClassHandlers(current, e);
+            }
+            return e.Handled;
+        }
+
         public bool IsPointerOver
         {
             get { return _isPointerOver; }
@@ -240,6 +446,56 @@ namespace Acrux.Core
             }
         }
         public virtual bool AcceptsKeyboardFocus => false;
+
+        /// <summary>InputElement.Focusable: whether the element can take keyboard focus. While unset, the control's own default.</summary>
+        public static readonly StyledProperty<bool> FocusableProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(Focusable), false, UiInvalidation.None);
+        /// <summary>InputElement.IsHitTestVisible: false lets the pointer pass through the element and its children.</summary>
+        public static readonly StyledProperty<bool> IsHitTestVisibleProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsHitTestVisible), true, UiInvalidation.None);
+        /// <summary>InputElement.IsTabStop: whether Tab moves focus to the element.</summary>
+        public static readonly StyledProperty<bool> IsTabStopProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsTabStop), true, UiInvalidation.None);
+        /// <summary>InputElement.TabIndex: the order Tab visits elements in; lower first, equal ones in tree order.</summary>
+        public static readonly StyledProperty<int> TabIndexProperty =
+            StyledProperty.Register<VisualElement, int>(nameof(TabIndex), int.MaxValue, UiInvalidation.None);
+
+        /// <summary>
+        /// Whether the element can take keyboard focus (a click or Tab gives it focus). Until set, the control's own
+        /// default: true for controls that take keyboard input (buttons, text boxes, sliders, lists), false otherwise.
+        /// </summary>
+        public bool Focusable
+        {
+            get { return IsSet(FocusableProperty) ? GetValue(FocusableProperty) : AcceptsKeyboardFocus; }
+            set { SetValue(FocusableProperty, value); }
+        }
+
+        /// <summary>Whether the element and its children take the pointer; false lets it through to what lies below.</summary>
+        public bool IsHitTestVisible
+        {
+            get { return GetValue(IsHitTestVisibleProperty); }
+            set { SetValue(IsHitTestVisibleProperty, value); }
+        }
+
+        /// <summary>Whether Tab and Shift+Tab move focus to this element (when it is <see cref="Focusable"/>).</summary>
+        public bool IsTabStop
+        {
+            get { return GetValue(IsTabStopProperty); }
+            set { SetValue(IsTabStopProperty, value); }
+        }
+
+        /// <summary>The order Tab visits focusable elements in: lower first; equal ones (the default) in tree order.</summary>
+        public int TabIndex
+        {
+            get { return GetValue(TabIndexProperty); }
+            set { SetValue(TabIndexProperty, value); }
+        }
+
+        /// <summary>InputElement.IsKeyboardFocusWithin: whether this element or one inside it has keyboard focus.</summary>
+        public bool IsKeyboardFocusWithin => IsFocusWithin;
+
+        // Whether the focused element takes Tab itself (a text box accepting tabs), so it does not move focus.
+        internal virtual bool HandlesTabKey => false;
         public bool IsEffectivelyEnabled
         {
             get
@@ -341,6 +597,8 @@ namespace Acrux.Core
             child.AttachAnimationController(_animationController);
             _logicalChildren.Add(child);
             child.OnResourceChanged(null);
+            if (child.IsLoaded != IsLoaded)
+                child.RefreshLoaded();
             Invalidate(UiInvalidation.Measure);
             return child;
         }
@@ -367,6 +625,8 @@ namespace Acrux.Core
                 child.Parent = null;
                 child.SetInheritedDataContext(null);
                 child.OnResourceChanged(null);
+                if (child.IsLoaded)
+                    child.RefreshLoaded();
             }
             Invalidate(UiInvalidation.Measure);
             return true;
@@ -384,6 +644,8 @@ namespace Acrux.Core
                     child.Parent = null;
                     child.SetInheritedDataContext(null);
                     child.OnResourceChanged(null);
+                    if (child.IsLoaded)
+                        child.RefreshLoaded();
                 }
             }
             if (_logicalChildren.Count == 0)
@@ -492,20 +754,85 @@ namespace Acrux.Core
 
         internal VisualElement HitTest(Vector2 point)
         {
+            return HitTest(point, null);
+        }
+
+        // Skips an element the filter refuses, with its children.
+        VisualElement HitTest(Vector2 point, Func<VisualElement, bool> filter)
+        {
             EnsureStyleApplied();
-            if (!Visible || !Enabled || !Bounds.Contains(point))
+            if (!Visible || !Enabled || !IsHitTestVisible || !Bounds.Contains(point))
+                return null;
+            if (filter != null && !filter(this))
                 return null;
 
-            IReadOnlyList<VisualElement> children = VisualChildren;
+            IReadOnlyList<VisualElement> children = ChildrenInZOrder();
             Vector2 childPoint = MapPointToChildren(point);
             for (int i = children.Count - 1; i >= 0; i--)
             {
-                VisualElement hit = children[i].HitTest(childPoint);
+                VisualElement hit = children[i].HitTest(childPoint, filter);
                 if (hit != null)
                     return hit;
             }
 
             return HitTestSelf(point) ? this : null;
+        }
+
+        /// <summary>
+        /// Avalonia's InputHitTest: the topmost enabled, visible, hit-testable element at <paramref name="point"/>
+        /// (relative to this element's top-left), this one or a descendant; null when none. Popups are not searched.
+        /// </summary>
+        public VisualElement InputHitTest(Vector2 point)
+        {
+            return HitTest(Bounds.Position + point, null);
+        }
+
+        /// <summary>As <see cref="InputHitTest(Vector2)"/>, skipping elements (and their children) the filter refuses,
+        /// such as the element being dragged.</summary>
+        public VisualElement InputHitTest(Vector2 point, Func<VisualElement, bool> filter)
+        {
+            return HitTest(Bounds.Position + point, filter);
+        }
+
+        /// <summary>
+        /// Avalonia's TranslatePoint: <paramref name="point"/>, relative to this element's top-left, as a point relative
+        /// to <paramref name="relativeTo"/>'s, through the scales between them. Null when the two are not in one tree.
+        /// </summary>
+        public Vector2? TranslatePoint(Vector2 point, VisualElement relativeTo)
+        {
+            if (relativeTo == null)
+                throw new ArgumentNullException(nameof(relativeTo));
+            if (!ReferenceEquals(LayoutRoot(this), LayoutRoot(relativeTo)))
+                return null;
+            Vector2 tree = LayoutToTree(Bounds.Position + point);
+            return relativeTo.TreeToLayout(tree) - relativeTo.Bounds.Position;
+        }
+
+        static VisualElement LayoutRoot(VisualElement element)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            return root;
+        }
+
+        // A point in this element's layout space, in the tree's (through its ancestors' scales).
+        internal Vector2 LayoutToTree(Vector2 point)
+        {
+            for (VisualElement current = Parent ?? OverlayOwner; current != null; current = current.Parent ?? current.OverlayOwner)
+                point = current.MapPointFromChildren(point);
+            return point;
+        }
+
+        // A tree point in this element's layout space.
+        internal Vector2 TreeToLayout(Vector2 point)
+        {
+            var path = new List<VisualElement>();
+            for (VisualElement current = Parent ?? OverlayOwner; current != null; current = current.Parent ?? current.OverlayOwner)
+                path.Add(current);
+            for (int i = path.Count - 1; i >= 0; i--)
+                point = path[i].MapPointToChildren(point);
+            return point;
         }
 
         protected virtual bool HitTestSelf(Vector2 point)
@@ -514,6 +841,12 @@ namespace Acrux.Core
         }
 
         internal virtual Vector2 MapPointToChildren(Vector2 point)
+        {
+            return point;
+        }
+
+        // The inverse of MapPointToChildren: a point in the children's space, in this element's.
+        internal virtual Vector2 MapPointFromChildren(Vector2 point)
         {
             return point;
         }
@@ -543,8 +876,8 @@ namespace Acrux.Core
             }
         }
 
-        // Translates the element and its subtree, or scales them around its center, default RenderTransformOrigin. LCD
-        // sprites cannot be stretched unevenly, so a non-uniform scale uses its smaller factor.
+        // Translates the element and its subtree, or scales them around RenderTransformOrigin. LCD sprites cannot be
+        // stretched unevenly, so a non-uniform scale uses its smaller factor.
         IDisposable PushRenderTransform(RenderContext context)
         {
             Transform transform = RenderTransform;
@@ -555,14 +888,14 @@ namespace Acrux.Core
                 return context.PushTranslate(offset);
             Vector2 factor = transform.ScaleFactor;
             float scale = Math.Min(factor.X, factor.Y);
-            return Math.Abs(scale - 1f) < 0.0001f ? null : context.PushScale(Bounds.Center, Math.Max(0f, scale));
+            return Math.Abs(scale - 1f) < 0.0001f ? null : context.PushScale(RenderTransformOrigin.ToPixels(Bounds), Math.Max(0f, scale));
         }
 
         void DrawSelfAndChildren(RenderContext context)
         {
             DrawSelf(context);
             ClearInvalidation(UiInvalidation.Render | UiInvalidation.Style);
-            IReadOnlyList<VisualElement> children = VisualChildren;
+            IReadOnlyList<VisualElement> children = ChildrenInZOrder();
             for (int i = 0; i < children.Count; i++)
             {
                 VisualElement child = children[i];
@@ -574,7 +907,7 @@ namespace Acrux.Core
                     if (child.RenderTransform == null && context.IsOutsideClip(child.Bounds))
                         child.ClearInvalidation(UiInvalidation.Render);
                     else
-                        children[i].DrawTree(context);
+                        child.DrawTree(context);
                 }
                 finally
                 {
@@ -608,19 +941,27 @@ namespace Acrux.Core
             return Visible && Bounds.Contains(point);
         }
 
-        internal virtual void PointerPressed(Vector2 point)
+        // The hook released as PointerPressed, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerPressed")]
+        internal virtual void PointerPressedCore(Vector2 point)
         {
         }
 
-        internal virtual void PointerMoved(Vector2 point, Vector2 delta)
+        // The hook released as PointerMoved, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerMoved")]
+        internal virtual void PointerMovedCore(Vector2 point, Vector2 delta)
         {
         }
 
-        internal virtual void PointerReleased(Vector2 point, bool clicked)
+        // The hook released as PointerReleased, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerReleased")]
+        internal virtual void PointerReleasedCore(Vector2 point, bool clicked)
         {
         }
 
-        internal virtual void PointerCaptureLost()
+        // The hook released as PointerCaptureLost, renamed for Avalonia's event: served for mods built with older ClientApis.
+        [LegacyBridge("PointerCaptureLost")]
+        internal virtual void PointerCaptureLostCore()
         {
         }
 
@@ -681,6 +1022,19 @@ namespace Acrux.Core
             var reloadable = this as Acrux.Markup.IHotReloadableView;
             if (reloadable != null)
                 Acrux.Markup.HotReload.Untrack(reloadable);
+            PointerPressed = null;
+            PointerMoved = null;
+            PointerReleased = null;
+            PointerCaptureLost = null;
+            KeyDown = null;
+            KeyUp = null;
+            TextInput = null;
+            GotFocus = null;
+            LostFocus = null;
+            PointerWheelChanged = null;
+            Tapped = null;
+            DoubleTapped = null;
+            RightTapped = null;
             AttachAnimationController(null);
             if (_resourceProvider != null)
                 _resourceProvider.ResourceChanged -= OnContextResourceChanged;

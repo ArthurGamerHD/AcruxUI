@@ -20,3 +20,5 @@ ACRUX020 | Acrux.Generator | Error | Shipped members gone from their type must h
 ACRUX021 | Acrux.Generator | Error | Shipped members must have only one Acrux.Extensions replacement
 ACRUX022 | Acrux.Generator | Warning | Members of types Avalonia also has must be Avalonia's (or whitelisted)
 ACRUX023 | Acrux.Generator | Error | Client API members must require the optional modules they name
+ACRUX024 | Acrux.Generator | Error | Overrides of VisualElement's released pointer hooks must move to Avalonia's On* methods
+ACRUX025 | Acrux.Generator | Error | [GeneratedViewLocator] classes must be partial, top-level IDataTemplates with one view per view model

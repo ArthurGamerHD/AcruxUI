@@ -1,4 +1,5 @@
 using System;
+using Acrux.Animation;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
 using Acrux.Core.Input;
@@ -12,8 +13,17 @@ using VRageMath;
 
 namespace Acrux.Controls
 {
+    /// <summary>Avalonia's Dock: a side of a container.</summary>
+    public enum Dock
+    {
+        Left,
+        Bottom,
+        Right,
+        Top
+    }
+
     /// <summary>
-    /// TabControl with the strip on top: each item gets a <see cref="TabItem"/> container whose header is the
+    /// TabControl with the strip on one side (<see cref="TabStripPlacement"/>, the top by default): each item gets a <see cref="TabItem"/> container whose header is the
     /// item (or its <see cref="ItemsControl.ItemTemplate"/>), and the selected item is shown below through
     /// <see cref="ContentTemplate"/>. A tab is always selected while there are items. Tabs stay on one line: when they
     /// overflow, the strip scrolls and arrow buttons appear on each side, and the selected tab is kept in view.
@@ -26,17 +36,29 @@ namespace Acrux.Controls
             StyledProperty.Register<TabControl, int>(nameof(SelectedIndex), -1, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
             StyledProperty.Register<TabControl, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<TabControl, BackgroundBrush>(
-                nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<TabControl, Color>(nameof(BorderBrush), Color.Transparent);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<TabControl, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<TabControl, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> FontSizeProperty =
-            StyledProperty.Register<TabControl, float>(nameof(FontSize), float.NaN, UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<TabControl>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<TabControl>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<TabControl>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<TabControl>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<float> FontSizeProperty =
+
+            TemplatedControl.FontSizeProperty.AddOwner<TabControl>(float.NaN, UiInvalidation.Measure);
+        public static readonly StyledProperty<Dock> TabStripPlacementProperty =
+            StyledProperty.Register<TabControl, Dock>(nameof(TabStripPlacement), Dock.Top, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<TabControl, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<TabControl, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<PageSlide> PageTransitionProperty =
+            StyledProperty.Register<TabControl, PageSlide>(nameof(PageTransition), null, UiInvalidation.None);
 
         readonly ScrollViewer _strip = new ScrollViewer
         {
@@ -46,6 +68,12 @@ namespace Acrux.Controls
         readonly RepeatButton _scrollLeft = CreateScrollButton("M7 1 L2 6 L7 11");
         readonly RepeatButton _scrollRight = CreateScrollButton("M1 1 L6 6 L1 11");
         readonly ContentPresenter _contentHost;
+        // The page sliding out during a PageTransition, and the slide's progress (0: old page, 1: new page).
+        readonly ContentPresenter _outgoing = new ContentPresenter { Visible = false };
+        float _slide = 1f;
+        int _slideDirection;
+        int _previousIndex = -1;
+        IDataTemplate _selectedContentTemplate;
         object _selectedContent;
         IDataTemplate _appliedContentTemplate;
         RectangleF _contentBounds;
@@ -59,7 +87,42 @@ namespace Acrux.Controls
             _scrollRight.Clicked = () => ScrollTabs(1);
             _strip.ScrollChanged = _ => UpdateScrollButtons();
             _contentHost = AddChild(new ContentPresenter());
+            AddChild(_outgoing);
         }
+
+        /// <summary>The side the tab strip is on. Left and Right stack the tabs vertically (scrolled by the wheel when
+        /// they overflow).</summary>
+        public Dock TabStripPlacement
+        {
+            get { return GetValue(TabStripPlacementProperty); }
+            set { SetValue(TabStripPlacementProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        /// <summary>Slides the new page in (and the old one out) when the selection changes; its Orientation picks
+        /// the axis. Null switches at once.</summary>
+        public PageSlide PageTransition
+        {
+            get { return GetValue(PageTransitionProperty); }
+            set { SetValue(PageTransitionProperty, value); }
+        }
+
+        /// <summary>The template the selected content was built with (ContentTemplate, or the DataTemplates entry that
+        /// matched); null when it is a visual or shown as text.</summary>
+        public IDataTemplate SelectedContentTemplate => _selectedContentTemplate;
+
+        bool VerticalStrip => TabStripPlacement == Dock.Left || TabStripPlacement == Dock.Right;
 
         public int SelectedIndex
         {
@@ -85,36 +148,10 @@ namespace Acrux.Controls
             set { SetValue(ContentTemplateProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        /// <summary>Passed down to the tabs like inherited FontSize; NaN leaves the theme's size.</summary>
-        public float FontSize
-        {
-            get { return GetValue(FontSizeProperty); }
-            set { SetValue(FontSizeProperty, value); }
-        }
 
         protected override Panel CreateDefaultItemsPanel()
         {
@@ -152,7 +189,7 @@ namespace Acrux.Controls
         protected override VisualElement CreateContainer(object item, VisualElement content)
         {
             var tab = new TabItem();
-            tab.SetGeneratedHeader(content, ItemTemplate == null);
+            tab.SetGeneratedHeader(content, ItemTemplate == null && content is TextBlock);
             return tab;
         }
 
@@ -164,6 +201,7 @@ namespace Acrux.Controls
             tab.Header = item;
             tab.Content = item;
             tab.Owner = this;
+            tab.TabStripPlacement = TabStripPlacement;
             if (!float.IsNaN(FontSize))
                 tab.FontSize = FontSize;
         }
@@ -195,6 +233,15 @@ namespace Acrux.Controls
             }
             else if (property == ContentTemplateProperty)
                 SynchronizeSelection();
+            else if (property == TabStripPlacementProperty)
+                ApplyPlacement();
+            else if (property == HorizontalContentAlignmentProperty || property == VerticalContentAlignmentProperty)
+            {
+                _contentHost.HorizontalContentAlignment = HorizontalContentAlignment;
+                _contentHost.VerticalContentAlignment = VerticalContentAlignment;
+                _outgoing.HorizontalContentAlignment = HorizontalContentAlignment;
+                _outgoing.VerticalContentAlignment = VerticalContentAlignment;
+            }
             else if (property == FontSizeProperty && !float.IsNaN(FontSize))
                 for (int i = 0; i < ItemCount; i++)
                 {
@@ -202,6 +249,25 @@ namespace Acrux.Controls
                     if (tab != null)
                         tab.FontSize = FontSize;
                 }
+        }
+
+        // The strip's orientation and scrolling follow the placement; tabs learn it for their looks.
+        void ApplyPlacement()
+        {
+            bool vertical = VerticalStrip;
+            _strip.HorizontalScrollBarVisibility = vertical ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Hidden;
+            _strip.VerticalScrollBarVisibility = vertical ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
+            var stack = ItemsPanelRoot as StackPanel;
+            if (stack != null)
+                stack.Orientation = vertical ? StackOrientation.Vertical : StackOrientation.Horizontal;
+            for (int i = 0; i < ItemCount; i++)
+            {
+                TabItem tab = GetContainerAt(i) as TabItem;
+                if (tab != null)
+                    tab.TabStripPlacement = TabStripPlacement;
+            }
+            _bringSelectedIntoView = true;
+            Invalidate(UiInvalidation.Measure);
         }
 
         internal void Select(TabItem tab)
@@ -277,25 +343,79 @@ namespace Acrux.Controls
 
             _selectedContent = content;
             _appliedContentTemplate = template;
-            VisualElement previous = _contentHost.Content;
+            VisualElement previous = _contentHost.Content as VisualElement;
             _contentHost.Content = null;
-            if (previous != null)
+            int index = SelectedIndex;
+            bool slide = previous != null && PageTransition != null && PageTransition.Frames > 0 && AnimationController != null &&
+                         _previousIndex >= 0 && index >= 0 && index != _previousIndex;
+            if (slide)
+                StartSlide(previous, index > _previousIndex ? 1 : -1);
+            else if (previous != null)
                 previous.Dispose();
+            _previousIndex = index;
             _contentHost.DataContext = content;
             _contentHost.Content = BuildContent(content, template);
+            _contentByLookup = template == null && content != null && !(content is VisualElement);
             Invalidate(UiInvalidation.Measure | UiInvalidation.Render);
         }
 
-        static VisualElement BuildContent(object content, IDataTemplate template)
+        // Whether the shown content came from DataTemplates or text: looked up again once the control is in a tree.
+        bool _contentByLookup;
+
+        protected override void OnLoaded(Acrux.Interactivity.RoutedEventArgs e)
         {
+            base.OnLoaded(e);
+            if (_contentByLookup)
+            {
+                _selectedContent = null;
+                SynchronizeSelection();
+            }
+        }
+
+        VisualElement BuildContent(object content, IDataTemplate template)
+        {
+            _selectedContentTemplate = null;
             if (content == null)
                 return null;
-            VisualElement root = template == null ? null : template.Build(content);
-            return root ?? new TextBlock { Text = content.ToString() };
+            IDataTemplate used;
+            VisualElement built = DataTemplateExtensions.BuildContent(this, content, template, out used);
+            _selectedContentTemplate = used;
+            return built;
+        }
+
+        void StartSlide(VisualElement previous, int direction)
+        {
+            FinishSlide();
+            _outgoing.Content = previous;
+            _outgoing.Visible = true;
+            _slideDirection = direction;
+            _slide = 0f;
+            this.RunAnimation(
+                "TabPageSwitch",
+                AnimationConflict.Replace,
+                new Keyframe(() => _slide, value =>
+                {
+                    _slide = value;
+                    Invalidate(UiInvalidation.Arrange);
+                }, 1f, PageTransition.Frames, EasingMode.EaseInOutCubic),
+                new ActionKeyframe(FinishSlide, false));
+        }
+
+        void FinishSlide()
+        {
+            _slide = 1f;
+            var old = _outgoing.Content as VisualElement;
+            _outgoing.Content = null;
+            _outgoing.Visible = false;
+            if (old != null)
+                old.Dispose();
+            Invalidate(UiInvalidation.Arrange);
         }
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            if (VerticalStrip)
+                return MeasureVertical(availableSize);
             float tabsWidth = base.MeasureOverride(new Vector2(float.PositiveInfinity, availableSize.Y)).X;
             Vector2 arrows = _scrollLeft.Measure(new Vector2(float.PositiveInfinity, availableSize.Y)) +
                 _scrollRight.Measure(new Vector2(float.PositiveInfinity, availableSize.Y));
@@ -309,13 +429,38 @@ namespace Acrux.Controls
             Vector2 content = _contentHost.Measure(new Vector2(
                 Deflate(availableSize.X, horizontal),
                 Deflate(availableSize.Y, strip.Y + vertical)));
+            if (_outgoing.Visible)
+                _outgoing.Measure(new Vector2(Deflate(availableSize.X, horizontal), Deflate(availableSize.Y, strip.Y + vertical)));
             return new Vector2(
                 Math.Max(strip.X, content.X + horizontal),
                 strip.Y + content.Y + vertical);
         }
 
+        Vector2 MeasureVertical(Vector2 availableSize)
+        {
+            base.MeasureOverride(new Vector2(availableSize.X, float.PositiveInfinity));
+            _scrollLeft.Measure(Vector2.Zero);
+            _scrollRight.Measure(Vector2.Zero);
+            Vector2 strip = _strip.Measure(new Vector2(availableSize.X, availableSize.Y));
+            float stripWidth = Math.Max(strip.X, ItemsPanelRoot.DesiredSize.X);
+            Vector4 inset = BorderThickness + Padding;
+            float horizontal = inset.X + inset.Z;
+            float vertical = inset.Y + inset.W;
+            var contentAvailable = new Vector2(Deflate(availableSize.X, stripWidth + horizontal), Deflate(availableSize.Y, vertical));
+            Vector2 content = _contentHost.Measure(contentAvailable);
+            if (_outgoing.Visible)
+                _outgoing.Measure(contentAvailable);
+            return new Vector2(stripWidth + content.X + horizontal, Math.Max(strip.Y, content.Y + vertical));
+        }
+
         protected override void ArrangeChildren(RectangleF bounds)
         {
+            Dock placement = TabStripPlacement;
+            if (placement != Dock.Top)
+            {
+                ArrangePlaced(bounds, placement);
+                return;
+            }
             float stripHeight = Math.Min(bounds.Height, ItemsPanelRoot.DesiredSize.Y);
             bool overflow = ItemsPanelRoot.DesiredSize.X > bounds.Width + 0.5f;
             if (_scrollLeft.Visible != overflow)
@@ -343,18 +488,86 @@ namespace Acrux.Controls
             UpdateScrollButtons();
             _contentBounds = new RectangleF(bounds.X, bounds.Y + stripHeight, bounds.Width,
                 Math.Max(0f, bounds.Height - stripHeight));
+            ArrangePages();
+        }
+
+        // Bottom, Left and Right: the strip on that side (no scroll arrows for the vertical ones), the page beside it.
+        void ArrangePlaced(RectangleF bounds, Dock placement)
+        {
+            if (placement == Dock.Bottom)
+            {
+                float stripHeight = Math.Min(bounds.Height, ItemsPanelRoot.DesiredSize.Y);
+                bool overflow = ItemsPanelRoot.DesiredSize.X > bounds.Width + 0.5f;
+                _scrollLeft.Visible = overflow;
+                _scrollRight.Visible = overflow;
+                float leftWidth = overflow ? _scrollLeft.DesiredSize.X : 0f;
+                float rightWidth = overflow ? _scrollRight.DesiredSize.X : 0f;
+                float stripY = bounds.Bottom - stripHeight;
+                _scrollLeft.ArrangeInSlot(new RectangleF(bounds.X, stripY, leftWidth, stripHeight));
+                _scrollRight.ArrangeInSlot(new RectangleF(bounds.Right - rightWidth, stripY, rightWidth, stripHeight));
+                _strip.ArrangeInSlot(new RectangleF(bounds.X + leftWidth, stripY,
+                    Math.Max(0f, bounds.Width - leftWidth - rightWidth), stripHeight));
+                _contentBounds = new RectangleF(bounds.X, bounds.Y, bounds.Width, Math.Max(0f, bounds.Height - stripHeight));
+                UpdateScrollButtons();
+            }
+            else
+            {
+                _scrollLeft.Visible = false;
+                _scrollRight.Visible = false;
+                float stripWidth = Math.Min(bounds.Width, Math.Max(_strip.DesiredSize.X, ItemsPanelRoot.DesiredSize.X));
+                float stripX = placement == Dock.Left ? bounds.X : bounds.Right - stripWidth;
+                _strip.ArrangeInSlot(new RectangleF(stripX, bounds.Y, stripWidth, bounds.Height));
+                _contentBounds = new RectangleF(placement == Dock.Left ? bounds.X + stripWidth : bounds.X, bounds.Y,
+                    Math.Max(0f, bounds.Width - stripWidth), bounds.Height);
+            }
+            if (_bringSelectedIntoView && SelectedIndex >= 0 && SelectedIndex < ItemCount)
+            {
+                VisualElement selected = GetContainerAt(SelectedIndex);
+                if (selected != null)
+                {
+                    Vector2 origin = ItemsPanelRoot.Bounds.Position;
+                    _strip.BringIntoView(new RectangleF(selected.Bounds.X - origin.X, selected.Bounds.Y - origin.Y,
+                        selected.Bounds.Width, selected.Bounds.Height));
+                    _bringSelectedIntoView = false;
+                }
+            }
+            ArrangePages();
+        }
+
+        // The page in the content area; during a PageTransition the old and new pages side by side, sliding.
+        void ArrangePages()
+        {
             Vector4 inset = BorderThickness + Padding;
-            _contentHost.ArrangeInSlot(new RectangleF(
+            var page = new RectangleF(
                 _contentBounds.X + inset.X,
                 _contentBounds.Y + inset.Y,
                 Math.Max(0f, _contentBounds.Width - inset.X - inset.Z),
-                Math.Max(0f, _contentBounds.Height - inset.Y - inset.W)));
+                Math.Max(0f, _contentBounds.Height - inset.Y - inset.W));
+            if (!_outgoing.Visible)
+            {
+                _contentHost.ArrangeInSlot(page);
+                return;
+            }
+            bool vertical = PageTransition != null && PageTransition.Orientation == SlideAxis.Vertical;
+            Vector2 step = vertical ? new Vector2(0f, page.Height) : new Vector2(page.Width, 0f);
+            Vector2 incoming = step * (_slideDirection * (1f - _slide));
+            Vector2 leaving = -step * (_slideDirection * _slide);
+            _contentHost.ArrangeInSlot(new RectangleF(page.X + incoming.X, page.Y + incoming.Y, page.Width, page.Height));
+            _outgoing.ArrangeInSlot(new RectangleF(page.X + leaving.X, page.Y + leaving.Y, page.Width, page.Height));
         }
 
         protected override void DrawSelf(RenderContext context)
         {
             context.Fill(_contentBounds, Background);
             context.Border(_contentBounds, BorderBrush, BorderThickness);
+        }
+
+        // Sliding pages stay inside the content area.
+        protected override IDisposable BeginChildDraw(RenderContext context, VisualElement child)
+        {
+            return _outgoing.Visible && (ReferenceEquals(child, _contentHost) || ReferenceEquals(child, _outgoing))
+                ? context.PushClip(_contentBounds)
+                : null;
         }
 
         static float Deflate(float available, float amount)
@@ -372,24 +585,67 @@ namespace Acrux.Controls
 
         public static readonly StyledProperty<bool> IsSelectedProperty =
             StyledProperty.Register<TabItem, bool>(nameof(IsSelected), false, UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<TabItem, BackgroundBrush>(
-                nameof(Background), new SolidColorBrush(Color.Transparent));
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<TabItem, Color>(nameof(BorderBrush), Color.Transparent);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(CornerRadius), Vector4.Zero);
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<TabItem, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
-        public static readonly StyledProperty<float> FontSizeProperty =
-            StyledProperty.Register<TabItem, float>(nameof(FontSize), float.NaN, UiInvalidation.Measure);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<TabItem>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<TabItem>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<TabItem>(Vector4.Zero, UiInvalidation.Measure);
+        public new static readonly StyledProperty<float> FontSizeProperty =
+
+            TemplatedControl.FontSizeProperty.AddOwner<TabItem>(float.NaN, UiInvalidation.Measure);
+        public static readonly StyledProperty<Dock> TabStripPlacementProperty =
+            StyledProperty.Register<TabItem, Dock>(nameof(TabStripPlacement), Dock.Top, UiInvalidation.Style);
+        public static readonly StyledProperty<IDataTemplate> HeaderTemplateProperty =
+            StyledProperty.Register<TabItem, IDataTemplate>(nameof(HeaderTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<object> IconProperty =
+            StyledProperty.Register<TabItem, object>(nameof(Icon), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> IconTemplateProperty =
+            StyledProperty.Register<TabItem, IDataTemplate>(nameof(IconTemplate), null, UiInvalidation.Measure);
 
         object _header;
         VisualElement _headerVisual;
         ContentPresenter _presenter;
+        ContentPresenter _iconPresenter;
         bool _ownsHeaderText;
+        bool _headerFromTemplate;
+
+        /// <summary>The strip side of the owning TabControl (set by it; styles select on it).</summary>
+        public Dock TabStripPlacement
+        {
+            get { return GetValue(TabStripPlacementProperty); }
+            set { SetValue(TabStripPlacementProperty, value); }
+        }
+
+        /// <summary>Builds the header's visual when Header is not a visual.</summary>
+        public IDataTemplate HeaderTemplate
+        {
+            get { return GetValue(HeaderTemplateProperty); }
+            set { SetValue(HeaderTemplateProperty, value); }
+        }
+
+        /// <summary>Shown before the header (in the template's PART_IconPresenter): a visual, or a value shown through
+        /// <see cref="IconTemplate"/>.</summary>
+        public object Icon
+        {
+            get { return GetValue(IconProperty); }
+            set { SetValue(IconProperty, value); }
+        }
+
+        public IDataTemplate IconTemplate
+        {
+            get { return GetValue(IconTemplateProperty); }
+            set { SetValue(IconTemplateProperty, value); }
+        }
 
         public object Header
         {
@@ -399,21 +655,51 @@ namespace Acrux.Controls
                 if (ReferenceEquals(_header, value))
                     return;
                 _header = value;
+                ApplyHeader();
+            }
+        }
+
+        void ApplyHeader()
+        {
+            object value = _header;
+            {
                 VisualElement visual = value as VisualElement;
+                IDataTemplate template = HeaderTemplate;
                 if (visual != null)
                 {
                     _ownsHeaderText = false;
+                    _headerFromTemplate = false;
                     SetHeaderVisual(visual);
                 }
-                else if (_ownsHeaderText || _headerVisual == null)
+                else if (value != null && template != null)
+                {
+                    VisualElement built = template.Build(value);
+                    if (built != null && built.DataContext == null)
+                        built.DataContext = value;
+                    _ownsHeaderText = false;
+                    _headerFromTemplate = true;
+                    SetHeaderVisual(built);
+                }
+                else if (_ownsHeaderText || _headerVisual == null || _headerFromTemplate)
                 {
                     _ownsHeaderText = true;
+                    _ownsHeaderText = true;
+                    _headerFromTemplate = false;
                     TextBlock text = _headerVisual as TextBlock ?? new TextBlock();
                     text.Text = value == null ? string.Empty : value.ToString();
                     SetHeaderVisual(text);
                     ApplyFontSize();
                 }
             }
+        }
+
+        void ApplyIcon()
+        {
+            if (_iconPresenter == null)
+                return;
+            _iconPresenter.ContentTemplate = IconTemplate;
+            _iconPresenter.Content = Icon;
+            _iconPresenter.Visible = Icon != null;
         }
 
         public object Content { get; set; }
@@ -424,41 +710,11 @@ namespace Acrux.Controls
             set { SetValue(IsSelectedProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
-        public float FontSize
-        {
-            get { return GetValue(FontSizeProperty); }
-            set { SetValue(FontSizeProperty, value); }
-        }
 
         public override bool AcceptsKeyboardFocus => true;
 
@@ -505,13 +761,18 @@ namespace Acrux.Controls
         {
             DetachHeader();
             _presenter = GetTemplateChild<ContentPresenter>("PART_ContentPresenter");
+            _iconPresenter = GetTemplateChild<ContentPresenter>("PART_IconPresenter");
             AttachHeader();
+            ApplyIcon();
         }
 
         protected override void OnTemplateChanging()
         {
             DetachHeader();
+            if (_iconPresenter != null)
+                _iconPresenter.Content = null;
             _presenter = null;
+            _iconPresenter = null;
         }
 
         protected override void OnPropertyChanged(IStyledProperty property)
@@ -521,6 +782,10 @@ namespace Acrux.Controls
                 PseudoClasses.Set(PseudoClassNames.Selected, IsSelected);
             else if (property == FontSizeProperty)
                 ApplyFontSize();
+            else if (property == HeaderTemplateProperty)
+                ApplyHeader();
+            else if (property == IconProperty || property == IconTemplateProperty)
+                ApplyIcon();
         }
 
         void ApplyFontSize()
@@ -554,7 +819,7 @@ namespace Acrux.Controls
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (clicked && Owner != null)
                 Owner.Select(this);
@@ -566,9 +831,9 @@ namespace Acrux.Controls
                 return;
             if (input.IsNewKeyPressed(Key.Enter) || input.IsNewKeyPressed(Key.Space))
                 Owner.Select(this);
-            else if (input.IsNewKeyPressed(Key.Left))
+            else if (input.IsNewKeyPressed(Key.Left) || input.IsNewKeyPressed(Key.Up))
                 Owner.MoveSelection(-1);
-            else if (input.IsNewKeyPressed(Key.Right))
+            else if (input.IsNewKeyPressed(Key.Right) || input.IsNewKeyPressed(Key.Down))
                 Owner.MoveSelection(1);
         }
     }

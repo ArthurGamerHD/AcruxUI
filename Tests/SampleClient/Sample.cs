@@ -76,6 +76,8 @@ namespace Sample
             return false;
         }
 
+        public CounterItem Selected { get; } = new CounterItem { Label = "picked" };
+
         public System.Collections.Generic.List<CounterItem> Items { get; } =
             new System.Collections.Generic.List<CounterItem> { new CounterItem { Label = "item A" }, new CounterItem { Label = "item B" } };
 
@@ -127,7 +129,17 @@ namespace Sample
         public TextBlock TitleBlock => Title;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;
+        public Acrux.Controls.Border ShadowedBorder => Shadowed;
+        public Acrux.Controls.Expander FoldExpander => Fold;
+        public Acrux.Controls.TextBlock FoldTextBlock => FoldText;
         public Acrux.Controls.Border GradientBorder => Gradient;
+        public Acrux.Layout.Canvas BoardCanvas => Board;
+        public Acrux.Controls.ContentControl ShownControl => Shown;
+        public Acrux.Controls.ContentControl LocatedControl => Located;
+        public Acrux.Controls.Border PlacedBorder => Placed;
+        public ReversedRow ReversedControl => Reversed;
+        public Acrux.Controls.Border FirstCellBorder => FirstCell;
+        public Acrux.Controls.Border SecondCellBorder => SecondCell;
         public int PointerEnteredCount { get; private set; }
         public int PointerExitedCount { get; private set; }
         public object LastPointerSender { get; private set; }
@@ -172,9 +184,10 @@ namespace Sample
             return true;
         }
 
-        internal override void PointerPressed(Vector2 point)
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
-            Presses++;
+            if (e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonPressed)
+                Presses++;
         }
     }
 
@@ -201,6 +214,62 @@ namespace Sample
     }
 
     /// <summary>A client control with its own styled property, measure and render override.</summary>
+    // A dock-like view model hierarchy: ToolA has a view, ToolB falls back to its base's.
+    public class ToolBase : Adk.Mvvm.ObservableObject
+    {
+        public string Name { get; set; } = "tool";
+    }
+
+    public sealed class ToolA : ToolBase { }
+
+    public sealed class ToolB : ToolBase { }
+
+    public partial class ToolBaseView : UserControl { public ToolBaseView() { InitializeComponent(); } }
+
+    public partial class ToolAView : UserControl { public ToolAView() { InitializeComponent(); } }
+
+    /// <summary>The generator writes Build and Match: views of ToolBase and its subclasses.</summary>
+    [Acrux.Markup.GeneratedViewLocator(typeof(ToolBase))]
+    public sealed partial class ToolLocator : Acrux.Styling.IDataTemplate
+    {
+    }
+
+    /// <summary>A client-written IDataTemplate (a view locator's shape): shows ints as "#n".</summary>
+    public sealed class IntLocator : Acrux.Styling.IDataTemplate
+    {
+        public VisualElement Build(object value) => new TextBlock { Text = "#" + value };
+        public bool Match(object data) => data is int;
+    }
+
+    /// <summary>A client panel laying out with Avalonia's ArrangeOverride: children in a row, last first.</summary>
+    public sealed class ReversedRow : Acrux.Layout.Panel
+    {
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            float width = 0f, height = 0f;
+            foreach (var child in VisualChildren)
+            {
+                Vector2 size = child.Measure(availableSize);
+                width += size.X;
+                height = Math.Max(height, size.Y);
+            }
+            return new Vector2(width, height);
+        }
+
+        protected override Vector2 ArrangeOverride(Vector2 finalSize)
+        {
+            float x = 0f;
+            var children = VisualChildren;
+            for (int i = children.Count - 1; i >= 0; i--)
+            {
+                Vector2 size = children[i].DesiredSize;
+                children[i].Arrange(new RectangleF(x, 0f, size.X, finalSize.Y));
+                x += size.X;
+            }
+            return finalSize;
+        }
+    }
+
     public sealed class Gauge : VisualElement
     {
         public static readonly StyledProperty<float> ValueProperty =

@@ -23,6 +23,8 @@ namespace Acrux.Layout
         float _position;
         float _transitionFrom;
         float _transitionTo;
+        // A swipe in progress: the pages follow the pointer (in pages from the selection).
+        bool _dragging;
 
         bool IsAnimating => _transition != null && _transition.IsRunning;
         Carousel Owner => Parent as Carousel;
@@ -52,6 +54,11 @@ namespace Acrux.Layout
             float startX = bounds.X + Math.Max(0f, (bounds.Width - pageWidth * visible) * .5f);
             float routeStart = IsAnimating ? Math.Min(_transitionFrom, _transitionTo) : _position;
             float routeEnd = (IsAnimating ? Math.Max(_transitionFrom, _transitionTo) : _position) + visible - 1f;
+            if (_dragging || (!IsAnimating && Math.Abs(_position - (float)Math.Round(_position)) > Epsilon))
+            {
+                routeStart = (float)Math.Floor(_position);
+                routeEnd = (float)Math.Ceiling(_position) + visible - 1f;
+            }
             float center = _position + (visible - 1f) * .5f;
             for (int i = 0; i < count; i++)
             {
@@ -64,6 +71,61 @@ namespace Acrux.Layout
                     children[i].ArrangeInSlot(new RectangleF(
                         startX + (slot - _position) * pageWidth, bounds.Y, pageWidth, bounds.Height));
             }
+        }
+
+        internal float PageWidthFor(float viewportWidth)
+        {
+            return PageWidth(viewportWidth);
+        }
+
+        // The pages follow a swipe: the selection's position plus `pages`.
+        internal void Drag(float pages)
+        {
+            if (_transition != null)
+            {
+                this.CancelAnimations();
+                _transition = null;
+            }
+            _dragging = true;
+            _transitionFrom = _transitionTo = _arrangedTarget;
+            _position = _arrangedTarget + pages;
+            Invalidate(UiInvalidation.Arrange);
+        }
+
+        internal void EndDrag()
+        {
+            _dragging = false;
+        }
+
+        // A swipe that did not change the page slides back to it.
+        internal void SettleDrag()
+        {
+            _dragging = false;
+            float target = _arrangedTarget;
+            if (Math.Abs(_position - target) <= Epsilon)
+                return;
+            int frames = Owner == null || Owner.PageTransition == null ? 0 : Owner.PageTransition.Frames;
+            if (AnimationController == null || frames <= 0)
+            {
+                _position = target;
+                Invalidate(UiInvalidation.Arrange);
+                return;
+            }
+            _transitionFrom = _position;
+            _transitionTo = target;
+            _transition = this.RunAnimation(
+                "PageSwitch",
+                AnimationConflict.Replace,
+                new Keyframe(() => _position, value =>
+                {
+                    _position = value;
+                    Invalidate(UiInvalidation.Arrange);
+                }, target, frames, EasingMode.EaseInOutCubic),
+                new ActionKeyframe(() =>
+                {
+                    _transitionFrom = _transitionTo;
+                    Invalidate(UiInvalidation.Arrange);
+                }, false));
         }
 
         float PageWidth(float viewportWidth)

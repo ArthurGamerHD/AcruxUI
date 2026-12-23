@@ -5,24 +5,24 @@ namespace Acrux.Core
     public abstract partial class Control 
     {
         [global::System.Obsolete("Use Classes (Add, Remove, Set).")]
-        internal string StyleClass { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m38, "Acrux.Core.Control.StyleClass", "Use Classes (Add, Remove, Set).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m39, "Acrux.Core.Control.StyleClass", "Use Classes (Add, Remove, Set).")(Native, value); } }
+        internal string StyleClass { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m60, "Acrux.Core.Control.StyleClass", "Use Classes (Add, Remove, Set).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m61, "Acrux.Core.Control.StyleClass", "Use Classes (Add, Remove, Set).")(Native, value); } }
         [global::System.Obsolete("Call Classes.Set.")]
-        internal void SetStyleClass(string @name, bool @enabled)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m40, "Acrux.Core.Control.SetStyleClass", "Call Classes.Set.")(Native, @name, @enabled); }
+        internal void SetStyleClass(string @name, bool @enabled)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m62, "Acrux.Core.Control.SetStyleClass", "Call Classes.Set.")(Native, @name, @enabled); }
         [global::System.Obsolete("Call Classes.Contains(\":name\").")]
-        internal bool HasPseudoClass(string @pseudoClass)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m45, "Acrux.Core.Control.HasPseudoClass", "Call Classes.Contains(\":name\").")(Native, @pseudoClass); }
+        internal bool HasPseudoClass(string @pseudoClass)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Core_Control__Obsolete.m67, "Acrux.Core.Control.HasPseudoClass", "Call Classes.Contains(\":name\").")(Native, @pseudoClass); }
     }
     internal static class __UiBridge_Acrux_Core_Control__Obsolete
     {
-        internal static global::System.Func<object, string> m38;
-        internal static global::System.Action<object, string> m39;
-        internal static global::System.Action<object, string, bool> m40;
-        internal static global::System.Func<object, string, bool> m45;
+        internal static global::System.Func<object, string> m60;
+        internal static global::System.Action<object, string> m61;
+        internal static global::System.Action<object, string, bool> m62;
+        internal static global::System.Func<object, string, bool> m67;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Core.Control.get_StyleClass");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Core.Control.set_StyleClass");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string, bool>>(api, "Acrux.Core.Control.SetStyleClass`0(string,bool)");
-            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, bool>>(api, "Acrux.Core.Control.HasPseudoClass`0(string)");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Core.Control.get_StyleClass");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Core.Control.set_StyleClass");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string, bool>>(api, "Acrux.Core.Control.SetStyleClass`0(string,bool)");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, bool>>(api, "Acrux.Core.Control.HasPseudoClass`0(string)");
         }
     }
 }

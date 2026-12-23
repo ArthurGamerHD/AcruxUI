@@ -14,7 +14,7 @@ using IMyTextSurface = Sandbox.ModAPI.Ingame.IMyTextSurface;
 /// Loads the toolkit (Harness.Toolkit.dll) and a client (Harness.Client.dll) as separate assemblies,
 /// connects them only through the published delegate table, then drives a real XAML view.
 /// </summary>
-static class Program
+static partial class Program
 {
     static int _failures;
 
@@ -110,6 +110,33 @@ static class Program
         Check(sprites.Any(sp => sp.Data == "x2=0"), "client converter from a StaticResource ran inside a toolkit binding");
         Check(Math.Abs(view.InlineBoxBorder.Bounds.Width - 33f) < .5f,
             "an inline UserControl.Styles style reached a descendant (" + view.InlineBoxBorder.Bounds.Width + ")");
+        Check(view.ShadowedBorder.BoxShadow != null && view.ShadowedBorder.BoxShadow.Count == 1 &&
+              sprites.Any(sp => sp.Color == new Color(0x10, 0x20, 0x30)), "a XAML BoxShadow literal is parsed and its shadow drawn");
+        Check(view.FoldExpander.IsExpanded && ReferenceEquals(view.FoldExpander.Content, view.FoldTextBlock) && view.FoldTextBlock.IsVisible &&
+              sprites.Any(sp => sp.Data == "More") && sprites.Any(sp => sp.Data == "folded"),
+            "a XAML Expander takes its child as content and draws header and content");
+        Check(view.PlacedBorder.Bounds.X - view.BoardCanvas.Bounds.X == 5f &&
+              view.BoardCanvas.Bounds.Bottom - view.PlacedBorder.Bounds.Bottom == 2f && view.PlacedBorder.Bounds.Width == 6f,
+            "XAML Canvas.Left/Canvas.Bottom place a child in a Canvas (" + view.PlacedBorder.Bounds + " in " + view.BoardCanvas.Bounds + ")");
+        RectangleF row = view.ReversedControl.Bounds;
+        Check(view.SecondCellBorder.Bounds.X == row.X + 1f && view.FirstCellBorder.Bounds.X == row.X + 14f,
+            "a client ArrangeOverride places children with rectangles relative to the panel, margins applied (" +
+            view.SecondCellBorder.Bounds + " " + view.FirstCellBorder.Bounds + " in " + row + ")");
+        Check(sprites.Any(sp => sp.Data == "picked") && view.ShownControl.Content is CounterItem,
+            "a ContentControl's view model content takes the matching x:DataType template of its DataTemplates");
+        Check(sprites.Any(sp => sp.Data == "#0"),
+            "a client IDataTemplate in the root's DataTemplates matched an int content down the tree (Match crossed the bridge)");
+        var locator = new ToolLocator();
+        Check(locator.Build(new ToolA()) is ToolAView && locator.Build(new ToolB()) is ToolBaseView &&
+              locator.Match(new ToolB()) && !locator.Match(vm) && locator.Build(vm) == null,
+            "a generated view locator picks the exact type's view, else the nearest base's, and only covers its base type");
+        var docked = new Acrux.Controls.ContentControl { Content = new ToolA { Name = "docked" } };
+        docked.DataTemplates.Add(locator);
+        var dockHost = new LcdGuiHost(surface, docked);
+        dockHost.Arrange(new RectangleF(0, 0, 200, 100));
+        var dockSprites = new List<MySprite>();
+        dockHost.Draw(dockSprites);
+        Check(dockSprites.Any(sp => sp.Data == "docked"), "a ContentControl shows a view model through the locator in its DataTemplates");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");
@@ -398,6 +425,7 @@ static class Program
         ComboBoxTemplateChecks();
         GridDefaultPlacementChecks();
         WindowManagerChecks();
+        AvaloniaParityChecks();
 
         Console.WriteLine(_failures == 0 ? "ALL CHECKS PASSED" : _failures + " CHECK(S) FAILED");
         return _failures == 0 ? 0 : 1;
@@ -546,6 +574,24 @@ static class Program
             window.Show(root);
             return window;
         };
+        var centered = new toolkit::Acrux.Controls.Window
+        {
+            Title = "c", Width = 240, Height = 60,
+            HorizontalAlignment = toolkit::Acrux.Core.HorizontalAlignment.Left,
+            VerticalAlignment = toolkit::Acrux.Core.VerticalAlignment.Top,
+            WindowStartupLocation = toolkit::Acrux.Controls.WindowStartupLocation.CenterScreen,
+            Icon = new toolkit::Acrux.Controls.WindowIcon("SquareSimple")
+        };
+        centered.Show(root);
+        host.Arrange(new RectangleF(0, 0, 400, 300));
+        var iconFrame = new List<MySprite>();
+        host.Draw(iconFrame);
+        Check(centered.FrameBounds == new RectangleF(80, 120, 240, 60),
+            "WindowStartupLocation.CenterScreen centers a window with no Position, whatever its alignments (" + centered.FrameBounds + ")");
+        Check(iconFrame.Count(sp => sp.Type == SpriteType.TEXTURE && sp.Position.HasValue && sp.Position.Value.Y < 150 && sp.Position.Value.Y > 120 &&
+                                    sp.Size.HasValue && Math.Abs(sp.Size.Value.X - 16f) < 1f) > 0,
+            "Window.Icon shows in the title bar (" + string.Join("; ", iconFrame.Select(sp => sp.Type + ":" + sp.Data + "@" + sp.Position + "x" + sp.Size)) + ")");
+        centered.Close();
         var a = make(new Vector2(10, 10));
         var b = make(new Vector2(200, 100));
         var frame = new List<MySprite>();
@@ -1277,6 +1323,16 @@ static class Program
         setFraction(bar.Native, 0.25f);
         Check(Math.Abs(bar.Value - 2.5f) < 0.0001f && Math.Abs(getFraction(bar.Native) - 0.25f) < 0.0001f,
             "an old client's ProgressBar.Fraction id reaches ProgressBarExtensions (value " + bar.Value + ")");
+
+        // Shared look properties moved up to TemplatedControl: an old client's per-control ids are the base's.
+        var button = new Acrux.Controls.Button();
+        var setPadding = api["Acrux.Controls.Button.set_Padding"] as Action<object, Vector4>;
+        var getBorderBrush = api["Acrux.Controls.Button.get_BorderBrush"] as Func<object, Color>;
+        var getTextBoxFontSize = api["Acrux.Controls.TextBox.get_FontSize"] as Func<object, float>;
+        setPadding(button.Native, new Vector4(3f));
+        Check(button.Padding == new Vector4(3f) && getBorderBrush(button.Native) == new Color(82, 98, 107) &&
+              Math.Abs(getTextBoxFontSize(new Acrux.Controls.TextBox().Native) - 0.72f) < 0.0001f,
+            "old Button/TextBox ids reach the hoisted TemplatedControl properties, with each control's own default");
 
         Assembly toolkitAssembly = typeof(toolkit::Acrux.Rendering.PixelCanvas).Assembly;
         FieldInfo warningField = toolkitAssembly.GetType("Acrux.Toolkit.Server.ExternalInterop")

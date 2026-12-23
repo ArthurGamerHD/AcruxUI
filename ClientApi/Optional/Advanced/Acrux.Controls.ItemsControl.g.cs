@@ -4,7 +4,7 @@ namespace Acrux.Controls
 {
     public partial class ItemsControl 
     {
-        public global::System.Func<object, object> ItemKeySelector { get { return ((global::System.Func<global::System.Func<object, object>, global::System.Func<object, object>>)(__d91 => __d91 == null ? null : new global::System.Func<object, object>((__p91_0) => global::Acrux.Toolkit.Ui.FromWire(__d91(global::Acrux.Toolkit.Ui.ToWire(__p91_0))))))(__UiBridge_Acrux_Controls_ItemsControl__Advanced.m9(Native)); } set { __UiBridge_Acrux_Controls_ItemsControl__Advanced.m10(Native, ((global::System.Func<global::System.Func<object, object>, global::System.Func<object, object>>)(__d92 => __d92 == null ? null : new global::System.Func<object, object>((__p92_0) => global::Acrux.Toolkit.Ui.ToWire(__d92(global::Acrux.Toolkit.Ui.FromWire(__p92_0))))))(value)); } }
+        public global::System.Func<object, object> ItemKeySelector { get { return ((global::System.Func<global::System.Func<object, object>, global::System.Func<object, object>>)(__d110 => __d110 == null ? null : new global::System.Func<object, object>((__p110_0) => global::Acrux.Toolkit.Ui.FromWire(__d110(global::Acrux.Toolkit.Ui.ToWire(__p110_0))))))(__UiBridge_Acrux_Controls_ItemsControl__Advanced.m9(Native)); } set { __UiBridge_Acrux_Controls_ItemsControl__Advanced.m10(Native, ((global::System.Func<global::System.Func<object, object>, global::System.Func<object, object>>)(__d111 => __d111 == null ? null : new global::System.Func<object, object>((__p111_0) => global::Acrux.Toolkit.Ui.ToWire(__d111(global::Acrux.Toolkit.Ui.FromWire(__p111_0))))))(value)); } }
         public object GetItemAt(int @index)  { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ItemsControl__Advanced.m13(Native, @index)); }
         public global::Acrux.Core.VisualElement GetContainerAt(int @index)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_ItemsControl__Advanced.m14(Native, @index)); }
         public int IndexOfItem(object @item)  { return __UiBridge_Acrux_Controls_ItemsControl__Advanced.m15(Native, global::Acrux.Toolkit.Ui.ToWire(@item)); }
@@ -15,12 +15,12 @@ namespace Acrux.Controls
         protected virtual void OnItemsRefreshed()  { __UiBridge_Acrux_Controls_ItemsControl__Advanced.m22(Native); }
         protected virtual void AttachItemsPanel(global::Acrux.Layout.Panel @panel)  { __UiBridge_Acrux_Controls_ItemsControl__Advanced.m23(Native, global::Acrux.Toolkit.Ui.Native(@panel)); }
         protected virtual void DetachItemsPanel(global::Acrux.Layout.Panel @panel)  { __UiBridge_Acrux_Controls_ItemsControl__Advanced.m24(Native, global::Acrux.Toolkit.Ui.Native(@panel)); }
-        internal object __Hook_Acrux_Controls_ItemsControl_CreateContainer_92(object __w_item, object __w_content) { return global::Acrux.Toolkit.Ui.Native(CreateContainer(global::Acrux.Toolkit.Ui.FromWire(__w_item), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_content))); }
-        internal void __Hook_Acrux_Controls_ItemsControl_PrepareContainer_93(object __w_container, object __w_content, object __w_item) { PrepareContainer(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_container), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_content), global::Acrux.Toolkit.Ui.FromWire(__w_item)); }
-        internal object __Hook_Acrux_Controls_ItemsControl_CreateDefaultItemsPanel_94() { return global::Acrux.Toolkit.Ui.Native(CreateDefaultItemsPanel()); }
-        internal void __Hook_Acrux_Controls_ItemsControl_OnItemsRefreshed_95() { OnItemsRefreshed(); }
-        internal void __Hook_Acrux_Controls_ItemsControl_AttachItemsPanel_96(object __w_panel) { AttachItemsPanel(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__w_panel)); }
-        internal void __Hook_Acrux_Controls_ItemsControl_DetachItemsPanel_97(object __w_panel) { DetachItemsPanel(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__w_panel)); }
+        internal object __Hook_Acrux_Controls_ItemsControl_CreateContainer_111(object __w_item, object __w_content) { return global::Acrux.Toolkit.Ui.Native(CreateContainer(global::Acrux.Toolkit.Ui.FromWire(__w_item), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_content))); }
+        internal void __Hook_Acrux_Controls_ItemsControl_PrepareContainer_112(object __w_container, object __w_content, object __w_item) { PrepareContainer(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_container), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_content), global::Acrux.Toolkit.Ui.FromWire(__w_item)); }
+        internal object __Hook_Acrux_Controls_ItemsControl_CreateDefaultItemsPanel_113() { return global::Acrux.Toolkit.Ui.Native(CreateDefaultItemsPanel()); }
+        internal void __Hook_Acrux_Controls_ItemsControl_OnItemsRefreshed_114() { OnItemsRefreshed(); }
+        internal void __Hook_Acrux_Controls_ItemsControl_AttachItemsPanel_115(object __w_panel) { AttachItemsPanel(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__w_panel)); }
+        internal void __Hook_Acrux_Controls_ItemsControl_DetachItemsPanel_116(object __w_panel) { DetachItemsPanel(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__w_panel)); }
     }
     internal static class __UiBridge_Acrux_Controls_ItemsControl__Advanced
     {

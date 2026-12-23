@@ -41,24 +41,23 @@ namespace Acrux.Controls
         GradientTextureCache.Key _gradientFailed;
         bool _hasGradientFailed;
 
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<Border, BackgroundBrush>(
-                "Background", new SolidColorBrush(Color.Transparent),
-                UiInvalidation.Render);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<Border, Color>(
-                nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<Border, Vector4>(nameof(BorderThickness), new Vector4(0f), UiInvalidation.Measure);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<Border, Vector4>(
-                nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
+
+            TemplatedControl.BackgroundProperty.AddOwner<Border>(new SolidColorBrush(Color.Transparent), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<Border>(Color.Transparent, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<Border>(new Vector4(0f), UiInvalidation.Measure);
+        /// <summary>Border.BoxShadow: the shadows of the border's shape; Acrux draws the first one that is not inset.</summary>
+        public static readonly StyledProperty<Acrux.Media.BoxShadows> BoxShadowProperty =
+            StyledProperty.Register<Border, Acrux.Media.BoxShadows>(nameof(BoxShadow), null, UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<Border>(Vector4.Zero, UiInvalidation.Render);
+
 
         internal Color BackgroundColor
         {
@@ -72,18 +71,8 @@ namespace Acrux.Controls
 
         internal Func<Color> BackgroundColorProvider { get; set; }
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
 
         internal Func<Color> BorderColorProvider { get; set; }
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
         bool HasBorderThickness =>
             BorderThickness.X > 0f || BorderThickness.Y > 0f || BorderThickness.Z > 0f || BorderThickness.W > 0f;
@@ -91,24 +80,81 @@ namespace Acrux.Controls
         internal Color ShadowColor { get; set; } = Color.Transparent;
         internal Vector2 ShadowOffset { get; set; }
 
+        /// <summary>
+        /// Shadows of the border's shape ("5 5 10 0 #80000000"): offset, blur and spread. Acrux draws the first one that
+        /// is not inset; its blur is approximated by stacked, growing layers.
+        /// </summary>
+        public Acrux.Media.BoxShadows BoxShadow
+        {
+            get { return GetValue(BoxShadowProperty); }
+            set { SetValue(BoxShadowProperty, value); }
+        }
+
+        // The shadow drawn: the theme's ShadowColor/ShadowOffset when set, else the first outset BoxShadow.
+        bool TryGetShadow(out Color color, out RectangleF rect, out float blur)
+        {
+            blur = 0f;
+            if (ShadowColor.A > 0)
+            {
+                color = ShadowColor;
+                rect = new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size);
+                return true;
+            }
+            Acrux.Media.BoxShadows shadows = BoxShadow;
+            Acrux.Media.BoxShadow shadow = shadows == null ? null : shadows.FirstOutset;
+            if (shadow == null || shadow.Color.A == 0)
+            {
+                color = Color.Transparent;
+                rect = default(RectangleF);
+                return false;
+            }
+            color = shadow.Color;
+            float spread = shadow.Spread;
+            rect = new RectangleF(Bounds.X + shadow.OffsetX - spread, Bounds.Y + shadow.OffsetY - spread,
+                Math.Max(0f, Bounds.Width + spread * 2f), Math.Max(0f, Bounds.Height + spread * 2f));
+            blur = shadow.Blur;
+            return rect.Width > 0f && rect.Height > 0f;
+        }
+
+        bool HasShadow
+        {
+            get
+            {
+                Color color;
+                RectangleF rect;
+                float blur;
+                return TryGetShadow(out color, out rect, out blur);
+            }
+        }
+
+        const int ShadowBlurLayers = 4;
+
+        // Draws the shadow, in the border's shape when a texture is given, else as a rectangle. A blurred shadow is layers
+        // from the blur's full width in to none, each a share of the color, so the edge fades out.
+        void DrawShadow(RenderContext context, TextureSource? shape)
+        {
+            Color color;
+            RectangleF rect;
+            float blur;
+            if (!TryGetShadow(out color, out rect, out blur))
+                return;
+            int layers = blur > 0f ? ShadowBlurLayers : 1;
+            Color layerColor = layers == 1 ? color : new Color(color.R, color.G, color.B, (byte)Math.Max(1, color.A / layers));
+            for (int i = 0; i < layers; i++)
+            {
+                float grow = layers == 1 ? 0f : blur * .5f * (1f - i / (float)(layers - 1));
+                var layer = new RectangleF(rect.X - grow, rect.Y - grow, rect.Width + grow * 2f, rect.Height + grow * 2f);
+                if (shape.HasValue)
+                    context.DrawTexture(shape.Value, layer, layerColor);
+                else
+                    context.Fill(layer, layerColor);
+            }
+        }
+
         internal bool Interactive { get; set; }
         internal Action Clicked { get; set; }
         internal Action SecondaryClicked { get; set; }
 
-        /// <summary>Top-left, top-right, bottom-right and bottom-left radii, like CornerRadius.</summary>
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set
-            {
-                Vector4 next = Vector4.Max(value, Vector4.Zero);
-                Vector4 current = CornerRadius;
-                if (Math.Abs(current.X - next.X) < 0.001f && Math.Abs(current.Y - next.Y) < 0.001f &&
-                    Math.Abs(current.Z - next.Z) < 0.001f && Math.Abs(current.W - next.W) < 0.001f)
-                    return;
-                SetValue(CornerRadiusProperty, next);
-            }
-        }
 
         internal bool UseGeneratedTexture
         {
@@ -164,7 +210,7 @@ namespace Acrux.Controls
 
         protected override bool HitTestSelf(Vector2 point)
         {
-            return Interactive || ContextMenu != null;
+            return Interactive || ContextMenu != null || ContextFlyout != null;
         }
 
         protected override void DrawSelf(RenderContext context)
@@ -183,6 +229,11 @@ namespace Acrux.Controls
                     Transform transform = RenderTransform;
                     float rotation = transform == null ? 0f : transform.RotationRadians;
                     RectangleF maskBounds = ImageBrush.Arrange(Bounds, mask.Stretch);
+                    if (transform != null)
+                    {
+                        Vector2 shift = transform.RotationShift;
+                        maskBounds = new RectangleF(maskBounds.X + shift.X, maskBounds.Y + shift.Y, maskBounds.Width, maskBounds.Height);
+                    }
                     if (gradient != null && DrawMaskedGradient(context, gradient, mask.Source, maskBounds, rotation))
                         return;
                     DisposeGradientTexture();
@@ -284,21 +335,20 @@ namespace Acrux.Controls
                 ? Vector4.Min(corners * GetTextureScale(supported), new Vector4(Math.Min(supported.X, supported.Y) * 0.5f))
                 : Vector4.Zero;
 
-            if (ShadowColor.A > 0)
+            if (HasShadow)
             {
-                var shadow = new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size);
                 if (rounded && supported.X > 0 && supported.Y > 0)
                 {
                     UpdateFillMask(context, supported, radius);
                     if (_sharedTexture != null && _sharedTexture.Texture != null && _sharedTexture.Texture.IsAvailable)
-                        context.DrawTexture(_sharedTexture.Texture.Source, shadow, ShadowColor);
+                        DrawShadow(context, _sharedTexture.Texture.Source);
                     else
-                        context.Fill(shadow, ShadowColor);
+                        DrawShadow(context, null);
                 }
                 else
                 {
                     ReleaseFillTexture();
-                    context.Fill(shadow, ShadowColor);
+                    DrawShadow(context, null);
                 }
             }
             else
@@ -413,7 +463,7 @@ namespace Acrux.Controls
             Vector4 corners = CornerRadius;
             if (diameter <= 0f ||
                 Math.Min(Math.Min(corners.X, corners.Y), Math.Min(corners.Z, corners.W)) < diameter * 0.5f ||
-                background.A != 255 || context.Opacity < 1f || ShadowColor.A > 0 ||
+                background.A != 255 || context.Opacity < 1f || HasShadow ||
                 (HasBorderThickness && border.A > 0 && border != background))
                 return false;
 
@@ -437,7 +487,7 @@ namespace Acrux.Controls
             return true;
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
             if (clicked && Clicked != null)
                 Clicked();
@@ -468,12 +518,7 @@ namespace Acrux.Controls
             BackgroundBrush background,
             Color border)
         {
-            if (ShadowColor.A > 0)
-            {
-                context.Fill(
-                    new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size),
-                    ShadowColor);
-            }
+            DrawShadow(context, null);
             context.Fill(Bounds, background);
             if (HasBorderThickness && border.A > 0)
                 DrawStroke(context, border);
@@ -493,8 +538,7 @@ namespace Acrux.Controls
 
         void DrawSquare(RenderContext context, Color background, Color border)
         {
-            if (ShadowColor.A > 0)
-                context.Fill(new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size), ShadowColor);
+            DrawShadow(context, null);
 
             if (!NeedsRing(background, border))
             {
@@ -563,8 +607,7 @@ namespace Acrux.Controls
                 return;
             }
 
-            if (ShadowColor.A > 0)
-                context.DrawTexture(texture.Source, new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size), ShadowColor);
+            DrawShadow(context, texture.Source);
             if (background.A > 0)
                 context.DrawTexture(texture.Source, Bounds, background);
             if (!NeedsRing(background, border))
@@ -592,13 +635,7 @@ namespace Acrux.Controls
                 return;
             }
 
-            if (ShadowColor.A > 0)
-            {
-                context.DrawTexture(
-                    texture.Source,
-                    new RectangleF(Bounds.Position + ShadowOffset, Bounds.Size),
-                    ShadowColor);
-            }
+            DrawShadow(context, texture.Source);
             if (background.A > 0)
                 context.DrawTexture(texture.Source, Bounds, background);
             if (HasBorderThickness && border.A > 0)

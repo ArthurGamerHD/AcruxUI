@@ -10,16 +10,56 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> IncrementProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m3());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FormatStringProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowButtonSpinnerProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m5());
-        public double Minimum { get { return __UiBridge_Acrux_Controls_NumericUpDown.m9(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m10(Native, value); } }
-        public double Maximum { get { return __UiBridge_Acrux_Controls_NumericUpDown.m11(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m12(Native, value); } }
-        public double Value { get { return __UiBridge_Acrux_Controls_NumericUpDown.m13(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m14(Native, value); } }
-        public double Increment { get { return __UiBridge_Acrux_Controls_NumericUpDown.m15(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m16(Native, value); } }
-        public string FormatString { get { return __UiBridge_Acrux_Controls_NumericUpDown.m17(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m18(Native, value); } }
-        public bool ShowButtonSpinner { get { return __UiBridge_Acrux_Controls_NumericUpDown.m19(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m20(Native, value); } }
-        public global::System.Action<double> ValueChanged { get { return __UiBridge_Acrux_Controls_NumericUpDown.m27(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m28(Native, value); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> TextProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> TextAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsReadOnlyProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m8());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> AllowSpinProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Location> ButtonSpinnerLocationProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Location>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ClipValueToMinMaxProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m11());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Globalization.NumberFormatInfo> NumberFormatProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Globalization.NumberFormatInfo>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::System.Globalization.NumberStyles> ParsingNumberStyleProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::System.Globalization.NumberStyles>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m13());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> PlaceholderTextProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m14());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> WatermarkProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m15());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> PlaceholderForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m16());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> WatermarkForegroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m17());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> InnerLeftContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m18());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> InnerRightContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m19());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m20());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown.m21());
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.NumericUpDownValueChangedEventArgs> __field_ValueChangedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.NumericUpDownValueChangedEventArgs> ValueChangedEvent { get { return __field_ValueChangedEvent ?? (__field_ValueChangedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.NumericUpDownValueChangedEventArgs>>(__UiBridge_Acrux_Controls_NumericUpDown.m22(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Controls.NumericUpDownValueChangedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        public double Minimum { get { return __UiBridge_Acrux_Controls_NumericUpDown.m26(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m27(Native, value); } }
+        public double Maximum { get { return __UiBridge_Acrux_Controls_NumericUpDown.m28(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m29(Native, value); } }
+        public double Value { get { return __UiBridge_Acrux_Controls_NumericUpDown.m30(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m31(Native, value); } }
+        public double Increment { get { return __UiBridge_Acrux_Controls_NumericUpDown.m32(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m33(Native, value); } }
+        public string FormatString { get { return __UiBridge_Acrux_Controls_NumericUpDown.m34(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m35(Native, value); } }
+        public bool ShowButtonSpinner { get { return __UiBridge_Acrux_Controls_NumericUpDown.m36(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m37(Native, value); } }
+        public string Text { get { return __UiBridge_Acrux_Controls_NumericUpDown.m44(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m45(Native, value); } }
+        public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_NumericUpDown.m46(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m47(Native, (int)(value)); } }
+        public bool IsReadOnly { get { return __UiBridge_Acrux_Controls_NumericUpDown.m48(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m49(Native, value); } }
+        public bool AllowSpin { get { return __UiBridge_Acrux_Controls_NumericUpDown.m50(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m51(Native, value); } }
+        public global::Acrux.Controls.Location ButtonSpinnerLocation { get { return (global::Acrux.Controls.Location)(__UiBridge_Acrux_Controls_NumericUpDown.m52(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m53(Native, (int)(value)); } }
+        public bool ClipValueToMinMax { get { return __UiBridge_Acrux_Controls_NumericUpDown.m54(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m55(Native, value); } }
+        public global::System.Globalization.NumberFormatInfo NumberFormat { get { return __UiBridge_Acrux_Controls_NumericUpDown.m56(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m57(Native, value); } }
+        public global::System.Globalization.NumberStyles ParsingNumberStyle { get { return __UiBridge_Acrux_Controls_NumericUpDown.m58(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m59(Native, value); } }
+        public string PlaceholderText { get { return __UiBridge_Acrux_Controls_NumericUpDown.m60(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m61(Native, value); } }
+        public string Watermark { get { return __UiBridge_Acrux_Controls_NumericUpDown.m62(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m63(Native, value); } }
+        public global::VRageMath.Color PlaceholderForeground { get { return __UiBridge_Acrux_Controls_NumericUpDown.m64(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m65(Native, value); } }
+        public global::VRageMath.Color WatermarkForeground { get { return __UiBridge_Acrux_Controls_NumericUpDown.m66(Native); } set { __UiBridge_Acrux_Controls_NumericUpDown.m67(Native, value); } }
+        public object InnerLeftContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_NumericUpDown.m68(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m69(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object InnerRightContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_NumericUpDown.m70(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m71(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_NumericUpDown.m72(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m73(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_NumericUpDown.m74(Native)); } set { __UiBridge_Acrux_Controls_NumericUpDown.m75(Native, (int)(value)); } }
+        global::System.Action<object, global::Acrux.Controls.NumericUpDownValueChangedEventArgs> __event_ValueChanged;
+        bool __event_ValueChanged_subscribed;
+        public event global::System.Action<object, global::Acrux.Controls.NumericUpDownValueChangedEventArgs> ValueChanged
+        {
+            add { __event_ValueChanged += value; if (!__event_ValueChanged_subscribed && __UiBridge_Acrux_Controls_NumericUpDown.m76 != null) { __event_ValueChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.NumericUpDownValueChangedEventArgs>, global::System.Action<object, object>>)(__d155 => __d155 == null ? null : new global::System.Action<object, object>((__p155_0, __p155_1) => __d155(global::Acrux.Toolkit.Ui.FromWire(__p155_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.NumericUpDownValueChangedEventArgs>(__p155_1)))))(new global::System.Action<object, global::Acrux.Controls.NumericUpDownValueChangedEventArgs>((__a0, __a1) => { var __h = __event_ValueChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_NumericUpDown.m76(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_ValueChanged == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_ValueChanged -= value; }
+        }
         public NumericUpDown() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_NumericUpDown.m31());
+            __AttachNative(__UiBridge_Acrux_Controls_NumericUpDown.m81());
         }
     }
     internal static class __UiBridge_Acrux_Controls_NumericUpDown
@@ -30,21 +70,69 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m3;
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
-        internal static global::System.Func<object, double> m9;
-        internal static global::System.Action<object, double> m10;
-        internal static global::System.Func<object, double> m11;
-        internal static global::System.Action<object, double> m12;
-        internal static global::System.Func<object, double> m13;
-        internal static global::System.Action<object, double> m14;
-        internal static global::System.Func<object, double> m15;
-        internal static global::System.Action<object, double> m16;
-        internal static global::System.Func<object, string> m17;
-        internal static global::System.Action<object, string> m18;
-        internal static global::System.Func<object, bool> m19;
-        internal static global::System.Action<object, bool> m20;
-        internal static global::System.Func<object, global::System.Action<double>> m27;
-        internal static global::System.Action<object, global::System.Action<double>> m28;
-        internal static global::System.Func<object> m31;
+        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object> m7;
+        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m17;
+        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object> m21;
+        internal static global::System.Func<object> m22;
+        internal static global::System.Func<object, double> m26;
+        internal static global::System.Action<object, double> m27;
+        internal static global::System.Func<object, double> m28;
+        internal static global::System.Action<object, double> m29;
+        internal static global::System.Func<object, double> m30;
+        internal static global::System.Action<object, double> m31;
+        internal static global::System.Func<object, double> m32;
+        internal static global::System.Action<object, double> m33;
+        internal static global::System.Func<object, string> m34;
+        internal static global::System.Action<object, string> m35;
+        internal static global::System.Func<object, bool> m36;
+        internal static global::System.Action<object, bool> m37;
+        internal static global::System.Func<object, string> m44;
+        internal static global::System.Action<object, string> m45;
+        internal static global::System.Func<object, int> m46;
+        internal static global::System.Action<object, int> m47;
+        internal static global::System.Func<object, bool> m48;
+        internal static global::System.Action<object, bool> m49;
+        internal static global::System.Func<object, bool> m50;
+        internal static global::System.Action<object, bool> m51;
+        internal static global::System.Func<object, int> m52;
+        internal static global::System.Action<object, int> m53;
+        internal static global::System.Func<object, bool> m54;
+        internal static global::System.Action<object, bool> m55;
+        internal static global::System.Func<object, global::System.Globalization.NumberFormatInfo> m56;
+        internal static global::System.Action<object, global::System.Globalization.NumberFormatInfo> m57;
+        internal static global::System.Func<object, global::System.Globalization.NumberStyles> m58;
+        internal static global::System.Action<object, global::System.Globalization.NumberStyles> m59;
+        internal static global::System.Func<object, string> m60;
+        internal static global::System.Action<object, string> m61;
+        internal static global::System.Func<object, string> m62;
+        internal static global::System.Action<object, string> m63;
+        internal static global::System.Func<object, global::VRageMath.Color> m64;
+        internal static global::System.Action<object, global::VRageMath.Color> m65;
+        internal static global::System.Func<object, global::VRageMath.Color> m66;
+        internal static global::System.Action<object, global::VRageMath.Color> m67;
+        internal static global::System.Func<object, object> m68;
+        internal static global::System.Action<object, object> m69;
+        internal static global::System.Func<object, object> m70;
+        internal static global::System.Action<object, object> m71;
+        internal static global::System.Func<object, int> m72;
+        internal static global::System.Action<object, int> m73;
+        internal static global::System.Func<object, int> m74;
+        internal static global::System.Action<object, int> m75;
+        internal static global::System.Action<object, global::System.Action<object, object>> m76;
+        internal static global::System.Func<object> m81;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_MinimumProperty");
@@ -53,21 +141,69 @@ namespace Acrux.Controls
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_IncrementProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_FormatStringProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_ShowButtonSpinnerProperty");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Minimum");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Minimum");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Maximum");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Maximum");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Value");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Value");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Increment");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Increment");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_FormatString");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_FormatString");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_ShowButtonSpinner");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_ShowButtonSpinner");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<double>>>(api, "Acrux.Controls.NumericUpDown.get_ValueChanged");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<double>>>(api, "Acrux.Controls.NumericUpDown.set_ValueChanged");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.ctor()");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_TextProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_TextAlignmentProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_IsReadOnlyProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_AllowSpinProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_ButtonSpinnerLocationProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_ClipValueToMinMaxProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_NumberFormatProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_ParsingNumberStyleProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_PlaceholderTextProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_WatermarkProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_PlaceholderForegroundProperty");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_WatermarkForegroundProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_InnerLeftContentProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_InnerRightContentProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_HorizontalContentAlignmentProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_VerticalContentAlignmentProperty");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_ValueChangedEvent");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Minimum");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Minimum");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Maximum");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Maximum");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Value");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Value");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Increment");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Increment");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_FormatString");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_FormatString");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_ShowButtonSpinner");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_ShowButtonSpinner");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_Text");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_Text");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.NumericUpDown.get_TextAlignment");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.NumericUpDown.set_TextAlignment");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_IsReadOnly");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_IsReadOnly");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_AllowSpin");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_AllowSpin");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.NumericUpDown.get_ButtonSpinnerLocation");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.NumericUpDown.set_ButtonSpinnerLocation");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_ClipValueToMinMax");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_ClipValueToMinMax");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Globalization.NumberFormatInfo>>(api, "Acrux.Controls.NumericUpDown.get_NumberFormat");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Globalization.NumberFormatInfo>>(api, "Acrux.Controls.NumericUpDown.set_NumberFormat");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Globalization.NumberStyles>>(api, "Acrux.Controls.NumericUpDown.get_ParsingNumberStyle");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Globalization.NumberStyles>>(api, "Acrux.Controls.NumericUpDown.set_ParsingNumberStyle");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_PlaceholderText");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_PlaceholderText");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_Watermark");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_Watermark");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.NumericUpDown.get_PlaceholderForeground");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.NumericUpDown.set_PlaceholderForeground");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.NumericUpDown.get_WatermarkForeground");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.NumericUpDown.set_WatermarkForeground");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.NumericUpDown.get_InnerLeftContent");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.NumericUpDown.set_InnerLeftContent");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.NumericUpDown.get_InnerRightContent");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.NumericUpDown.set_InnerRightContent");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.NumericUpDown.get_HorizontalContentAlignment");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.NumericUpDown.set_HorizontalContentAlignment");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.NumericUpDown.get_VerticalContentAlignment");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.NumericUpDown.set_VerticalContentAlignment");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.NumericUpDown.add_ValueChanged");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.ctor()");
         }
     }
 }

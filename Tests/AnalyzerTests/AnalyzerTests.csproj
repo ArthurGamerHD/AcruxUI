@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs Acrux.Generator's analyzers on sample mod code (Tests/run.sh runs it). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Harness.AnalyzerTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.12.0" />
+    <ProjectReference Include="../../Framework/Acrux.Generator/Acrux.Generator.csproj" SetPlatform="Platform=x64" />
+  </ItemGroup>
+</Project>

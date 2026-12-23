@@ -49,6 +49,24 @@ namespace Acrux.Extensions
         [ClientObsolete("Set Background in a :pressed style.")]
         public static readonly StyledProperty<BackgroundBrush> PressedBackgroundProperty = Thumb.PressedBackgroundProperty;
 
+        [ClientObsolete("Handle the DragStarted event.")]
+        public static System.Action<VRageMath.Vector2> GetDragStarted(Thumb thumb) => thumb.DragStartedCallback;
+
+        [ClientObsolete("Handle the DragStarted event.")]
+        public static void SetDragStarted(Thumb thumb, System.Action<VRageMath.Vector2> value) => thumb.DragStartedCallback = value;
+
+        [ClientObsolete("Handle the DragDelta event.")]
+        public static System.Action<VRageMath.Vector2, VRageMath.Vector2> GetDragDelta(Thumb thumb) => thumb.DragDeltaCallback;
+
+        [ClientObsolete("Handle the DragDelta event.")]
+        public static void SetDragDelta(Thumb thumb, System.Action<VRageMath.Vector2, VRageMath.Vector2> value) => thumb.DragDeltaCallback = value;
+
+        [ClientObsolete("Handle the DragCompleted event.")]
+        public static System.Action GetDragCompleted(Thumb thumb) => thumb.DragCompletedCallback;
+
+        [ClientObsolete("Handle the DragCompleted event.")]
+        public static void SetDragCompleted(Thumb thumb, System.Action value) => thumb.DragCompletedCallback = value;
+
         [ClientObsolete("Set Background in a :pointerover style.")]
         public static BackgroundBrush GetPointerOverBackground(Thumb thumb) => thumb.PointerOverBackground;
 

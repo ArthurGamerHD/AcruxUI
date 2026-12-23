@@ -440,10 +440,30 @@ namespace Acrux.Controls
             return _itemKeySelector == null ? item : _itemKeySelector(item);
         }
 
+        // Whether an item was built without ItemTemplate (from DataTemplates, or as text): the lookup is done again once
+        // the control is in a tree, where its ancestors' DataTemplates are known.
+        bool _builtByLookup;
+
+        protected override void OnLoaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+            base.OnLoaded(e);
+            if (_builtByLookup && _itemTemplate == null)
+                RebuildItems();
+        }
+
         VisualElement BuildContent(object item)
         {
             if (_itemTemplate != null)
                 return _itemTemplate.Build(item);
+            _builtByLookup = true;
+            IDataTemplate found = item == null || item is VisualElement ? null : this.FindDataTemplate(item);
+            VisualElement built = found == null ? null : found.Build(item);
+            if (built != null)
+            {
+                if (built.DataContext == null)
+                    built.DataContext = item;
+                return built;
+            }
             return new TextBlock
             {
                 Text = item == null ? string.Empty : item.ToString(),

@@ -4,17 +4,15 @@ namespace Acrux.Controls
     public sealed partial class Border : global::Acrux.Layout.Decorator 
     {
         internal Border(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Border.m0());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Border.m1());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Border.m2());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Border.m3());
-        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Border.m4(Native)); } set { __UiBridge_Acrux_Controls_Border.m5(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_Border.m10(Native); } set { __UiBridge_Acrux_Controls_Border.m11(Native, value); } }
-        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_Border.m14(Native); } set { __UiBridge_Acrux_Controls_Border.m15(Native, value); } }
-        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_Border.m26(Native); } set { __UiBridge_Acrux_Controls_Border.m27(Native, value); } }
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> BackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Border.m0());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Border.m1());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Border.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Media.BoxShadows> BoxShadowProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Media.BoxShadows>.Lazy(() => __UiBridge_Acrux_Controls_Border.m3());
+        public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Border.m4());
+        public global::Acrux.Media.BoxShadows BoxShadow { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Media.BoxShadows>(__UiBridge_Acrux_Controls_Border.m15(Native)); } set { __UiBridge_Acrux_Controls_Border.m16(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public Border() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Border.m34());
+            __AttachNative(__UiBridge_Acrux_Controls_Border.m29());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Border
@@ -23,30 +21,20 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m3;
-        internal static global::System.Func<object, object> m4;
-        internal static global::System.Action<object, object> m5;
-        internal static global::System.Func<object, global::VRageMath.Color> m10;
-        internal static global::System.Action<object, global::VRageMath.Color> m11;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m14;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m15;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m26;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m27;
-        internal static global::System.Func<object> m34;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object, object> m15;
+        internal static global::System.Action<object, object> m16;
+        internal static global::System.Func<object> m29;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_BackgroundProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_BorderBrushProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_BorderThicknessProperty");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_CornerRadiusProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Border.get_Background");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Border.set_Background");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.get_BorderBrush");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Border.set_BorderBrush");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Border.get_BorderThickness");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Border.set_BorderThickness");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Border.get_CornerRadius");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Border.set_CornerRadius");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.ctor()");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_BoxShadowProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.field_CornerRadiusProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Border.get_BoxShadow");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Border.set_BoxShadow");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Border.ctor()");
         }
     }
 }

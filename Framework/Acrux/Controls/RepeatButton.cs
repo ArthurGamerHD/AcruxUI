@@ -22,15 +22,15 @@ namespace Acrux.Controls
         public int Interval { get { return GetValue(IntervalProperty); } set { SetValue(IntervalProperty, Math.Max(1, value)); } }
         public int Delay { get { return GetValue(DelayProperty); } set { SetValue(DelayProperty, Math.Max(0, value)); } }
 
-        internal override void PointerPressed(Vector2 point)
+        internal override void PointerPressedCore(Vector2 point)
         {
-            base.PointerPressed(point);
+            base.PointerPressedCore(point);
             _nextRepeatUtc = DateTime.UtcNow.AddMilliseconds(Math.Max(0, Delay));
         }
 
-        internal override void PointerReleased(Vector2 point, bool clicked)
+        internal override void PointerReleasedCore(Vector2 point, bool clicked)
         {
-            base.PointerReleased(point, clicked);
+            base.PointerReleasedCore(point, clicked);
             _nextRepeatUtc = default(DateTime);
         }
 

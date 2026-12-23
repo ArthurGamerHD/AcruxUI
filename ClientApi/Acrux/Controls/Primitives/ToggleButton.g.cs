@@ -12,7 +12,7 @@ namespace Acrux.Controls.Primitives
         bool __event_IsCheckedChanged_subscribed;
         public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> IsCheckedChanged
         {
-            add { __event_IsCheckedChanged += value; if (!__event_IsCheckedChanged_subscribed && __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3 != null) { __event_IsCheckedChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d125 => __d125 == null ? null : new global::System.Action<object, object>((__p125_0, __p125_1) => __d125(global::Acrux.Toolkit.Ui.FromWire(__p125_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p125_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_IsCheckedChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_IsCheckedChanged == null) return; __forward(__w0, __w1); })); } }
+            add { __event_IsCheckedChanged += value; if (!__event_IsCheckedChanged_subscribed && __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3 != null) { __event_IsCheckedChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d169 => __d169 == null ? null : new global::System.Action<object, object>((__p169_0, __p169_1) => __d169(global::Acrux.Toolkit.Ui.FromWire(__p169_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p169_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_IsCheckedChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Primitives_ToggleButton.m3(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_IsCheckedChanged == null) return; __forward(__w0, __w1); })); } }
             remove { __event_IsCheckedChanged -= value; }
         }
         public bool? IsChecked { get { return __UiBridge_Acrux_Controls_Primitives_ToggleButton.m4(Native); } set { __UiBridge_Acrux_Controls_Primitives_ToggleButton.m5(Native, value); } }
@@ -23,8 +23,8 @@ namespace Acrux.Controls.Primitives
         {
             __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.ToggleButton) ? __UiBridge_Acrux_Controls_Primitives_ToggleButton.m15() : __UiBridge_Acrux_Controls_Primitives_ToggleButton.m16(this));
         }
-        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_OnIsCheckedChanged_125(object __w_e) { OnIsCheckedChanged(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_Toggle_126() { Toggle(); }
+        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_OnIsCheckedChanged_169(object __w_e) { OnIsCheckedChanged(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Controls_Primitives_ToggleButton_Toggle_170() { Toggle(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_ToggleButton
     {

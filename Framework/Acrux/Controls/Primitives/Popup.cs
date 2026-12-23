@@ -234,7 +234,12 @@ namespace Acrux.Controls.Primitives
             get { return Child; }
         }
 
-        void IOverlayProvider.UpdateOverlayLayout() { UpdateOverlayLayout(); }
+        void IOverlayProvider.UpdateOverlayLayout() { UpdateOverlayLayout(); OnOverlayPass(); }
+
+        /// <summary>Each input pass while open, after the popup is laid out.</summary>
+        internal virtual void OnOverlayPass()
+        {
+        }
         void IOverlayProvider.CloseOverlay() { Close(); }
         bool ILightDismissOverlayProvider.IsLightDismissEnabled
         {

@@ -19,6 +19,102 @@ namespace Acrux.Core
             StyledProperty.Register<TemplatedControl, ControlTemplate>(
                 nameof(Template), null, UiInvalidation.Measure);
 
+        // The look properties every templated control has (Avalonia's TemplatedControl): its template binds to them.
+        // A control that had its own before keeps its default and invalidation through AddOwner, and its XProperty field.
+        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+            StyledProperty.Register<TemplatedControl, BackgroundBrush>(nameof(Background), null, UiInvalidation.Render);
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Register<TemplatedControl, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
+            StyledProperty.Register<TemplatedControl, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
+            StyledProperty.Register<TemplatedControl, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> PaddingProperty =
+            StyledProperty.Register<TemplatedControl, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Color> ForegroundProperty =
+            StyledProperty.Register<TemplatedControl, Color>(nameof(Foreground), Color.White, UiInvalidation.Render);
+        public static readonly StyledProperty<float> FontSizeProperty =
+            StyledProperty.Register<TemplatedControl, float>(nameof(FontSize), float.NaN, UiInvalidation.Measure);
+        public static readonly StyledProperty<string> FontFamilyProperty =
+            StyledProperty.Register<TemplatedControl, string>(nameof(FontFamily), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<Acrux.Controls.Documents.FontWeight> FontWeightProperty =
+            StyledProperty.Register<TemplatedControl, Acrux.Controls.Documents.FontWeight>(nameof(FontWeight),
+                Acrux.Controls.Documents.FontWeight.Normal, UiInvalidation.Measure);
+        public static readonly StyledProperty<Acrux.Controls.Documents.FontStyle> FontStyleProperty =
+            StyledProperty.Register<TemplatedControl, Acrux.Controls.Documents.FontStyle>(nameof(FontStyle),
+                Acrux.Controls.Documents.FontStyle.Normal, UiInvalidation.Measure);
+
+        public BackgroundBrush Background
+        {
+            get { return GetValue(BackgroundProperty); }
+            set { SetValue(BackgroundProperty, value); }
+        }
+
+        public Color BorderBrush
+        {
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        public Vector4 BorderThickness
+        {
+            get { return GetValue(BorderThicknessProperty); }
+            set { SetValue(BorderThicknessProperty, Vector4.Max(value, Vector4.Zero)); }
+        }
+
+        public Vector4 CornerRadius
+        {
+            get { return GetValue(CornerRadiusProperty); }
+            set
+            {
+                Vector4 next = Vector4.Max(value, Vector4.Zero);
+                Vector4 current = CornerRadius;
+                if (Math.Abs(current.X - next.X) < 0.001f && Math.Abs(current.Y - next.Y) < 0.001f &&
+                    Math.Abs(current.Z - next.Z) < 0.001f && Math.Abs(current.W - next.W) < 0.001f)
+                    return;
+                SetValue(CornerRadiusProperty, next);
+            }
+        }
+
+        public Vector4 Padding
+        {
+            get { return GetValue(PaddingProperty); }
+            set { SetValue(PaddingProperty, value); }
+        }
+
+        public Color Foreground
+        {
+            get { return GetValue(ForegroundProperty); }
+            set { SetValue(ForegroundProperty, value); }
+        }
+
+        /// <summary>The text scale (Acrux's, not Avalonia's pixel size: 0.72 is a usual body size); NaN where the control
+        /// leaves it to its template or theme.</summary>
+        public float FontSize
+        {
+            get { return GetValue(FontSizeProperty); }
+            set { SetValue(FontSizeProperty, value); }
+        }
+
+        /// <summary>The game font name; null where the control leaves it to its template or theme.</summary>
+        public string FontFamily
+        {
+            get { return GetValue(FontFamilyProperty); }
+            set { SetValue(FontFamilyProperty, value); }
+        }
+
+        public Acrux.Controls.Documents.FontWeight FontWeight
+        {
+            get { return GetValue(FontWeightProperty); }
+            set { SetValue(FontWeightProperty, value); }
+        }
+
+        public Acrux.Controls.Documents.FontStyle FontStyle
+        {
+            get { return GetValue(FontStyleProperty); }
+            set { SetValue(FontStyleProperty, value); }
+        }
+
         ControlTemplate _appliedTemplate;
         VisualElement _templateRoot;
         IDictionary<string, Control> _templateNames =

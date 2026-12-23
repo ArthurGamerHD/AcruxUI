@@ -505,6 +505,14 @@ namespace AcruxPreview
                     child.Remove();
                     continue;
                 }
+                // DataTemplates: the mod's IDataTemplate objects (a generated view locator) are left out of the preview; its
+                // DataTemplate entries stay.
+                if (child.Name.LocalName.EndsWith(".DataTemplates", StringComparison.Ordinal))
+                    foreach (XElement entry in child.Elements().Where(e => e.Name.LocalName != "DataTemplate").ToList())
+                    {
+                        Program.Log("preview skips DataTemplates entry " + entry.Name.LocalName);
+                        entry.Remove();
+                    }
                 if (child.Name.LocalName.Contains(".") && !IsBuildableProperty(child))
                 {
                     Program.Log("preview skips property element " + child.Name.LocalName);

@@ -5,39 +5,67 @@ namespace Acrux.Controls
     {
         internal Flyout(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         internal const string PRESENTER_CLASS = "flyout-presenter";
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> ContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> ContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.FlyoutShowMode> ShowModeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.FlyoutShowMode>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Flyout> AttachedFlyoutProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Flyout>.Lazy(() => __UiBridge_Acrux_Controls_Flyout.m3());
         public Flyout() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Flyout.m2());
+            __AttachNative(__UiBridge_Acrux_Controls_Flyout.m5());
         }
-        public global::Acrux.Core.VisualElement Content { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Flyout.m3(Native)); } set { __UiBridge_Acrux_Controls_Flyout.m4(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public string FlyoutPresenterClasses { get { return __UiBridge_Acrux_Controls_Flyout.m5(Native); } set { __UiBridge_Acrux_Controls_Flyout.m6(Native, value); } }
-        public global::Acrux.Core.VisualElement Target { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Flyout.m7(Native)); } }
-        public void ShowAt(global::Acrux.Core.VisualElement @placementTarget)  { __UiBridge_Acrux_Controls_Flyout.m8(Native, global::Acrux.Toolkit.Ui.Native(@placementTarget)); }
-        public void Hide()  { __UiBridge_Acrux_Controls_Flyout.m9(Native); }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Flyout.m6(Native)); } set { __UiBridge_Acrux_Controls_Flyout.m7(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_Flyout.m8(Native)); } set { __UiBridge_Acrux_Controls_Flyout.m9(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Controls.FlyoutShowMode ShowMode { get { return (global::Acrux.Controls.FlyoutShowMode)(__UiBridge_Acrux_Controls_Flyout.m10(Native)); } set { __UiBridge_Acrux_Controls_Flyout.m11(Native, (int)(value)); } }
+        public static global::Acrux.Controls.Flyout GetAttachedFlyout(global::Acrux.Core.Control @element)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Flyout>(__UiBridge_Acrux_Controls_Flyout.m12(global::Acrux.Toolkit.Ui.Native(@element))); }
+        public static void SetAttachedFlyout(global::Acrux.Core.Control @element, global::Acrux.Controls.Flyout @value)  { __UiBridge_Acrux_Controls_Flyout.m13(global::Acrux.Toolkit.Ui.Native(@element), global::Acrux.Toolkit.Ui.Native(@value)); }
+        public static void ShowAttachedFlyout(global::Acrux.Core.Control @flyoutOwner)  { __UiBridge_Acrux_Controls_Flyout.m14(global::Acrux.Toolkit.Ui.Native(@flyoutOwner)); }
+        public string FlyoutPresenterClasses { get { return __UiBridge_Acrux_Controls_Flyout.m15(Native); } set { __UiBridge_Acrux_Controls_Flyout.m16(Native, value); } }
+        public global::Acrux.Core.VisualElement Target { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Flyout.m17(Native)); } }
+        public void ShowAt(global::Acrux.Core.VisualElement @placementTarget)  { __UiBridge_Acrux_Controls_Flyout.m18(Native, global::Acrux.Toolkit.Ui.Native(@placementTarget)); }
+        public void Hide()  { __UiBridge_Acrux_Controls_Flyout.m19(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_Flyout
     {
         internal static global::System.Func<object> m0;
+        internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
-        internal static global::System.Func<object, object> m3;
-        internal static global::System.Action<object, object> m4;
-        internal static global::System.Func<object, string> m5;
-        internal static global::System.Action<object, string> m6;
-        internal static global::System.Func<object, object> m7;
-        internal static global::System.Action<object, object> m8;
-        internal static global::System.Action<object> m9;
+        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object> m5;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, object> m8;
+        internal static global::System.Action<object, object> m9;
+        internal static global::System.Func<object, int> m10;
+        internal static global::System.Action<object, int> m11;
+        internal static global::System.Func<object, object> m12;
+        internal static global::System.Action<object, object> m13;
+        internal static global::System.Action<object> m14;
+        internal static global::System.Func<object, string> m15;
+        internal static global::System.Action<object, string> m16;
+        internal static global::System.Func<object, object> m17;
+        internal static global::System.Action<object, object> m18;
+        internal static global::System.Action<object> m19;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_ContentProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.ctor()");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_Content");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.set_Content");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Flyout.get_FlyoutPresenterClasses");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Flyout.set_FlyoutPresenterClasses");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_Target");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.ShowAt`0(object)");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Flyout.Hide`0()");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_ContentTemplateProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_ShowModeProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_AttachedFlyoutProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.ctor()");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_Content");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.set_Content");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_ContentTemplate");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.set_ContentTemplate");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Flyout.get_ShowMode");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Flyout.set_ShowMode");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.GetAttachedFlyout`0(object)s");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.SetAttachedFlyout`0(object,object)s");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Flyout.ShowAttachedFlyout`0(object)s");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Flyout.get_FlyoutPresenterClasses");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Flyout.set_FlyoutPresenterClasses");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Flyout.get_Target");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Flyout.ShowAt`0(object)");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Flyout.Hide`0()");
         }
     }
 }

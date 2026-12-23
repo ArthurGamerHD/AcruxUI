@@ -46,6 +46,7 @@ static class HotReloadTables
                 continue;
             string typeName = type.ToDisplayString(TypeFormat);
             string key = Literal(dataType.Key);
+            builder.Append("            context.DataTypeTest(").Append(key).Append(", value => value is ").Append(typeName).AppendLine(");");
             foreach (IPropertySymbol property in Properties(type, compilation, writable: false))
                 builder.Append("            context.Getter(").Append(key).Append(", ").Append(Literal(property.Name))
                     .Append(", source => ((").Append(typeName).Append(")source).").Append(Escape(property.Name))

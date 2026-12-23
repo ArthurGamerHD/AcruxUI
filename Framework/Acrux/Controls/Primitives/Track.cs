@@ -101,9 +101,9 @@ namespace Acrux.Controls.Primitives
                 _increaseButton.Clicked = null;
             if (_thumb != null)
             {
-                _thumb.DragStarted = null;
-                _thumb.DragDelta = null;
-                _thumb.DragCompleted = null;
+                _thumb.DragStartedCallback = null;
+                _thumb.DragDeltaCallback = null;
+                _thumb.DragCompletedCallback = null;
             }
 
             _decreaseButton = decreaseButton;
@@ -115,9 +115,9 @@ namespace Acrux.Controls.Primitives
                 _increaseButton.Clicked = () => Commit(Value + Math.Abs(LargeChange), ScrollEventType.LargeIncrement);
             if (_thumb != null)
             {
-                _thumb.DragStarted = BeginThumbDrag;
-                _thumb.DragDelta = MoveThumb;
-                _thumb.DragCompleted = EndThumbDrag;
+                _thumb.DragStartedCallback = BeginThumbDrag;
+                _thumb.DragDeltaCallback = MoveThumb;
+                _thumb.DragCompletedCallback = EndThumbDrag;
             }
             Invalidate(UiInvalidation.Arrange);
         }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Controls;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
@@ -45,6 +46,22 @@ namespace Acrux.Addons
         /// </summary>
         public static readonly StyledProperty<bool> IsPerceptiveProperty =
             StyledProperty.Register<ColorSlider, bool>(nameof(IsPerceptive), true, UiInvalidation.Render);
+        public static readonly StyledProperty<bool> IsAlphaVisibleProperty =
+            StyledProperty.Register<ColorSlider, bool>(nameof(IsAlphaVisible), false, UiInvalidation.Render);
+        public static readonly StyledProperty<bool> IsRoundingEnabledProperty =
+            StyledProperty.Register<ColorSlider, bool>(nameof(IsRoundingEnabled), false);
+        public static readonly StyledProperty<Orientation> OrientationProperty =
+            StyledProperty.Register<ColorSlider, Orientation>(nameof(Orientation), Orientation.Horizontal, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsDirectionReversedProperty =
+            StyledProperty.Register<ColorSlider, bool>(nameof(IsDirectionReversed), false, UiInvalidation.Arrange);
+        public static readonly StyledProperty<bool> IsSnapToTickEnabledProperty =
+            StyledProperty.Register<ColorSlider, bool>(nameof(IsSnapToTickEnabled), false);
+        public static readonly StyledProperty<float> TickFrequencyProperty =
+            StyledProperty.Register<ColorSlider, float>(nameof(TickFrequency), 0f, UiInvalidation.Render);
+        public static readonly StyledProperty<TickPlacement> TickPlacementProperty =
+            StyledProperty.Register<ColorSlider, TickPlacement>(nameof(TickPlacement), TickPlacement.None, UiInvalidation.Render);
+        public static readonly StyledProperty<IList<float>> TicksProperty =
+            StyledProperty.Register<ColorSlider, IList<float>>(nameof(Ticks), null, UiInvalidation.Render);
         internal static readonly StyledProperty<float> TrackHeightProperty =
             StyledProperty.Register<ColorSlider, float>(nameof(TrackHeight), 12f, UiInvalidation.Arrange);
         internal static readonly StyledProperty<float> TrackInsetProperty =
@@ -105,6 +122,62 @@ namespace Acrux.Addons
             set { SetValue(ThumbSizeProperty, value); }
         }
 
+        /// <summary>Whether the track shows the color's alpha (else its colors are opaque; the alpha slider always shows
+        /// it).</summary>
+        public bool IsAlphaVisible
+        {
+            get { return GetValue(IsAlphaVisibleProperty); }
+            set { SetValue(IsAlphaVisibleProperty, value); }
+        }
+
+        /// <summary>Whether a moved value is rounded to a whole number.</summary>
+        public bool IsRoundingEnabled
+        {
+            get { return GetValue(IsRoundingEnabledProperty); }
+            set { SetValue(IsRoundingEnabledProperty, value); }
+        }
+
+        /// <summary>Horizontal (minimum on the left) or vertical (minimum at the bottom).</summary>
+        public Orientation Orientation
+        {
+            get { return GetValue(OrientationProperty); }
+            set { SetValue(OrientationProperty, value); }
+        }
+
+        public bool IsDirectionReversed
+        {
+            get { return GetValue(IsDirectionReversedProperty); }
+            set { SetValue(IsDirectionReversedProperty, value); }
+        }
+
+        public bool IsSnapToTickEnabled
+        {
+            get { return GetValue(IsSnapToTickEnabledProperty); }
+            set { SetValue(IsSnapToTickEnabledProperty, value); }
+        }
+
+        public float TickFrequency
+        {
+            get { return GetValue(TickFrequencyProperty); }
+            set { SetValue(TickFrequencyProperty, value); }
+        }
+
+        /// <summary>Where tick marks are drawn beside the track (TopLeft, BottomRight, Outside for both).</summary>
+        public TickPlacement TickPlacement
+        {
+            get { return GetValue(TickPlacementProperty); }
+            set { SetValue(TickPlacementProperty, value); }
+        }
+
+        /// <summary>Tick values; when set they replace <see cref="TickFrequency"/>.</summary>
+        public IList<float> Ticks
+        {
+            get { return GetValue(TicksProperty); }
+            set { SetValue(TicksProperty, value); }
+        }
+
+        bool Vertical => Orientation == Orientation.Vertical;
+
         /// <summary>ColorChanged (Avalonia): the slider was moved; <see cref="Color"/> and <see cref="HsvColor"/> hold the new color.</summary>
         public Action<Color> ColorChanged { get; set; }
 
@@ -150,7 +223,9 @@ namespace Acrux.Addons
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             EnsureStyleApplied();
-            return new Vector2(Math.Min(availableSize.X, 260f), Math.Min(availableSize.Y, 28f));
+            return Vertical
+                ? new Vector2(Math.Min(availableSize.X, 28f), Math.Min(availableSize.Y, 260f))
+                : new Vector2(Math.Min(availableSize.X, 260f), Math.Min(availableSize.Y, 28f));
         }
 
         protected override bool HitTestSelf(Vector2 point) { return true; }
@@ -161,31 +236,38 @@ namespace Acrux.Addons
             if (_thumb == null)
                 return;
             RectangleF track = TrackBounds(bounds);
-            float thumb = Math.Max(1f, Math.Min(ThumbSize, bounds.Height));
-            float fraction = Fraction(Value);
-            _thumb.Arrange(new RectangleF(track.X + track.Width * fraction - thumb * 0.5f,
-                bounds.Center.Y - thumb * 0.5f, thumb, thumb));
+            float thumb = Math.Max(1f, Math.Min(ThumbSize, Vertical ? bounds.Width : bounds.Height));
+            Vector2 at = PointAt(track, Fraction(Value));
+            _thumb.Arrange(new RectangleF(at.X - thumb * 0.5f, at.Y - thumb * 0.5f, thumb, thumb));
         }
 
         protected override void DrawSelf(RenderContext context)
         {
             // The gradient: the component from its minimum to its maximum, the others where they are.
             RectangleF track = TrackBounds(Bounds);
-            int strips = (int)MathHelper.Clamp(track.Width / STRIP_WIDTH, MIN_STRIPS, MAX_STRIPS);
-            float width = track.Width / strips;
+            float length = Vertical ? track.Height : track.Width;
+            int strips = (int)MathHelper.Clamp(length / STRIP_WIDTH, MIN_STRIPS, MAX_STRIPS);
+            float size = length / strips;
             for (int i = 0; i < strips; i++)
             {
-                float t = (i + 0.5f) / strips;
+                // The strip i places from the track's start (left, or top); its value follows the direction.
+                float along = (i + 0.5f) / strips;
+                float fraction = Vertical ? 1f - along : along;
+                if (IsDirectionReversed)
+                    fraction = 1f - fraction;
                 // Each strip overlaps the next by a pixel, so no seam shows between them.
-                context.Fill(new RectangleF(track.X + i * width, track.Y, width + 1f, track.Height),
-                    ColorAt(MathHelper.Lerp(Minimum, EffectiveMaximum, t), true));
+                RectangleF strip = Vertical
+                    ? new RectangleF(track.X, track.Y + i * size, track.Width, size + 1f)
+                    : new RectangleF(track.X + i * size, track.Y, size + 1f, track.Height);
+                context.Fill(strip, ColorAt(MathHelper.Lerp(Minimum, EffectiveMaximum, fraction), true));
             }
+            DrawTicks(context, track);
             ArrangeChildren(Bounds);
         }
 
-        internal override void PointerPressed(Vector2 point) { CommitFromPoint(point); }
+        internal override void PointerPressedCore(Vector2 point) { CommitFromPoint(point); }
 
-        internal override void PointerMoved(Vector2 point, Vector2 delta)
+        internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
             if (IsPressed)
                 CommitFromPoint(point);
@@ -196,6 +278,11 @@ namespace Acrux.Addons
             if (input == null)
                 return;
             float step = Math.Max(1f, (EffectiveMaximum - Minimum) / 100f);
+            float frequency = Math.Abs(TickFrequency);
+            if (IsSnapToTickEnabled && frequency > 0.0001f)
+                step = frequency;
+            if (IsDirectionReversed)
+                step = -step;
             if (input.IsNewKeyPressed(Key.Left) || input.IsNewKeyPressed(Key.Down))
                 Commit(Value - step);
             else if (input.IsNewKeyPressed(Key.Right) || input.IsNewKeyPressed(Key.Up))
@@ -209,16 +296,22 @@ namespace Acrux.Addons
         void CommitFromPoint(Vector2 point)
         {
             RectangleF track = TrackBounds(Bounds);
-            if (track.Width <= 0f)
+            if (track.Width <= 0f || track.Height <= 0f)
                 return;
-            float fraction = MathHelper.Clamp((point.X - track.X) / track.Width, 0f, 1f);
+            float fraction = Vertical
+                ? MathHelper.Clamp((track.Bottom - point.Y) / track.Height, 0f, 1f)
+                : MathHelper.Clamp((point.X - track.X) / track.Width, 0f, 1f);
+            if (IsDirectionReversed)
+                fraction = 1f - fraction;
             Commit(MathHelper.Lerp(Minimum, EffectiveMaximum, fraction));
         }
 
         // The user moved the slider: the color takes the new component value.
         void Commit(float value)
         {
-            value = Coerce(value);
+            value = Snap(Coerce(value));
+            if (IsRoundingEnabled)
+                value = Coerce((float)Math.Round(value));
             _syncing = true;
             try
             {
@@ -373,9 +466,76 @@ namespace Acrux.Addons
                 return shown;
             }
             Color color = WithComponent(Color, value);
-            if (ColorComponent != ColorComponent.Alpha)
+            if (ColorComponent != ColorComponent.Alpha && !(forTrack && IsAlphaVisible))
                 color.A = 255;
             return color;
+        }
+
+        // The track position of a value fraction (minimum at the left, or the bottom; flipped when reversed).
+        Vector2 PointAt(RectangleF track, float fraction)
+        {
+            if (IsDirectionReversed)
+                fraction = 1f - fraction;
+            return Vertical
+                ? new Vector2(track.Center.X, track.Bottom - track.Height * fraction)
+                : new Vector2(track.X + track.Width * fraction, track.Center.Y);
+        }
+
+        // Tick values: Ticks, else every TickFrequency from Minimum.
+        List<float> TickValues()
+        {
+            var values = new List<float>();
+            IList<float> ticks = Ticks;
+            if (ticks != null && ticks.Count > 0)
+            {
+                for (int i = 0; i < ticks.Count; i++)
+                    values.Add(Coerce(ticks[i]));
+                return values;
+            }
+            float frequency = Math.Abs(TickFrequency);
+            float maximum = EffectiveMaximum;
+            if (frequency <= 0.0001f || (maximum - Minimum) / frequency > 1000f)
+                return values;
+            for (float value = Minimum; value <= maximum + 0.0001f; value += frequency)
+                values.Add(value);
+            return values;
+        }
+
+        float Snap(float value)
+        {
+            if (!IsSnapToTickEnabled)
+                return value;
+            List<float> ticks = TickValues();
+            if (ticks.Count == 0)
+                return value;
+            float nearest = ticks[0];
+            for (int i = 1; i < ticks.Count; i++)
+                if (Math.Abs(ticks[i] - value) < Math.Abs(nearest - value))
+                    nearest = ticks[i];
+            return nearest;
+        }
+
+        void DrawTicks(RenderContext context, RectangleF track)
+        {
+            TickPlacement placement = TickPlacement;
+            if (placement == TickPlacement.None)
+                return;
+            List<float> ticks = TickValues();
+            const float length = 4f;
+            const float gap = 2f;
+            var color = new Color(140, 150, 160);
+            foreach (float value in ticks)
+            {
+                Vector2 at = PointAt(track, Fraction(value));
+                if (placement == TickPlacement.TopLeft || placement == TickPlacement.Outside)
+                    context.Fill(Vertical
+                        ? new RectangleF(track.X - gap - length, at.Y, length, 1f)
+                        : new RectangleF(at.X, track.Y - gap - length, 1f, length), color);
+                if (placement == TickPlacement.BottomRight || placement == TickPlacement.Outside)
+                    context.Fill(Vertical
+                        ? new RectangleF(track.Right + gap, at.Y, length, 1f)
+                        : new RectangleF(at.X, track.Bottom + gap, 1f, length), color);
+            }
         }
 
         float Fraction(float value)
@@ -386,6 +546,13 @@ namespace Acrux.Addons
 
         RectangleF TrackBounds(RectangleF rect)
         {
+            if (Vertical)
+            {
+                float width = Math.Max(1f, Math.Min(TrackHeight, rect.Width));
+                float verticalInset = Math.Max(0f, Math.Min(TrackInset, rect.Height * 0.5f));
+                return new RectangleF(rect.Center.X - width * 0.5f, rect.Y + verticalInset, width,
+                    Math.Max(1f, rect.Height - verticalInset * 2f));
+            }
             float height = Math.Max(1f, Math.Min(TrackHeight, rect.Height));
             float inset = Math.Max(0f, Math.Min(TrackInset, rect.Width * 0.5f));
             return new RectangleF(rect.X + inset, rect.Center.Y - height * 0.5f, Math.Max(1f, rect.Width - inset * 2f),

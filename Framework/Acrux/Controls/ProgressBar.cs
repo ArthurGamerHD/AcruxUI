@@ -37,15 +37,15 @@ namespace Acrux.Controls
         internal static readonly StyledProperty<bool> IsReversedProperty =
             StyledProperty.Register<ProgressBar, bool>(
                 nameof(IsReversed), false, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<ProgressBar, Vector4>(
-                nameof(CornerRadius), new Vector4(4f), UiInvalidation.Arrange);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<ProgressBar, BackgroundBrush>(
-                nameof(Background), new SolidColorBrush(new Color(82, 98, 107, 127)));
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<ProgressBar>(new Vector4(4f), UiInvalidation.Arrange);
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<ProgressBar>(new SolidColorBrush(new Color(82, 98, 107, 127)), UiInvalidation.Render);
         public static readonly StyledProperty<float> PercentageProperty =
             StyledProperty.Register<ProgressBar, float>(nameof(Percentage), 0f, UiInvalidation.Render);
-        public static readonly StyledProperty<BackgroundBrush> ForegroundProperty =
+        public new static readonly StyledProperty<BackgroundBrush> ForegroundProperty =
             StyledProperty.Register<ProgressBar, BackgroundBrush>(
                 nameof(Foreground), new SolidColorBrush(new Color(80, 160, 255)));
 
@@ -117,19 +117,9 @@ namespace Acrux.Controls
             set { SetValue(IsReversedProperty, value); }
         }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, Vector4.Max(value, Vector4.Zero)); }
-        }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
 
-        public BackgroundBrush Foreground
+        public new BackgroundBrush Foreground
         {
             get { return GetValue(ForegroundProperty); }
             set { SetValue(ForegroundProperty, value); }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Acrux.Core;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -65,13 +66,15 @@ namespace Acrux.Controls
         internal static readonly StyledProperty<float> SpacingProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(Spacing), 0f, UiInvalidation.Arrange);
-        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
-            StyledProperty.Register<ComboBox, Vector4>(nameof(CornerRadius), new Vector4(6f));
-        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
-            StyledProperty.Register<ComboBox, Vector4>(nameof(BorderThickness), new Vector4(1f));
-        public static readonly StyledProperty<Vector4> PaddingProperty =
-            StyledProperty.Register<ComboBox, Vector4>(
-                nameof(Padding), new Vector4(12f, 0f, 8f, 0f), UiInvalidation.Measure);
+        public new static readonly StyledProperty<Vector4> CornerRadiusProperty =
+
+            TemplatedControl.CornerRadiusProperty.AddOwner<ComboBox>(new Vector4(6f), UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> BorderThicknessProperty =
+
+            TemplatedControl.BorderThicknessProperty.AddOwner<ComboBox>(new Vector4(1f), UiInvalidation.Render);
+        public new static readonly StyledProperty<Vector4> PaddingProperty =
+
+            TemplatedControl.PaddingProperty.AddOwner<ComboBox>(new Vector4(12f, 0f, 8f, 0f), UiInvalidation.Measure);
         internal static readonly StyledProperty<Vector4> PopupPaddingProperty =
             StyledProperty.RegisterInternal<ComboBox, Vector4>(
                 nameof(PopupPadding), Vector4.Zero, UiInvalidation.Measure);
@@ -81,13 +84,15 @@ namespace Acrux.Controls
         internal static readonly StyledProperty<float> IndicatorSizeProperty =
             StyledProperty.RegisterInternal<ComboBox, float>(
                 nameof(IndicatorSize), 9f, UiInvalidation.Measure);
-        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
-            StyledProperty.Register<ComboBox, BackgroundBrush>(
-                "Background", new SolidColorBrush(new Color(32, 38, 42, 245)));
-        public static readonly StyledProperty<Color> ForegroundProperty =
-            StyledProperty.Register<ComboBox, Color>(nameof(Foreground), Color.White);
-        public static readonly StyledProperty<Color> BorderBrushProperty =
-            StyledProperty.Register<ComboBox, Color>(nameof(BorderBrush), new Color(82, 98, 107));
+        public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+
+            TemplatedControl.BackgroundProperty.AddOwner<ComboBox>(new SolidColorBrush(new Color(32, 38, 42, 245)), UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> ForegroundProperty =
+
+            TemplatedControl.ForegroundProperty.AddOwner<ComboBox>(Color.White, UiInvalidation.Render);
+        public new static readonly StyledProperty<Color> BorderBrushProperty =
+
+            TemplatedControl.BorderBrushProperty.AddOwner<ComboBox>(new Color(82, 98, 107), UiInvalidation.Render);
         public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
             StyledProperty.Register<ComboBox, System.Collections.IEnumerable>(nameof(ItemsSource), null, UiInvalidation.Measure);
         public static readonly StyledProperty<int> SelectedIndexProperty =
@@ -235,23 +240,8 @@ namespace Acrux.Controls
             set { SetValue(SpacingProperty, value); }
         }
 
-        public Vector4 CornerRadius
-        {
-            get { return GetValue(CornerRadiusProperty); }
-            set { SetValue(CornerRadiusProperty, value); }
-        }
 
-        public Vector4 BorderThickness
-        {
-            get { return GetValue(BorderThicknessProperty); }
-            set { SetValue(BorderThicknessProperty, value); }
-        }
 
-        public Vector4 Padding
-        {
-            get { return GetValue(PaddingProperty); }
-            set { SetValue(PaddingProperty, value); }
-        }
 
         internal Vector4 PopupPadding
         {
@@ -271,24 +261,9 @@ namespace Acrux.Controls
             set { SetValue(IndicatorSizeProperty, value); }
         }
 
-        public BackgroundBrush Background
-        {
-            get { return GetValue(BackgroundProperty); }
-            set { SetValue(BackgroundProperty, value); }
-        }
-
-        public Color Foreground
-        {
-            get { return GetValue(ForegroundProperty); }
-            set { SetValue(ForegroundProperty, value); }
-        }
 
 
-        public Color BorderBrush
-        {
-            get { return GetValue(BorderBrushProperty); }
-            set { SetValue(BorderBrushProperty, value); }
-        }
+
 
         // ------------------------------------------------------------------ options and selection
 
@@ -325,7 +300,7 @@ namespace Acrux.Controls
             Action stateChanged = null)
         {
             ItemLabel = itemLabel;
-            SelectionChanged = selectionChanged;
+            SelectionChangedCallback = selectionChanged;
             StateChanged = stateChanged;
 
             _popupPanel = new StackPanel();
@@ -353,8 +328,19 @@ namespace Acrux.Controls
         /// <summary>An option's text when there is no <see cref="ItemTemplate"/>; null uses ToString().</summary>
         internal Func<object, string> ItemLabel { get; set; }
 
-        /// <summary>The user picked another option (not raised when code sets the selection).</summary>
-        public Action<object> SelectionChanged { get; set; }
+        public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
+            RoutedEvent.Register<ComboBox, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
+
+        /// <summary>The selection changed (by the user or by code): the option that left it and the one that joined.</summary>
+        public event Action<object, SelectionChangedEventArgs> SelectionChanged;
+
+        /// <summary>The callback released as SelectionChanged: the user picked another option (not raised for code).</summary>
+        [LegacyBridge("SelectionChanged")]
+        internal Action<object> SelectionChangedCallback { get; set; }
+
+        // The selection SelectionChanged last reported.
+        object _reportedItem;
+        bool _hasReported;
 
         /// <summary>The drop-down opened or closed, or the keyboard moved the selection.</summary>
         internal Action StateChanged { get; set; }
@@ -479,6 +465,22 @@ namespace Acrux.Controls
             }
             _hasHeaderContent = false;
             Invalidate(UiInvalidation.Measure);
+            RaiseSelectionChanged(item);
+        }
+
+        void RaiseSelectionChanged(object item)
+        {
+            object previous = _hasReported ? _reportedItem : null;
+            if (ReferenceEquals(previous, item) || Equals(previous, item))
+                return;
+            _reportedItem = item;
+            _hasReported = true;
+            var e = new SelectionChangedEventArgs(SelectionChangedEvent,
+                previous == null ? new object[0] : new[] { previous }, item == null ? new object[0] : new[] { item }) { Source = this };
+            Action<object, SelectionChangedEventArgs> handler = SelectionChanged;
+            if (handler != null)
+                handler(this, e);
+            SelectionChangedEvent.RaiseClassHandlers(this, e);
         }
 
         protected virtual void OnDropDownOpenChanged(bool isOpen)
@@ -672,8 +674,8 @@ namespace Acrux.Controls
                 ApplySelection(index);
             if (close)
                 IsDropDownOpen = false;
-            if (changed && SelectionChanged != null)
-                SelectionChanged(SelectedItem);
+            if (changed && SelectionChangedCallback != null)
+                SelectionChangedCallback(SelectedItem);
             if (!close)
                 RaiseStateChanged();
         }

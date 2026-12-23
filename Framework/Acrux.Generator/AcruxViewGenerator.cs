@@ -56,6 +56,8 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["Grid"] = "Acrux.Layout.Grid",
             ["StackPanel"] = "Acrux.Layout.StackPanel",
             ["WrapPanel"] = "Acrux.Layout.WrapPanel",
+            ["Canvas"] = "Acrux.Layout.Canvas",
+            ["ContentControl"] = "Acrux.Controls.ContentControl",
             ["UniformGrid"] = "Acrux.Layout.UniformGrid",
             ["VirtualizingCarouselPanel"] = "Acrux.Layout.VirtualizingCarouselPanel",
             ["VirtualizingStackPanel"] = "Acrux.Layout.VirtualizingStackPanel",
@@ -86,6 +88,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["RepeatButton"] = "Acrux.Controls.RepeatButton",
             ["Slider"] = "Acrux.Controls.Slider",
             ["GridSplitter"] = "Acrux.Controls.GridSplitter",
+            ["Expander"] = "Acrux.Controls.Expander",
             ["TabControl"] = "Acrux.Controls.TabControl",
             ["TabItem"] = "Acrux.Controls.TabItem",
             ["TextBlock"] = "Acrux.Controls.TextBlock",
@@ -514,6 +517,12 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 .Append(handler.DelegateType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
                 .Append("(this.").Append(handler.Method).AppendLine("));");
         }
+        foreach (KeyValuePair<string, INamedTypeSymbol> created in emitter.ObjectTypes)
+        {
+            builder.Append("            context.Object(").Append(SymbolDisplay.FormatLiteral(created.Key, true))
+                .Append(", () => new ").Append(created.Value.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
+                .AppendLine("());");
+        }
         foreach (KeyValuePair<string, INamedTypeSymbol> extension in emitter.MarkupExtensions)
         {
             builder.Append("            context.Types.RegisterMarkupExtension(")
@@ -602,6 +611,8 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
         readonly Dictionary<string, string> _elementAliases = new(StringComparer.Ordinal);
         readonly Dictionary<string, ITypeSymbol> _dataTypes = new(StringComparer.Ordinal);
         readonly Dictionary<string, INamedTypeSymbol> _markupExtensions = new(StringComparer.Ordinal);
+        // Non-visual objects created from elements (an IDataTemplate class in DataTemplates), by element name.
+        readonly Dictionary<string, INamedTypeSymbol> _objectTypes = new(StringComparer.Ordinal);
         readonly List<EventHandlerUse> _eventHandlers = new();
         INamedTypeSymbol _viewType;
 
@@ -667,6 +678,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
         public IReadOnlyDictionary<string, string> ElementAliases => _elementAliases;
         public IReadOnlyDictionary<string, ITypeSymbol> DataTypes => _dataTypes;
         public IReadOnlyDictionary<string, INamedTypeSymbol> MarkupExtensions => _markupExtensions;
+        public IReadOnlyDictionary<string, INamedTypeSymbol> ObjectTypes => _objectTypes;
 
         public void AddDataType(string key, ITypeSymbol type)
         {
@@ -1527,6 +1539,12 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             int separator = localName.IndexOf('.');
             string propertyName = separator < 0 ? localName : localName.Substring(separator + 1);
             IPropertySymbol property = FindProperty(targetType, propertyName);
+            if (propertyName == "DataTemplates" && property != null &&
+                property.Type.ToDisplayString() == "Acrux.Styling.DataTemplates")
+            {
+                EmitDataTemplates(builder, target, propertyElement, dataType, indent);
+                return;
+            }
             if (property == null || property.SetMethod == null)
             {
                 Error(UnknownProperty,
@@ -1581,7 +1599,42 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     "Expected a DataTemplate for an IDataTemplate property, ItemsPanel/ItemsPanelTemplate, a literal brush, or a single visual.");
                 return;
             }
-            EmitDataTemplate(builder, target, property, values[0], dataType, indent);
+            EmitDataTemplate(builder, target + "." + property.Name + " = ", ";", values[0], dataType, indent);
+        }
+
+        // <X.DataTemplates>: each DataTemplate (matched by its x:DataType) or IDataTemplate object, added in order.
+        void EmitDataTemplates(StringBuilder builder, string target, XElement propertyElement, ITypeSymbol dataType, int indent)
+        {
+            foreach (XElement value in propertyElement.Elements())
+            {
+                if (value.Name.LocalName == "DataTemplate")
+                {
+                    EmitDataTemplate(builder, target + ".DataTemplates.Add(", ");", value, dataType, indent);
+                    continue;
+                }
+                INamedTypeSymbol type = ResolveElementType(value);
+                if (type == null)
+                    continue;
+                if (!type.AllInterfaces.Any(i => i.ToDisplayString() == "Acrux.Styling.IDataTemplate"))
+                {
+                    Error(UnsupportedMarkup, "DataTemplates holds DataTemplate elements or IDataTemplate objects, not '" + type.Name + "'.");
+                    continue;
+                }
+                if (!HasParameterlessConstructor(type))
+                {
+                    Error(UnsupportedMarkup, "Element '" + value.Name.LocalName + "' requires an accessible parameterless constructor.");
+                    continue;
+                }
+                if (value.Attributes().Any(a => !a.IsNamespaceDeclaration) || value.HasElements)
+                {
+                    Error(UnsupportedMarkup, "An IDataTemplate object in DataTemplates takes no attributes or children: '" + value.Name.LocalName + "'.");
+                    continue;
+                }
+                _objectTypes[value.Name.ToString()] = type;
+                AppendIndent(builder, indent);
+                builder.Append(target).Append(".DataTemplates.Add(new ")
+                    .Append(type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)).AppendLine("());");
+            }
         }
 
         static bool IsGradientBrush(string name)
@@ -1794,6 +1847,24 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                         setters.Add("Source = " + SymbolDisplay.FormatLiteral(attribute.Value, true));
                     else if (attribute.Name.LocalName == "Stretch")
                         setters.Add("Stretch = global::Acrux.Styling.Stretch." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "TileMode")
+                        setters.Add("TileMode = global::Acrux.Styling.TileMode." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "SourceRect")
+                        setters.Add("SourceRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "DestinationRect")
+                        setters.Add("DestinationRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "Transform")
+                        setters.Add("Transform = global::Acrux.Styling.Transform.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
+                    else if (attribute.Name.LocalName == "TransformOrigin")
+                    {
+                        string origin = RelativePointLiteral(attribute.Value);
+                        if (origin == null)
+                        {
+                            Error(UnsupportedMarkup, "Invalid ImageBrush.TransformOrigin '" + attribute.Value + "'.");
+                            return;
+                        }
+                        setters.Add("TransformOrigin = " + origin);
+                    }
                     else if (attribute.Name.LocalName == "Opacity")
                     {
                         float opacity;
@@ -1823,7 +1894,29 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     Error(UnsupportedMarkup, "SolidColorBrush requires a literal Color.");
                     return;
                 }
-                expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ")";
+                XAttribute opacityAttribute = brush.Attribute("Opacity");
+                foreach (XAttribute attribute in brush.Attributes())
+                {
+                    if (attribute.IsNamespaceDeclaration || IsXamlNamespace(attribute.Name.NamespaceName) ||
+                        attribute.Name.LocalName == "Color" || attribute.Name.LocalName == "Opacity")
+                        continue;
+                    Error(UnknownProperty, "Unknown property 'SolidColorBrush." + attribute.Name.LocalName + "'.");
+                    return;
+                }
+                if (opacityAttribute == null)
+                    expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ")";
+                else
+                {
+                    float opacity;
+                    if (!float.TryParse(opacityAttribute.Value.Trim(), System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out opacity))
+                    {
+                        Error(UnsupportedMarkup, "SolidColorBrush.Opacity must be a number.");
+                        return;
+                    }
+                    expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ", " +
+                                 opacity.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + "f)";
+                }
             }
 
             AppendIndent(builder, indent);
@@ -1930,14 +2023,17 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 .AppendLine(");");
         }
 
+        // Emits `prefix new DataTemplate<object>(factory, match) suffix`: match tests the x:DataType, for DataTemplates
+        // lookups.
         void EmitDataTemplate(
             StringBuilder builder,
-            string target,
-            IPropertySymbol property,
+            string prefix,
+            string suffix,
             XElement template,
             ITypeSymbol inheritedDataType,
             int indent)
         {
+            bool declaresType = GetDirective(template, "DataType") != null;
             ITypeSymbol templateDataType = ResolveDataType(
                 template, _documentRoot, _compilation, _context, _filePath) ?? inheritedDataType;
             if (templateDataType == null)
@@ -1957,12 +2053,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 AddDataType(templateKey, templateDataType);
             string parameter = "dataContext" + _dataTemplateCount++;
             AppendIndent(builder, indent);
-            builder.Append(target);
-            builder.Append('.');
-            builder.Append(property.Name);
+            builder.Append(prefix);
             // object, not the x:DataType: the factory only hands the item on as the DataContext, and an item of another
             // type (a design view model) then gets its design bindings instead of a cast failure.
-            builder.Append(" = new global::Acrux.Styling.DataTemplate<object>(delegate(object ");
+            builder.Append("new global::Acrux.Styling.DataTemplate<object>(delegate(object ");
             builder.Append(parameter);
             builder.AppendLine(")");
             AppendIndent(builder, indent);
@@ -1985,7 +2079,12 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 builder.AppendLine(";");
             }
             AppendIndent(builder, indent);
-            builder.AppendLine("});");
+            builder.Append('}');
+            if (declaresType)
+                builder.Append(", value => value is ")
+                    .Append(templateDataType.WithNullableAnnotation(NullableAnnotation.NotAnnotated)
+                        .ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+            builder.Append(')').AppendLine(suffix);
         }
 
         void EmitItemsPanelTemplate(StringBuilder builder, string target, IPropertySymbol property,
@@ -2023,9 +2122,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             int indent)
         {
             AppendIndent(builder, indent);
-            if (IsType(parentType, "Acrux.Controls.Flyout"))
+            INamedTypeSymbol contentControl = _compilation.GetTypeByMetadataName("Acrux.Controls.ContentControl");
+            if (IsType(parentType, "Acrux.Controls.Flyout") || (contentControl != null && InheritsFrom(parentType, contentControl)))
             {
-                // A flyout's one child is its content, as Avalonia's Flyout.Content.
+                // A flyout's or content control's one child is its content, as Avalonia's Content.
                 builder.Append(parent);
                 builder.Append(".Content = ");
                 builder.Append(child.Variable);
@@ -2171,6 +2271,13 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             // Path data ("M0,0 L10,0 Z"), parsed by the toolkit when the view is built.
             if (fullTypeName == "Acrux.Media.Geometry")
                 return "global::Acrux.Media.Geometry.Parse(" + SymbolDisplay.FormatLiteral(value, true) + ")";
+            // Any other Acrux type with Avalonia's static Parse(string) (BoxShadows, ...): parsed when the view is built.
+            if (fullTypeName.StartsWith("Acrux.", StringComparison.Ordinal) && targetType.GetMembers("Parse").OfType<IMethodSymbol>().Any(m =>
+                    m.IsStatic && m.DeclaredAccessibility == Accessibility.Public && m.Parameters.Length == 1 &&
+                    m.Parameters[0].Type.SpecialType == SpecialType.System_String &&
+                    SymbolEqualityComparer.Default.Equals(m.ReturnType, targetType)))
+                return targetType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ".Parse(" +
+                       SymbolDisplay.FormatLiteral(value, true) + ")";
 
             Error(UnsupportedMarkup,
                 "Literal '" + value + "' cannot be compiled for property type '" +

@@ -5,78 +5,78 @@ namespace Acrux.Controls
     public sealed partial class ListBox 
     {
         [global::System.Obsolete("Use BorderBrushProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m2());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m6());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.ItemBackgroundProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ItemBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m4());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ItemBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m8());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SelectedItemBackgroundProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> SelectedItemBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m5());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> SelectedItemBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m9());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.ItemBorderProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ItemBorderProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m6());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ItemBorderProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m10());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.ItemBorderThicknessProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> ItemBorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m7());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> ItemBorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m11());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.ItemPaddingProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> ItemPaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m8());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> ItemPaddingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBox__Obsolete.m12());
         [global::System.Obsolete("Use BorderBrush.")]
         internal global::VRageMath.Color BorderColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m13, "Acrux.Controls.ListBox.BorderColor", "Use BorderBrush.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m14, "Acrux.Controls.ListBox.BorderColor", "Use BorderBrush.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.")]
-        internal global::Acrux.Styling.BackgroundBrush ItemBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m17, "Acrux.Controls.ListBox.ItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m18, "Acrux.Controls.ListBox.ItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush ItemBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m15, "Acrux.Controls.ListBox.ItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m16, "Acrux.Controls.ListBox.ItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.")]
-        internal global::Acrux.Styling.BackgroundBrush SelectedItemBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m19, "Acrux.Controls.ListBox.SelectedItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m20, "Acrux.Controls.ListBox.SelectedItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush SelectedItemBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m17, "Acrux.Controls.ListBox.SelectedItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m18, "Acrux.Controls.ListBox.SelectedItemBackground", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.")]
-        internal global::VRageMath.Color ItemBorder { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m21, "Acrux.Controls.ListBox.ItemBorder", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m22, "Acrux.Controls.ListBox.ItemBorder", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.")(Native, value); } }
+        internal global::VRageMath.Color ItemBorder { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m19, "Acrux.Controls.ListBox.ItemBorder", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m20, "Acrux.Controls.ListBox.ItemBorder", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.")]
-        internal global::VRageMath.Vector4 ItemBorderThickness { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m23, "Acrux.Controls.ListBox.ItemBorderThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m24, "Acrux.Controls.ListBox.ItemBorderThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.")(Native, value); } }
+        internal global::VRageMath.Vector4 ItemBorderThickness { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m21, "Acrux.Controls.ListBox.ItemBorderThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m22, "Acrux.Controls.ListBox.ItemBorderThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")]
-        internal global::VRageMath.Vector4 ItemPadding { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m25, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m26, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native, value); } }
+        internal global::VRageMath.Vector4 ItemPadding { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m23, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m24, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native, value); } }
         [global::System.Obsolete("Set SelectedIndex.")]
-        internal void SelectIndex(int @index, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m33, "Acrux.Controls.ListBox.SelectIndex", "Set SelectedIndex.")(Native, @index, @notify); }
+        internal void SelectIndex(int @index, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m39, "Acrux.Controls.ListBox.SelectIndex", "Set SelectedIndex.")(Native, @index, @notify); }
         [global::System.Obsolete("Set SelectedItem.")]
-        internal void Select(object @item, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m34, "Acrux.Controls.ListBox.Select", "Set SelectedItem.")(Native, global::Acrux.Toolkit.Ui.ToWire(@item), @notify); }
+        internal void Select(object @item, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m40, "Acrux.Controls.ListBox.Select", "Set SelectedItem.")(Native, global::Acrux.Toolkit.Ui.ToWire(@item), @notify); }
     }
     internal static class __UiBridge_Acrux_Controls_ListBox__Obsolete
     {
-        internal static global::System.Func<object> m2;
-        internal static global::System.Func<object> m4;
-        internal static global::System.Func<object> m5;
         internal static global::System.Func<object> m6;
-        internal static global::System.Func<object> m7;
         internal static global::System.Func<object> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object> m12;
         internal static global::System.Func<object, global::VRageMath.Color> m13;
         internal static global::System.Action<object, global::VRageMath.Color> m14;
+        internal static global::System.Func<object, object> m15;
+        internal static global::System.Action<object, object> m16;
         internal static global::System.Func<object, object> m17;
         internal static global::System.Action<object, object> m18;
-        internal static global::System.Func<object, object> m19;
-        internal static global::System.Action<object, object> m20;
-        internal static global::System.Func<object, global::VRageMath.Color> m21;
-        internal static global::System.Action<object, global::VRageMath.Color> m22;
+        internal static global::System.Func<object, global::VRageMath.Color> m19;
+        internal static global::System.Action<object, global::VRageMath.Color> m20;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m21;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m22;
         internal static global::System.Func<object, global::VRageMath.Vector4> m23;
         internal static global::System.Action<object, global::VRageMath.Vector4> m24;
-        internal static global::System.Func<object, global::VRageMath.Vector4> m25;
-        internal static global::System.Action<object, global::VRageMath.Vector4> m26;
-        internal static global::System.Action<object, int, bool> m33;
-        internal static global::System.Action<object, object, bool> m34;
+        internal static global::System.Action<object, int, bool> m39;
+        internal static global::System.Action<object, object, bool> m40;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_BorderProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBackgroundProperty");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_SelectedItemBackgroundProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBorderProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBorderThicknessProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemPaddingProperty");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_BorderProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBackgroundProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_SelectedItemBackgroundProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBorderProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemBorderThicknessProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_ItemPaddingProperty");
             m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.get_BorderColor");
             m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.set_BorderColor");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_ItemBackground");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_ItemBackground");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItemBackground");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedItemBackground");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.get_ItemBorder");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.set_ItemBorder");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.get_ItemBorderThickness");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemBorderThickness");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.get_ItemPadding");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemPadding");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int, bool>>(api, "Acrux.Controls.ListBox.SelectIndex`0(int,bool)");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.ListBox.Select`0(object,bool)");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_ItemBackground");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_ItemBackground");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItemBackground");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedItemBackground");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.get_ItemBorder");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.ListBox.set_ItemBorder");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.get_ItemBorderThickness");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemBorderThickness");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.get_ItemPadding");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemPadding");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int, bool>>(api, "Acrux.Controls.ListBox.SelectIndex`0(int,bool)");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.ListBox.Select`0(object,bool)");
         }
     }
 }

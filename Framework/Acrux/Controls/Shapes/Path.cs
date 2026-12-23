@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Acrux.Core;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Media;
@@ -34,6 +35,7 @@ namespace Acrux.Controls.Shapes
         float _paintedThickness;
         Color _paintedStroke;
         Color _paintedFill;
+        string _paintedPen;
         bool _painted;
 
         public static readonly StyledProperty<Geometry> DataProperty =
@@ -68,22 +70,38 @@ namespace Acrux.Controls.Shapes
             float thickness = stroked ? StrokeThickness * context.RenderScaling : 0f;
             Color stroke = stroked ? Stroke.FallbackColor : Color.Transparent;
             Color fill = filled ? Fill.FallbackColor : Color.Transparent;
+            float[] dashes = stroked ? DashPattern(1f) : null;
+            // Everything else the pixels depend on, as one key.
+            string pen = Stretch + "|" + StrokeLineCap + "|" + StrokeJoin + "|" + StrokeMiterLimit + "|" + StrokeDashOffset + "|" +
+                         (dashes == null ? "" : string.Join(",", dashes)) + "|" + Bounds.Width + "x" + Bounds.Height;
             if (!_painted || !ReferenceEquals(_paintedData, Data) || !_paintedSize.Equals(size) ||
-                Math.Abs(_paintedThickness - thickness) > .01f || _paintedStroke != stroke || _paintedFill != fill)
+                Math.Abs(_paintedThickness - thickness) > .01f || _paintedStroke != stroke || _paintedFill != fill ||
+                _paintedPen != pen)
             {
-                GeometryFigure[] figures = Data.Figures;
-                // Geometry units to texture pixels.
+                // Geometry units to layout units (the stretch), then to texture pixels.
                 float fitX = size.X / (float)requested.X, fitY = size.Y / (float)requested.Y;
-                Vector2 scale = new Vector2(context.RenderScaling * fitX, context.RenderScaling * fitY);
-                int lineWidth = Math.Max(1, (int)Math.Round(thickness * Math.Min(fitX, fitY)));
+                Vector2 pixels = new Vector2(context.RenderScaling * fitX, context.RenderScaling * fitY);
+                GeometryFigure[] figures = Transform(Data.TransformedFigures, StretchTransform(Bounds.Size), pixels);
+                float lineWidth = Math.Max(1f, thickness * Math.Min(fitX, fitY));
+                float[] dashPixels = stroked ? DashPattern(lineWidth) : null;
+                float dashOffset = StrokeDashOffset * lineWidth;
+                PenLineCap cap = StrokeLineCap;
+                PenLineJoin join = StrokeJoin;
+                float miterLimit = StrokeMiterLimit;
                 _texture.Update(canvas =>
                 {
                     canvas.Clear(Color.Transparent);
                     if (filled && fill.A > 0)
-                        FillFigures(canvas, figures, scale, fill);
+                        FillFigures(canvas, figures, Vector2.One, fill);
                     if (stroked && stroke.A > 0)
-                        StrokeFigures(canvas, figures, scale, stroke, lineWidth);
+                    {
+                        var polylines = new List<KeyValuePair<Vector2[], bool>>(figures.Length);
+                        foreach (var figure in figures)
+                            polylines.Add(new KeyValuePair<Vector2[], bool>(figure.Points, figure.IsClosed));
+                        StrokeRasterizer.Stroke(canvas, polylines, lineWidth, cap, join, miterLimit, dashPixels, dashOffset, stroke);
+                    }
                 });
+                _paintedPen = pen;
                 _paintedData = Data;
                 _paintedSize = size;
                 _paintedThickness = thickness;
@@ -95,19 +113,88 @@ namespace Acrux.Controls.Shapes
             context.DrawTexture(_texture.Source, Bounds, Color.White);
         }
 
-        static void StrokeFigures(PixelCanvas canvas, GeometryFigure[] figures, Vector2 scale, Color color, int width)
+        /// <summary>
+        /// Avalonia's Shape sizing: with Stretch None, the geometry's right and bottom; otherwise the geometry's size
+        /// (plus the stroke) scaled to fit the space as the stretch says.
+        /// </summary>
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
-            foreach (var figure in figures)
+            RectangleF? bounds = GeometryBounds();
+            if (bounds == null)
+                return Vector2.Zero;
+            RectangleF box = bounds.Value;
+            float stroke = Stroke != null ? Math.Max(0f, StrokeThickness) : 0f;
+            if (Stretch == Stretch.None)
+                return new Vector2(Math.Max(0f, box.Right), Math.Max(0f, box.Bottom));
+            Vector2 natural = new Vector2(box.Width + stroke, box.Height + stroke);
+            Vector2 space = new Vector2(float.IsInfinity(availableSize.X) ? natural.X : availableSize.X,
+                float.IsInfinity(availableSize.Y) ? natural.Y : availableSize.Y);
+            Vector2 scale = StretchScale(new Vector2(box.Width, box.Height), space - new Vector2(stroke));
+            return new Vector2(box.Width * scale.X + stroke, box.Height * scale.Y + stroke);
+        }
+
+        RectangleF? GeometryBounds()
+        {
+            if (Data == null)
+                return null;
+            float left = float.MaxValue, top = float.MaxValue, right = float.MinValue, bottom = float.MinValue;
+            foreach (var figure in Data.TransformedFigures)
             {
-                Vector2[] points = figure.Points;
-                int count = figure.IsClosed ? points.Length + 1 : points.Length;
-                for (int i = 1; i < count; i++)
+                foreach (Vector2 p in figure.Points)
                 {
-                    Vector2 a = points[i - 1] * scale, b = points[i % points.Length] * scale;
-                    canvas.DrawLine((int)Math.Round(a.X), (int)Math.Round(a.Y), (int)Math.Round(b.X),
-                        (int)Math.Round(b.Y), color, width);
+                    left = Math.Min(left, p.X);
+                    top = Math.Min(top, p.Y);
+                    right = Math.Max(right, p.X);
+                    bottom = Math.Max(bottom, p.Y);
                 }
             }
+            return left > right ? (RectangleF?)null : new RectangleF(left, top, right - left, bottom - top);
+        }
+
+        // The scale fitting a geometry of this size into space, per Stretch (1 for a flat dimension).
+        Vector2 StretchScale(Vector2 geometry, Vector2 space)
+        {
+            float sx = geometry.X > 0f ? Math.Max(0f, space.X) / geometry.X : 1f;
+            float sy = geometry.Y > 0f ? Math.Max(0f, space.Y) / geometry.Y : 1f;
+            if (geometry.X <= 0f) sx = sy;
+            if (geometry.Y <= 0f) sy = sx;
+            switch (Stretch)
+            {
+                case Stretch.Fill:
+                    return new Vector2(sx, sy);
+                case Stretch.Uniform:
+                    return new Vector2(Math.Min(sx, sy));
+                case Stretch.UniformToFill:
+                    return new Vector2(Math.Max(sx, sy));
+                default:
+                    return Vector2.One;
+            }
+        }
+
+        // Geometry to layout units: (scale, offset). Stretched geometry moves to the top-left, inset by half the stroke.
+        KeyValuePair<Vector2, Vector2> StretchTransform(Vector2 size)
+        {
+            RectangleF? bounds = GeometryBounds();
+            if (Stretch == Stretch.None || bounds == null)
+                return new KeyValuePair<Vector2, Vector2>(Vector2.One, Vector2.Zero);
+            RectangleF box = bounds.Value;
+            float stroke = Stroke != null ? Math.Max(0f, StrokeThickness) : 0f;
+            Vector2 scale = StretchScale(new Vector2(box.Width, box.Height), size - new Vector2(stroke));
+            return new KeyValuePair<Vector2, Vector2>(scale, new Vector2(stroke * .5f) - box.Position * scale);
+        }
+
+        static GeometryFigure[] Transform(GeometryFigure[] figures, KeyValuePair<Vector2, Vector2> stretch, Vector2 pixels)
+        {
+            var result = new GeometryFigure[figures.Length];
+            for (int f = 0; f < figures.Length; f++)
+            {
+                Vector2[] source = figures[f].Points;
+                var points = new Vector2[source.Length];
+                for (int i = 0; i < source.Length; i++)
+                    points[i] = (source[i] * stretch.Key + stretch.Value) * pixels;
+                result[f] = new GeometryFigure(points, figures[f].IsClosed);
+            }
+            return result;
         }
 
         // Even-odd scanline fill: each pixel row samples FILL_SUBSAMPLES sub-rows, and every inside span adds its

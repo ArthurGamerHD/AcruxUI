@@ -4,17 +4,25 @@ namespace Acrux.Controls
     public sealed partial class Label : global::Acrux.Controls.TextBlock 
     {
         internal Label(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> TargetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Label.m0());
+        public global::Acrux.Core.VisualElement Target { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Label.m1(Native)); } set { __UiBridge_Acrux_Controls_Label.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public Label() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Label.m0());
+            __AttachNative(__UiBridge_Acrux_Controls_Label.m3());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Label
     {
         internal static global::System.Func<object> m0;
+        internal static global::System.Func<object, object> m1;
+        internal static global::System.Action<object, object> m2;
+        internal static global::System.Func<object> m3;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_TargetProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Label.get_Target");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Label.set_Target");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.ctor()");
         }
     }
 }

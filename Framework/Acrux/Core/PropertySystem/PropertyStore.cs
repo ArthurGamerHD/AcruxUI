@@ -6,6 +6,14 @@ namespace Acrux.Core.PropertySystem
 {
     internal sealed class PropertyStore
     {
+        // The control the values belong to: its per-type defaults and invalidations (StyledProperty.AddOwner).
+        readonly Control _owner;
+
+        public PropertyStore(Control owner)
+        {
+            _owner = owner;
+        }
+
         readonly Dictionary<IStyledProperty, object> _localValues =
             new Dictionary<IStyledProperty, object>();
         readonly Dictionary<IStyledProperty, object> _dynamicValues =
@@ -33,7 +41,7 @@ namespace Acrux.Core.PropertySystem
                 return ((StyleValue<T>)value).Provider();
             if (_styleValues.TryGetValue(property, out value))
                 return ((StyleValue<T>)value).Provider();
-            return property.DefaultValue;
+            return property.GetDefaultValue(_owner);
         }
 
         public bool SetValue<T>(StyledProperty<T> property, T value)
@@ -67,6 +75,13 @@ namespace Acrux.Core.PropertySystem
             return _animatedValues != null && _animatedValues.Remove(property);
         }
 
+        // Whether the property has a value of its own: local, dynamic resource or style (not only its default).
+        public bool IsSet(IStyledProperty property)
+        {
+            return _localValues.ContainsKey(property) || _dynamicValues.ContainsKey(property) ||
+                   _styleValues.ContainsKey(property);
+        }
+
         public bool ClearValue<T>(StyledProperty<T> property)
         {
             return _localValues.Remove(property);
@@ -87,7 +102,8 @@ namespace Acrux.Core.PropertySystem
             UiInvalidation invalidation = UiInvalidation.None;
             foreach (IStyledProperty property in _styleValues.Keys)
             {
-                invalidation |= property.Invalidation;
+                var metadata = property as IStyledPropertyMetadata;
+                invalidation |= metadata != null ? metadata.InvalidationFor(_owner) : property.Invalidation;
                 if (cleared != null)
                     cleared(property);
             }

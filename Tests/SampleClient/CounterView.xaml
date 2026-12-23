@@ -5,6 +5,9 @@
              x:DataType="local:CounterViewModel"
              Classes="inline-root">
   <!-- Inline styles (Avalonia's UserControl.Styles), with a prefixed ancestor type and a class from the root. -->
+  <UserControl.DataTemplates>
+    <local:IntLocator />
+  </UserControl.DataTemplates>
   <UserControl.Styles>
     <Style Selector="local|CounterView.inline-root Border.inline-box">
       <Setter Property="Width" Value="33" />
@@ -24,6 +27,25 @@
           </LinearGradientBrush>
         </Border.Background>
       </Border>
+      <Border x:Name="Shadowed" Width="4" Height="4" Background="Black" BoxShadow="2 2 0 0 #FF102030" />
+      <Expander x:Name="Fold" Header="More" IsExpanded="True" ExpandDirection="Down">
+        <TextBlock x:Name="FoldText" Text="folded" />
+      </Expander>
+      <Canvas x:Name="Board" Width="30" Height="20">
+        <Border x:Name="Placed" Canvas.Left="5" Canvas.Bottom="2" Width="6" Height="4" Background="Black" />
+      </Canvas>
+      <local:ReversedRow x:Name="Reversed" Height="10">
+        <Border x:Name="FirstCell" Width="8" Height="10" />
+        <Border x:Name="SecondCell" Width="12" Height="10" Margin="1,0,1,0" />
+      </local:ReversedRow>
+      <ContentControl x:Name="Shown" Content="{Binding Selected}">
+        <ContentControl.DataTemplates>
+          <DataTemplate x:DataType="local:CounterItem">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+      <ContentControl x:Name="Located" Content="{Binding Count}" />
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />
     </StackPanel>
     <ItemsControl Grid.Row="1" ItemsSource="{Binding Items}">

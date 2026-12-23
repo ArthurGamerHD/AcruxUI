@@ -5,48 +5,48 @@ namespace Acrux.Controls
     public sealed partial class NumericUpDown 
     {
         [global::System.Obsolete("Use IncrementProperty.")]
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> StepProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> StepProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m23());
         [global::System.Obsolete("Use FormatStringProperty.")]
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FormatProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FormatProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m24());
         [global::System.Obsolete("Use ShowButtonSpinnerProperty, inverted.")]
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> CompactProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m8());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> CompactProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m25());
         [global::System.Obsolete("Use Increment.")]
-        public double Step { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m21, "Acrux.Controls.NumericUpDown.Step", "Use Increment.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m22, "Acrux.Controls.NumericUpDown.Step", "Use Increment.")(Native, value); } }
+        public double Step { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m38, "Acrux.Controls.NumericUpDown.Step", "Use Increment.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m39, "Acrux.Controls.NumericUpDown.Step", "Use Increment.")(Native, value); } }
         [global::System.Obsolete("Use FormatString.")]
-        public string Format { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m23, "Acrux.Controls.NumericUpDown.Format", "Use FormatString.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m24, "Acrux.Controls.NumericUpDown.Format", "Use FormatString.")(Native, value); } }
+        public string Format { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m40, "Acrux.Controls.NumericUpDown.Format", "Use FormatString.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m41, "Acrux.Controls.NumericUpDown.Format", "Use FormatString.")(Native, value); } }
         [global::System.Obsolete("Use ShowButtonSpinner, inverted.")]
-        public bool Compact { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m25, "Acrux.Controls.NumericUpDown.Compact", "Use ShowButtonSpinner, inverted.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m26, "Acrux.Controls.NumericUpDown.Compact", "Use ShowButtonSpinner, inverted.")(Native, value); } }
+        public bool Compact { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m42, "Acrux.Controls.NumericUpDown.Compact", "Use ShowButtonSpinner, inverted.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m43, "Acrux.Controls.NumericUpDown.Compact", "Use ShowButtonSpinner, inverted.")(Native, value); } }
         [global::System.Obsolete("Avalonia has no Add: set Value (which does not raise ValueChanged).")]
-        public void Add(double @delta, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m29, "Acrux.Controls.NumericUpDown.Add", "Avalonia has no Add: set Value (which does not raise ValueChanged).")(Native, @delta, @notify); }
+        public void Add(double @delta, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m79, "Acrux.Controls.NumericUpDown.Add", "Avalonia has no Add: set Value (which does not raise ValueChanged).")(Native, @delta, @notify); }
         [global::System.Obsolete("Avalonia has no TrySetValue: parse the text and set Value (which does not raise ValueChanged).")]
-        public bool TrySetValue(string @text, bool @notify = false)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m30, "Acrux.Controls.NumericUpDown.TrySetValue", "Avalonia has no TrySetValue: parse the text and set Value (which does not raise ValueChanged).")(Native, @text, @notify); }
+        public bool TrySetValue(string @text, bool @notify = false)  { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_NumericUpDown__Obsolete.m80, "Acrux.Controls.NumericUpDown.TrySetValue", "Avalonia has no TrySetValue: parse the text and set Value (which does not raise ValueChanged).")(Native, @text, @notify); }
     }
     internal static class __UiBridge_Acrux_Controls_NumericUpDown__Obsolete
     {
-        internal static global::System.Func<object> m6;
-        internal static global::System.Func<object> m7;
-        internal static global::System.Func<object> m8;
-        internal static global::System.Func<object, double> m21;
-        internal static global::System.Action<object, double> m22;
-        internal static global::System.Func<object, string> m23;
-        internal static global::System.Action<object, string> m24;
-        internal static global::System.Func<object, bool> m25;
-        internal static global::System.Action<object, bool> m26;
-        internal static global::System.Action<object, double, bool> m29;
-        internal static global::System.Func<object, string, bool, bool> m30;
+        internal static global::System.Func<object> m23;
+        internal static global::System.Func<object> m24;
+        internal static global::System.Func<object> m25;
+        internal static global::System.Func<object, double> m38;
+        internal static global::System.Action<object, double> m39;
+        internal static global::System.Func<object, string> m40;
+        internal static global::System.Action<object, string> m41;
+        internal static global::System.Func<object, bool> m42;
+        internal static global::System.Action<object, bool> m43;
+        internal static global::System.Action<object, double, bool> m79;
+        internal static global::System.Func<object, string, bool, bool> m80;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_StepProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_FormatProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_CompactProperty");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Step");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Step");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_Format");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_Format");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_Compact");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_Compact");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double, bool>>(api, "Acrux.Controls.NumericUpDown.Add`0(double,bool)");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, bool, bool>>(api, "Acrux.Controls.NumericUpDown.TrySetValue`0(string,bool)");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_StepProperty");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_FormatProperty");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.NumericUpDown.field_CompactProperty");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Controls.NumericUpDown.get_Step");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Controls.NumericUpDown.set_Step");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.NumericUpDown.get_Format");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.NumericUpDown.set_Format");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.NumericUpDown.get_Compact");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.NumericUpDown.set_Compact");
+            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double, bool>>(api, "Acrux.Controls.NumericUpDown.Add`0(double,bool)");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, bool, bool>>(api, "Acrux.Controls.NumericUpDown.TrySetValue`0(string,bool)");
         }
     }
 }

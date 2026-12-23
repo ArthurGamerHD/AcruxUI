@@ -5,42 +5,42 @@ namespace Acrux.Layout
     public sealed partial class Grid 
     {
         [global::System.Obsolete("Set ColumnDefinitions (pixel GridLengths).")]
-        internal float[] Columns { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m3, "Acrux.Layout.Grid.Columns", "Set ColumnDefinitions (pixel GridLengths).")(Native); } }
+        internal float[] Columns { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m12, "Acrux.Layout.Grid.Columns", "Set ColumnDefinitions (pixel GridLengths).")(Native); } }
         [global::System.Obsolete("Set RowDefinitions (pixel GridLengths).")]
-        internal float[] Rows { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m4, "Acrux.Layout.Grid.Rows", "Set RowDefinitions (pixel GridLengths).")(Native); } }
+        internal float[] Rows { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m13, "Acrux.Layout.Grid.Rows", "Set RowDefinitions (pixel GridLengths).")(Native); } }
         [global::System.Obsolete("Set ColumnDefinitions (pixel GridLengths).")]
-        internal void SetColumns(params float[] @columns)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m21, "Acrux.Layout.Grid.SetColumns", "Set ColumnDefinitions (pixel GridLengths).")(Native, @columns); }
+        internal void SetColumns(params float[] @columns)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m30, "Acrux.Layout.Grid.SetColumns", "Set ColumnDefinitions (pixel GridLengths).")(Native, @columns); }
         [global::System.Obsolete("Set RowDefinitions (pixel GridLengths).")]
-        internal void SetRows(params float[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m22, "Acrux.Layout.Grid.SetRows", "Set RowDefinitions (pixel GridLengths).")(Native, @rows); }
+        internal void SetRows(params float[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m31, "Acrux.Layout.Grid.SetRows", "Set RowDefinitions (pixel GridLengths).")(Native, @rows); }
         [global::System.Obsolete("Set ColumnDefinitions.")]
-        internal void SetColumnDefinitions(params global::Acrux.Layout.GridLength[] @columns)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m23, "Acrux.Layout.Grid.SetColumnDefinitions", "Set ColumnDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@columns, __x120 => (object)new global::VRageMath.Vector2((__x120).Value, (float)(int)(__x120).GridUnitType))); }
+        internal void SetColumnDefinitions(params global::Acrux.Layout.GridLength[] @columns)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m32, "Acrux.Layout.Grid.SetColumnDefinitions", "Set ColumnDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@columns, __x142 => (object)new global::VRageMath.Vector2((__x142).Value, (float)(int)(__x142).GridUnitType))); }
         [global::System.Obsolete("Set RowDefinitions.")]
-        internal void SetRowDefinitions(params global::Acrux.Layout.GridLength[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m24, "Acrux.Layout.Grid.SetRowDefinitions", "Set RowDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@rows, __x122 => (object)new global::VRageMath.Vector2((__x122).Value, (float)(int)(__x122).GridUnitType))); }
+        internal void SetRowDefinitions(params global::Acrux.Layout.GridLength[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m33, "Acrux.Layout.Grid.SetRowDefinitions", "Set RowDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@rows, __x144 => (object)new global::VRageMath.Vector2((__x144).Value, (float)(int)(__x144).GridUnitType))); }
         [global::System.Obsolete("Set RowDefinitions.")]
-        internal void SetRowLayout(params global::Acrux.Layout.GridLength[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m25, "Acrux.Layout.Grid.SetRowLayout", "Set RowDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@rows, __x124 => (object)new global::VRageMath.Vector2((__x124).Value, (float)(int)(__x124).GridUnitType))); }
+        internal void SetRowLayout(params global::Acrux.Layout.GridLength[] @rows)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m34, "Acrux.Layout.Grid.SetRowLayout", "Set RowDefinitions.")(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(@rows, __x146 => (object)new global::VRageMath.Vector2((__x146).Value, (float)(int)(__x146).GridUnitType))); }
         [global::System.Obsolete("Call Grid.SetColumn and Grid.SetRow (and the span setters) on the child, then AddChild.")]
-        internal T Set<T>(T @child, int @column, int @row, int @columnSpan = 1, int @rowSpan = 1) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m26, "Acrux.Layout.Grid.Set", "Call Grid.SetColumn and Grid.SetRow (and the span setters) on the child, then AddChild.")(Native, global::Acrux.Toolkit.Ui.Native(@child), @column, @row, @columnSpan, @rowSpan)); }
+        internal T Set<T>(T @child, int @column, int @row, int @columnSpan = 1, int @rowSpan = 1) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_Grid__Obsolete.m35, "Acrux.Layout.Grid.Set", "Call Grid.SetColumn and Grid.SetRow (and the span setters) on the child, then AddChild.")(Native, global::Acrux.Toolkit.Ui.Native(@child), @column, @row, @columnSpan, @rowSpan)); }
     }
     internal static class __UiBridge_Acrux_Layout_Grid__Obsolete
     {
-        internal static global::System.Func<object, float[]> m3;
-        internal static global::System.Func<object, float[]> m4;
-        internal static global::System.Action<object, float[]> m21;
-        internal static global::System.Action<object, float[]> m22;
-        internal static global::System.Action<object, object[]> m23;
-        internal static global::System.Action<object, object[]> m24;
-        internal static global::System.Action<object, object[]> m25;
-        internal static global::System.Func<object, object, int, int, int, int, object> m26;
+        internal static global::System.Func<object, float[]> m12;
+        internal static global::System.Func<object, float[]> m13;
+        internal static global::System.Action<object, float[]> m30;
+        internal static global::System.Action<object, float[]> m31;
+        internal static global::System.Action<object, object[]> m32;
+        internal static global::System.Action<object, object[]> m33;
+        internal static global::System.Action<object, object[]> m34;
+        internal static global::System.Func<object, object, int, int, int, int, object> m35;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_Columns");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_Rows");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float[]>>(api, "Acrux.Layout.Grid.SetColumns`0(float[])");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float[]>>(api, "Acrux.Layout.Grid.SetRows`0(float[])");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetColumnDefinitions`0(object[])");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetRowDefinitions`0(object[])");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetRowLayout`0(object[])");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, int, int, int, int, object>>(api, "Acrux.Layout.Grid.Set`1(object,int,int,int,int)");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_Columns");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_Rows");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float[]>>(api, "Acrux.Layout.Grid.SetColumns`0(float[])");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float[]>>(api, "Acrux.Layout.Grid.SetRows`0(float[])");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetColumnDefinitions`0(object[])");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetRowDefinitions`0(object[])");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.SetRowLayout`0(object[])");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, int, int, int, int, object>>(api, "Acrux.Layout.Grid.Set`1(object,int,int,int,int)");
         }
     }
 }

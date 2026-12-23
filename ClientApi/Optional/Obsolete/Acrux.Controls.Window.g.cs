@@ -5,24 +5,24 @@ namespace Acrux.Controls
     public partial class Window 
     {
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetIsOpen.")]
-        internal bool IsOpen { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m68, "Acrux.Controls.Window.IsOpen", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetIsOpen.")(Native); } }
+        internal bool IsOpen { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m66, "Acrux.Controls.Window.IsOpen", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetIsOpen.")(Native); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.")]
-        internal bool CloseOnEscape { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m71, "Acrux.Controls.Window.CloseOnEscape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m72, "Acrux.Controls.Window.CloseOnEscape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.")(Native, value); } }
+        internal bool CloseOnEscape { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m69, "Acrux.Controls.Window.CloseOnEscape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m70, "Acrux.Controls.Window.CloseOnEscape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.")(Native, value); } }
         [global::System.Obsolete("Call Show.")]
-        internal void Open()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m77, "Acrux.Controls.Window.Open", "Call Show.")(Native); }
+        internal void Open()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Window__Obsolete.m75, "Acrux.Controls.Window.Open", "Call Show.")(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_Window__Obsolete
     {
-        internal static global::System.Func<object, bool> m68;
-        internal static global::System.Func<object, bool> m71;
-        internal static global::System.Action<object, bool> m72;
-        internal static global::System.Action<object> m77;
+        internal static global::System.Func<object, bool> m66;
+        internal static global::System.Func<object, bool> m69;
+        internal static global::System.Action<object, bool> m70;
+        internal static global::System.Action<object> m75;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_IsOpen");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_CloseOnEscape");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Window.set_CloseOnEscape");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Open`0()");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_IsOpen");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Window.get_CloseOnEscape");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Window.set_CloseOnEscape");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Window.Open`0()");
         }
     }
 }

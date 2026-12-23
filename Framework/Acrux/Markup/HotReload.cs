@@ -31,6 +31,8 @@ namespace Acrux.Markup
         readonly Dictionary<string, Action<object, object>> _setters =
             new Dictionary<string, Action<object, object>>(StringComparer.Ordinal);
         readonly Dictionary<string, Delegate> _handlers = new Dictionary<string, Delegate>(StringComparer.Ordinal);
+        readonly Dictionary<string, Func<object, bool>> _dataTypeTests = new Dictionary<string, Func<object, bool>>(StringComparer.Ordinal);
+        readonly Dictionary<string, Func<object>> _objects = new Dictionary<string, Func<object>>(StringComparer.Ordinal);
 
         public HotReloadContext(TypeRegistry types)
         {
@@ -74,6 +76,32 @@ namespace Acrux.Markup
                 return handler;
             throw new InvalidOperationException("Event handler '" + method + "' for '" + eventName +
                                                 "' is not available to hot reload; rebuild the mod.");
+        }
+
+        /// <summary>Tests a value against an x:DataType (DataTemplates matching).</summary>
+        public void DataTypeTest(string dataType, Func<object, bool> test)
+        {
+            _dataTypeTests[dataType] = test;
+        }
+
+        /// <summary>Creates a non-visual element by its XML name (an IDataTemplate class in DataTemplates).</summary>
+        public void Object(string name, Func<object> factory)
+        {
+            _objects[name] = factory;
+        }
+
+        internal Func<object, bool> GetDataTypeTest(string dataType)
+        {
+            Func<object, bool> test;
+            return dataType != null && _dataTypeTests.TryGetValue(dataType, out test) ? test : null;
+        }
+
+        internal object CreateObject(string name)
+        {
+            Func<object> factory;
+            if (!_objects.TryGetValue(name, out factory))
+                throw new InvalidOperationException("Element '" + name + "' is not available to hot reload; rebuild the mod.");
+            return factory();
         }
 
         public void Getter(string dataType, string property, Func<object, object> getter)
@@ -447,11 +475,14 @@ namespace Acrux.Markup
                 VisualElement built = Build(child, dataType, insideTemplate);
                 var grid = element as Grid;
                 var flyout = element as Acrux.Controls.Flyout;
+                var contentControl = element as Acrux.Controls.ContentControl;
                 if (grid != null)
                     grid.Set(built, built.GridColumn, built.GridRow, built.GridColumnSpan, built.GridRowSpan);
                 else if (flyout != null)
                     // A flyout's one child is its content, as the compiled view sets it.
                     flyout.Content = built;
+                else if (contentControl != null)
+                    contentControl.Content = built;
                 else if (!AddMenuItem(element, built))
                     element.AddChild(built);
             }
@@ -596,6 +627,21 @@ namespace Acrux.Markup
                 target.Styles = LoadStyles(node);
                 return;
             }
+            if (property == "DataTemplates")
+            {
+                target.DataTemplates.Clear();
+                for (int i = 0; i < node.Children.Count; i++)
+                {
+                    UiXmlLoader.Node entry = node.Children[i];
+                    IDataTemplate template = entry.Name == "DataTemplate"
+                        ? BuildDataTemplate(entry, dataType)
+                        : _context.CreateObject(entry.Name) as IDataTemplate;
+                    if (template == null)
+                        throw new FormatException("DataTemplates holds DataTemplate elements or IDataTemplate objects ('" + entry.Name + "').");
+                    target.DataTemplates.Add(template);
+                }
+                return;
+            }
             if (node.Children.Count != 1)
                 throw new FormatException(node.Name + " requires exactly one value.");
 
@@ -614,16 +660,7 @@ namespace Acrux.Markup
             }
             // Any template property (ItemTemplate, ContentTemplate, ...), as DataTemplate content.
             else if (value.Name == "DataTemplate")
-            {
-                UiXmlLoader.Node root = SingleChild(value, "DataTemplate requires exactly one visual root.");
-                string templateDataType = GetAttribute(value, "x:DataType") ?? dataType;
-                built = new DataTemplate(item =>
-                {
-                    VisualElement element = Build(root, templateDataType, true);
-                    element.DataContext = item;
-                    return element;
-                });
-            }
+                built = BuildDataTemplate(value, dataType);
             else if (value.Name == "ImageBrush" || value.Name == "SolidColorBrush" ||
                      GradientBrushMarkup.IsGradientBrush(value.Name))
                 built = UiXmlLoader.BuildValue(value);
@@ -636,6 +673,21 @@ namespace Acrux.Markup
             if (!_context.Types.TryGetValueSetter(target, xmlName, property, out setter, out valueType))
                 throw new FormatException("Unknown property '" + xmlName + "." + property + "'.");
             setter(built);
+        }
+
+        DataTemplate BuildDataTemplate(UiXmlLoader.Node value, string dataType)
+        {
+            UiXmlLoader.Node root = SingleChild(value, "DataTemplate requires exactly one visual root.");
+            string declared = GetAttribute(value, "x:DataType");
+            string templateDataType = declared ?? dataType;
+            Func<object, VisualElement> factory = item =>
+            {
+                VisualElement element = Build(root, templateDataType, true);
+                element.DataContext = item;
+                return element;
+            };
+            Func<object, bool> test = _context.GetDataTypeTest(declared);
+            return test != null ? new DataTemplate(factory, test) : new DataTemplate(factory);
         }
 
         static StyleSheet LoadStyles(UiXmlLoader.Node node)

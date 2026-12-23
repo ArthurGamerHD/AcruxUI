@@ -165,7 +165,38 @@ namespace Acrux.Core
             }
         }
 
+        // Set while a subclass's ArrangeOverride runs: its children's Arrange take rectangles relative to this element's
+        // top-left (Avalonia's), and act as layout slots (margin and alignment applied).
+        bool _arrangingLocally;
+
+        /// <summary>
+        /// Places the element. Called by a parent's <see cref="ArrangeOverride"/>, the rectangle is the slot relative to
+        /// that parent (margin and alignment applied, as Avalonia's); anywhere else, the element's bounds in the tree.
+        /// </summary>
         public void Arrange(RectangleF bounds)
+        {
+            var parent = (this as VisualElement)?.Parent as FrameworkElement;
+            if (parent != null && parent._arrangingLocally)
+            {
+                ArrangeInSlot(new RectangleF(bounds.X + parent.Bounds.X, bounds.Y + parent.Bounds.Y, bounds.Width, bounds.Height));
+                return;
+            }
+            ArrangeCore(bounds);
+        }
+
+        /// <summary>Marks the element to be measured again (and so arranged and drawn) at the next layout pass.</summary>
+        public void InvalidateMeasure()
+        {
+            Invalidate(UiInvalidation.Measure);
+        }
+
+        /// <summary>Marks the element to be arranged again (and drawn) at the next layout pass.</summary>
+        public void InvalidateArrange()
+        {
+            Invalidate(UiInvalidation.Arrange);
+        }
+
+        void ArrangeCore(RectangleF bounds)
         {
             Control control = this as Control;
             if (control != null)
@@ -176,7 +207,15 @@ namespace Acrux.Core
 
             Vector2 previousSize = Bounds.Size;
             Bounds = bounds;
-            ArrangeChildren(bounds);
+            _arrangingLocally = true;
+            try
+            {
+                ArrangeOverride(bounds.Size);
+            }
+            finally
+            {
+                _arrangingLocally = false;
+            }
             ClearInvalidation(UiInvalidation.Arrange);
             if (control != null && previousSize != bounds.Size)
                 control.RaiseSizeChanged(previousSize, bounds.Size);
@@ -318,9 +357,24 @@ namespace Acrux.Core
             else if (vertical == VerticalAlignment.Bottom)
                 y += contentSlot.Height - height;
 
-            Arrange(new RectangleF(x, y, Math.Max(0f, width), Math.Max(0f, height)));
+            ArrangeCore(new RectangleF(x, y, Math.Max(0f, width), Math.Max(0f, height)));
         }
 
+        /// <summary>
+        /// Avalonia's ArrangeOverride: places the children in <paramref name="finalSize"/>, calling each child's
+        /// <see cref="Arrange"/> with its slot relative to this element's top-left (the child applies its margin and
+        /// alignment). The default arranges through <see cref="ArrangeChildren"/>. The returned size is not used: the
+        /// element keeps the size its parent gave it.
+        /// </summary>
+        protected virtual Vector2 ArrangeOverride(Vector2 finalSize)
+        {
+            _arrangingLocally = false;
+            ArrangeChildren(Bounds);
+            return finalSize;
+        }
+
+        /// <summary>Places the children in <paramref name="bounds"/>, the element's bounds in the tree (children's
+        /// Arrange take tree rectangles here).</summary>
         protected virtual void ArrangeChildren(RectangleF bounds)
         {
         }

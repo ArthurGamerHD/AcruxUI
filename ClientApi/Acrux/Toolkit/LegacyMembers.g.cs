@@ -9,10 +9,26 @@
 // legacy member Acrux.Addons.ColorView.ToHex`0(global::VRageMath.Color,bool)s : System.Func<VRageMath.Color, bool, string> -> (served directly) Use Acrux.Extensions.ColorHexExtensions.ToHex, for any color.
 // legacy member Acrux.Addons.ColorView.TryParseHex#out(string,byte,out global::VRageMath.Color)s : System.Func<string, byte, object[]> -> (served directly) Use Acrux.Extensions.ColorHexExtensions.TryParseHex, for any color.
 // legacy member Acrux.Addons.ColorView.get_HexText : System.Func<object, string> -> (served directly) Read Color.
+// legacy member Acrux.Addons.KeySelector.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Addons.KeySelector.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Addons.KeySelector.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Addons.KeySelector.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Addons.KeySelector.get_Foreground : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
+// legacy member Acrux.Addons.KeySelector.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Addons.KeySelector.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Addons.KeySelector.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Addons.KeySelector.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Addons.KeySelector.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Addons.KeySelector.set_Foreground : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
+// legacy member Acrux.Addons.KeySelector.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Controls.Border.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
 // legacy member Acrux.Controls.Border.get_BackgroundColor : System.Func<object, VRageMath.Color> -> (served directly) Set Background (a colour converts to a solid brush).
 // legacy member Acrux.Controls.Border.get_BackgroundColorProvider : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind Background instead.
+// legacy member Acrux.Controls.Border.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.Border.get_BorderColorProvider : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind BorderBrush instead.
+// legacy member Acrux.Controls.Border.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Border.get_Clicked : System.Func<object, System.Action> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetClicked.
+// legacy member Acrux.Controls.Border.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Controls.Border.get_CustomTexturePainter : System.Func<object, System.Action<object>> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetCustomTexturePainter.
 // legacy member Acrux.Controls.Border.get_GeneratedTextureName : System.Func<object, string> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetGeneratedTextureName.
 // legacy member Acrux.Controls.Border.get_Interactive : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetInteractive.
@@ -20,10 +36,14 @@
 // legacy member Acrux.Controls.Border.get_ShadowColor : System.Func<object, VRageMath.Color> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowColor.
 // legacy member Acrux.Controls.Border.get_ShadowOffset : System.Func<object, VRageMath.Vector2> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetShadowOffset.
 // legacy member Acrux.Controls.Border.get_UseGeneratedTexture : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.GetUseGeneratedTexture.
+// legacy member Acrux.Controls.Border.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
 // legacy member Acrux.Controls.Border.set_BackgroundColor : System.Action<object, VRageMath.Color> -> (served directly) Set Background (a colour converts to a solid brush).
 // legacy member Acrux.Controls.Border.set_BackgroundColorProvider : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind Background instead.
+// legacy member Acrux.Controls.Border.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.Border.set_BorderColorProvider : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind BorderBrush instead.
+// legacy member Acrux.Controls.Border.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Border.set_Clicked : System.Action<object, System.Action> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetClicked.
+// legacy member Acrux.Controls.Border.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Controls.Border.set_CustomTexturePainter : System.Action<object, System.Action<object>> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetCustomTexturePainter.
 // legacy member Acrux.Controls.Border.set_GeneratedTextureName : System.Action<object, string> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetGeneratedTextureName.
 // legacy member Acrux.Controls.Border.set_Interactive : System.Action<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetInteractive.
@@ -32,10 +52,16 @@
 // legacy member Acrux.Controls.Border.set_ShadowOffset : System.Action<object, VRageMath.Vector2> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetShadowOffset.
 // legacy member Acrux.Controls.Border.set_UseGeneratedTexture : System.Action<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersBorder.SetUseGeneratedTexture.
 // legacy member Acrux.Controls.Button.InvokeClick`0() : System.Action<object> -> (served directly) Override OnClick.
+// legacy member Acrux.Controls.Button.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Button.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.Button.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Button.get_Clicked : System.Func<object, System.Action> -> (served directly) Handle Click (or set Command).
+// legacy member Acrux.Controls.Button.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.Button.get_Foreground : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
 // legacy member Acrux.Controls.Button.get_Icon : System.Func<object, string> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.
 // legacy member Acrux.Controls.Button.get_IconRotation : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.
 // legacy member Acrux.Controls.Button.get_IconScale : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.
+// legacy member Acrux.Controls.Button.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.Button.get_Scale : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.
 // legacy member Acrux.Controls.Button.get_SecondaryClicked : System.Func<object, System.Action> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.
 // legacy member Acrux.Controls.Button.get_Selected : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.
@@ -50,10 +76,16 @@
 // legacy member Acrux.Controls.Button.get_Text : System.Func<object, string> -> (served directly) Set Content.
 // legacy member Acrux.Controls.Button.get_TextScale : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.
 // legacy member Acrux.Controls.Button.get_UseMissingIconFallback : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.
+// legacy member Acrux.Controls.Button.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Button.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.Button.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Button.set_Clicked : System.Action<object, System.Action> -> (served directly) Handle Click (or set Command).
+// legacy member Acrux.Controls.Button.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.Button.set_Foreground : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
 // legacy member Acrux.Controls.Button.set_Icon : System.Action<object, string> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIcon.
 // legacy member Acrux.Controls.Button.set_IconRotation : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIconRotation.
 // legacy member Acrux.Controls.Button.set_IconScale : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetIconScale.
+// legacy member Acrux.Controls.Button.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.Button.set_Scale : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetScale.
 // legacy member Acrux.Controls.Button.set_SecondaryClicked : System.Action<object, System.Action> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSecondaryClicked.
 // legacy member Acrux.Controls.Button.set_Selected : System.Action<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SetSelected.
@@ -71,44 +103,70 @@
 // legacy member Acrux.Controls.ComboBox.Close`0() : System.Action<object> -> (served directly) Set IsDropDownOpen to false.
 // legacy member Acrux.Controls.ComboBox.Configure`0(global::VRageMath.RectangleF,float) : System.Action<object, VRageMath.RectangleF, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.Configure.
 // legacy member Acrux.Controls.ComboBox.Open`0() : System.Action<object> -> (served directly) Set IsDropDownOpen to true.
+// legacy member Acrux.Controls.ComboBox.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ComboBox.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.ComboBox.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.ComboBox.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.ComboBox.get_Foreground : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
 // legacy member Acrux.Controls.ComboBox.get_HeaderHeight : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetHeaderHeight.
 // legacy member Acrux.Controls.ComboBox.get_IndicatorSize : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetIndicatorSize.
 // legacy member Acrux.Controls.ComboBox.get_IsOpen : System.Func<object, bool> -> (served directly) Use IsDropDownOpen.
 // legacy member Acrux.Controls.ComboBox.get_ItemLabel : System.Func<object, System.Func<object, string>> -> (served directly) Set ItemTemplate.
 // legacy member Acrux.Controls.ComboBox.get_OpenDirection : System.Func<object, int> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetOpenDirection.
 // legacy member Acrux.Controls.ComboBox.get_OptionHeight : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetOptionHeight.
+// legacy member Acrux.Controls.ComboBox.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.ComboBox.get_PopupPadding : System.Func<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetPopupPadding.
 // legacy member Acrux.Controls.ComboBox.get_Spacing : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetSpacing.
 // legacy member Acrux.Controls.ComboBox.get_StateChanged : System.Func<object, System.Action> -> (served directly) Bind IsDropDownOpen and SelectedIndex instead.
 // legacy member Acrux.Controls.ComboBox.get_TextScale : System.Func<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.GetTextScale.
+// legacy member Acrux.Controls.ComboBox.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ComboBox.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.ComboBox.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.ComboBox.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.ComboBox.set_Foreground : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
 // legacy member Acrux.Controls.ComboBox.set_HeaderHeight : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetHeaderHeight.
 // legacy member Acrux.Controls.ComboBox.set_IndicatorSize : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetIndicatorSize.
 // legacy member Acrux.Controls.ComboBox.set_ItemLabel : System.Action<object, System.Func<object, string>> -> (served directly) Set ItemTemplate.
 // legacy member Acrux.Controls.ComboBox.set_OpenDirection : System.Action<object, int> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetOpenDirection.
 // legacy member Acrux.Controls.ComboBox.set_OptionHeight : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetOptionHeight.
+// legacy member Acrux.Controls.ComboBox.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.ComboBox.set_PopupPadding : System.Action<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetPopupPadding.
 // legacy member Acrux.Controls.ComboBox.set_Spacing : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetSpacing.
 // legacy member Acrux.Controls.ComboBox.set_StateChanged : System.Action<object, System.Action> -> (served directly) Bind IsDropDownOpen and SelectedIndex instead.
 // legacy member Acrux.Controls.ComboBox.set_TextScale : System.Action<object, float> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersComboBox.SetTextScale.
 // legacy member Acrux.Controls.DropDownButton.get_IsDropDownOpen : System.Func<object, bool> -> (served directly) Open the button's Flyout instead.
 // legacy member Acrux.Controls.DropDownButton.set_IsDropDownOpen : System.Action<object, bool> -> (served directly) Open the button's Flyout instead.
+// legacy member Acrux.Controls.GridSplitter.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.GridSplitter.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
 // legacy member Acrux.Controls.ListBox.SelectIndex`0(int,bool) : System.Action<object, int, bool> -> (served directly) Set SelectedIndex.
 // legacy member Acrux.Controls.ListBox.Select`0(object,bool) : System.Action<object, object, bool> -> (served directly) Set SelectedItem.
+// legacy member Acrux.Controls.ListBox.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ListBox.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.ListBox.get_BorderColor : System.Func<object, VRageMath.Color> -> (served directly) Use BorderBrush.
+// legacy member Acrux.Controls.ListBox.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.ListBox.get_ItemBackground : System.Func<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBackground.
 // legacy member Acrux.Controls.ListBox.get_ItemBorder : System.Func<object, VRageMath.Color> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorder.
 // legacy member Acrux.Controls.ListBox.get_ItemBorderThickness : System.Func<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemBorderThickness.
 // legacy member Acrux.Controls.ListBox.get_ItemPadding : System.Func<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.
 // legacy member Acrux.Controls.ListBox.get_SelectedItemBackground : System.Func<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetSelectedItemBackground.
+// legacy member Acrux.Controls.ListBox.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ListBox.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.ListBox.set_BorderColor : System.Action<object, VRageMath.Color> -> (served directly) Set BorderBrush.
+// legacy member Acrux.Controls.ListBox.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.ListBox.set_ItemBackground : System.Action<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBackground.
 // legacy member Acrux.Controls.ListBox.set_ItemBorder : System.Action<object, VRageMath.Color> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBorder.
 // legacy member Acrux.Controls.ListBox.set_ItemBorderThickness : System.Action<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemBorderThickness.
 // legacy member Acrux.Controls.ListBox.set_ItemPadding : System.Action<object, VRageMath.Vector4> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetItemPadding.
 // legacy member Acrux.Controls.ListBox.set_SelectedItemBackground : System.Action<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.SetSelectedItemBackground.
+// legacy member Acrux.Controls.ListBoxItem.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ListBoxItem.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.ListBoxItem.get_BorderColor : System.Func<object, VRageMath.Color> -> (served directly) Use BorderBrush.
+// legacy member Acrux.Controls.ListBoxItem.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.ListBoxItem.get_SelectedBackground : System.Func<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.GetSelectedBackground.
+// legacy member Acrux.Controls.ListBoxItem.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ListBoxItem.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
 // legacy member Acrux.Controls.ListBoxItem.set_BorderColor : System.Action<object, VRageMath.Color> -> (served directly) Set BorderBrush.
+// legacy member Acrux.Controls.ListBoxItem.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.ListBoxItem.set_SelectedBackground : System.Action<object, object> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBoxItem.SetSelectedBackground.
 // legacy member Acrux.Controls.NumericUpDown.Add`0(double,bool) : System.Action<object, double, bool> -> (served directly) Avalonia has no Add: set Value (which does not raise ValueChanged).
 // legacy member Acrux.Controls.NumericUpDown.TrySetValue`0(string,bool) : System.Func<object, string, bool, bool> -> (served directly) Avalonia has no TrySetValue: parse the text and set Value (which does not raise ValueChanged).
@@ -127,8 +185,16 @@
 // legacy member Acrux.Controls.Primitives.ScrollBar.set_ThumbBackground : System.Action<object, object> -> (served directly) Style the template's Thumb instead.
 // legacy member Acrux.Controls.Primitives.ScrollBar.set_TrackBackground : System.Action<object, object> -> (served directly) Style the template's Track and Thumb instead.
 // legacy member Acrux.Controls.Primitives.ScrollEventArgs.get_Type : System.Func<object, int> -> (served directly) Use ScrollEventType.
+// legacy member Acrux.Controls.Primitives.Thumb.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragCompleted : System.Func<object, System.Action> -> Acrux.Extensions.ThumbExtensions.GetDragCompleted
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragDelta : System.Func<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.GetDragDelta
+// legacy member Acrux.Controls.Primitives.Thumb.get_DragStarted : System.Func<object, System.Action<VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.GetDragStarted
 // legacy member Acrux.Controls.Primitives.Thumb.get_PointerOverBackground : System.Func<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Controls.Primitives.Thumb.get_PressedBackground : System.Func<object, object> -> (served directly) Set Background in a :pressed style.
+// legacy member Acrux.Controls.Primitives.Thumb.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragCompleted : System.Action<object, System.Action> -> Acrux.Extensions.ThumbExtensions.SetDragCompleted
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragDelta : System.Action<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.SetDragDelta
+// legacy member Acrux.Controls.Primitives.Thumb.set_DragStarted : System.Action<object, System.Action<VRageMath.Vector2>> -> Acrux.Extensions.ThumbExtensions.SetDragStarted
 // legacy member Acrux.Controls.Primitives.Thumb.set_PointerOverBackground : System.Action<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Controls.Primitives.Thumb.set_PressedBackground : System.Action<object, object> -> (served directly) Set Background in a :pressed style.
 // legacy member Acrux.Controls.Primitives.ToggleButton.get_CheckedChanged : System.Func<object, System.Action<bool?>> -> (served directly) Handle IsCheckedChanged.
@@ -137,8 +203,12 @@
 // legacy member Acrux.Controls.Primitives.ToggleButton.set_IsCheckedProvider : System.Action<object, System.Func<bool?>> -> (served directly) Bind IsChecked.
 // legacy member Acrux.Controls.Primitives.Track.get_Background : System.Func<object, object> -> (served directly) Style the ScrollBar template's Border behind the Track instead.
 // legacy member Acrux.Controls.Primitives.Track.set_Background : System.Action<object, object> -> (served directly) Style the ScrollBar template's Border behind the Track instead.
+// legacy member Acrux.Controls.ProgressBar.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ProgressBar.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Controls.ProgressBar.get_Fraction : System.Func<object, float> -> Acrux.Extensions.ProgressBarExtensions.GetFraction
 // legacy member Acrux.Controls.ProgressBar.get_IsReversed : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersProgressBar.GetIsReversed.
+// legacy member Acrux.Controls.ProgressBar.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.ProgressBar.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Controls.ProgressBar.set_Fraction : System.Action<object, float> -> Acrux.Extensions.ProgressBarExtensions.SetFraction
 // legacy member Acrux.Controls.ProgressBar.set_IsReversed : System.Action<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersProgressBar.SetIsReversed.
 // legacy member Acrux.Controls.Slider.field_FillBackgroundProperty : System.Func<object> -> Acrux.Extensions.SliderExtensions.FillBackgroundProperty
@@ -168,15 +238,51 @@
 // legacy member Acrux.Controls.Slider.set_TrackVisualHeight : System.Action<object, float> -> Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackVisualHeight
 // legacy member Acrux.Controls.Slider.set_TrackVisualInset : System.Action<object, float> -> Acrux.Extensions.SpaceEngineers.SpaceEngineersSlider.SetTrackVisualInset
 // legacy member Acrux.Controls.Slider.set_ValueProvider : System.Action<object, System.Func<float>> -> (served directly) Bind Value instead.
+// legacy member Acrux.Controls.TabControl.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TabControl.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TabControl.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TabControl.get_FontSize : System.Func<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TabControl.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Controls.TabControl.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TabControl.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TabControl.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TabControl.set_FontSize : System.Action<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TabControl.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Controls.TabItem.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TabItem.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TabItem.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TabItem.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.TabItem.get_FontSize : System.Func<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TabItem.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Controls.TabItem.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TabItem.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TabItem.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TabItem.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.TabItem.set_FontSize : System.Action<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TabItem.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.TextBlock.get_ColorProvider : System.Func<object, System.Func<VRageMath.Color>> -> (served directly) Bind Foreground instead.
 // legacy member Acrux.Controls.TextBlock.get_TextProvider : System.Func<object, System.Func<string>> -> (served directly) Bind Text instead.
 // legacy member Acrux.Controls.TextBlock.get_VerticalTextAlignment : System.Func<object, int> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.
 // legacy member Acrux.Controls.TextBlock.set_ColorProvider : System.Action<object, System.Func<VRageMath.Color>> -> (served directly) Bind Foreground instead.
 // legacy member Acrux.Controls.TextBlock.set_TextProvider : System.Action<object, System.Func<string>> -> (served directly) Bind Text instead.
 // legacy member Acrux.Controls.TextBlock.set_VerticalTextAlignment : System.Action<object, int> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.SetVerticalTextAlignment.
+// legacy member Acrux.Controls.TextBox.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TextBox.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TextBox.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TextBox.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.TextBox.get_FontSize : System.Func<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TextBox.get_Foreground : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
+// legacy member Acrux.Controls.TextBox.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.TextBox.get_TextScale : System.Func<object, float> -> (served directly) Use FontSize.
 // legacy member Acrux.Controls.TextBox.get_Value : System.Func<object, string> -> (served directly) Use Text.
 // legacy member Acrux.Controls.TextBox.get_ValueChanged : System.Func<object, System.Action<string>> -> (served directly) Use TextChanged.
+// legacy member Acrux.Controls.TextBox.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.TextBox.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.TextBox.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
+// legacy member Acrux.Controls.TextBox.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
+// legacy member Acrux.Controls.TextBox.set_FontSize : System.Action<object, float> -> (inherited) Acrux.Core.TemplatedControl.FontSize
+// legacy member Acrux.Controls.TextBox.set_Foreground : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.Foreground
+// legacy member Acrux.Controls.TextBox.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Controls.TextBox.set_TextScale : System.Action<object, float> -> (served directly) Set FontSize.
 // legacy member Acrux.Controls.TextBox.set_Value : System.Action<object, string> -> (served directly) Set Text.
 // legacy member Acrux.Controls.TextBox.set_ValueChanged : System.Action<object, System.Action<string>> -> (served directly) Set TextChanged.
@@ -199,9 +305,17 @@
 // legacy member Acrux.Controls.ToggleSwitch.set_TransitionFrames : System.Action<object, int> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersToggleSwitch.SetTransitionFrames.
 // legacy member Acrux.Controls.ToggleSwitch.set_ValueChanged : System.Action<object, System.Action<bool>> -> (served directly) Handle IsCheckedChanged.
 // legacy member Acrux.Controls.Window.Open`0() : System.Action<object> -> (served directly) Call Show.
+// legacy member Acrux.Controls.Window.get_Background : System.Func<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Window.get_BorderBrush : System.Func<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.Window.get_BorderThickness : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Window.get_CloseOnEscape : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetCloseOnEscape.
+// legacy member Acrux.Controls.Window.get_CornerRadius : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Controls.Window.get_IsOpen : System.Func<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.GetIsOpen.
+// legacy member Acrux.Controls.Window.set_Background : System.Action<object, object> -> (inherited) Acrux.Core.TemplatedControl.Background
+// legacy member Acrux.Controls.Window.set_BorderBrush : System.Action<object, VRageMath.Color> -> (inherited) Acrux.Core.TemplatedControl.BorderBrush
+// legacy member Acrux.Controls.Window.set_BorderThickness : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.BorderThickness
 // legacy member Acrux.Controls.Window.set_CloseOnEscape : System.Action<object, bool> -> (served directly) Use Acrux.Extensions.SpaceEngineers.SpaceEngineersWindow.SetCloseOnEscape.
+// legacy member Acrux.Controls.Window.set_CornerRadius : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.CornerRadius
 // legacy member Acrux.Core.Control.HasPseudoClass`0(string) : System.Func<object, string, bool> -> (served directly) Call Classes.Contains(":name").
 // legacy member Acrux.Core.Control.SetStyleClass`0(string,bool) : System.Action<object, string, bool> -> (served directly) Call Classes.Set.
 // legacy member Acrux.Core.Control.get_StyleClass : System.Func<object, string> -> (served directly) Use Classes (Add, Remove, Set).
@@ -345,6 +459,8 @@
 // legacy member Acrux.Extensions.VisualExtensions.SetEnabled`0(object,bool)s : System.Action<object, bool> -> (served directly) Set IsEnabled.
 // legacy member Acrux.Extensions.VisualExtensions.SetVisible`0(object,bool)s : System.Action<object, bool> -> (served directly) Set IsVisible.
 // legacy member Acrux.Extensions.WindowExtensions.Open`0(object)s : System.Action<object> -> (served directly) Call Show.
+// legacy member Acrux.Layout.Decorator.get_Padding : System.Func<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
+// legacy member Acrux.Layout.Decorator.set_Padding : System.Action<object, VRageMath.Vector4> -> (inherited) Acrux.Core.TemplatedControl.Padding
 // legacy member Acrux.Layout.Grid.SetColumnDefinitions`0(object[]) : System.Action<object, object[]> -> (served directly) Set ColumnDefinitions.
 // legacy member Acrux.Layout.Grid.SetColumns`0(float[]) : System.Action<object, float[]> -> (served directly) Set ColumnDefinitions (pixel GridLengths).
 // legacy member Acrux.Layout.Grid.SetRowDefinitions`0(object[]) : System.Action<object, object[]> -> (served directly) Set RowDefinitions.
@@ -402,4 +518,22 @@
 // legacy member Acrux.Layout.ScrollViewer.set_VerticalScrollEnabled : System.Action<object, bool> -> (served directly) Set VerticalScrollBarVisibility (Disabled turns scrolling off).
 // legacy member Acrux.Layout.ScrollViewer.set_WheelStep : System.Action<object, float> -> (served directly) Set SmallChange.
 // legacy member Acrux.Controls.Button.hook.InvokeClick() : System.Action<System.Action<object>> -> (hook of an obsolete virtual, for older ClientApis)
+// legacy member Acrux.Controls.ComboBox.get_SelectionChanged : System.Func<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ComboBox.set_SelectionChanged : System.Action<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ContextMenu.get_Closed : System.Func<object, System.Action> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ContextMenu.get_Opened : System.Func<object, System.Action> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ContextMenu.set_Closed : System.Action<object, System.Action> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ContextMenu.set_Opened : System.Action<object, System.Action> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ListBox.get_SelectionChanged : System.Func<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.ListBox.set_SelectionChanged : System.Action<object, System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.NumericUpDown.get_ValueChanged : System.Func<object, System.Action<double>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Controls.NumericUpDown.set_ValueChanged : System.Action<object, System.Action<double>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.PointerCaptureLost`0() : System.Action<object> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.PointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2, VRageMath.Vector2> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.PointerPressed`0(global::VRageMath.Vector2) : System.Action<object, VRageMath.Vector2> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.PointerReleased`0(global::VRageMath.Vector2,bool) : System.Action<object, VRageMath.Vector2, bool> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.hook.PointerCaptureLost() : System.Action<System.Action<object>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.hook.PointerMoved(global::VRageMath.Vector2,global::VRageMath.Vector2) : System.Action<System.Action<object, VRageMath.Vector2, VRageMath.Vector2>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.hook.PointerPressed(global::VRageMath.Vector2) : System.Action<System.Action<object, VRageMath.Vector2>> -> (renamed after release, for older ClientApis)
+// legacy member Acrux.Core.VisualElement.hook.PointerReleased(global::VRageMath.Vector2,bool) : System.Action<System.Action<object, VRageMath.Vector2, bool>> -> (renamed after release, for older ClientApis)
 

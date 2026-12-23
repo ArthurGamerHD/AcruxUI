@@ -5,14 +5,14 @@ namespace Acrux.Controls
     public sealed partial class Flyout 
     {
         [global::System.Obsolete("Set FlyoutPresenterClasses (it has no styled property).")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FlyoutPresenterClassesProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_Flyout__Obsolete.m1());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> FlyoutPresenterClassesProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_Flyout__Obsolete.m4());
     }
     internal static class __UiBridge_Acrux_Controls_Flyout__Obsolete
     {
-        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m4;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_FlyoutPresenterClassesProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Flyout.field_FlyoutPresenterClassesProperty");
         }
     }
 }

@@ -47,17 +47,49 @@ namespace Acrux.Styling
             Color = color;
         }
 
+        public SolidColorBrush(Color color, float opacity)
+        {
+            Color = color;
+            Opacity = opacity;
+        }
+
         public Color Color { get; }
-        public override Color FallbackColor => Color;
+
+        float _opacity = 1f;
+
+        /// <summary>Multiplies the color's alpha (0-1).</summary>
+        public float Opacity
+        {
+            get { return _opacity; }
+            set { _opacity = float.IsNaN(value) ? 1f : MathHelper.Clamp(value, 0f, 1f); }
+        }
+
+        /// <summary>Kept for Avalonia parity: a uniform fill looks the same under any transform.</summary>
+        public Transform Transform { get; set; }
+
+        public RelativePoint TransformOrigin { get; set; } = RelativePoint.TopLeft;
+
+        public override Color FallbackColor
+        {
+            get
+            {
+                if (_opacity >= 1f)
+                    return Color;
+                Color color = Color;
+                color.A = (byte)Math.Round(color.A * _opacity);
+                return color;
+            }
+        }
 
         protected override bool EqualsCore(BackgroundBrush other)
         {
-            return Color == ((SolidColorBrush)other).Color;
+            var brush = (SolidColorBrush)other;
+            return Color == brush.Color && _opacity == brush._opacity;
         }
 
         public override int GetHashCode()
         {
-            return Color.GetHashCode();
+            return Color.GetHashCode() * 397 ^ _opacity.GetHashCode();
         }
     }
 

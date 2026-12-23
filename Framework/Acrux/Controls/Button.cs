@@ -58,6 +58,8 @@ namespace Acrux.Controls
             StyledProperty.Register<Button, bool>(nameof(IsCancel), false);
         public static readonly StyledProperty<Popup> FlyoutProperty =
             StyledProperty.Register<Button, Popup>(nameof(Flyout), null);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<Button, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
         public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
             StyledProperty.Register<Button, HorizontalAlignment>(
                 nameof(HorizontalContentAlignment), HorizontalAlignment.Center, UiInvalidation.Arrange);
@@ -236,6 +238,10 @@ namespace Acrux.Controls
                 if (string.Equals(_text, value, StringComparison.Ordinal))
                     return;
                 _text = value;
+                // Text set on its own replaces a value Content.
+                if (_contentValue != null && _built == null &&
+                    !string.Equals(value, _contentValue.ToString(), StringComparison.Ordinal))
+                    _contentValue = null;
                 Invalidate(UiInvalidation.Measure);
             }
         }
@@ -284,19 +290,76 @@ namespace Acrux.Controls
         /// </summary>
         public object Content
         {
-            get { return (object)_content ?? Text; }
+            get { return _contentValue ?? (object)_content ?? Text; }
             set
             {
                 var visual = value as VisualElement;
                 if (visual == null)
                 {
+                    _contentValue = value;
+                    ReleaseBuilt();
                     SetContentVisual(null);
                     Text = value == null ? null : value.ToString();
                     return;
                 }
+                _contentValue = null;
+                ReleaseBuilt();
                 Text = null;
                 SetContentVisual(visual);
             }
+        }
+
+        /// <summary>ContentControl.ContentTemplate: builds the view of a value Content. Without it, a value a
+        /// DataTemplate up the tree matches is built through that; any other value is shown as text.</summary>
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        // A value Content (not a visual), and the view a template built for it.
+        object _contentValue;
+        VisualElement _built;
+        IDataTemplate _builtWith;
+        bool _contentDirty;
+
+        void ReleaseBuilt()
+        {
+            _contentDirty = true;
+            if (_built == null)
+                return;
+            VisualElement built = _built;
+            _built = null;
+            _builtWith = null;
+            if (ReferenceEquals(_content, built))
+                SetContentVisual(null);
+            built.Dispose();
+        }
+
+        // Builds a value Content through its template at measure, when the ancestors' DataTemplates are known.
+        void EnsureContentBuilt()
+        {
+            object value = _contentValue;
+            if (value == null)
+                return;
+            IDataTemplate template = ContentTemplate;
+            if (template == null && !(value is string))
+                template = this.FindDataTemplate(value);
+            if (!_contentDirty && ReferenceEquals(template, _builtWith))
+                return;
+            ReleaseBuilt();
+            _contentDirty = false;
+            if (template == null)
+            {
+                Text = value.ToString();
+                return;
+            }
+            IDataTemplate used;
+            VisualElement built = DataTemplateExtensions.BuildContent(this, value, template, out used);
+            _builtWith = template;
+            _built = built;
+            Text = null;
+            SetContentVisual(built);
         }
 
         void SetContentVisual(VisualElement value)
@@ -410,6 +473,7 @@ namespace Acrux.Controls
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             EnsureStyleApplied();
+            EnsureContentBuilt();
             float horizontalPadding = Math.Max(0f, Padding.X) + Math.Max(0f, Padding.Z);
             float verticalPadding = Math.Max(0f, Padding.Y) + Math.Max(0f, Padding.W);
             Vector2 contentAvailable = new Vector2(
@@ -499,6 +563,11 @@ namespace Acrux.Controls
             base.OnPropertyChanged(property);
             if (property == FlyoutProperty && Flyout != null)
                 Flyout.OverlayOwner = this;
+            else if (property == ContentTemplateProperty && _contentValue != null)
+            {
+                _contentDirty = true;
+                Invalidate(UiInvalidation.Measure);
+            }
         }
 
         /// <summary>

@@ -7,160 +7,160 @@ namespace Acrux.Controls
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.ShapeProperty.")]
         internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.ButtonShape> ShapeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.ButtonShape>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m0());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.ShadowOffsetProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> ShadowOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m14());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2> ShadowOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector2>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m15());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.ScaleProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m15());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m16());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.IconScaleProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> IconScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m16());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> IconScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m17());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.TextScaleProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TextScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m17());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> TextScaleProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m18());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.UseMissingIconFallbackProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> UseMissingIconFallbackProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m18());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> UseMissingIconFallbackProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m19());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SeparatorInsetProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> SeparatorInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m19());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> SeparatorInsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m20());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SeparatorThicknessProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> SeparatorThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m20());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> SeparatorThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m21());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.ShadowProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ShadowProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m24());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> ShadowProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m25());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.SeparatorProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> SeparatorProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m25());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> SeparatorProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Button__Obsolete.m26());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape.")]
-        internal global::Acrux.Controls.ButtonShape Shape { get { return (global::Acrux.Controls.ButtonShape)(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m26, "Acrux.Controls.Button.Shape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m27, "Acrux.Controls.Button.Shape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape.")(Native, (int)(value)); } }
+        internal global::Acrux.Controls.ButtonShape Shape { get { return (global::Acrux.Controls.ButtonShape)(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m27, "Acrux.Controls.Button.Shape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m28, "Acrux.Controls.Button.Shape", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShape.")(Native, (int)(value)); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset.")]
-        internal global::VRageMath.Vector2 ShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m46, "Acrux.Controls.Button.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m47, "Acrux.Controls.Button.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset.")(Native, value); } }
+        internal global::VRageMath.Vector2 ShadowOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m47, "Acrux.Controls.Button.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m48, "Acrux.Controls.Button.ShadowOffset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowOffset.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.")]
-        internal float Scale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m48, "Acrux.Controls.Button.Scale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m49, "Acrux.Controls.Button.Scale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.")(Native, value); } }
+        internal float Scale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m49, "Acrux.Controls.Button.Scale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m50, "Acrux.Controls.Button.Scale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetScale.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.")]
-        internal float IconScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m50, "Acrux.Controls.Button.IconScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m51, "Acrux.Controls.Button.IconScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.")(Native, value); } }
+        internal float IconScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m51, "Acrux.Controls.Button.IconScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m52, "Acrux.Controls.Button.IconScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconScale.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.")]
-        internal float TextScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m52, "Acrux.Controls.Button.TextScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m53, "Acrux.Controls.Button.TextScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.")(Native, value); } }
+        internal float TextScale { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m53, "Acrux.Controls.Button.TextScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m54, "Acrux.Controls.Button.TextScale", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetTextScale.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.")]
-        internal bool UseMissingIconFallback { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m54, "Acrux.Controls.Button.UseMissingIconFallback", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m55, "Acrux.Controls.Button.UseMissingIconFallback", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.")(Native, value); } }
+        internal bool UseMissingIconFallback { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m55, "Acrux.Controls.Button.UseMissingIconFallback", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m56, "Acrux.Controls.Button.UseMissingIconFallback", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetUseMissingIconFallback.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset.")]
-        internal float SeparatorInset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m56, "Acrux.Controls.Button.SeparatorInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m57, "Acrux.Controls.Button.SeparatorInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset.")(Native, value); } }
+        internal float SeparatorInset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m57, "Acrux.Controls.Button.SeparatorInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m58, "Acrux.Controls.Button.SeparatorInset", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorInset.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness.")]
-        internal float SeparatorThickness { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m58, "Acrux.Controls.Button.SeparatorThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m59, "Acrux.Controls.Button.SeparatorThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness.")(Native, value); } }
+        internal float SeparatorThickness { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m59, "Acrux.Controls.Button.SeparatorThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m60, "Acrux.Controls.Button.SeparatorThickness", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparatorThickness.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor.")]
-        internal global::VRageMath.Color ShadowColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m60, "Acrux.Controls.Button.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m61, "Acrux.Controls.Button.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor.")(Native, value); } }
+        internal global::VRageMath.Color ShadowColor { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m61, "Acrux.Controls.Button.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m62, "Acrux.Controls.Button.ShadowColor", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShadowColor.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator.")]
-        internal global::VRageMath.Color Separator { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m62, "Acrux.Controls.Button.Separator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m63, "Acrux.Controls.Button.Separator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator.")(Native, value); } }
+        internal global::VRageMath.Color Separator { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m63, "Acrux.Controls.Button.Separator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m64, "Acrux.Controls.Button.Separator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSeparator.")(Native, value); } }
         [global::System.Obsolete("Set Content.")]
-        internal string Text { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m66, "Acrux.Controls.Button.Text", "Set Content.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m67, "Acrux.Controls.Button.Text", "Set Content.")(Native, value); } }
+        internal string Text { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m67, "Acrux.Controls.Button.Text", "Set Content.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m68, "Acrux.Controls.Button.Text", "Set Content.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.")]
-        internal string Icon { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m68, "Acrux.Controls.Button.Icon", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m69, "Acrux.Controls.Button.Icon", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.")(Native, value); } }
+        internal string Icon { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m69, "Acrux.Controls.Button.Icon", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m70, "Acrux.Controls.Button.Icon", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIcon.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.")]
-        internal float IconRotation { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m70, "Acrux.Controls.Button.IconRotation", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m71, "Acrux.Controls.Button.IconRotation", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.")(Native, value); } }
+        internal float IconRotation { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m71, "Acrux.Controls.Button.IconRotation", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m72, "Acrux.Controls.Button.IconRotation", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetIconRotation.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.")]
-        internal bool Selected { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m72, "Acrux.Controls.Button.Selected", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m73, "Acrux.Controls.Button.Selected", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.")(Native, value); } }
+        internal bool Selected { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m73, "Acrux.Controls.Button.Selected", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m74, "Acrux.Controls.Button.Selected", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSelected.")(Native, value); } }
         [global::System.Obsolete("Set SpaceEngineersButton.Selected from a binding instead.")]
-        internal global::System.Func<bool> SelectedProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m74, "Acrux.Controls.Button.SelectedProvider", "Set SpaceEngineersButton.Selected from a binding instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m75, "Acrux.Controls.Button.SelectedProvider", "Set SpaceEngineersButton.Selected from a binding instead.")(Native, value); } }
+        internal global::System.Func<bool> SelectedProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m75, "Acrux.Controls.Button.SelectedProvider", "Set SpaceEngineersButton.Selected from a binding instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m76, "Acrux.Controls.Button.SelectedProvider", "Set SpaceEngineersButton.Selected from a binding instead.")(Native, value); } }
         [global::System.Obsolete("Handle Click (or set Command).")]
-        internal global::System.Action Clicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m76, "Acrux.Controls.Button.Clicked", "Handle Click (or set Command).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m77, "Acrux.Controls.Button.Clicked", "Handle Click (or set Command).")(Native, value); } }
+        internal global::System.Action Clicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m77, "Acrux.Controls.Button.Clicked", "Handle Click (or set Command).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m78, "Acrux.Controls.Button.Clicked", "Handle Click (or set Command).")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.")]
-        internal global::System.Action SecondaryClicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m79, "Acrux.Controls.Button.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m80, "Acrux.Controls.Button.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.")(Native, value); } }
+        internal global::System.Action SecondaryClicked { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m80, "Acrux.Controls.Button.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m81, "Acrux.Controls.Button.SecondaryClicked", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetSecondaryClicked.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator.")]
-        internal bool ShowTopSeparator { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m83, "Acrux.Controls.Button.ShowTopSeparator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m84, "Acrux.Controls.Button.ShowTopSeparator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator.")(Native, value); } }
+        internal bool ShowTopSeparator { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m84, "Acrux.Controls.Button.ShowTopSeparator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m85, "Acrux.Controls.Button.ShowTopSeparator", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersButton.GetShowTopSeparator.")(Native, value); } }
         [global::System.Obsolete("Override OnClick.")]
-        protected virtual void InvokeClick()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m90, "Acrux.Controls.Button.InvokeClick", "Override OnClick.")(Native); }
+        protected virtual void InvokeClick()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_Button__Obsolete.m93, "Acrux.Controls.Button.InvokeClick", "Override OnClick.")(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_Button__Obsolete
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object> m14;
         internal static global::System.Func<object> m15;
         internal static global::System.Func<object> m16;
         internal static global::System.Func<object> m17;
         internal static global::System.Func<object> m18;
         internal static global::System.Func<object> m19;
         internal static global::System.Func<object> m20;
-        internal static global::System.Func<object> m24;
+        internal static global::System.Func<object> m21;
         internal static global::System.Func<object> m25;
-        internal static global::System.Func<object, int> m26;
-        internal static global::System.Action<object, int> m27;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m46;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m47;
-        internal static global::System.Func<object, float> m48;
-        internal static global::System.Action<object, float> m49;
-        internal static global::System.Func<object, float> m50;
-        internal static global::System.Action<object, float> m51;
-        internal static global::System.Func<object, float> m52;
-        internal static global::System.Action<object, float> m53;
-        internal static global::System.Func<object, bool> m54;
-        internal static global::System.Action<object, bool> m55;
-        internal static global::System.Func<object, float> m56;
-        internal static global::System.Action<object, float> m57;
-        internal static global::System.Func<object, float> m58;
-        internal static global::System.Action<object, float> m59;
-        internal static global::System.Func<object, global::VRageMath.Color> m60;
-        internal static global::System.Action<object, global::VRageMath.Color> m61;
-        internal static global::System.Func<object, global::VRageMath.Color> m62;
-        internal static global::System.Action<object, global::VRageMath.Color> m63;
-        internal static global::System.Func<object, string> m66;
-        internal static global::System.Action<object, string> m67;
-        internal static global::System.Func<object, string> m68;
-        internal static global::System.Action<object, string> m69;
-        internal static global::System.Func<object, float> m70;
-        internal static global::System.Action<object, float> m71;
-        internal static global::System.Func<object, bool> m72;
-        internal static global::System.Action<object, bool> m73;
-        internal static global::System.Func<object, global::System.Func<bool>> m74;
-        internal static global::System.Action<object, global::System.Func<bool>> m75;
-        internal static global::System.Func<object, global::System.Action> m76;
-        internal static global::System.Action<object, global::System.Action> m77;
-        internal static global::System.Func<object, global::System.Action> m79;
-        internal static global::System.Action<object, global::System.Action> m80;
-        internal static global::System.Func<object, bool> m83;
-        internal static global::System.Action<object, bool> m84;
-        internal static global::System.Action<object> m90;
+        internal static global::System.Func<object> m26;
+        internal static global::System.Func<object, int> m27;
+        internal static global::System.Action<object, int> m28;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m47;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m48;
+        internal static global::System.Func<object, float> m49;
+        internal static global::System.Action<object, float> m50;
+        internal static global::System.Func<object, float> m51;
+        internal static global::System.Action<object, float> m52;
+        internal static global::System.Func<object, float> m53;
+        internal static global::System.Action<object, float> m54;
+        internal static global::System.Func<object, bool> m55;
+        internal static global::System.Action<object, bool> m56;
+        internal static global::System.Func<object, float> m57;
+        internal static global::System.Action<object, float> m58;
+        internal static global::System.Func<object, float> m59;
+        internal static global::System.Action<object, float> m60;
+        internal static global::System.Func<object, global::VRageMath.Color> m61;
+        internal static global::System.Action<object, global::VRageMath.Color> m62;
+        internal static global::System.Func<object, global::VRageMath.Color> m63;
+        internal static global::System.Action<object, global::VRageMath.Color> m64;
+        internal static global::System.Func<object, string> m67;
+        internal static global::System.Action<object, string> m68;
+        internal static global::System.Func<object, string> m69;
+        internal static global::System.Action<object, string> m70;
+        internal static global::System.Func<object, float> m71;
+        internal static global::System.Action<object, float> m72;
+        internal static global::System.Func<object, bool> m73;
+        internal static global::System.Action<object, bool> m74;
+        internal static global::System.Func<object, global::System.Func<bool>> m75;
+        internal static global::System.Action<object, global::System.Func<bool>> m76;
+        internal static global::System.Func<object, global::System.Action> m77;
+        internal static global::System.Action<object, global::System.Action> m78;
+        internal static global::System.Func<object, global::System.Action> m80;
+        internal static global::System.Action<object, global::System.Action> m81;
+        internal static global::System.Func<object, bool> m84;
+        internal static global::System.Action<object, bool> m85;
+        internal static global::System.Action<object> m93;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ShapeProperty");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ShadowOffsetProperty");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ScaleProperty");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_IconScaleProperty");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_TextScaleProperty");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_UseMissingIconFallbackProperty");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorInsetProperty");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorThicknessProperty");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ShadowProperty");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorProperty");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Button.get_Shape");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Button.set_Shape");
-            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.get_ShadowOffset");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.set_ShadowOffset");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_Scale");
-            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_Scale");
-            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_IconScale");
-            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_IconScale");
-            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_TextScale");
-            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_TextScale");
-            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_UseMissingIconFallback");
-            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_UseMissingIconFallback");
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_SeparatorInset");
-            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_SeparatorInset");
-            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_SeparatorThickness");
-            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_SeparatorThickness");
-            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_ShadowColor");
-            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_ShadowColor");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_Separator");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_Separator");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Button.get_Text");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Button.set_Text");
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Button.get_Icon");
-            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Button.set_Icon");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_IconRotation");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_IconRotation");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_Selected");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_Selected");
-            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.Button.get_SelectedProvider");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.Button.set_SelectedProvider");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Button.get_Clicked");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Button.set_Clicked");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Button.get_SecondaryClicked");
-            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Button.set_SecondaryClicked");
-            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_ShowTopSeparator");
-            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_ShowTopSeparator");
-            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.InvokeClick`0()");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ShadowOffsetProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ScaleProperty");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_IconScaleProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_TextScaleProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_UseMissingIconFallbackProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorInsetProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorThicknessProperty");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ShadowProperty");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_SeparatorProperty");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Button.get_Shape");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Button.set_Shape");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.get_ShadowOffset");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.set_ShadowOffset");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_Scale");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_Scale");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_IconScale");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_IconScale");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_TextScale");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_TextScale");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_UseMissingIconFallback");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_UseMissingIconFallback");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_SeparatorInset");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_SeparatorInset");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_SeparatorThickness");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_SeparatorThickness");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_ShadowColor");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_ShadowColor");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.get_Separator");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Button.set_Separator");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Button.get_Text");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Button.set_Text");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Button.get_Icon");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Button.set_Icon");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Button.get_IconRotation");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Button.set_IconRotation");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_Selected");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_Selected");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<bool>>>(api, "Acrux.Controls.Button.get_SelectedProvider");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<bool>>>(api, "Acrux.Controls.Button.set_SelectedProvider");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Button.get_Clicked");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Button.set_Clicked");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Button.get_SecondaryClicked");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Button.set_SecondaryClicked");
+            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_ShowTopSeparator");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Button.set_ShowTopSeparator");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.InvokeClick`0()");
         }
     }
 }

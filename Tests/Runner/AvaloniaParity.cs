@@ -45,6 +45,7 @@ static partial class Program
         TextBoxClipboardChecks();
         TextBoxCaretAndAlignmentChecks();
         AlignmentAndTemplateAppliedChecks();
+        ButtonContentTemplateChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -549,6 +550,32 @@ static partial class Program
         button.ApplyTemplate();
         Check(found != null && ReferenceEquals(found, button.GetTemplateChild("PART_Chrome")),
             "ApplyTemplate builds the template and TemplateApplied finds its named parts");
+    }
+
+    // ContentTemplate on the Button family; value content and DataTemplates up the tree.
+    static void ButtonContentTemplateChecks()
+    {
+        var templated = new T.Controls.Button { Content = 5,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "item " + value }) };
+        var plain = new T.Controls.Button { Content = "plain" };
+        var matched = new T.Controls.CheckBox { Content = 2.5 };
+        var panel = new T.Layout.StackPanel();
+        panel.DataTemplates.Add(new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "double " + value }, value => value is double));
+        panel.Add(templated);
+        panel.Add(plain);
+        panel.Add(matched);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "item 5") && Equals(templated.Content, 5),
+            "Button.ContentTemplate builds the view of a value Content, which Content still returns");
+        Check(sprites.Any(sp => sp.Data == "plain"), "a string Content without a template is still drawn as text");
+        Check(sprites.Any(sp => sp.Data == "double 2.5"), "a value Content is built through a matching DataTemplate up the tree");
+        templated.ContentTemplate = null;
+        sprites.Clear();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "5") && !sprites.Any(sp => sp.Data == "item 5"),
+            "clearing ContentTemplate shows the value as text again");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

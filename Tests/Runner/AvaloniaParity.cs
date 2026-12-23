@@ -33,6 +33,7 @@ static partial class Program
         NumericUpDownParityChecks();
         FlyoutParityChecks();
         DataTemplatesParityChecks();
+        PointerCaptureChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1042,6 +1043,48 @@ static partial class Program
         Check(sprites.Any(sp => sp.Data == "own 7") && T.Styling.DataTemplateExtensions.FindDataTemplate(content, "q") != null &&
               T.Styling.DataTemplateExtensions.FindDataTemplate(content, 2.5) == null,
             "ContentTemplate wins over DataTemplates; FindDataTemplate returns the match or null");
+    }
+
+    static void PointerCaptureChecks()
+    {
+        var log = new List<string>();
+        var source = new T.Controls.Button { Content = "b", Width = 50, Height = 30 };
+        var sink = new T.Controls.Button { Content = "b", Width = 50, Height = 30 };
+        var other = new T.Controls.Button { Content = "b", Width = 50, Height = 30 };
+        var panel = new T.Layout.StackPanel();
+        panel.AddChild(source);
+        panel.AddChild(sink);
+        panel.AddChild(other);
+        var host = Host(panel, 200, 200);
+        T.Core.VisualElement implicitCapture = null;
+        source.PointerPressed += (sender, e) => { implicitCapture = e.Pointer.Captured; e.Pointer.Capture(sink); };
+        source.PointerCaptureLost += (sender, e) => log.Add("source lost");
+        sink.PointerMoved += (sender, e) => log.Add("sink moved " + (e.Pointer.Captured == sink));
+        sink.PointerReleased += (sender, e) => log.Add("sink released");
+        sink.PointerCaptureLost += (sender, e) => log.Add("sink lost");
+        other.PointerMoved += (sender, e) => log.Add("other moved");
+
+        host.MovePointer(source.Bounds.Center);
+        host.SetPrimaryButton(true);
+        Check(implicitCapture == null || implicitCapture == source, "inside PointerPressed nothing else holds the pointer yet");
+        host.MovePointer(other.Bounds.Center);
+        host.SetPrimaryButton(false);
+        Check(string.Join(" | ", log) == "sink moved True | sink released | sink lost",
+            "Capture sends moves and the release to the captured element wherever the pointer is, then releases it (" + string.Join(" | ", log) + ")");
+
+        log.Clear();
+        sink.PointerPressed += (sender, e) => e.Pointer.Capture(sink);
+        host.MovePointer(sink.Bounds.Center);
+        host.SetPrimaryButton(true);
+        panel.RemoveChild(sink);
+        panel.AddChild(sink);
+        host.MovePointer(other.Bounds.Center + new Vector2(0, 3));
+        bool keptWhileReparented = log.Contains("sink moved True");
+        panel.RemoveChild(sink);
+        host.MovePointer(other.Bounds.Center);
+        host.SetPrimaryButton(false);
+        Check(keptWhileReparented && log.Contains("sink lost") && !log.Contains("sink released"),
+            "a captured element moved in the tree keeps the pointer; one taken out of the tree loses it (" + string.Join(" | ", log) + ")");
     }
 
     static void PointerEventChecks()

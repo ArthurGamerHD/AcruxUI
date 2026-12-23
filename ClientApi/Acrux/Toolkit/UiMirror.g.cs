@@ -92,6 +92,7 @@ namespace Acrux.Toolkit
             global::Acrux.Core.__UiBridge_Acrux_Core_IControlContainer.Load(api);
             global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Load(api);
             global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_GotFocusEventArgs.Load(api);
+            global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_IPointer.Load(api);
             global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_KeyEventArgs.Load(api);
             global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_KeyGesture.Load(api);
             global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_PointerCaptureLostEventArgs.Load(api);
@@ -305,6 +306,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.IControlContainer", native => new global::Acrux.Core.__Proxy_Acrux_Core_IControlContainer(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.IInputSource", native => new global::Acrux.Core.__Proxy_Acrux_Core_IInputSource(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Input.GotFocusEventArgs", native => { var w = new global::Acrux.Core.Input.GotFocusEventArgs(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Input.IPointer", native => new global::Acrux.Core.Input.__Proxy_Acrux_Core_Input_IPointer(native));
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Input.KeyEventArgs", native => { var w = new global::Acrux.Core.Input.KeyEventArgs(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Input.KeyGesture", native => { var w = new global::Acrux.Core.Input.KeyGesture(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Core.Input.PointerCaptureLostEventArgs", native => { var w = new global::Acrux.Core.Input.PointerCaptureLostEventArgs(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -655,6 +657,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.DelegateCommand", typeof(global::Acrux.Core.Input.DelegateCommand));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.GotFocusEventArgs", typeof(global::Acrux.Core.Input.GotFocusEventArgs));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.ICommand", typeof(global::Acrux.Core.Input.ICommand));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.IPointer", typeof(global::Acrux.Core.Input.IPointer));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.Key", typeof(global::Acrux.Core.Input.Key));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.KeyEventArgs", typeof(global::Acrux.Core.Input.KeyEventArgs));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.KeyGesture", typeof(global::Acrux.Core.Input.KeyGesture));
@@ -668,6 +671,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerPointProperties", typeof(global::Acrux.Core.Input.PointerPointProperties));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerPressedEventArgs", typeof(global::Acrux.Core.Input.PointerPressedEventArgs));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerReleasedEventArgs", typeof(global::Acrux.Core.Input.PointerReleasedEventArgs));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerType", typeof(global::Acrux.Core.Input.PointerType));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerUpdateKind", typeof(global::Acrux.Core.Input.PointerUpdateKind));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.PointerWheelEventArgs", typeof(global::Acrux.Core.Input.PointerWheelEventArgs));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Core.Input.TappedEventArgs", typeof(global::Acrux.Core.Input.TappedEventArgs));
@@ -955,6 +959,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Core.Input.DelegateCommand": { global::Acrux.Core.Input.DelegateCommand v; return p.TryGetResource<global::Acrux.Core.Input.DelegateCommand>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.GotFocusEventArgs": { global::Acrux.Core.Input.GotFocusEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.GotFocusEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.ICommand": { global::Acrux.Core.Input.ICommand v; return p.TryGetResource<global::Acrux.Core.Input.ICommand>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Core.Input.IPointer": { global::Acrux.Core.Input.IPointer v; return p.TryGetResource<global::Acrux.Core.Input.IPointer>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.Key": { global::Acrux.Core.Input.Key v; return p.TryGetResource<global::Acrux.Core.Input.Key>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.KeyEventArgs": { global::Acrux.Core.Input.KeyEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.KeyEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.KeyGesture": { global::Acrux.Core.Input.KeyGesture v; return p.TryGetResource<global::Acrux.Core.Input.KeyGesture>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
@@ -968,6 +973,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Core.Input.PointerPointProperties": { global::Acrux.Core.Input.PointerPointProperties v; return p.TryGetResource<global::Acrux.Core.Input.PointerPointProperties>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.PointerPressedEventArgs": { global::Acrux.Core.Input.PointerPressedEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.PointerPressedEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.PointerReleasedEventArgs": { global::Acrux.Core.Input.PointerReleasedEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.PointerReleasedEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Core.Input.PointerType": { global::Acrux.Core.Input.PointerType v; return p.TryGetResource<global::Acrux.Core.Input.PointerType>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.PointerUpdateKind": { global::Acrux.Core.Input.PointerUpdateKind v; return p.TryGetResource<global::Acrux.Core.Input.PointerUpdateKind>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.PointerWheelEventArgs": { global::Acrux.Core.Input.PointerWheelEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.PointerWheelEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Core.Input.TappedEventArgs": { global::Acrux.Core.Input.TappedEventArgs v; return p.TryGetResource<global::Acrux.Core.Input.TappedEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

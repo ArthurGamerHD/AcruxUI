@@ -68,6 +68,53 @@ namespace Acrux.Core.Input
     /// Avalonia's PointerEventArgs: VisualElement's PointerEntered, PointerExited and PointerMoved, and the base of the
     /// press and release events. Positions are in layout units.
     /// </summary>
+    /// <summary>Avalonia's PointerType.</summary>
+    public enum PointerType
+    {
+        Mouse,
+        Touch,
+        Pen
+    }
+
+    /// <summary>
+    /// Avalonia's IPointer: the pointer an event came from. <see cref="Capture"/> sends its moves and releases to one
+    /// element (even once it leaves it, or is moved in the tree) until released, as a drag needs. A press captures the
+    /// pressed element implicitly; releasing the last button releases the capture.
+    /// </summary>
+    public interface IPointer
+    {
+        int Id { get; }
+        PointerType Type { get; }
+        bool IsPrimary { get; }
+
+        /// <summary>The element holding the pointer, or null.</summary>
+        VisualElement Captured { get; }
+
+        /// <summary>Captures the pointer to <paramref name="control"/> (null releases it). The element losing it
+        /// gets PointerCaptureLost.</summary>
+        void Capture(VisualElement control);
+    }
+
+    internal sealed class Pointer : IPointer
+    {
+        readonly VisualTree _tree;
+
+        internal Pointer(VisualTree tree)
+        {
+            _tree = tree;
+        }
+
+        public int Id => 0;
+        public PointerType Type => PointerType.Mouse;
+        public bool IsPrimary => true;
+        public VisualElement Captured => _tree.CapturedElement;
+
+        public void Capture(VisualElement control)
+        {
+            _tree.CapturePointer(control);
+        }
+    }
+
     public class PointerEventArgs : RoutedEventArgs
     {
         Vector2 _position;
@@ -92,6 +139,9 @@ namespace Acrux.Core.Input
 
         /// <summary>The modifier keys held.</summary>
         public KeyModifiers KeyModifiers { get; }
+
+        /// <summary>The pointer the event came from (capture it to keep its moves during a drag).</summary>
+        public IPointer Pointer { get; internal set; }
 
         /// <summary>The buttons held, and the change this event reports.</summary>
         public PointerPointProperties Properties { get; }

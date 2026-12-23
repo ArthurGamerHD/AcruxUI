@@ -55,6 +55,73 @@ namespace Acrux.Core
         bool _toolTipChanged;
         Vector2 _toolTipPointer;
         VisualElement _pressed;
+        // The element the pointer is captured to (Avalonia's IPointer.Captured): pressed implicitly, or by Capture.
+        VisualElement _captured;
+        Pointer _pointerDevice;
+
+        internal Pointer PointerDevice => _pointerDevice ?? (_pointerDevice = new Pointer(this));
+
+        internal VisualElement CapturedElement => _captured;
+
+        /// <summary>Captures the pointer to an element (null releases it); the element losing it gets
+        /// PointerCaptureLost.</summary>
+        internal void CapturePointer(VisualElement element)
+        {
+            if (ReferenceEquals(element, _captured))
+                return;
+            VisualElement previous = _captured;
+            _captured = element;
+            if (previous != null)
+                previous.RaisePointerCaptureLost();
+        }
+
+        // An element taken out of this tree loses the capture and its presses (no more moves or releases go to it).
+        void DropDetachedCapture(VisualElement inputRoot)
+        {
+            if (_pressed != null && Detached(_pressed, inputRoot))
+            {
+                VisualElement pressed = _pressed;
+                _pressed = null;
+                ClearPressedPath();
+                DropPress(pressed);
+            }
+            if (_middlePressed != null && Detached(_middlePressed, inputRoot))
+            {
+                VisualElement pressed = _middlePressed;
+                _middlePressed = null;
+                DropPress(pressed);
+            }
+            if (_secondaryPressed != null && Detached(_secondaryPressed, inputRoot))
+            {
+                VisualElement pressed = _secondaryPressed;
+                _secondaryPressed = null;
+                DropPress(pressed);
+            }
+            if (_captured != null && Detached(_captured, inputRoot))
+                CapturePointer(null);
+        }
+
+        void DropPress(VisualElement pressed)
+        {
+            pressed.PointerCaptureLostCore();
+            // The captured element hears it once, when the capture goes.
+            if (!ReferenceEquals(pressed, _captured))
+                pressed.RaisePointerCaptureLost();
+        }
+
+        bool Detached(VisualElement element, VisualElement inputRoot)
+        {
+            VisualElement root = element;
+            while (root.Parent != null || root.OverlayOwner != null)
+                root = root.Parent ?? root.OverlayOwner;
+            return !ReferenceEquals(root, inputRoot) && !ReferenceEquals(root, _root) && !(root is Window);
+        }
+
+        T WithPointer<T>(T e) where T : PointerEventArgs
+        {
+            e.Pointer = PointerDevice;
+            return e;
+        }
         VisualElement _middlePressed;
         VisualElement _secondaryPressed;
         VisualElement _focused;
@@ -621,12 +688,13 @@ namespace Acrux.Core
 
             if (_toElementPoint == null)
                 _toElementPoint = ToElementPoint;
+            DropDetachedCapture(inputRoot);
             // Avalonia's PointerMoved: on the element holding the pointer, else the one under it.
-            VisualElement moveTarget = _pressed ?? _secondaryPressed ?? _middlePressed ?? hit;
+            VisualElement moveTarget = _captured ?? _pressed ?? _secondaryPressed ?? _middlePressed ?? hit;
             if (delta != Vector2.Zero && moveTarget != null)
                 VisualElement.Bubble(moveTarget, VisualElement.PointerMovedEvent,
-                    new PointerEventArgs(VisualElement.PointerMovedEvent, moveTarget, pointer, PointerProperties(input, PointerUpdateKind.Other),
-                        Modifiers(input), _toElementPoint), VisualElement.RaisePointerMovedOn);
+                    WithPointer(new PointerEventArgs(VisualElement.PointerMovedEvent, moveTarget, pointer, PointerProperties(input, PointerUpdateKind.Other),
+                        Modifiers(input), _toElementPoint)), VisualElement.RaisePointerMovedOn);
 
             if (input.IsNewPrimaryButtonPressed())
             {
@@ -638,6 +706,9 @@ namespace Acrux.Core
                 long now = DateTime.UtcNow.Ticks;
                 _doubleTapped = hit != null && ReferenceEquals(hit, _lastTapTarget) && now - _lastTapTicks <= DoubleTapTicks;
                 RaisePointerPressed(hit, input, pointer, PointerUpdateKind.LeftButtonPressed, _doubleTapped ? 2 : 1);
+                // Avalonia's implicit capture: the pressed element, unless a handler captured another.
+                if (_captured == null && hit != null)
+                    _captured = hit;
                 if (_doubleTapped)
                 {
                     _lastTapTarget = null;
@@ -661,14 +732,17 @@ namespace Acrux.Core
                 ClearPressedPath();
                 if (pressed != null)
                     pressed.PointerReleasedCore(ToElementPoint(pressed, pointer), ReferenceEquals(pressed, hit));
-                RaisePointerReleased(pressed, input, pointer, PointerUpdateKind.LeftButtonReleased, MouseButton.Left);
+                RaisePointerReleased(_captured ?? pressed, input, pointer, PointerUpdateKind.LeftButtonReleased, MouseButton.Left);
                 // The release that ends a double click raises no Tapped, as in Avalonia.
                 if (pressed != null && ReferenceEquals(pressed, hit) && !_doubleTapped)
                     VisualElement.Bubble(pressed, VisualElement.TappedEvent,
                         new TappedEventArgs(VisualElement.TappedEvent, pressed, pointer, Modifiers(input), _toElementPoint), VisualElement.RaiseTappedOn);
                 _doubleTapped = false;
-                if (pressed != null)
-                    pressed.RaisePointerCaptureLost();
+                // Releasing the button releases the capture (the pressed element's, or the one a handler took).
+                VisualElement lost = _captured ?? pressed;
+                _captured = null;
+                if (lost != null)
+                    lost.RaisePointerCaptureLost();
             }
 
             if (input.IsNewMiddleButtonPressed())
@@ -1149,6 +1223,11 @@ namespace Acrux.Core
 
         void NotifyPointerCaptureLost()
         {
+            VisualElement captured = _captured;
+            _captured = null;
+            if (captured != null && !ReferenceEquals(captured, _pressed) && !ReferenceEquals(captured, _middlePressed) &&
+                !ReferenceEquals(captured, _secondaryPressed))
+                captured.RaisePointerCaptureLost();
             if (_pressed != null)
                 CaptureLost(_pressed);
             if (_middlePressed != null && !ReferenceEquals(_middlePressed, _pressed))
@@ -1175,7 +1254,7 @@ namespace Acrux.Core
             if (hit == null)
                 return;
             VisualElement.Bubble(hit, VisualElement.PointerPressedEvent,
-                new PointerPressedEventArgs(VisualElement.PointerPressedEvent, hit, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, clickCount),
+                WithPointer(new PointerPressedEventArgs(VisualElement.PointerPressedEvent, hit, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, clickCount)),
                 VisualElement.RaisePointerPressedOn);
         }
 
@@ -1185,7 +1264,7 @@ namespace Acrux.Core
             if (pressed == null)
                 return;
             VisualElement.Bubble(pressed, VisualElement.PointerReleasedEvent,
-                new PointerReleasedEventArgs(VisualElement.PointerReleasedEvent, pressed, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, button),
+                WithPointer(new PointerReleasedEventArgs(VisualElement.PointerReleasedEvent, pressed, pointer, PointerProperties(input, kind), Modifiers(input), _toElementPoint, button)),
                 VisualElement.RaisePointerReleasedOn);
         }
 

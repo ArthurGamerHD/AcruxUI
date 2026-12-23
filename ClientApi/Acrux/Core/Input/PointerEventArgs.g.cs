@@ -13,9 +13,10 @@ namespace Acrux.Core.Input
             __AttachNative(GetType() == typeof(global::Acrux.Core.Input.PointerEventArgs) ? __UiBridge_Acrux_Core_Input_PointerEventArgs.m2(global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, global::Acrux.Toolkit.Ui.Native(@properties), (int)(@modifiers), ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, global::VRageMath.Vector2, global::VRageMath.Vector2>, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>)(__d207 => __d207 == null ? null : new global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>((__p207_0, __p207_1) => __d207(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p207_0), __p207_1))))(@toElement)) : __UiBridge_Acrux_Core_Input_PointerEventArgs.m3(this, global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, global::Acrux.Toolkit.Ui.Native(@properties), (int)(@modifiers), ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, global::VRageMath.Vector2, global::VRageMath.Vector2>, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>)(__d207 => __d207 == null ? null : new global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>((__p207_0, __p207_1) => __d207(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p207_0), __p207_1))))(@toElement)));
         }
         public global::Acrux.Core.Input.KeyModifiers KeyModifiers { get { return (global::Acrux.Core.Input.KeyModifiers)(__UiBridge_Acrux_Core_Input_PointerEventArgs.m4(Native)); } }
-        public global::Acrux.Core.Input.PointerPointProperties Properties { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPointProperties>(__UiBridge_Acrux_Core_Input_PointerEventArgs.m5(Native)); } }
-        public global::VRageMath.Vector2 GetPosition(global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_Input_PointerEventArgs.m6(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
-        public global::Acrux.Core.Input.PointerPoint GetCurrentPoint(global::Acrux.Core.VisualElement @relativeTo)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPoint>(__UiBridge_Acrux_Core_Input_PointerEventArgs.m7(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo))); }
+        public global::Acrux.Core.Input.IPointer Pointer { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.IPointer>(__UiBridge_Acrux_Core_Input_PointerEventArgs.m5(Native)); } internal set { __UiBridge_Acrux_Core_Input_PointerEventArgs.m6(Native, global::Acrux.Core.Input.__UiBridge_Acrux_Core_Input_IPointer.Export(value)); } }
+        public global::Acrux.Core.Input.PointerPointProperties Properties { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPointProperties>(__UiBridge_Acrux_Core_Input_PointerEventArgs.m7(Native)); } }
+        public global::VRageMath.Vector2 GetPosition(global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_Input_PointerEventArgs.m8(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
+        public global::Acrux.Core.Input.PointerPoint GetCurrentPoint(global::Acrux.Core.VisualElement @relativeTo)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPoint>(__UiBridge_Acrux_Core_Input_PointerEventArgs.m9(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo))); }
     }
     internal static class __UiBridge_Acrux_Core_Input_PointerEventArgs
     {
@@ -25,8 +26,10 @@ namespace Acrux.Core.Input
         internal static global::System.Func<object, object, object, global::VRageMath.Vector2, object, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object> m3;
         internal static global::System.Func<object, int> m4;
         internal static global::System.Func<object, object> m5;
-        internal static global::System.Func<object, object, global::VRageMath.Vector2> m6;
-        internal static global::System.Func<object, object, object> m7;
+        internal static global::System.Action<object, object> m6;
+        internal static global::System.Func<object, object> m7;
+        internal static global::System.Func<object, object, global::VRageMath.Vector2> m8;
+        internal static global::System.Func<object, object, object> m9;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.Input.PointerEventArgs.ctor(object,object)");
@@ -34,9 +37,11 @@ namespace Acrux.Core.Input
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2, object, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object>>(api, "Acrux.Core.Input.PointerEventArgs.ctor(object,object,global::VRageMath.Vector2,object,int,global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>)");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::VRageMath.Vector2, object, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object>>(api, "Acrux.Core.Input.PointerEventArgs.ctor(object,object,global::VRageMath.Vector2,object,int,global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>)#remote");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.Input.PointerEventArgs.get_KeyModifiers");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Input.PointerEventArgs.get_Properties");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2>>(api, "Acrux.Core.Input.PointerEventArgs.GetPosition`0(object)");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.Input.PointerEventArgs.GetCurrentPoint`0(object)");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Input.PointerEventArgs.get_Pointer");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.Input.PointerEventArgs.set_Pointer");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Input.PointerEventArgs.get_Properties");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2>>(api, "Acrux.Core.Input.PointerEventArgs.GetPosition`0(object)");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.Input.PointerEventArgs.GetCurrentPoint`0(object)");
         }
     }
 }

@@ -1031,6 +1031,24 @@ static partial class Program
                 sp.Position.Value.Y < first.Bounds.Bottom + 1f),
             "visible focus shows the FocusAdorner over the focused control (" + first.IsFocused + ", " + first.IsFocusVisible + ")");
 
+        // IsTemplateFocusTarget: the adorner surrounds the marked template part.
+        var targeted = new T.Controls.Button { Content = "t", Width = 80, Height = 30, FocusAdorner = new T.Styling.Template(() =>
+            new T.Controls.Border { BorderBrush = ring, BorderThickness = new Vector4(1) }) };
+        var targetedPanel = new T.Layout.StackPanel();
+        targetedPanel.Add(targeted);
+        var targetedHost = Host(targetedPanel, 200, 200);
+        var part = Descendants<T.Controls.ContentPresenter>(targeted).FirstOrDefault();
+        if (part != null)
+            T.Core.TemplatedControl.SetIsTemplateFocusTarget(part, true);
+        targetedHost.VisualTree.Focus(targeted, true);
+        var targetedSprites = new List<MySprite>();
+        targetedHost.InvalidateFrame();
+        targetedHost.Draw(targetedSprites);
+        var ringSprites = targetedSprites.Where(sp => sp.Color == ring && sp.Size.HasValue).ToList();
+        float ringWidth = ringSprites.Count == 0 ? -1f : ringSprites.Max(sp => sp.Size.Value.X);
+        Check(part != null && ringSprites.Count > 0 && ringWidth < targeted.Bounds.Width - .5f,
+            "the FocusAdorner surrounds the template part marked IsTemplateFocusTarget (" + ringWidth + " vs " + targeted.Bounds.Width + ")");
+
         var styled = T.Styling.StyleSheet.Load(
             "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\"><Style Selector=\"Button\"><Setter Property=\"FocusAdorner\">" +
             "<Template><Border BorderBrush=\"#0A0B0C\" BorderThickness=\"1\" /></Template></Setter></Style></Styles>");

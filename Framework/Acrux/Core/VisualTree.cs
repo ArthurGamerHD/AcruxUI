@@ -503,11 +503,14 @@ namespace Acrux.Core
             VisualElement adorner = focused.GetFocusAdorner();
             if (adorner == null)
                 return;
-            adorner.OverlayOwner = focused.Parent ?? focused.OverlayOwner;
+            // A template part marked IsTemplateFocusTarget is what the adorner surrounds.
+            var templated = focused as TemplatedControl;
+            VisualElement around = (templated == null ? null : templated.FindTemplateFocusTarget()) ?? focused;
+            adorner.OverlayOwner = around.Parent ?? around.OverlayOwner;
             if (!ReferenceEquals(adorner.AttachedTextMetrics, _renderer.TextMetrics))
                 adorner.AttachTextMetrics(_renderer.TextMetrics);
-            adorner.Measure(focused.Bounds.Size);
-            adorner.Arrange(focused.Bounds);
+            adorner.Measure(around.Bounds.Size);
+            adorner.Arrange(around.Bounds);
             DrawOverlay(adorner, context);
         }
 

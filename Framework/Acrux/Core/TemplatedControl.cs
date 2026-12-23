@@ -129,6 +129,32 @@ namespace Acrux.Core
         }
 
         protected VisualElement TemplateRoot => _templateRoot;
+
+        /// <summary>TemplatedControl.IsTemplateFocusTarget: marks the part of a control's template that the control's
+        /// FocusAdorner surrounds (by default, the whole control).</summary>
+        public static readonly StyledProperty<bool> IsTemplateFocusTargetProperty =
+            StyledProperty.RegisterAttached<Control, bool>(typeof(TemplatedControl), "IsTemplateFocusTarget", false);
+        public static bool GetIsTemplateFocusTarget(Control element) => element.GetValue(IsTemplateFocusTargetProperty);
+        public static void SetIsTemplateFocusTarget(Control element, bool value) => element.SetValue(IsTemplateFocusTargetProperty, value);
+
+        // The template part marked IsTemplateFocusTarget, or null.
+        internal VisualElement FindTemplateFocusTarget()
+        {
+            return _templateRoot == null ? null : FindFocusTarget(_templateRoot);
+        }
+
+        static VisualElement FindFocusTarget(VisualElement element)
+        {
+            if (element.GetValue(IsTemplateFocusTargetProperty))
+                return element;
+            foreach (VisualElement child in element.VisualChildren)
+            {
+                VisualElement found = FindFocusTarget(child);
+                if (found != null)
+                    return found;
+            }
+            return null;
+        }
         protected bool IsApplyingTemplate => _applyingTemplate;
 
         internal void EnsureTemplateApplied()

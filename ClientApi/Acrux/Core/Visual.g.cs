@@ -7,7 +7,7 @@ namespace Acrux.Core
         public global::Acrux.Core.Invalidation.UiInvalidation PendingInvalidation { get { return (global::Acrux.Core.Invalidation.UiInvalidation)(__UiBridge_Acrux_Core_Visual.m4(Native)); } }
         public void Invalidate(global::Acrux.Core.Invalidation.UiInvalidation @invalidation)  { __UiBridge_Acrux_Core_Visual.m5(Native, (int)(@invalidation)); }
         public virtual void Dispose()  { __UiBridge_Acrux_Core_Visual.m7(Native); }
-        internal void __Hook_Acrux_Core_Visual_Dispose_231() { Dispose(); }
+        internal void __Hook_Acrux_Core_Visual_Dispose_237() { Dispose(); }
     }
     internal static class __UiBridge_Acrux_Core_Visual
     {

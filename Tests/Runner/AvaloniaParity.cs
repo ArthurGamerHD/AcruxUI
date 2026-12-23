@@ -681,6 +681,17 @@ static partial class Program
         T.Layout.Grid grid;
         T.Controls.GridSplitter splitter;
         T.Lcd.LcdGuiHost host;
+        var drags = new List<string>();
+        SplitterGrid(out grid, out splitter, out host, sp =>
+        {
+            sp.DragStarted += (o, e) => drags.Add("start");
+            sp.DragDelta += (o, e) => drags.Add("delta:" + e.Vector.X);
+            sp.DragCompleted += (o, e) => drags.Add("done:" + e.Vector.X);
+        });
+        Drag(host, new Vector2(105, 25), 12);
+        Check(string.Join(",", drags) == "start,delta:12,done:12" && Widths(grid) == "112,10,88",
+            "GridSplitter raises Thumb's DragStarted, DragDelta, DragCompleted while it resizes (" + string.Join(",", drags) + ")");
+
         SplitterGrid(out grid, out splitter, out host, sp => sp.DragIncrement = 5);
         Drag(host, new Vector2(105, 25), 13);
         Check(Widths(grid) == "115,10,85", "DragIncrement rounds a drag to its multiples (" + Widths(grid) + ")");

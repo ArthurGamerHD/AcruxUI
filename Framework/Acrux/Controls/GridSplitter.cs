@@ -3,6 +3,8 @@ using Acrux.Core;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Controls.Primitives;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -140,10 +142,44 @@ namespace Acrux.Controls
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
+        // Avalonia's GridSplitter is a Thumb: it raises Thumb's drag events.
+        public static readonly RoutedEvent<VectorEventArgs> DragStartedEvent = Thumb.DragStartedEvent;
+        public static readonly RoutedEvent<VectorEventArgs> DragDeltaEvent = Thumb.DragDeltaEvent;
+        public static readonly RoutedEvent<VectorEventArgs> DragCompletedEvent = Thumb.DragCompletedEvent;
+
+        /// <summary>A drag started; e.Vector is the pointer's position.</summary>
+        public event Action<object, VectorEventArgs> DragStarted;
+        /// <summary>The pointer moved while dragging; e.Vector is the movement since the last DragDelta.</summary>
+        public event Action<object, VectorEventArgs> DragDelta;
+        /// <summary>A drag ended; e.Vector is the whole movement since DragStarted.</summary>
+        public event Action<object, VectorEventArgs> DragCompleted;
+
+        Vector2 _dragStart, _dragLast;
+        bool _dragging;
+
+        void RaiseDrag(RoutedEvent<VectorEventArgs> routedEvent, Action<object, VectorEventArgs> handler, Vector2 vector)
+        {
+            var e = new VectorEventArgs(routedEvent, this, vector);
+            if (handler != null)
+                handler(this, e);
+            routedEvent.RaiseClassHandlers(this, e);
+        }
+
+        void CompleteDrag()
+        {
+            if (!_dragging)
+                return;
+            _dragging = false;
+            RaiseDrag(DragCompletedEvent, DragCompleted, _dragLast - _dragStart);
+        }
+
         internal override void PointerPressedCore(Vector2 point)
         {
             if (BeginResize())
                 _pressedAt = point;
+            _dragStart = _dragLast = point;
+            _dragging = true;
+            RaiseDrag(DragStartedEvent, DragStarted, point);
         }
 
         // Finds the grid and the two definitions to resize, and records their sizes; false when the splitter is not
@@ -206,6 +242,12 @@ namespace Acrux.Controls
 
         internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
+            if (_dragging && point != _dragLast)
+            {
+                Vector2 step = point - _dragLast;
+                _dragLast = point;
+                RaiseDrag(DragDeltaEvent, DragDelta, step);
+            }
             if (_grid == null)
                 return;
             float moved = _columns ? point.X - _pressedAt.X : point.Y - _pressedAt.Y;
@@ -286,12 +328,14 @@ namespace Acrux.Controls
             if (_grid != null && _previewing)
                 Resize(_moved);
             EndResize();
+            CompleteDrag();
         }
 
         internal override void PointerCaptureLostCore()
         {
             // A preview dropped mid-drag resizes nothing, as Avalonia cancels it.
             EndResize();
+            CompleteDrag();
         }
 
         void EndResize()

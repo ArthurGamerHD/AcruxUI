@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Animation;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
@@ -194,6 +195,40 @@ namespace Acrux.Controls
             StyledProperty.Register<TabControl, bool>(nameof(WrapSelection), false);
         public static readonly StyledProperty<bool> AutoScrollToSelectedItemProperty =
             StyledProperty.Register<TabControl, bool>(nameof(AutoScrollToSelectedItem), true);
+
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(IsTextSearchEnabled), false);
+
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>SelectingItemsControl.IsTextSearchEnabled: typing on a focused tab selects the next tab whose
+        /// header starts with the typed text (off by default, as Avalonia).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        // From a focused tab: the typed characters, for text search. True when they selected a tab.
+        internal bool SearchText(IEnumerable<char> typed)
+        {
+            if (!IsTextSearchEnabled || ItemCount == 0)
+                return false;
+            int found = _textSearch.Find(typed, ItemCount, i =>
+            {
+                var tab = GetContainerAt(i) as TabItem;
+                object header = tab != null ? tab.Header : GetItemAt(i);
+                var text = header as TextBlock;
+                return text != null ? text.Text : header == null ? null : header.ToString();
+            });
+            if (found < 0)
+                return false;
+            SelectedIndex = found;
+            VisualElement container = GetContainerAt(found);
+            if (container != null)
+                container.Focus();
+            return true;
+        }
 
         /// <summary>Whether the arrow keys go round from the last tab to the first, and back.</summary>
         public bool WrapSelection
@@ -962,6 +997,8 @@ namespace Acrux.Controls
         internal override void KeyboardInput(IInputSource input)
         {
             if (input == null || Owner == null)
+                return;
+            if (Owner.SearchText(input.TextInput))
                 return;
             if (input.IsNewKeyPressed(Key.Enter) || input.IsNewKeyPressed(Key.Space))
                 Owner.Select(this);

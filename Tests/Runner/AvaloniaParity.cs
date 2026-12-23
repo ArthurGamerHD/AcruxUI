@@ -753,6 +753,30 @@ static partial class Program
         list.GetContainerAt(0).Focus();
         input.Type(listHost, "ch");
         Check(Equals(list.SelectedItem, "Cherry"), "typing in a ListBox with IsTextSearchEnabled selects the matching item (" + list.SelectedItem + ")");
+
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "General", "Display", "Sound" }, IsTextSearchEnabled = true };
+        var tabsHost = Host(tabs, 300, 100);
+        tabs.GetContainerAt(0).Focus();
+        input.Type(tabsHost, "so");
+        Check(tabs.SelectedIndex == 2, "typing on a tab with IsTextSearchEnabled selects the tab whose header matches (" + tabs.SelectedIndex + ")");
+
+        var many = new List<object>();
+        for (int i = 0; i < 40; i++)
+            many.Add("option " + i);
+        var noScroll = new T.Controls.ComboBox { ItemsSource = many, AutoScrollToSelectedItem = false };
+        var scroll = new T.Controls.ComboBox { ItemsSource = many };
+        var pair = new T.Layout.StackPanel();
+        pair.Add(noScroll);
+        pair.Add(scroll);
+        Host(pair, 200, 300);
+        noScroll.SelectedIndex = scroll.SelectedIndex = 35;
+        noScroll.IsDropDownOpen = true;
+        scroll.IsDropDownOpen = true;
+        var scrollerField = typeof(T.Controls.ComboBox).GetField("_popupScroller", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        float noScrollOffset = ((T.Layout.ScrollViewer)scrollerField.GetValue(noScroll)).Offset.Y;
+        float scrollOffset = ((T.Layout.ScrollViewer)scrollerField.GetValue(scroll)).Offset.Y;
+        Check(noScrollOffset == 0f && scrollOffset > 0f,
+            "ComboBox.AutoScrollToSelectedItem false keeps the opening dropdown at the top (" + noScrollOffset + " vs " + scrollOffset + ")");
     }
 
     // ContentPresenter: TextAlignment, TextWrapping, TextTrimming, LineHeight, MaxLines for text content.

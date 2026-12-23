@@ -302,6 +302,17 @@ namespace Acrux.Controls
             set { SetValue(IsTextSearchEnabledProperty, value); }
         }
 
+        public static readonly StyledProperty<bool> AutoScrollToSelectedItemProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(AutoScrollToSelectedItem), true);
+
+        /// <summary>SelectingItemsControl.AutoScrollToSelectedItem: whether the opening dropdown scrolls to the
+        /// selected option (true, as Avalonia).</summary>
+        public bool AutoScrollToSelectedItem
+        {
+            get { return GetValue(AutoScrollToSelectedItemProperty); }
+            set { SetValue(AutoScrollToSelectedItemProperty, value); }
+        }
+
         /// <summary>Whether the arrow keys go round from the last option to the first, and back.</summary>
         public bool WrapSelection
         {
@@ -535,7 +546,7 @@ namespace Acrux.Controls
             {
                 UpdateOverlayLayout();
                 int selectedIndex = SelectedIndex;
-                if (selectedIndex >= 0)
+                if (selectedIndex >= 0 && AutoScrollToSelectedItem)
                     _popupScroller.VerticalOffset = Math.Max(0f,
                         selectedIndex * (OptionHeight + Spacing * _layoutScale) -
                         _popup.Bounds.Height * 0.5f);

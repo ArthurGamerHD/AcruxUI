@@ -658,10 +658,22 @@ namespace Acrux.Markup
                     return result;
                 });
             }
+            // <Template> (GridSplitter.PreviewContent): a fresh control each time.
+            else if (value.Name == "Template")
+            {
+                UiXmlLoader.Node root = SingleChild(value, "Template requires exactly one control root.");
+                built = new Acrux.Styling.Template(() =>
+                {
+                    var result = Build(root, dataType, true) as VisualElement;
+                    if (result == null)
+                        throw new FormatException("Template requires a control root.");
+                    return result;
+                });
+            }
             // Any template property (ItemTemplate, ContentTemplate, ...), as DataTemplate content.
             else if (value.Name == "DataTemplate")
                 built = BuildDataTemplate(value, dataType);
-            else if (value.Name == "ImageBrush" || value.Name == "SolidColorBrush" ||
+            else if (value.Name == "ImageBrush" || value.Name == "SolidColorBrush" || value.Name == "Transitions" ||
                      GradientBrushMarkup.IsGradientBrush(value.Name))
                 built = UiXmlLoader.BuildValue(value);
             else

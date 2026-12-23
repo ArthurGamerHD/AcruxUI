@@ -3,6 +3,7 @@ using Acrux.Animation;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 
 namespace Acrux.Controls
@@ -105,6 +106,71 @@ namespace Acrux.Controls
             e.Handled = true;
         }
 
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<Carousel, object>(nameof(SelectedValue), null);
+        public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
+            RoutedEvent.Register<Carousel, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        /// <summary>The selected item changed (by the user or by code).</summary>
+        public event Action<object, SelectionChangedEventArgs> SelectionChanged;
+
+        object _reportedItem;
+        bool _syncingValue;
+
+        // After SelectedIndex changed: SelectedValue follows, and SelectionChanged reports the change.
+        void SelectedIndexChanged()
+        {
+            int index = SelectedIndex;
+            object item = index >= 0 && index < ItemCount ? GetItemAt(index) : null;
+            _syncingValue = true;
+            try { SetValue(SelectedValueProperty, item); }
+            finally { _syncingValue = false; }
+            object previous = _reportedItem;
+            if (ReferenceEquals(previous, item) || Equals(previous, item))
+                return;
+            _reportedItem = item;
+            var e = new SelectionChangedEventArgs(SelectionChangedEvent,
+                previous == null ? new object[0] : new[] { previous }, item == null ? new object[0] : new[] { item }) { Source = this };
+            Action<object, SelectionChangedEventArgs> handler = SelectionChanged;
+            if (handler != null)
+                handler(this, e);
+            SelectionChangedEvent.RaiseClassHandlers(this, e);
+        }
+
+        void SelectedValueChanged()
+        {
+            if (_syncingValue)
+                return;
+            int index = IndexOfItem(SelectedValue);
+            if (index >= 0 || SelectedValue == null)
+                SelectedIndex = index;
+            SelectedIndexChanged();
+        }
+
+        /// <summary>The item on the shown page; setting it shows the page of the item equal to it.</summary>
+        public object SelectedItem
+        {
+            get
+            {
+                int index = SelectedIndex;
+                return index >= 0 && index < ItemCount ? GetItemAt(index) : null;
+            }
+            set
+            {
+                int index = IndexOfItem(value);
+                if (index >= 0)
+                    SelectedIndex = index;
+            }
+        }
+
         public int SelectedIndex
         {
             get { return GetValue(SelectedIndexProperty); }
@@ -162,8 +228,11 @@ namespace Acrux.Controls
         protected override void OnPropertyChanged(IStyledProperty property)
         {
             base.OnPropertyChanged(property);
+            if (property == SelectedValueProperty)
+                SelectedValueChanged();
             if (property != SelectedIndexProperty)
                 return;
+            SelectedIndexChanged();
 
             int count = ItemCount;
             int index = SelectedIndex;
@@ -191,6 +260,8 @@ namespace Acrux.Controls
             int count = ItemCount;
             if (count > 0 && (SelectedIndex < 0 || SelectedIndex >= count))
                 SelectedIndex = WrapSelection ? Normalize(SelectedIndex, count) : Math.Max(0, Math.Min(count - 1, SelectedIndex));
+            else
+                SelectedIndexChanged();
         }
 
         static int Normalize(int index, int count)

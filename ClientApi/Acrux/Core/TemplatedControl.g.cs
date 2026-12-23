@@ -26,13 +26,27 @@ namespace Acrux.Core
         public global::Acrux.Controls.Documents.FontWeight FontWeight { get { return (global::Acrux.Controls.Documents.FontWeight)(__UiBridge_Acrux_Core_TemplatedControl.m27(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m28(Native, (int)(value)); } }
         public global::Acrux.Controls.Documents.FontStyle FontStyle { get { return (global::Acrux.Controls.Documents.FontStyle)(__UiBridge_Acrux_Core_TemplatedControl.m29(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m30(Native, (int)(value)); } }
         public global::Acrux.Styling.ControlTemplate Template { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplate>(__UiBridge_Acrux_Core_TemplatedControl.m31(Native)); } set { __UiBridge_Acrux_Core_TemplatedControl.m32(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal void EnsureTemplateApplied()  { __UiBridge_Acrux_Core_TemplatedControl.m35(Native); }
-        protected virtual void OnApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m37(Native); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsTemplateFocusTargetProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_TemplatedControl.m34());
+        public static bool GetIsTemplateFocusTarget(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Core_TemplatedControl.m35(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetIsTemplateFocusTarget(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Core_TemplatedControl.m36(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        internal global::Acrux.Core.VisualElement FindTemplateFocusTarget()  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_TemplatedControl.m37(Native)); }
+        internal void EnsureTemplateApplied()  { __UiBridge_Acrux_Core_TemplatedControl.m39(Native); }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.TemplateAppliedEventArgs> __field_TemplateAppliedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.TemplateAppliedEventArgs> TemplateAppliedEvent { get { return __field_TemplateAppliedEvent ?? (__field_TemplateAppliedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.TemplateAppliedEventArgs>>(__UiBridge_Acrux_Core_TemplatedControl.m40(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.TemplateAppliedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs> __event_TemplateApplied;
+        bool __event_TemplateApplied_subscribed;
+        public event global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs> TemplateApplied
+        {
+            add { __event_TemplateApplied += value; if (!__event_TemplateApplied_subscribed && __UiBridge_Acrux_Core_TemplatedControl.m41 != null) { __event_TemplateApplied_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>, global::System.Action<object, object>>)(__d252 => __d252 == null ? null : new global::System.Action<object, object>((__p252_0, __p252_1) => __d252(global::Acrux.Toolkit.Ui.FromWire(__p252_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplateAppliedEventArgs>(__p252_1)))))(new global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>((__a0, __a1) => { var __h = __event_TemplateApplied; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_TemplatedControl.m41(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_TemplateApplied == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_TemplateApplied -= value; }
+        }
+        public void ApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m42(Native); }
+        protected virtual void OnApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m44(Native); }
         protected TemplatedControl() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m40(this));
+            __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m47(this));
         }
-        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_227() { OnApplyTemplate(); }
+        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_252() { OnApplyTemplate(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl
     {
@@ -69,9 +83,16 @@ namespace Acrux.Core
         internal static global::System.Action<object, int> m30;
         internal static global::System.Func<object, object> m31;
         internal static global::System.Action<object, object> m32;
-        internal static global::System.Action<object> m35;
-        internal static global::System.Action<object> m37;
-        internal static global::System.Func<object, object> m40;
+        internal static global::System.Func<object> m34;
+        internal static global::System.Func<object, bool> m35;
+        internal static global::System.Action<object, bool> m36;
+        internal static global::System.Func<object, object> m37;
+        internal static global::System.Action<object> m39;
+        internal static global::System.Func<object> m40;
+        internal static global::System.Action<object, global::System.Action<object, object>> m41;
+        internal static global::System.Action<object> m42;
+        internal static global::System.Action<object> m44;
+        internal static global::System.Func<object, object> m47;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_TemplateProperty");
@@ -107,9 +128,16 @@ namespace Acrux.Core
             m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.TemplatedControl.set_FontStyle");
             m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.get_Template");
             m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.TemplatedControl.set_Template");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.EnsureTemplateApplied`0()");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnApplyTemplate`0()");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.ctor()#remote");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_IsTemplateFocusTargetProperty");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.TemplatedControl.GetIsTemplateFocusTarget`0(object)s");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.TemplatedControl.SetIsTemplateFocusTarget`0(object,bool)s");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.FindTemplateFocusTarget`0()");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.EnsureTemplateApplied`0()");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.TemplatedControl.field_TemplateAppliedEvent");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.TemplatedControl.add_TemplateApplied");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.ApplyTemplate`0()");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.TemplatedControl.OnApplyTemplate`0()");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.TemplatedControl.ctor()#remote");
         }
     }
 }

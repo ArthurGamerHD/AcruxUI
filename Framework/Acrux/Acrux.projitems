@@ -38,6 +38,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Toolkit\GeneratedTexturePool.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\ContextValueConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ItemsPanelTemplate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Styling\Template.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ImageBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\GradientBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Markup\GradientBrushMarkup.cs" />
@@ -59,6 +60,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Animation\ActionKeyframe.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationConflict.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Animation\Transitions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\StyleAnimation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationHandle.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationInterpolator.cs" />
@@ -110,6 +112,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBlock.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Documents\Inlines.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextBox.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\TextSearchState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\MenuItemsSource.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\TextPresenter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ToggleSwitch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Image.cs" />

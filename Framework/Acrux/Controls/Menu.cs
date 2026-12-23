@@ -50,7 +50,119 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, value); }
         }
 
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Register<Menu, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> PaddingProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+
+        /// <summary>Rounds the bar's background and border.</summary>
+        public Vector4 CornerRadius
+        {
+            get { return GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
+        // Draws a rounded bar's background and border.
+        Border _chrome;
+
+        /// <summary>The menu bar's border color.</summary>
+        public Color BorderBrush
+        {
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        public Vector4 BorderThickness
+        {
+            get { return GetValue(BorderThicknessProperty); }
+            set { SetValue(BorderThicknessProperty, value); }
+        }
+
+        /// <summary>The room between the bar's border and its items.</summary>
+        public Vector4 Padding
+        {
+            get { return GetValue(PaddingProperty); }
+            set { SetValue(PaddingProperty, value); }
+        }
+
+        Vector4 Inset => Vector4.Max(Vector4.Zero, Padding) + Vector4.Max(Vector4.Zero, BorderThickness);
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<Menu, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the bar's items are laid out in (null: a row, as before).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        // The panel built from ItemsPanel, holding the items; null while they are the menu's own children in a row.
+        Panel _itemsPanel;
+
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? null : template.Build();
+            if (ReferenceEquals(next, _itemsPanel))
+                return;
+            var items = (MenuItemCollection)Items;
+            Panel previous = _itemsPanel;
+            _itemsPanel = next;
+            if (next != null)
+                AddChild(next);
+            items.Rehost(next ?? (VisualElement)this);
+            if (previous != null)
+                RemoveChild(previous);
+        }
+
         public IList<MenuItem> Items { get; }
+
+        public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
+            StyledProperty.Register<Menu, System.Collections.IEnumerable>(nameof(ItemsSource), null);
+        public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
+            StyledProperty.Register<Menu, IDataTemplate>(nameof(ItemTemplate), null);
+
+        MenuItemsSource _itemsSource;
+
+        /// <summary>ItemsControl.ItemsSource: each item becomes a MenuItem whose Header and DataContext are the item
+        /// (a MenuItem item is used as is). It replaces Items while set.</summary>
+        public System.Collections.IEnumerable ItemsSource
+        {
+            get { return GetValue(ItemsSourceProperty); }
+            set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemTemplate: the header template of the MenuItems made for ItemsSource.</summary>
+        public IDataTemplate ItemTemplate
+        {
+            get { return GetValue(ItemTemplateProperty); }
+            set { SetValue(ItemTemplateProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemCount: the number of items.</summary>
+        public int ItemCount => Items.Count;
+
+        void ItemsSourcePropertyChanged(IStyledProperty property)
+        {
+            if (property != ItemsSourceProperty && property != ItemTemplateProperty)
+                return;
+            if (_itemsSource == null)
+                _itemsSource = new MenuItemsSource(Items, () => ItemsSource, () => ItemTemplate);
+            _itemsSource.Refresh();
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            ItemsSourcePropertyChanged(property);
+            if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
+        }
 
         public static readonly RoutedEvent<RoutedEventArgs> OpenedEvent =
             RoutedEvent.Register<Menu, RoutedEventArgs>(nameof(Opened), RoutingStrategies.Bubble);
@@ -135,6 +247,13 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            if (_itemsPanel != null)
+            {
+                Vector4 panelInset = Inset;
+                Vector2 panelSize = _itemsPanel.Measure(new Vector2(Math.Max(0f, availableSize.X - panelInset.X - panelInset.Z),
+                    Math.Max(0f, availableSize.Y - panelInset.Y - panelInset.W)));
+                return panelSize + new Vector2(panelInset.X + panelInset.Z, panelInset.Y + panelInset.W);
+            }
             float width = 0f;
             float height = 0f;
             for (int i = 0; i < Items.Count; i++)
@@ -142,32 +261,59 @@ namespace Acrux.Controls
                 MenuItem item = Items[i];
                 if (!item.Visible)
                     continue;
-                Vector2 desired = item.Measure(new Vector2(float.PositiveInfinity, availableSize.Y));
+                Vector2 desired = item.Measure(new Vector2(float.PositiveInfinity, Math.Max(0f, availableSize.Y - Inset.Y - Inset.W)));
                 width += desired.X;
                 height = Math.Max(height, desired.Y);
             }
-            return new Vector2(width, height);
+            Vector4 inset = Inset;
+            return new Vector2(width + inset.X + inset.Z, height + inset.Y + inset.W);
         }
 
         protected override void ArrangeChildren(RectangleF bounds)
         {
-            float x = bounds.X;
+            Vector4 inset = Inset;
+            if (_itemsPanel != null)
+            {
+                _itemsPanel.ArrangeInSlot(new RectangleF(bounds.X + inset.X, bounds.Y + inset.Y,
+                    Math.Max(0f, bounds.Width - inset.X - inset.Z), Math.Max(0f, bounds.Height - inset.Y - inset.W)));
+                return;
+            }
+            float x = bounds.X + inset.X;
+            float top = bounds.Y + inset.Y;
+            float height = Math.Max(0f, bounds.Height - inset.Y - inset.W);
             for (int i = 0; i < Items.Count; i++)
             {
                 MenuItem item = Items[i];
                 if (!item.Visible)
                     continue;
                 float width = item.DesiredSize.X;
-                item.ArrangeInSlot(new RectangleF(x, bounds.Y, width, bounds.Height));
+                item.ArrangeInSlot(new RectangleF(x, top, width, height));
                 x += width;
             }
         }
 
         protected override void DrawSelf(RenderContext context)
         {
+            if (CornerRadius != Vector4.Zero)
+            {
+                if (_chrome == null)
+                    _chrome = new Border();
+                _chrome.Background = Background;
+                _chrome.BorderBrush = BorderBrush;
+                _chrome.BorderThickness = BorderThickness;
+                _chrome.CornerRadius = CornerRadius;
+                if (!ReferenceEquals(_chrome.AttachedTextMetrics, AttachedTextMetrics))
+                    _chrome.AttachTextMetrics(AttachedTextMetrics);
+                _chrome.Measure(Bounds.Size);
+                _chrome.Arrange(Bounds);
+                _chrome.DrawTree(context);
+                return;
+            }
             BackgroundBrush background = Background;
             if (background != null)
                 context.Fill(Bounds, background);
+            if (BorderBrush.A > 0 && BorderThickness != Vector4.Zero)
+                context.Border(Bounds, BorderBrush, BorderThickness);
         }
 
         bool IOverlayProvider.IsOverlayOpen => IsOpen && Visible;
@@ -180,8 +326,20 @@ namespace Acrux.Controls
         internal sealed class MenuItemCollection : IList<MenuItem>
         {
             readonly List<MenuItem> _items = new List<MenuItem>();
-            readonly VisualElement _host;
+            VisualElement _host;
             readonly MenuItem _parent;
+
+            // Moves the items into another host (the panel ItemsPanel builds), in order.
+            internal void Rehost(VisualElement host)
+            {
+                if (ReferenceEquals(host, _host))
+                    return;
+                for (int i = 0; i < _items.Count; i++)
+                    _host.RemoveChild(_items[i]);
+                _host = host;
+                for (int i = 0; i < _items.Count; i++)
+                    _host.AddChild(_items[i]);
+            }
 
             public MenuItemCollection(VisualElement host, MenuItem parent)
             {
@@ -382,6 +540,27 @@ namespace Acrux.Controls
 
         readonly Border _subMenu;
         readonly StackPanel _subMenuItems;
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<MenuItem, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the submenu's items are laid out in (null: a column).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? null : template.Build();
+            VisualElement host = next ?? (VisualElement)_subMenuItems;
+            if (ReferenceEquals(_subMenu.Child, host))
+                return;
+            ((Menu.MenuItemCollection)Items).Rehost(host);
+            _subMenu.Child = host;
+        }
         readonly Grid _row;
         readonly Border _iconHost;
         readonly TextBlock _headerText;
@@ -502,6 +681,41 @@ namespace Acrux.Controls
         }
 
         public bool HasSubMenu => Items.Count > 0;
+
+        public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
+            StyledProperty.Register<MenuItem, System.Collections.IEnumerable>(nameof(ItemsSource), null);
+        public static readonly StyledProperty<IDataTemplate> ItemTemplateProperty =
+            StyledProperty.Register<MenuItem, IDataTemplate>(nameof(ItemTemplate), null);
+
+        MenuItemsSource _itemsSource;
+
+        /// <summary>ItemsControl.ItemsSource: each item becomes a MenuItem whose Header and DataContext are the item
+        /// (a MenuItem item is used as is). It replaces Items while set.</summary>
+        public System.Collections.IEnumerable ItemsSource
+        {
+            get { return GetValue(ItemsSourceProperty); }
+            set { SetValue(ItemsSourceProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemTemplate: the header template of the MenuItems made for ItemsSource.</summary>
+        public IDataTemplate ItemTemplate
+        {
+            get { return GetValue(ItemTemplateProperty); }
+            set { SetValue(ItemTemplateProperty, value); }
+        }
+
+        /// <summary>ItemsControl.ItemCount: the number of items.</summary>
+        public int ItemCount => Items.Count;
+
+        void ItemsSourcePropertyChanged(IStyledProperty property)
+        {
+            if (property != ItemsSourceProperty && property != ItemTemplateProperty)
+                return;
+            if (_itemsSource == null)
+                _itemsSource = new MenuItemsSource(Items, () => ItemsSource, () => ItemTemplate);
+            _itemsSource.Refresh();
+        }
+
 
         public bool IsTopLevel => ParentItem == null;
 
@@ -645,6 +859,9 @@ namespace Acrux.Controls
         protected override void OnPropertyChanged(IStyledProperty property)
         {
             base.OnPropertyChanged(property);
+            ItemsSourcePropertyChanged(property);
+            if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
             if (property == IsSubMenuOpenProperty && _overlayCounted != IsSubMenuOpen)
             {
                 _overlayCounted = IsSubMenuOpen;

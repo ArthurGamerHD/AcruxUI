@@ -96,6 +96,54 @@ namespace Acrux.Controls
             set { SetValue(ItemPaddingProperty, value); }
         }
 
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<ListBox, object>(nameof(SelectedValue), null);
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<ListBox, bool>(nameof(IsTextSearchEnabled), false);
+        bool _syncingValue;
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>Typing selects the first item whose text starts with what was typed (false by default, as Avalonia).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        // From a focused item: the typed characters, for text search. True when they selected an item.
+        internal bool SearchText(IEnumerable<char> typed)
+        {
+            if (!IsTextSearchEnabled || ItemCount == 0)
+                return false;
+            int found = _textSearch.Find(typed, ItemCount, i =>
+            {
+                object item = GetItemAt(i);
+                return item == null ? null : item.ToString();
+            });
+            if (found < 0)
+                return false;
+            SelectIndex(found, true);
+            VisualElement container = GetContainerAt(found);
+            if (container != null)
+                container.Focus();
+            return true;
+        }
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        void SyncSelectedValue()
+        {
+            _syncingValue = true;
+            try { SetValue(SelectedValueProperty, SelectedItem); }
+            finally { _syncingValue = false; }
+        }
+
         /// <summary>The selected item (the first selected, when several are).</summary>
         public object SelectedItem
         {
@@ -184,6 +232,7 @@ namespace Acrux.Controls
             _selected.AddRange(distinct);
             SynchronizeSelection();
             SyncSelectedItems();
+            SyncSelectedValue();
             if (removed.Count > 0 || added.Count > 0)
             {
                 var e = new SelectionChangedEventArgs(SelectionChangedEvent, removed, added) { Source = this };
@@ -217,6 +266,21 @@ namespace Acrux.Controls
             SyncSelectedItems();
         }
 
+        /// <summary>ListBox.Scroll: the scroll viewer the list scrolls in (the nearest one around it), or null.</summary>
+        public ScrollViewer Scroll
+        {
+            get
+            {
+                for (VisualElement current = Parent; current != null; current = current.Parent)
+                {
+                    var scroller = current as ScrollViewer;
+                    if (scroller != null)
+                        return scroller;
+                }
+                return null;
+            }
+        }
+
         // Brings the item's container into view in the nearest scroll viewer around the list.
         void ScrollIntoView(object item)
         {
@@ -240,6 +304,12 @@ namespace Acrux.Controls
             base.OnPropertyChanged(property);
             if (ReferenceEquals(property, SelectionModeProperty))
                 ChangeSelection(new List<object>(_selected), false);
+            else if (ReferenceEquals(property, SelectedValueProperty) && !_syncingValue)
+            {
+                int index = IndexOfItem(SelectedValue);
+                Select(index >= 0 ? GetItemAt(index) : null, false);
+                SyncSelectedValue();
+            }
         }
 
         // A click on an item, with the modifiers held when it was pressed.
@@ -432,6 +502,84 @@ namespace Acrux.Controls
 
         bool _isSelected;
 
+        public static readonly StyledProperty<object> ContentProperty =
+            StyledProperty.Register<ListBoxItem, object>(nameof(Content), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ListBoxItem, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<ListBoxItem, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<ListBoxItem, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        Acrux.Controls.ContentSlot _slot;
+
+        Acrux.Controls.ContentSlot Slot
+        {
+            get { return _slot ?? (_slot = new Acrux.Controls.ContentSlot(this, visual => Child = visual, () => Child)); }
+        }
+
+        /// <summary>ContentControl.Content: a visual, or a value built through ContentTemplate or a DataTemplate up the
+        /// tree. A Child set directly is returned while no Content is set.</summary>
+        public object Content
+        {
+            get { return GetValue(ContentProperty) ?? Child; }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        void ContentPropertyChanged(IStyledProperty property)
+        {
+            if (property == ContentProperty || property == ContentTemplateProperty)
+                Slot.Changed(GetValue(ContentProperty));
+        }
+
+        void EnsureContent()
+        {
+            object content = GetValue(ContentProperty);
+            if (content != null)
+                Slot.Ensure(content, ContentTemplate);
+        }
+
+        protected override void OnPropertyChanged(IStyledProperty property)
+        {
+            base.OnPropertyChanged(property);
+            ContentPropertyChanged(property);
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            EnsureContent();
+            return base.MeasureOverride(availableSize);
+        }
+
+        protected override void ArrangeChildren(RectangleF bounds)
+        {
+            if (HorizontalContentAlignment == HorizontalAlignment.Stretch && VerticalContentAlignment == VerticalAlignment.Stretch)
+            {
+                base.ArrangeChildren(bounds);
+                return;
+            }
+            ContentSlot.ArrangeAligned(Child, bounds, GetLayoutPadding(), HorizontalContentAlignment, VerticalContentAlignment);
+            ArrangeTemplate(bounds);
+        }
+
         public new static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
 
 
@@ -532,6 +680,15 @@ namespace Acrux.Controls
         {
             if (input == null)
                 return;
+            for (VisualElement owner = Parent; owner != null; owner = owner.Parent)
+            {
+                var list = owner as ListBox;
+                if (list == null)
+                    continue;
+                if (list.SearchText(input.TextInput))
+                    return;
+                break;
+            }
             if (input.IsNewKeyPressed(Key.Enter) || input.IsNewKeyPressed(Key.Space))
                 RaiseClicked(KeyModifiers.None);
             else if (input.IsNewKeyPressed(Key.Up) && MoveSelection != null)

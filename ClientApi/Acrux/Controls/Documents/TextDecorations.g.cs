@@ -5,15 +5,21 @@ namespace Acrux.Controls.Documents
     {
         public static global::Acrux.Controls.Documents.TextDecorationCollection Underline { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.TextDecorationCollection>(__UiBridge_Acrux_Controls_Documents_TextDecorations.m0()); } }
         public static global::Acrux.Controls.Documents.TextDecorationCollection Strikethrough { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.TextDecorationCollection>(__UiBridge_Acrux_Controls_Documents_TextDecorations.m1()); } }
+        public static global::Acrux.Controls.Documents.TextDecorationCollection Overline { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.TextDecorationCollection>(__UiBridge_Acrux_Controls_Documents_TextDecorations.m2()); } }
+        public static global::Acrux.Controls.Documents.TextDecorationCollection Baseline { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.TextDecorationCollection>(__UiBridge_Acrux_Controls_Documents_TextDecorations.m3()); } }
     }
     internal static class __UiBridge_Acrux_Controls_Documents_TextDecorations
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object> m3;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecorations.get_Underline");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecorations.get_Strikethrough");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecorations.get_Overline");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Documents.TextDecorations.get_Baseline");
         }
     }
 }

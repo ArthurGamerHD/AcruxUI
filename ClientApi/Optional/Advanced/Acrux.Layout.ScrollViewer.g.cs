@@ -4,20 +4,20 @@ namespace Acrux.Layout
 {
     public sealed partial class ScrollViewer 
     {
-        public global::VRageMath.RectangleF ViewportBounds { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m88(Native); } }
-        public bool IsHorizontallyScrollable { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m91(Native); } }
-        public bool IsVerticallyScrollable { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m92(Native); } }
+        public global::VRageMath.RectangleF ViewportBounds { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m100(Native); } }
+        public bool IsHorizontallyScrollable { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m103(Native); } }
+        public bool IsVerticallyScrollable { get { return __UiBridge_Acrux_Layout_ScrollViewer__Advanced.m104(Native); } }
     }
     internal static class __UiBridge_Acrux_Layout_ScrollViewer__Advanced
     {
-        internal static global::System.Func<object, global::VRageMath.RectangleF> m88;
-        internal static global::System.Func<object, bool> m91;
-        internal static global::System.Func<object, bool> m92;
+        internal static global::System.Func<object, global::VRageMath.RectangleF> m100;
+        internal static global::System.Func<object, bool> m103;
+        internal static global::System.Func<object, bool> m104;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Layout.ScrollViewer.get_ViewportBounds");
-            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsHorizontallyScrollable");
-            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsVerticallyScrollable");
+            m100 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Layout.ScrollViewer.get_ViewportBounds");
+            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsHorizontallyScrollable");
+            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_IsVerticallyScrollable");
         }
     }
 }

@@ -11,7 +11,7 @@ namespace Acrux.Controls
         [global::System.Obsolete("Bind Foreground instead.")]
         internal global::System.Func<global::VRageMath.Color> ColorProvider { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m20, "Acrux.Controls.TextBlock.ColorProvider", "Bind Foreground instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m21, "Acrux.Controls.TextBlock.ColorProvider", "Bind Foreground instead.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.")]
-        internal global::Acrux.Core.VerticalAlignment VerticalTextAlignment { get { return (global::Acrux.Core.VerticalAlignment)(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m30, "Acrux.Controls.TextBlock.VerticalTextAlignment", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m31, "Acrux.Controls.TextBlock.VerticalTextAlignment", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.")(Native, (int)(value)); } }
+        internal global::Acrux.Core.VerticalAlignment VerticalTextAlignment { get { return (global::Acrux.Core.VerticalAlignment)(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m32, "Acrux.Controls.TextBlock.VerticalTextAlignment", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_TextBlock__Obsolete.m33, "Acrux.Controls.TextBlock.VerticalTextAlignment", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersTextBlock.GetVerticalTextAlignment.")(Native, (int)(value)); } }
     }
     internal static class __UiBridge_Acrux_Controls_TextBlock__Obsolete
     {
@@ -20,8 +20,8 @@ namespace Acrux.Controls
         internal static global::System.Action<object, global::System.Func<string>> m19;
         internal static global::System.Func<object, global::System.Func<global::VRageMath.Color>> m20;
         internal static global::System.Action<object, global::System.Func<global::VRageMath.Color>> m21;
-        internal static global::System.Func<object, int> m30;
-        internal static global::System.Action<object, int> m31;
+        internal static global::System.Func<object, int> m32;
+        internal static global::System.Action<object, int> m33;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextBlock.field_VerticalTextAlignmentProperty");
@@ -29,8 +29,8 @@ namespace Acrux.Controls
             m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<string>>>(api, "Acrux.Controls.TextBlock.set_TextProvider");
             m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.TextBlock.get_ColorProvider");
             m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Func<global::VRageMath.Color>>>(api, "Acrux.Controls.TextBlock.set_ColorProvider");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBlock.get_VerticalTextAlignment");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBlock.set_VerticalTextAlignment");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextBlock.get_VerticalTextAlignment");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextBlock.set_VerticalTextAlignment");
         }
     }
 }

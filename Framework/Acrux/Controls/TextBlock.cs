@@ -126,8 +126,10 @@ namespace Acrux.Controls
             public bool ColorSet;
             public FontWeight Weight;
             public FontStyle Style;
-            public bool Underline;
-            public bool Strikethrough;
+            // The decorations in effect: the block's, then each enclosing inline's added.
+            public List<TextDecoration> Decorations;
+            public BackgroundBrush Background;
+            public BaselineAlignment? Baseline;
         }
 
         sealed class InlinePiece
@@ -190,6 +192,10 @@ namespace Acrux.Controls
         }
 
         /// <summary>Vertical text alignment using the same primitive as layout.</summary>
+        // The alignments the text is drawn with (a Label's content alignments may replace them).
+        internal virtual HorizontalAlignment DrawnTextAlignment => TextAlignment;
+        internal virtual VerticalAlignment DrawnVerticalAlignment => VerticalTextAlignment;
+
         internal VerticalAlignment VerticalTextAlignment
         {
             get { return GetValue(VerticalTextAlignmentProperty); }
@@ -268,11 +274,17 @@ namespace Acrux.Controls
         // The font text is measured and drawn with: the family's variant for FontWeight and FontStyle.
         string RenderFont => FontResolver.Resolve(FontFamily, FontWeight, FontStyle);
 
+        // The room around the text: Padding (a Label adds its border).
+        internal virtual Vector4 TextInset => Padding;
+
+        // Whether DrawSelf fills Background (a Label with a border draws it with the border instead).
+        internal virtual bool DrawsTextBackground => true;
+
         RectangleF ContentBounds
         {
             get
             {
-                Vector4 padding = Padding;
+                Vector4 padding = TextInset;
                 RectangleF bounds = Bounds;
                 return new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
                     Math.Max(0f, bounds.Width - padding.X - padding.Z), Math.Max(0f, bounds.Height - padding.Y - padding.W));
@@ -311,7 +323,7 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
-            Vector4 padding = Padding;
+            Vector4 padding = TextInset;
             float paddingWidth = padding.X + padding.Z;
             float paddingHeight = padding.Y + padding.W;
             var inner = new Vector2(Math.Max(0f, availableSize.X - paddingWidth), Math.Max(0f, availableSize.Y - paddingHeight));
@@ -375,7 +387,7 @@ namespace Acrux.Controls
         protected override void DrawSelf(RenderContext context)
         {
             BackgroundBrush background = Background;
-            if (background != null)
+            if (background != null && DrawsTextBackground)
                 context.Fill(Bounds, background);
             if (HasInlines)
             {
@@ -384,8 +396,8 @@ namespace Acrux.Controls
             }
             string text = TextProvider != null ? TextProvider() : Text;
             text = GetDisplayText(text, DrawWrapWidth());
-            HorizontalAlignment horizontal = NormalizeHorizontal(TextAlignment);
-            VerticalAlignment vertical = NormalizeVertical(VerticalTextAlignment);
+            HorizontalAlignment horizontal = NormalizeHorizontal(DrawnTextAlignment);
+            VerticalAlignment vertical = NormalizeVertical(DrawnVerticalAlignment);
             Color color = ColorProvider?.Invoke() ?? Foreground;
             if (UsesLineLayout && !string.IsNullOrEmpty(text))
             {
@@ -422,23 +434,21 @@ namespace Acrux.Controls
                 : horizontal == HorizontalAlignment.Right ? content.Right : content.X;
             bool shadow = TextOptions.GetDropShadow(this);
             TextDecorationCollection decorations = TextDecorations;
-            bool underline = decorations != null && decorations.Has(TextDecorationLocation.Underline);
-            bool strikethrough = decorations != null && decorations.Has(TextDecorationLocation.Strikethrough);
+            bool decorated = decorations != null && decorations.Count > 0;
             float thickness = Math.Max(1f, FontSize * 2f);
             for (int i = 0; i < lines.Length; i++)
             {
                 float lineTop = top + i * advance + (slot - fontLine) * .5f;
                 context.Text(font, lines[i], new Vector2(anchor, lineTop), FontSize, color, horizontal, VerticalAlignment.Top, shadow);
-                if ((!underline && !strikethrough) || TextMetrics == null || lines[i].Length == 0)
+                if (!decorated || TextMetrics == null || lines[i].Length == 0)
                     continue;
                 float width = TextMetrics.Measure(font, lines[i].TrimEnd(), FontSize).X;
                 float left = horizontal == HorizontalAlignment.Center
                     ? anchor - width * .5f
                     : horizontal == HorizontalAlignment.Right ? anchor - width : anchor;
-                if (underline)
-                    context.FillRectangle(new RectangleF(left, lineTop + fontLine - thickness, width, thickness), color);
-                if (strikethrough)
-                    context.FillRectangle(new RectangleF(left, lineTop + fontLine * .5f - thickness * .5f, width, thickness), color);
+                foreach (TextDecoration decoration in decorations)
+                    if (decoration != null)
+                        decoration.Draw(context, left, width, lineTop, fontLine, thickness, color);
             }
         }
 
@@ -713,14 +723,16 @@ namespace Acrux.Controls
                     continue;
                 RectangleF rect = Offset(piece.Rect, ContentBounds.Position);
                 Color color = piece.Style.ColorSet ? piece.Style.Color : foreground;
+                if (piece.Style.Background != null)
+                    context.Fill(rect, piece.Style.Background);
                 context.Text(piece.Style.Family, piece.Text, rect.Position, piece.Style.Size, color,
                     HorizontalAlignment.Left, VerticalAlignment.Top, shadow);
                 float thickness = Math.Max(1f, piece.Style.Size * 2f);
                 float width = TextMetrics == null ? rect.Width : TextMetrics.Measure(piece.Style.Family, piece.Text.TrimEnd(), piece.Style.Size).X;
-                if (piece.Style.Underline)
-                    context.FillRectangle(new RectangleF(rect.X, rect.Bottom - thickness, width, thickness), color);
-                if (piece.Style.Strikethrough)
-                    context.FillRectangle(new RectangleF(rect.X, rect.Center.Y - thickness * .5f, width, thickness), color);
+                if (piece.Style.Decorations != null)
+                    foreach (TextDecoration decoration in piece.Style.Decorations)
+                        if (decoration != null)
+                            decoration.Draw(context, rect.X, width, rect.Y, rect.Height, thickness, color);
             }
         }
 
@@ -742,12 +754,9 @@ namespace Acrux.Controls
                 Style = FontStyle
             };
             TextDecorationCollection decorations = TextDecorations;
-            if (decorations != null)
-            {
-                root.Underline = decorations.Has(TextDecorationLocation.Underline);
-                root.Strikethrough = decorations.Has(TextDecorationLocation.Strikethrough);
-            }
-            Collect(_inlines, root, children);
+            if (decorations != null && decorations.Count > 0)
+                root.Decorations = new List<TextDecoration>(decorations);
+            Collect(_inlines, root, children, this);
             for (int i = _inlineChildren.Count - 1; i >= 0; i--)
                 if (!children.Contains(_inlineChildren[i]))
                     RemoveChild(_inlineChildren[i]);
@@ -759,7 +768,7 @@ namespace Acrux.Controls
             _inlineLayoutWidth = -1f;
         }
 
-        void Collect(IList<Inline> inlines, InlineStyle parent, List<VisualElement> children)
+        void Collect(IList<Inline> inlines, InlineStyle parent, List<VisualElement> children, object owner)
         {
             if (inlines == null)
                 return;
@@ -768,6 +777,7 @@ namespace Acrux.Controls
                 Inline inline = inlines[i];
                 if (inline == null)
                     continue;
+                inline.Parent = owner;
                 InlineStyle style = Apply(parent, inline);
                 if (inline is LineBreak)
                 {
@@ -787,7 +797,7 @@ namespace Acrux.Controls
                 var span = inline as Span;
                 if (span != null)
                 {
-                    Collect(span.Inlines, style, children);
+                    Collect(span.Inlines, style, children, span);
                     continue;
                 }
                 var run = inline as Run;
@@ -831,10 +841,17 @@ namespace Acrux.Controls
                 style.Weight = inline.FontWeight.Value;
             if (inline.FontStyle.HasValue)
                 style.Style = inline.FontStyle.Value;
-            if (inline.TextDecorations != null)
+            if (inline.Background != null)
+                style.Background = inline.Background;
+            if (inline.BaselineAlignment.HasValue)
+                style.Baseline = inline.BaselineAlignment;
+            if (inline.TextDecorations != null && inline.TextDecorations.Count > 0)
             {
-                style.Underline |= inline.TextDecorations.Has(TextDecorationLocation.Underline);
-                style.Strikethrough |= inline.TextDecorations.Has(TextDecorationLocation.Strikethrough);
+                var combined = style.Decorations == null ? new List<TextDecoration>() : new List<TextDecoration>(style.Decorations);
+                foreach (TextDecoration decoration in inline.TextDecorations)
+                    if (!combined.Exists(d => d.Location == decoration.Location))
+                        combined.Add(decoration);
+                style.Decorations = combined;
             }
             return style;
         }
@@ -904,7 +921,7 @@ namespace Acrux.Controls
         void FinishLine(int start, int end, float lineWidth, float lineHeight, float maximumWidth)
         {
             float shift = 0f;
-            HorizontalAlignment alignment = NormalizeHorizontal(TextAlignment);
+            HorizontalAlignment alignment = NormalizeHorizontal(DrawnTextAlignment);
             if (!float.IsPositiveInfinity(maximumWidth) && alignment != HorizontalAlignment.Left)
                 shift = alignment == HorizontalAlignment.Center
                     ? (maximumWidth - lineWidth) * .5f
@@ -914,8 +931,30 @@ namespace Acrux.Controls
                 InlinePiece piece = _pieces[i];
                 RectangleF rect = piece.Rect;
                 rect.X += Math.Max(0f, shift);
-                rect.Y += (lineHeight - rect.Height) * .5f;
+                rect.Y += LineOffset(piece.Style.Baseline, lineHeight, rect.Height);
                 piece.Rect = rect;
+            }
+        }
+
+        // Where a piece rect.Height tall sits in a line lineHeight tall. Glyph boxes share their proportions, so the
+        // baseline lines up with the bottom; superscript sits at the top, subscript a fifth of its height below the
+        // baseline.
+        static float LineOffset(BaselineAlignment? alignment, float lineHeight, float height)
+        {
+            if (!alignment.HasValue)
+                return (lineHeight - height) * .5f;
+            switch (alignment.Value)
+            {
+                case BaselineAlignment.Top:
+                case BaselineAlignment.TextTop:
+                case BaselineAlignment.Superscript:
+                    return 0f;
+                case BaselineAlignment.Center:
+                    return (lineHeight - height) * .5f;
+                case BaselineAlignment.Subscript:
+                    return lineHeight - height + height * .2f;
+                default:
+                    return lineHeight - height;
             }
         }
 

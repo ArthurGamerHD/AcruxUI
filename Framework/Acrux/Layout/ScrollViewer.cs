@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Animation;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
@@ -30,6 +31,61 @@ namespace Acrux.Layout
 
     public sealed class ScrollViewer : Decorator
     {
+        public static readonly StyledProperty<object> ContentProperty =
+            StyledProperty.Register<ScrollViewer, object>(nameof(Content), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<ScrollViewer, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<ScrollViewer, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<ScrollViewer, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        Acrux.Controls.ContentSlot _slot;
+
+        Acrux.Controls.ContentSlot Slot
+        {
+            get { return _slot ?? (_slot = new Acrux.Controls.ContentSlot(this, visual => Child = visual, () => Child)); }
+        }
+
+        /// <summary>ContentControl.Content: a visual, or a value built through ContentTemplate or a DataTemplate up the
+        /// tree. A Child set directly is returned while no Content is set.</summary>
+        public object Content
+        {
+            get { return GetValue(ContentProperty) ?? Child; }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
+
+        void ContentPropertyChanged(IStyledProperty property)
+        {
+            if (property == ContentProperty || property == ContentTemplateProperty)
+                Slot.Changed(GetValue(ContentProperty));
+        }
+
+        void EnsureContent()
+        {
+            object content = GetValue(ContentProperty);
+            if (content != null)
+                Slot.Ensure(content, ContentTemplate);
+        }
+
         const float DEFAULT_SCROLLER_WIDTH_PIXELS = 6f;
         const float MINIMUM_THUMB_PIXELS = 8f;
         const float WHEEL_INERTIA_IMPULSE = 0.12f;
@@ -463,6 +519,7 @@ namespace Acrux.Layout
         protected override void OnPropertyChanged(IStyledProperty property)
         {
             base.OnPropertyChanged(property);
+            ContentPropertyChanged(property);
             if (property == OffsetProperty && !_syncingOffsetProperty)
             {
                 Vector2 value = GetValue(OffsetProperty);
@@ -483,6 +540,7 @@ namespace Acrux.Layout
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            EnsureContent();
             VisualElement child = Child;
             if (child == null)
                 return Vector2.Zero;
@@ -563,6 +621,63 @@ namespace Acrux.Layout
             ArrangeContent(child);
         }
 
+        // Snap points (Horizontal/VerticalSnapPointsType): content that reports them (a StackPanel, directly or through
+        // single-child wrappers) makes a wheel step land on one. Mandatory: the point nearest where the step would go;
+        // MandatorySingle: the next point in the step's direction. Alignment places the point at the viewport's start,
+        // center or end.
+        bool TrySnap(Orientation orientation, SnapPointsType type, SnapPointsAlignment alignment, float current, float target,
+            float direction, float viewport, float max, out float snapped)
+        {
+            snapped = target;
+            if (type == SnapPointsType.None)
+                return false;
+            VisualElement content = Child;
+            IScrollSnapPointsInfo info = null;
+            for (int depth = 0; content != null && depth < 4; depth++)
+            {
+                info = content as IScrollSnapPointsInfo;
+                if (info != null)
+                    break;
+                content = content.VisualChildren.Count == 1 ? content.VisualChildren[0] : null;
+            }
+            if (info == null || Child == null)
+                return false;
+            bool vertical = orientation == Orientation.Vertical;
+            float origin = vertical ? content.Bounds.Y - Child.Bounds.Y : content.Bounds.X - Child.Bounds.X;
+            float shift = alignment == SnapPointsAlignment.Near ? 0f : alignment == SnapPointsAlignment.Center ? viewport * .5f : viewport;
+            var offsets = new List<float>();
+            if (vertical ? info.AreVerticalSnapPointsRegular : info.AreHorizontalSnapPointsRegular)
+            {
+                double first;
+                double interval = info.GetRegularSnapPoints(orientation, alignment, out first);
+                if (interval <= 0d)
+                    return false;
+                for (double point = first; offsets.Count < 10000 && origin + point - shift <= max + interval; point += interval)
+                    offsets.Add(origin + (float)point - shift);
+            }
+            else
+                foreach (double point in info.GetIrregularSnapPoints(orientation, alignment))
+                    offsets.Add(origin + (float)point - shift);
+            float best = float.NaN;
+            for (int i = 0; i < offsets.Count; i++)
+            {
+                float offset = Clamp(offsets[i], 0f, max);
+                if (type == SnapPointsType.MandatorySingle)
+                {
+                    if (direction > 0f ? offset <= current + .5f : offset >= current - .5f)
+                        continue;
+                    if (float.IsNaN(best) || Math.Abs(offset - current) < Math.Abs(best - current))
+                        best = offset;
+                }
+                else if (float.IsNaN(best) || Math.Abs(offset - target) < Math.Abs(best - target))
+                    best = offset;
+            }
+            if (float.IsNaN(best))
+                return false;
+            snapped = best;
+            return true;
+        }
+
         void ScrollTo(float horizontalOffset, float verticalOffset)
         {
             SetOffsets(horizontalOffset, verticalOffset, true);
@@ -641,14 +756,24 @@ namespace Acrux.Layout
             if (CanScrollVertically && MaxVerticalOffset > 0f)
             {
                 float step = Math.Max(1f, SmallChange.Y);
-                ScrollBy(0f, direction * step);
+                float snapped;
+                if (TrySnap(Orientation.Vertical, VerticalSnapPointsType, VerticalSnapPointsAlignment, _verticalOffset,
+                        _verticalOffset + direction * step, direction, ViewportHeight, MaxVerticalOffset, out snapped))
+                    ScrollTo(_horizontalOffset, snapped);
+                else
+                    ScrollBy(0f, direction * step);
                 AddScrollVelocity(Offset - before);
                 return !IsScrollChainingEnabled || (Offset - before).LengthSquared() > 0.0001f;
             }
             if (CanScrollHorizontally && MaxHorizontalOffset > 0f)
             {
                 float step = Math.Max(1f, SmallChange.X);
-                ScrollBy(direction * step, 0f);
+                float snapped;
+                if (TrySnap(Orientation.Horizontal, HorizontalSnapPointsType, HorizontalSnapPointsAlignment, _horizontalOffset,
+                        _horizontalOffset + direction * step, direction, ViewportWidth, MaxHorizontalOffset, out snapped))
+                    ScrollTo(snapped, _verticalOffset);
+                else
+                    ScrollBy(direction * step, 0f);
                 AddScrollVelocity(Offset - before);
                 return !IsScrollChainingEnabled || (Offset - before).LengthSquared() > 0.0001f;
             }
@@ -860,11 +985,16 @@ namespace Acrux.Layout
 
         void ArrangeContent(VisualElement child)
         {
-            child.ArrangeInSlot(new RectangleF(
+            var extent = new RectangleF(
                 _viewportBounds.X - _horizontalOffset,
                 _viewportBounds.Y - _verticalOffset,
                 _extentWidth,
-                _extentHeight));
+                _extentHeight);
+            // Content smaller than the viewport sits where the content alignments say.
+            if (HorizontalContentAlignment == HorizontalAlignment.Stretch && VerticalContentAlignment == VerticalAlignment.Stretch)
+                child.ArrangeInSlot(extent);
+            else
+                Acrux.Controls.ContentSlot.ArrangeAligned(child, extent, Vector4.Zero, HorizontalContentAlignment, VerticalContentAlignment);
         }
 
         static float Clamp(float value, float min, float max)

@@ -10,14 +10,43 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> DragIncrementProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m3());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> KeyboardIncrementProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowsPreviewProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m5());
-        public global::Acrux.Controls.GridResizeDirection ResizeDirection { get { return (global::Acrux.Controls.GridResizeDirection)(__UiBridge_Acrux_Controls_GridSplitter.m6(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m7(Native, (int)(value)); } }
-        public global::Acrux.Controls.GridResizeBehavior ResizeBehavior { get { return (global::Acrux.Controls.GridResizeBehavior)(__UiBridge_Acrux_Controls_GridSplitter.m8(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m9(Native, (int)(value)); } }
-        public float DragIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m10(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m11(Native, value); } }
-        public float KeyboardIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m12(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m13(Native, value); } }
-        public bool ShowsPreview { get { return __UiBridge_Acrux_Controls_GridSplitter.m14(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m15(Native, value); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>> PreviewContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>>.Lazy(() => __UiBridge_Acrux_Controls_GridSplitter.m6());
+        public global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement> PreviewContent { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>>(__UiBridge_Acrux_Controls_GridSplitter.m7(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m8(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_ITemplate_T_.Export<global::Acrux.Core.VisualElement>(value)); } }
+        public global::Acrux.Controls.GridResizeDirection ResizeDirection { get { return (global::Acrux.Controls.GridResizeDirection)(__UiBridge_Acrux_Controls_GridSplitter.m9(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m10(Native, (int)(value)); } }
+        public global::Acrux.Controls.GridResizeBehavior ResizeBehavior { get { return (global::Acrux.Controls.GridResizeBehavior)(__UiBridge_Acrux_Controls_GridSplitter.m11(Native)); } set { __UiBridge_Acrux_Controls_GridSplitter.m12(Native, (int)(value)); } }
+        public float DragIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m13(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m14(Native, value); } }
+        public float KeyboardIncrement { get { return __UiBridge_Acrux_Controls_GridSplitter.m15(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m16(Native, value); } }
+        public bool ShowsPreview { get { return __UiBridge_Acrux_Controls_GridSplitter.m17(Native); } set { __UiBridge_Acrux_Controls_GridSplitter.m18(Native, value); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragStartedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragStartedEvent { get { return __field_DragStartedEvent ?? (__field_DragStartedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_GridSplitter.m19(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragDeltaEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragDeltaEvent { get { return __field_DragDeltaEvent ?? (__field_DragDeltaEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_GridSplitter.m20(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> __field_DragCompletedEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs> DragCompletedEvent { get { return __field_DragCompletedEvent ?? (__field_DragCompletedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>>(__UiBridge_Acrux_Controls_GridSplitter.m21(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Interactivity.VectorEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragStarted;
+        bool __event_DragStarted_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragStarted
+        {
+            add { __event_DragStarted += value; if (!__event_DragStarted_subscribed && __UiBridge_Acrux_Controls_GridSplitter.m22 != null) { __event_DragStarted_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d116 => __d116 == null ? null : new global::System.Action<object, object>((__p116_0, __p116_1) => __d116(global::Acrux.Toolkit.Ui.FromWire(__p116_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p116_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragStarted; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_GridSplitter.m22(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragStarted == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragStarted -= value; }
+        }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragDelta;
+        bool __event_DragDelta_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragDelta
+        {
+            add { __event_DragDelta += value; if (!__event_DragDelta_subscribed && __UiBridge_Acrux_Controls_GridSplitter.m23 != null) { __event_DragDelta_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d118 => __d118 == null ? null : new global::System.Action<object, object>((__p118_0, __p118_1) => __d118(global::Acrux.Toolkit.Ui.FromWire(__p118_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p118_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragDelta; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_GridSplitter.m23(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragDelta == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragDelta -= value; }
+        }
+        global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> __event_DragCompleted;
+        bool __event_DragCompleted_subscribed;
+        public event global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs> DragCompleted
+        {
+            add { __event_DragCompleted += value; if (!__event_DragCompleted_subscribed && __UiBridge_Acrux_Controls_GridSplitter.m24 != null) { __event_DragCompleted_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>, global::System.Action<object, object>>)(__d120 => __d120 == null ? null : new global::System.Action<object, object>((__p120_0, __p120_1) => __d120(global::Acrux.Toolkit.Ui.FromWire(__p120_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.VectorEventArgs>(__p120_1)))))(new global::System.Action<object, global::Acrux.Interactivity.VectorEventArgs>((__a0, __a1) => { var __h = __event_DragCompleted; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_GridSplitter.m24(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DragCompleted == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_DragCompleted -= value; }
+        }
         public GridSplitter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_GridSplitter.m16());
+            __AttachNative(__UiBridge_Acrux_Controls_GridSplitter.m25());
         }
     }
     internal static class __UiBridge_Acrux_Controls_GridSplitter
@@ -28,17 +57,26 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m3;
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
-        internal static global::System.Func<object, int> m6;
-        internal static global::System.Action<object, int> m7;
-        internal static global::System.Func<object, int> m8;
-        internal static global::System.Action<object, int> m9;
-        internal static global::System.Func<object, float> m10;
-        internal static global::System.Action<object, float> m11;
-        internal static global::System.Func<object, float> m12;
-        internal static global::System.Action<object, float> m13;
-        internal static global::System.Func<object, bool> m14;
-        internal static global::System.Action<object, bool> m15;
-        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object, object> m7;
+        internal static global::System.Action<object, object> m8;
+        internal static global::System.Func<object, int> m9;
+        internal static global::System.Action<object, int> m10;
+        internal static global::System.Func<object, int> m11;
+        internal static global::System.Action<object, int> m12;
+        internal static global::System.Func<object, float> m13;
+        internal static global::System.Action<object, float> m14;
+        internal static global::System.Func<object, float> m15;
+        internal static global::System.Action<object, float> m16;
+        internal static global::System.Func<object, bool> m17;
+        internal static global::System.Action<object, bool> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object> m21;
+        internal static global::System.Action<object, global::System.Action<object, object>> m22;
+        internal static global::System.Action<object, global::System.Action<object, object>> m23;
+        internal static global::System.Action<object, global::System.Action<object, object>> m24;
+        internal static global::System.Func<object> m25;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_BackgroundProperty");
@@ -47,17 +85,26 @@ namespace Acrux.Controls
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_DragIncrementProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_KeyboardIncrementProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_ShowsPreviewProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeDirection");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeDirection");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeBehavior");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeBehavior");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_DragIncrement");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_DragIncrement");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_KeyboardIncrement");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_KeyboardIncrement");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.GridSplitter.get_ShowsPreview");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.GridSplitter.set_ShowsPreview");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.ctor()");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_PreviewContentProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.GridSplitter.get_PreviewContent");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.GridSplitter.set_PreviewContent");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeDirection");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeDirection");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.GridSplitter.get_ResizeBehavior");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.GridSplitter.set_ResizeBehavior");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_DragIncrement");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_DragIncrement");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.GridSplitter.get_KeyboardIncrement");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.GridSplitter.set_KeyboardIncrement");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.GridSplitter.get_ShowsPreview");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.GridSplitter.set_ShowsPreview");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_DragStartedEvent");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_DragDeltaEvent");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.field_DragCompletedEvent");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.GridSplitter.add_DragStarted");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.GridSplitter.add_DragDelta");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.GridSplitter.add_DragCompleted");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.GridSplitter.ctor()");
         }
     }
 }

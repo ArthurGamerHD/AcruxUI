@@ -5,6 +5,8 @@ namespace Acrux.Controls.Documents
     {
         Underline = 0,
         Strikethrough = 1,
+        Overline = 2,
+        Baseline = 3,
     }
 }
 

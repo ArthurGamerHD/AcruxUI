@@ -100,6 +100,39 @@ namespace Acrux.Controls
         /// <summary>TextBox.WatermarkForeground: the same property as <see cref="PlaceholderForegroundProperty"/>.</summary>
         public static readonly StyledProperty<Color> WatermarkForegroundProperty =
             StyledProperty.Alias(PlaceholderForegroundProperty, "WatermarkForeground");
+        /// <summary>TextBox.UseFloatingPlaceholder: while there is text, the placeholder shows small above it.</summary>
+        public static readonly StyledProperty<bool> UseFloatingPlaceholderProperty =
+            StyledProperty.Register<TextBox, bool>(nameof(UseFloatingPlaceholder), false, UiInvalidation.Measure);
+        /// <summary>TextBox.UseFloatingWatermark: Avalonia's former name of <see cref="UseFloatingPlaceholderProperty"/>.</summary>
+        public static readonly StyledProperty<bool> UseFloatingWatermarkProperty =
+            StyledProperty.Alias(UseFloatingPlaceholderProperty, "UseFloatingWatermark");
+
+        public bool UseFloatingPlaceholder
+        {
+            get { return GetValue(UseFloatingPlaceholderProperty); }
+            set { SetValue(UseFloatingPlaceholderProperty, value); }
+        }
+
+        /// <summary>TextBox.UseFloatingWatermark: the same as <see cref="UseFloatingPlaceholder"/>.</summary>
+        public bool UseFloatingWatermark
+        {
+            get { return UseFloatingPlaceholder; }
+            set { UseFloatingPlaceholder = value; }
+        }
+
+        // The floating placeholder's scale and the strip it takes above the box (none while it is off).
+        float FloatingScale => FontSize * 0.75f;
+
+        float FloatingHeight
+        {
+            get
+            {
+                if (!UseFloatingPlaceholder || TextMetrics == null)
+                    return 0f;
+                return TextMetrics.Measure("White", "X", FloatingScale).Y;
+            }
+        }
+
         public static readonly StyledProperty<bool> IsReadOnlyProperty =
             StyledProperty.Register<TextBox, bool>(nameof(IsReadOnly), false, UiInvalidation.Render);
         public static readonly StyledProperty<bool> AcceptsTabProperty =
@@ -776,6 +809,7 @@ namespace Acrux.Controls
                     lines = Math.Min(lines, Math.Max(MaxLines, Math.Max(1, MinLines)));
                 height += (lines - 1) * _presenter.ActualLineHeight;
             }
+            height += FloatingHeight;
             return new Vector2(
                 Math.Min(availableSize.X, 260f),
                 Math.Min(availableSize.Y, height));
@@ -785,13 +819,18 @@ namespace Acrux.Controls
 
         protected override void ArrangeChildren(RectangleF bounds)
         {
-            ArrangeTemplate(bounds);
+            float floating = FloatingHeight;
+            ArrangeTemplate(floating <= 0f ? bounds
+                : new RectangleF(bounds.X, bounds.Y + floating, bounds.Width, Math.Max(0f, bounds.Height - floating)));
         }
 
         protected override void DrawSelf(RenderContext context)
         {
             if (_presenter == null || _scroller == null)
                 return;
+            if (UseFloatingPlaceholder && Text.Length > 0 && !string.IsNullOrEmpty(PlaceholderText))
+                context.Text(PlaceholderText, new Vector2(Bounds.X + Math.Max(0f, Padding.X), Bounds.Y), FloatingScale,
+                    PlaceholderForeground);
             bool showPlaceholder = Text.Length == 0 && !IsFocused;
             PreparePresenter(showPlaceholder ? PlaceholderText : Text);
             _presenter.AlignmentWidth = _scroller.ViewportBounds.Width;
@@ -810,6 +849,7 @@ namespace Acrux.Controls
             _presenter.SelectionBrush = SelectionBrush;
             _presenter.SelectionForegroundBrush = SelectionForegroundBrush;
             _presenter.CaretBrush = CaretBrush;
+            _presenter.CaretBlinkInterval = CaretBlinkInterval;
 
             _scroller.RefreshContentLayout();
             if (IsFocused)

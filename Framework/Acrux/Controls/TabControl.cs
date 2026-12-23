@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using Acrux.Animation;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Media;
 using Acrux.Rendering;
@@ -140,6 +142,108 @@ namespace Acrux.Controls
             set { SelectedIndex = value == null ? -1 : IndexOfItem(value); }
         }
 
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<TabControl, object>(nameof(SelectedValue), null);
+        public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
+            RoutedEvent.Register<TabControl, SelectionChangedEventArgs>(nameof(SelectionChanged), RoutingStrategies.Bubble);
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
+
+        /// <summary>The selected item changed (by the user or by code).</summary>
+        public event Action<object, SelectionChangedEventArgs> SelectionChanged;
+
+        object _reportedItem;
+        bool _syncingValue;
+
+        // After SelectedIndex changed: SelectedValue follows, and SelectionChanged reports the change.
+        void SelectedIndexChanged()
+        {
+            int index = SelectedIndex;
+            object item = index >= 0 && index < ItemCount ? GetItemAt(index) : null;
+            _syncingValue = true;
+            try { SetValue(SelectedValueProperty, item); }
+            finally { _syncingValue = false; }
+            object previous = _reportedItem;
+            if (ReferenceEquals(previous, item) || Equals(previous, item))
+                return;
+            _reportedItem = item;
+            var e = new SelectionChangedEventArgs(SelectionChangedEvent,
+                previous == null ? new object[0] : new[] { previous }, item == null ? new object[0] : new[] { item }) { Source = this };
+            Action<object, SelectionChangedEventArgs> handler = SelectionChanged;
+            if (handler != null)
+                handler(this, e);
+            SelectionChangedEvent.RaiseClassHandlers(this, e);
+        }
+
+        void SelectedValueChanged()
+        {
+            if (_syncingValue)
+                return;
+            int index = IndexOfItem(SelectedValue);
+            if (index >= 0 || SelectedValue == null)
+                SelectedIndex = index;
+            SelectedIndexChanged();
+        }
+
+        public static readonly StyledProperty<bool> WrapSelectionProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(WrapSelection), false);
+        public static readonly StyledProperty<bool> AutoScrollToSelectedItemProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(AutoScrollToSelectedItem), true);
+
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<TabControl, bool>(nameof(IsTextSearchEnabled), false);
+
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>SelectingItemsControl.IsTextSearchEnabled: typing on a focused tab selects the next tab whose
+        /// header starts with the typed text (off by default, as Avalonia).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        // From a focused tab: the typed characters, for text search. True when they selected a tab.
+        internal bool SearchText(IEnumerable<char> typed)
+        {
+            if (!IsTextSearchEnabled || ItemCount == 0)
+                return false;
+            int found = _textSearch.Find(typed, ItemCount, i =>
+            {
+                var tab = GetContainerAt(i) as TabItem;
+                object header = tab != null ? tab.Header : GetItemAt(i);
+                var text = header as TextBlock;
+                return text != null ? text.Text : header == null ? null : header.ToString();
+            });
+            if (found < 0)
+                return false;
+            SelectedIndex = found;
+            VisualElement container = GetContainerAt(found);
+            if (container != null)
+                container.Focus();
+            return true;
+        }
+
+        /// <summary>Whether the arrow keys go round from the last tab to the first, and back.</summary>
+        public bool WrapSelection
+        {
+            get { return GetValue(WrapSelectionProperty); }
+            set { SetValue(WrapSelectionProperty, value); }
+        }
+
+        /// <summary>Whether the tab strip scrolls to show a newly selected tab (true, as Avalonia).</summary>
+        public bool AutoScrollToSelectedItem
+        {
+            get { return GetValue(AutoScrollToSelectedItemProperty); }
+            set { SetValue(AutoScrollToSelectedItemProperty, value); }
+        }
+
         public object SelectedContent => _selectedContent;
 
         public IDataTemplate ContentTemplate
@@ -219,7 +323,10 @@ namespace Acrux.Controls
             if (index != SelectedIndex)
                 SelectedIndex = index;
             else
+            {
                 SynchronizeSelection();
+                SelectedIndexChanged();
+            }
         }
 
         protected override void OnPropertyChanged(IStyledProperty property)
@@ -227,10 +334,13 @@ namespace Acrux.Controls
             base.OnPropertyChanged(property);
             if (property == SelectedIndexProperty)
             {
-                _bringSelectedIntoView = true;
+                _bringSelectedIntoView = AutoScrollToSelectedItem;
                 SynchronizeSelection();
                 Invalidate(UiInvalidation.Arrange);
+                SelectedIndexChanged();
             }
+            else if (property == SelectedValueProperty)
+                SelectedValueChanged();
             else if (property == ContentTemplateProperty)
                 SynchronizeSelection();
             else if (property == TabStripPlacementProperty)
@@ -270,6 +380,13 @@ namespace Acrux.Controls
             Invalidate(UiInvalidation.Measure);
         }
 
+        // A tab's Content or ContentTemplate changed: the shown page follows if it is the selected tab's.
+        internal void TabContentChanged(TabItem tab)
+        {
+            if (tab.IsSelected)
+                SynchronizeSelection();
+        }
+
         internal void Select(TabItem tab)
         {
             for (int i = 0; i < ItemCount; i++)
@@ -282,8 +399,11 @@ namespace Acrux.Controls
 
         internal void MoveSelection(int direction)
         {
-            if (ItemCount > 0)
-                SelectedIndex = Math.Max(0, Math.Min(ItemCount - 1, SelectedIndex + direction));
+            int count = ItemCount;
+            if (count <= 0)
+                return;
+            int next = SelectedIndex + direction;
+            SelectedIndex = WrapSelection ? (next % count + count) % count : Math.Max(0, Math.Min(count - 1, next));
         }
 
         // Scrolls just far enough to fully show the next tab cut off on that side.
@@ -335,8 +455,11 @@ namespace Acrux.Controls
                     tab.IsSelected = i == selected;
             }
 
-            object content = selected >= 0 && selected < ItemCount ? GetItemAt(selected) : null;
-            IDataTemplate template = ContentTemplate;
+            TabItem selectedTab = selected >= 0 && selected < ItemCount ? GetContainerAt(selected) as TabItem : null;
+            object content = selectedTab != null ? selectedTab.Content
+                : selected >= 0 && selected < ItemCount ? GetItemAt(selected) : null;
+            // The tab's own ContentTemplate comes first, as Avalonia's SelectedContentTemplate.
+            IDataTemplate template = (selectedTab != null ? selectedTab.ContentTemplate : null) ?? ContentTemplate;
             if (ReferenceEquals(content, _selectedContent) && ReferenceEquals(template, _appliedContentTemplate) &&
                 (content == null) == (_contentHost.Content == null))
                 return;
@@ -611,6 +734,33 @@ namespace Acrux.Controls
             StyledProperty.Register<TabItem, object>(nameof(Icon), null, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> IconTemplateProperty =
             StyledProperty.Register<TabItem, IDataTemplate>(nameof(IconTemplate), null, UiInvalidation.Measure);
+        /// <summary>ContentControl.ContentTemplate: builds this tab's page, before the TabControl's ContentTemplate.</summary>
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<TabItem, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.None);
+        /// <summary>Where the header sits across the tab (Stretch: the theme's layout).</summary>
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<TabItem, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        /// <summary>Where the header sits down the tab (Stretch: the theme's layout).</summary>
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<TabItem, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
 
         object _header;
         VisualElement _headerVisual;
@@ -702,7 +852,21 @@ namespace Acrux.Controls
             _iconPresenter.Visible = Icon != null;
         }
 
-        public object Content { get; set; }
+        object _content;
+
+        /// <summary>The tab's page: its item by default; shown (through ContentTemplate) while the tab is selected.</summary>
+        public object Content
+        {
+            get { return _content; }
+            set
+            {
+                if (ReferenceEquals(_content, value))
+                    return;
+                _content = value;
+                if (Owner != null)
+                    Owner.TabContentChanged(this);
+            }
+        }
 
         public bool IsSelected
         {
@@ -786,6 +950,8 @@ namespace Acrux.Controls
                 ApplyHeader();
             else if (property == IconProperty || property == IconTemplateProperty)
                 ApplyIcon();
+            else if (property == ContentTemplateProperty && Owner != null)
+                Owner.TabContentChanged(this);
         }
 
         void ApplyFontSize()
@@ -801,9 +967,12 @@ namespace Acrux.Controls
             if (_headerVisual != null && ReferenceEquals(_headerVisual.Parent, this))
             {
                 Vector4 padding = Padding;
-                _headerVisual.ArrangeInSlot(new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
-                    Math.Max(0f, bounds.Width - padding.X - padding.Z),
-                    Math.Max(0f, bounds.Height - padding.Y - padding.W)));
+                if (HorizontalContentAlignment != HorizontalAlignment.Stretch || VerticalContentAlignment != VerticalAlignment.Stretch)
+                    ContentSlot.ArrangeAligned(_headerVisual, bounds, padding, HorizontalContentAlignment, VerticalContentAlignment);
+                else
+                    _headerVisual.ArrangeInSlot(new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
+                        Math.Max(0f, bounds.Width - padding.X - padding.Z),
+                        Math.Max(0f, bounds.Height - padding.Y - padding.W)));
             }
         }
 
@@ -828,6 +997,8 @@ namespace Acrux.Controls
         internal override void KeyboardInput(IInputSource input)
         {
             if (input == null || Owner == null)
+                return;
+            if (Owner.SearchText(input.TextInput))
                 return;
             if (input.IsNewKeyPressed(Key.Enter) || input.IsNewKeyPressed(Key.Space))
                 Owner.Select(this);

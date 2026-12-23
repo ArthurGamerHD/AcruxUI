@@ -8,19 +8,21 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> OnContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> OffContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> OnContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch.m3());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Animation.Transitions> KnobTransitionsProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Animation.Transitions>.Lazy(() => __UiBridge_Acrux_Controls_ToggleSwitch.m4());
+        public global::Acrux.Animation.Transitions KnobTransitions { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Animation.Transitions>(__UiBridge_Acrux_Controls_ToggleSwitch.m5(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m6(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public ToggleSwitch() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ToggleSwitch.m9());
+            __AttachNative(__UiBridge_Acrux_Controls_ToggleSwitch.m12());
         }
         public ToggleSwitch(global::System.Func<bool> @getState, global::System.Action<bool> @valueChanged) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ToggleSwitch.m10(@getState, @valueChanged));
+            __AttachNative(__UiBridge_Acrux_Controls_ToggleSwitch.m13(@getState, @valueChanged));
         }
-        public object OffContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToggleSwitch.m11(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m12(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public object OnContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToggleSwitch.m13(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m14(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public global::Acrux.Styling.IDataTemplate OffContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToggleSwitch.m15(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m16(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public global::Acrux.Styling.IDataTemplate OnContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToggleSwitch.m17(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m18(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public void SetValue(bool @value, bool @notify = false)  { __UiBridge_Acrux_Controls_ToggleSwitch.m37(Native, @value, @notify); }
+        public object OffContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToggleSwitch.m14(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m15(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object OnContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToggleSwitch.m16(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m17(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate OffContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToggleSwitch.m18(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m19(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Styling.IDataTemplate OnContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToggleSwitch.m20(Native)); } set { __UiBridge_Acrux_Controls_ToggleSwitch.m21(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public void SetValue(bool @value, bool @notify = false)  { __UiBridge_Acrux_Controls_ToggleSwitch.m40(Native, @value, @notify); }
     }
     internal static class __UiBridge_Acrux_Controls_ToggleSwitch
     {
@@ -28,34 +30,40 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m3;
-        internal static global::System.Func<object> m9;
-        internal static global::System.Func<global::System.Func<bool>, global::System.Action<bool>, object> m10;
-        internal static global::System.Func<object, object> m11;
-        internal static global::System.Action<object, object> m12;
-        internal static global::System.Func<object, object> m13;
-        internal static global::System.Action<object, object> m14;
-        internal static global::System.Func<object, object> m15;
-        internal static global::System.Action<object, object> m16;
-        internal static global::System.Func<object, object> m17;
-        internal static global::System.Action<object, object> m18;
-        internal static global::System.Action<object, bool, bool> m37;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object, object> m5;
+        internal static global::System.Action<object, object> m6;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<global::System.Func<bool>, global::System.Action<bool>, object> m13;
+        internal static global::System.Func<object, object> m14;
+        internal static global::System.Action<object, object> m15;
+        internal static global::System.Func<object, object> m16;
+        internal static global::System.Action<object, object> m17;
+        internal static global::System.Func<object, object> m18;
+        internal static global::System.Action<object, object> m19;
+        internal static global::System.Func<object, object> m20;
+        internal static global::System.Action<object, object> m21;
+        internal static global::System.Action<object, bool, bool> m40;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_OffContentProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_OnContentProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_OffContentTemplateProperty");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_OnContentTemplateProperty");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.ctor()");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Func<bool>, global::System.Action<bool>, object>>(api, "Acrux.Controls.ToggleSwitch.ctor(global::System.Func<bool>,global::System.Action<bool>)");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OffContent");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OffContent");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OnContent");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OnContent");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OffContentTemplate");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OffContentTemplate");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OnContentTemplate");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OnContentTemplate");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool, bool>>(api, "Acrux.Controls.ToggleSwitch.SetValue`0(bool,bool)");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.field_KnobTransitionsProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_KnobTransitions");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_KnobTransitions");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToggleSwitch.ctor()");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Func<bool>, global::System.Action<bool>, object>>(api, "Acrux.Controls.ToggleSwitch.ctor(global::System.Func<bool>,global::System.Action<bool>)");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OffContent");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OffContent");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OnContent");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OnContent");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OffContentTemplate");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OffContentTemplate");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToggleSwitch.get_OnContentTemplate");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToggleSwitch.set_OnContentTemplate");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool, bool>>(api, "Acrux.Controls.ToggleSwitch.SetValue`0(bool,bool)");
         }
     }
 }

@@ -5,24 +5,77 @@ namespace Acrux.Controls
     {
         internal Label(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> TargetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Label.m0());
-        public global::Acrux.Core.VisualElement Target { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Label.m1(Native)); } set { __UiBridge_Acrux_Controls_Label.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_Label.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_Label.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_Label.m3());
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Label.m4(Native)); } set { __UiBridge_Acrux_Controls_Label.m5(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_Label.m6(Native)); } set { __UiBridge_Acrux_Controls_Label.m7(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_Label.m8(Native)); } set { __UiBridge_Acrux_Controls_Label.m9(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_Label.m10(Native)); } set { __UiBridge_Acrux_Controls_Label.m11(Native, (int)(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_Label.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Label.m13());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> CornerRadiusProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_Label.m14());
+        public global::VRageMath.Color BorderBrush { get { return __UiBridge_Acrux_Controls_Label.m15(Native); } set { __UiBridge_Acrux_Controls_Label.m16(Native, value); } }
+        public global::VRageMath.Vector4 BorderThickness { get { return __UiBridge_Acrux_Controls_Label.m17(Native); } set { __UiBridge_Acrux_Controls_Label.m18(Native, value); } }
+        public global::VRageMath.Vector4 CornerRadius { get { return __UiBridge_Acrux_Controls_Label.m19(Native); } set { __UiBridge_Acrux_Controls_Label.m20(Native, value); } }
+        public global::Acrux.Core.VisualElement Target { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Label.m21(Native)); } set { __UiBridge_Acrux_Controls_Label.m22(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         public Label() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Label.m3());
+            __AttachNative(__UiBridge_Acrux_Controls_Label.m23());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Label
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object, object> m1;
-        internal static global::System.Action<object, object> m2;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m3;
+        internal static global::System.Func<object, object> m4;
+        internal static global::System.Action<object, object> m5;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, int> m8;
+        internal static global::System.Action<object, int> m9;
+        internal static global::System.Func<object, int> m10;
+        internal static global::System.Action<object, int> m11;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object, global::VRageMath.Color> m15;
+        internal static global::System.Action<object, global::VRageMath.Color> m16;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m17;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m18;
+        internal static global::System.Func<object, global::VRageMath.Vector4> m19;
+        internal static global::System.Action<object, global::VRageMath.Vector4> m20;
+        internal static global::System.Func<object, object> m21;
+        internal static global::System.Action<object, object> m22;
+        internal static global::System.Func<object> m23;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_TargetProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Label.get_Target");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Label.set_Target");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.ctor()");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_ContentTemplateProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_HorizontalContentAlignmentProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_VerticalContentAlignmentProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Label.get_Content");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Label.set_Content");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Label.get_ContentTemplate");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Label.set_ContentTemplate");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Label.get_HorizontalContentAlignment");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Label.set_HorizontalContentAlignment");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Label.get_VerticalContentAlignment");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Label.set_VerticalContentAlignment");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_BorderBrushProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_BorderThicknessProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.field_CornerRadiusProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.Label.get_BorderBrush");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.Label.set_BorderBrush");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Label.get_BorderThickness");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Label.set_BorderThickness");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Label.get_CornerRadius");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.Label.set_CornerRadius");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Label.get_Target");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Label.set_Target");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Label.ctor()");
         }
     }
 }

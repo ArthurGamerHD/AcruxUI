@@ -44,6 +44,36 @@ static partial class Program
         MultilineTextBoxChecks();
         TextBoxClipboardChecks();
         TextBoxCaretAndAlignmentChecks();
+        AlignmentAndTemplateAppliedChecks();
+        ButtonContentTemplateChecks();
+        UserControlContentChecks();
+        ToolTipContentChecks();
+        ItemAndScrollContentChecks();
+        TabItemContentChecks();
+        LabelContentChecks();
+        SelectedValueChecks();
+        TextSearchChecks();
+        ContentPresenterTextChecks();
+        VirtualizingStackPanelChecks();
+        TransitionsChecks();
+        KnobTransitionsChecks();
+        MenuItemsSourceChecks();
+        FloatingPlaceholderChecks();
+        TextDecorationStrokeChecks();
+        MenuChromeChecks();
+        InlineElementChecks();
+        TextPresenterChecks();
+        FocusAdornerChecks();
+        CustomPlacementChecks();
+        AccessKeyChecks();
+        ComboBoxItemsPanelChecks();
+        MenuItemsPanelChecks();
+        HoldingChecks();
+        FocusChangingChecks();
+        SnapPointsChecks();
+        WindowSizeChecks();
+        LabelBorderChecks();
+        ListBoxScrollChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -522,6 +552,756 @@ static partial class Program
             "VerticalContentAlignment=Bottom puts the lines at the bottom of a tall box");
     }
 
+    // TileBrush.AlignmentX/Y and TemplatedControl.TemplateApplied / ApplyTemplate.
+    static void AlignmentAndTemplateAppliedChecks()
+    {
+        var previousSize = T.Lcd.LcdTextureResolver.TextureSize;
+        T.Lcd.LcdTextureResolver.TextureSize = name => new Vector2(20, 20);
+        List<MySprite> sprites;
+        try
+        {
+            var brush = new T.Styling.ImageBrush("SquareSimple") { Stretch = T.Styling.Stretch.None,
+                AlignmentX = T.Styling.AlignmentX.Right, AlignmentY = T.Styling.AlignmentY.Top };
+            sprites = Frame(new T.Controls.Border { Width = 100, Height = 60, Background = brush });
+        }
+        finally
+        {
+            T.Lcd.LcdTextureResolver.TextureSize = previousSize;
+        }
+        MySprite image = sprites.LastOrDefault(sp => sp.Type == SpriteType.TEXTURE);
+        Check(image.Position.HasValue && Math.Abs(image.Position.Value.X - 90f) < 1f && Math.Abs(image.Position.Value.Y - 10f) < 1f,
+            "ImageBrush AlignmentX=Right, AlignmentY=Top place an unstretched image at the top right (" + image.Position + ")");
+
+        var button = new T.Controls.Button { Content = "x" };
+        object found = null;
+        button.TemplateApplied += (sender, e) => found = e.NameScope.Find("PART_Chrome");
+        button.ApplyTemplate();
+        Check(found != null && ReferenceEquals(found, button.GetTemplateChild("PART_Chrome")),
+            "ApplyTemplate builds the template and TemplateApplied finds its named parts");
+    }
+
+    // ContentTemplate on the Button family; value content and DataTemplates up the tree.
+    static void ButtonContentTemplateChecks()
+    {
+        var templated = new T.Controls.Button { Content = 5,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "item " + value }) };
+        var plain = new T.Controls.Button { Content = "plain" };
+        var matched = new T.Controls.CheckBox { Content = 2.5 };
+        var panel = new T.Layout.StackPanel();
+        panel.DataTemplates.Add(new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "double " + value }, value => value is double));
+        panel.Add(templated);
+        panel.Add(plain);
+        panel.Add(matched);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "item 5") && Equals(templated.Content, 5),
+            "Button.ContentTemplate builds the view of a value Content, which Content still returns");
+        Check(sprites.Any(sp => sp.Data == "plain"), "a string Content without a template is still drawn as text");
+        Check(sprites.Any(sp => sp.Data == "double 2.5"), "a value Content is built through a matching DataTemplate up the tree");
+        templated.ContentTemplate = null;
+        sprites.Clear();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "5") && !sprites.Any(sp => sp.Data == "item 5"),
+            "clearing ContentTemplate shows the value as text again");
+    }
+
+    // UserControl and Window: a value Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void UserControlContentChecks()
+    {
+        var view = new T.Controls.UserControl { Content = "vm",
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "view of " + value }) };
+        var sprites = Frame(view);
+        Check(sprites.Any(sp => sp.Data == "view of vm") && Equals(view.Content, "vm"), "UserControl builds a value Content through ContentTemplate");
+
+        var child = new T.Controls.Border { Width = 20, Height = 10 };
+        var aligned = new T.Controls.UserControl { Content = child, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Bottom };
+        Host(aligned, 100, 50);
+        Check(Math.Abs(child.Bounds.Right - 100f) < .5f && Math.Abs(child.Bounds.Bottom - 50f) < .5f && Math.Abs(child.Bounds.Width - 20f) < .5f,
+            "UserControl content alignment puts its content at the bottom right (" + child.Bounds + ")");
+
+        var legacy = new T.Controls.UserControl();
+        var direct = new T.Controls.Border();
+        legacy.Child = direct;
+        Check(ReferenceEquals(legacy.Content, direct), "a Child set directly is still the UserControl's Content");
+    }
+
+    // ToolTip: ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void ToolTipContentChecks()
+    {
+        var tip = new T.Controls.ToolTip { Content = 42,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "tip " + value }) };
+        var sprites = Frame(tip);
+        Check(sprites.Any(sp => sp.Data == "tip 42"), "ToolTip.ContentTemplate builds the view of a value Content");
+        tip.ContentTemplate = null;
+        sprites = Frame(tip);
+        Check(sprites.Any(sp => sp.Data == "42"), "without a template the value is shown as text");
+        var box = new T.Controls.Border { Width = 10, Height = 10 };
+        var aligned = new T.Controls.ToolTip { Content = box, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right, Width = 80 };
+        Host(aligned, 100, 100);
+        Check(box.Bounds.Width < 11f && box.Bounds.Right > 60f, "ToolTip.HorizontalContentAlignment=Right puts the content at the right (" + box.Bounds + ")");
+    }
+
+    // ListBoxItem and ScrollViewer: Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void ItemAndScrollContentChecks()
+    {
+        var item = new T.Controls.ListBoxItem { Content = 3,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "row " + value }) };
+        Check(Frame(item).Any(sp => sp.Data == "row 3") && Equals(item.Content, 3), "ListBoxItem builds a value Content through ContentTemplate");
+
+        var inner = new T.Controls.Border { Width = 20, Height = 10 };
+        var scroll = new T.Layout.ScrollViewer { Content = inner, HorizontalContentAlignment = T.Core.HorizontalAlignment.Center,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Center };
+        Host(scroll, 100, 50);
+        Check(ReferenceEquals(scroll.Child, inner) && Math.Abs(inner.Bounds.Center.X - 50f) < 1f && Math.Abs(inner.Bounds.Center.Y - 25f) < 1f,
+            "ScrollViewer.Content is its child, centered by the content alignments (" + inner.Bounds + ")");
+        var text = new T.Layout.ScrollViewer { Content = "words" };
+        Check(Frame(text).Any(sp => sp.Data == "words"), "a ScrollViewer shows a text Content");
+    }
+
+    // TabItem: ContentTemplate (before the TabControl's), Content, header alignment.
+    static void TabItemContentChecks()
+    {
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "a", "b" },
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "page " + value }) };
+        var host = Host(tabs, 200, 100);
+        var first = (T.Controls.TabItem)tabs.GetContainerAt(0);
+        first.ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "own " + value });
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "own a") && !sprites.Any(sp => sp.Data == "page a"),
+            "a TabItem's ContentTemplate builds its page before the TabControl's");
+        first.Content = "changed";
+        sprites.Clear();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "own changed"), "setting the selected TabItem's Content shows it");
+
+        var tab = new T.Controls.TabItem { Header = "hd", Width = 100, Height = 30, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        sprites = Frame(tab);
+        MySprite header = sprites.FirstOrDefault(sp => sp.Data == "hd");
+        Check(header.Data != null && header.Position.Value.X > 60f, "TabItem.HorizontalContentAlignment=Right puts the header at the right (" + header.Position + ")");
+    }
+
+    // Label: Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void LabelContentChecks()
+    {
+        var label = new T.Controls.Label { Content = "Name:", Width = 100, Height = 20 };
+        Check(label.Text == "Name:" && Equals(label.Content, "Name:"), "Label.Content text is the label's text");
+        var templated = new T.Controls.Label { Content = 9, Width = 100, Height = 20,
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "nine " + value }) };
+        Check(Frame(templated).Any(sp => sp.Data == "nine 9"), "Label.ContentTemplate builds the view of a value Content");
+        var right = new T.Controls.Label { Content = "r", Width = 100, Height = 20, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        MySprite drawn = Frame(right).FirstOrDefault(sp => sp.Data == "r");
+        Check(drawn.Data != null && drawn.Position.Value.X > 80f, "Label.HorizontalContentAlignment=Right puts the text at the right (" + drawn.Position + ")");
+        var legacy = new T.Controls.Label { Text = "old" };
+        Check(Equals(legacy.Content, "old"), "a Label's Text set on its own is its Content");
+    }
+
+    // SelectedValue on ListBox, ComboBox, TabControl, Carousel; SelectionChanged and SelectedItem on Carousel/TabControl;
+    // TabControl.WrapSelection.
+    static void SelectedValueChecks()
+    {
+        var items = new List<object> { "a", "b", "c" };
+        var list = new T.Controls.ListBox { ItemsSource = items };
+        Host(list, 100, 100);
+        list.SelectedValue = "b";
+        Check(Equals(list.SelectedItem, "b"), "ListBox.SelectedValue selects the item equal to it");
+        list.SelectedIndex = 2;
+        Check(Equals(list.SelectedValue, "c"), "ListBox.SelectedValue follows the selection");
+
+        var combo = new T.Controls.ComboBox { ItemsSource = items };
+        Host(combo, 100, 100);
+        combo.SelectedValue = "c";
+        Check(combo.SelectedIndex == 2, "ComboBox.SelectedValue selects the item equal to it");
+        combo.SelectedIndex = 0;
+        Check(Equals(combo.SelectedValue, "a"), "ComboBox.SelectedValue follows the selection");
+
+        var tabs = new T.Controls.TabControl { ItemsSource = items };
+        var changes = new List<string>();
+        tabs.SelectionChanged += (o, e) => changes.Add(string.Join("", e.RemovedItems) + ">" + string.Join("", e.AddedItems));
+        var tabsHost = Host(tabs, 200, 100);
+        tabs.SelectedValue = "c";
+        Check(tabs.SelectedIndex == 2 && changes.Last() == "a>c", "TabControl.SelectedValue selects, and SelectionChanged reports it (" + string.Join(",", changes) + ")");
+        tabs.WrapSelection = true;
+        tabs.GetContainerAt(2).Focus();
+        new ScriptedInput().Press(tabsHost, T.Core.Input.Key.Right);
+        Check(tabs.SelectedIndex == 0 && Equals(tabs.SelectedValue, "a"), "TabControl.WrapSelection goes from the last tab to the first");
+
+        var carousel = new T.Controls.Carousel { ItemsSource = items };
+        int carouselChanges = 0;
+        carousel.SelectionChanged += (o, e) => carouselChanges++;
+        Host(carousel, 100, 100);
+        carousel.SelectedItem = "b";
+        Check(carousel.SelectedIndex == 1 && Equals(carousel.SelectedValue, "b") && carouselChanges >= 1,
+            "Carousel.SelectedItem shows that item's page, with SelectedValue and SelectionChanged");
+    }
+
+    // IsTextSearchEnabled on ComboBox and ListBox; ComboBox.WrapSelection.
+    static void TextSearchChecks()
+    {
+        var items = new List<object> { "Apple", "Banana", "Blueberry", "Cherry" };
+        var combo = new T.Controls.ComboBox { ItemsSource = items };
+        var comboHost = Host(combo, 100, 100);
+        combo.Focus();
+        var input = new ScriptedInput();
+        input.Type(comboHost, "bl");
+        Check(Equals(combo.SelectedItem, "Blueberry"), "typing in a ComboBox selects the first option starting with the typed text (" + combo.SelectedItem + ")");
+        combo.IsTextSearchEnabled = false;
+        input.Type(comboHost, "c");
+        Check(Equals(combo.SelectedItem, "Blueberry"), "IsTextSearchEnabled=false turns the search off");
+
+        combo.SelectedIndex = 3;
+        combo.WrapSelection = true;
+        combo.IsDropDownOpen = true;
+        combo.Focus();
+        input.Press(comboHost, T.Core.Input.Key.Down);
+        Check(combo.SelectedIndex == 0, "ComboBox.WrapSelection: Down on the last option selects the first (" + combo.SelectedIndex + ")");
+
+        var list = new T.Controls.ListBox { ItemsSource = items, IsTextSearchEnabled = true };
+        var listHost = Host(list, 100, 200);
+        list.SelectedIndex = 0;
+        list.GetContainerAt(0).Focus();
+        input.Type(listHost, "ch");
+        Check(Equals(list.SelectedItem, "Cherry"), "typing in a ListBox with IsTextSearchEnabled selects the matching item (" + list.SelectedItem + ")");
+
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "General", "Display", "Sound" }, IsTextSearchEnabled = true };
+        var tabsHost = Host(tabs, 300, 100);
+        tabs.GetContainerAt(0).Focus();
+        input.Type(tabsHost, "so");
+        Check(tabs.SelectedIndex == 2, "typing on a tab with IsTextSearchEnabled selects the tab whose header matches (" + tabs.SelectedIndex + ")");
+
+        var many = new List<object>();
+        for (int i = 0; i < 40; i++)
+            many.Add("option " + i);
+        var noScroll = new T.Controls.ComboBox { ItemsSource = many, AutoScrollToSelectedItem = false };
+        var scroll = new T.Controls.ComboBox { ItemsSource = many };
+        var pair = new T.Layout.StackPanel();
+        pair.Add(noScroll);
+        pair.Add(scroll);
+        Host(pair, 200, 300);
+        noScroll.SelectedIndex = scroll.SelectedIndex = 35;
+        noScroll.IsDropDownOpen = true;
+        scroll.IsDropDownOpen = true;
+        var scrollerField = typeof(T.Controls.ComboBox).GetField("_popupScroller", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        float noScrollOffset = ((T.Layout.ScrollViewer)scrollerField.GetValue(noScroll)).Offset.Y;
+        float scrollOffset = ((T.Layout.ScrollViewer)scrollerField.GetValue(scroll)).Offset.Y;
+        Check(noScrollOffset == 0f && scrollOffset > 0f,
+            "ComboBox.AutoScrollToSelectedItem false keeps the opening dropdown at the top (" + noScrollOffset + " vs " + scrollOffset + ")");
+    }
+
+    // ContentPresenter: TextAlignment, TextWrapping, TextTrimming, LineHeight, MaxLines for text content.
+    static void ContentPresenterTextChecks()
+    {
+        var presenter = new T.Controls.ContentPresenter { Content = "one two three four five six", Width = 8,
+            TextWrapping = T.Controls.TextWrapping.Wrap, MaxLines = 2, TextAlignment = T.Core.HorizontalAlignment.Right, LineHeight = 12 };
+        Frame(presenter);
+        var text = presenter.Child as T.Controls.TextBlock;
+        Check(text != null && text.TextWrapping == T.Controls.TextWrapping.Wrap && text.MaxLines == 2 &&
+              text.TextAlignment == T.Core.HorizontalAlignment.Right && text.LineHeight == 12f,
+            "ContentPresenter's text settings reach the TextBlock shown for text content");
+        Check(Math.Abs(presenter.DesiredSize.Y - 24f) < 1f, "MaxLines=2 with LineHeight=12 keeps text content two lines tall (" + presenter.DesiredSize + ")");
+    }
+
+    // VirtualizingStackPanel: Orientation, CacheLength.
+    static void VirtualizingStackPanelChecks()
+    {
+        var items = Enumerable.Range(0, 200).Select(i => (object)("i" + i)).ToList();
+        Func<double, T.Controls.ItemsControl> make = cache => new T.Controls.ItemsControl
+        {
+            ItemsSource = items,
+            ItemTemplate = new T.Styling.DataTemplate(value => new T.Controls.Border { Width = 20, Height = 20 }),
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.VirtualizingStackPanel
+                { Orientation = T.Core.Orientation.Horizontal, CacheLength = cache })
+        };
+        Func<T.Controls.ItemsControl, int> realized = control => control.ItemsPanelRoot.VisualChildren.Count(c => !(c is T.Core.Control) || ((T.Core.Control)c).IsVisible);
+        var plain = make(0);
+        var scroll = new T.Layout.ScrollViewer { Content = plain, HorizontalScrollBarVisibility = T.Controls.Primitives.ScrollBarVisibility.Auto };
+        Host(scroll, 100, 40);
+        var panel = (T.Layout.VirtualizingStackPanel)plain.ItemsPanelRoot;
+        Check(panel.DesiredSize.X >= 200 * 20 - 1 && realized(plain) < 20,
+            "a horizontal VirtualizingStackPanel stacks items across and realizes only those near the viewport (" + panel.DesiredSize + ", " + realized(plain) + ")");
+        var cached = make(2);
+        Host(new T.Layout.ScrollViewer { Content = cached, HorizontalScrollBarVisibility = T.Controls.Primitives.ScrollBarVisibility.Auto }, 100, 40);
+        Check(realized(cached) > realized(plain) + 8, "CacheLength keeps more items realized past the viewport (" + realized(cached) + " vs " + realized(plain) + ")");
+    }
+
+    // Animatable.Transitions: from code, from a style setter, retargeted mid-run.
+    static void TransitionsChecks()
+    {
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var sheet = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\">" +
+            "<Style Selector=\"Border.fade\"><Setter Property=\"Transitions\"><Transitions>" +
+            "<BrushTransition Property=\"Background\" Duration=\"0:0:1\" />" +
+            "</Transitions></Setter><Setter Property=\"Background\" Value=\"#000000\" /></Style>" +
+            "<Style Selector=\"Border.fade.lit\"><Setter Property=\"Background\" Value=\"#FF0000\" /></Style></Styles>");
+        var faded = new T.Controls.Border { Width = 10, Height = 10 };
+        faded.Classes.Add("fade");
+        var opaque = new T.Controls.Border { Width = 10, Height = 10, Opacity = 1f,
+            Transitions = new T.Animation.Transitions { new T.Animation.DoubleTransition { Property = T.Core.Control.OpacityProperty,
+                Duration = TimeSpan.FromSeconds(1), Easing = T.Animation.EasingMode.Linear } } };
+        var panel = new T.Layout.StackPanel { Styles = sheet };
+        panel.AddChild(faded);
+        panel.AddChild(opaque);
+        var host = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(100, 100)), panel, clock);
+        host.Input.KeyboardEnabled = false;
+        host.Arrange(new RectangleF(0, 0, 100, 100));
+        host.Draw(new List<MySprite>());
+
+        opaque.Opacity = 0f;
+        runTo(30);
+        float half = opaque.Opacity;
+        runTo(70);
+        Check(half > 0.4f && half < 0.6f && opaque.Opacity == 0f,
+            "a DoubleTransition on Opacity runs from 1 to 0 over its Duration (" + half + " midway, " + opaque.Opacity + " after)");
+
+        faded.Classes.Add("lit");
+        host.Draw(new List<MySprite>());
+        long start = frame;
+        runTo(start + 30);
+        Color mid = faded.Background.FallbackColor;
+        Check(mid.R > 90 && mid.R < 165, "a BrushTransition from a style setter blends the Background when a class changes (" + mid + ")");
+        faded.Classes.Remove("lit");
+        host.Draw(new List<MySprite>());
+        runTo(frame + 5);
+        Color back = faded.Background.FallbackColor;
+        Check(back.R < mid.R + 1, "changing back mid-run turns the transition around from the shown value (" + back + ")");
+        runTo(frame + 70);
+        Check(faded.Background.FallbackColor.R == 0, "the transition ends on the new value");
+    }
+
+    // ToggleSwitch.KnobTransitions times the knob.
+    static void KnobTransitionsChecks()
+    {
+        var position = typeof(T.Controls.ToggleSwitch).GetMethod("GetAnimatedPosition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        Func<T.Controls.ToggleSwitch, int, float> at = (sw, frame) => (float)position.Invoke(sw, new object[] { frame });
+        var timed = new T.Controls.ToggleSwitch { KnobTransitions = new T.Animation.Transitions {
+            new T.Animation.DoubleTransition { Duration = TimeSpan.FromSeconds(1), Easing = T.Animation.EasingMode.Linear } } };
+        at(timed, 0);
+        timed.IsChecked = true;
+        at(timed, 0);
+        float half = at(timed, 30);
+        Check(half > 0.45f && half < 0.55f && at(timed, 60) == 1f, "KnobTransitions' Duration and Easing time the knob (" + half + " at half time)");
+        var instant = new T.Controls.ToggleSwitch { KnobTransitions = new T.Animation.Transitions() };
+        at(instant, 0);
+        instant.IsChecked = true;
+        at(instant, 0);
+        Check(at(instant, 1) == 1f, "empty KnobTransitions move the knob at once");
+    }
+
+    // Menu, ContextMenu, MenuItem: ItemsSource, ItemTemplate, ItemCount; ComboBox.ItemCount.
+    static void MenuItemsSourceChecks()
+    {
+        var source = new toolkit::Adk.Mvvm.ObservableList<object> { "Open", "Save" };
+        var menu = new T.Controls.Menu { ItemsSource = source };
+        Check(menu.ItemCount == 2 && Equals(menu.Items[0].Header, "Open") && Equals(menu.Items[1].DataContext, "Save"),
+            "Menu.ItemsSource makes a MenuItem per item, with the item as Header and DataContext");
+        source.Add("Quit");
+        Check(menu.ItemCount == 3, "the menu follows a collection that reports its changes");
+        var context = new T.Controls.ContextMenu { ItemTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "> " + value }),
+            ItemsSource = new List<object> { "Cut" } };
+        Check(context.ItemCount == 1 && context.Items[0].HeaderTemplate != null, "ContextMenu.ItemTemplate becomes the header template of its MenuItems");
+        var parent = new T.Controls.MenuItem { ItemsSource = new List<object> { "a", "b" } };
+        Check(parent.ItemCount == 2 && parent.HasSubMenu, "MenuItem.ItemsSource fills its submenu");
+        var combo = new T.Controls.ComboBox { ItemsSource = new List<object> { 1, 2, 3 } };
+        Check(combo.ItemCount == 3, "ComboBox.ItemCount counts its options");
+    }
+
+    // TextBox.UseFloatingPlaceholder (and UseFloatingWatermark, its former name).
+    static void FloatingPlaceholderChecks()
+    {
+        var plain = new T.Controls.TextBox { Width = 150, PlaceholderText = "Name", Text = "Bob" };
+        var floating = new T.Controls.TextBox { Width = 150, PlaceholderText = "Name", Text = "Bob", UseFloatingWatermark = true };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(floating);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(floating.UseFloatingPlaceholder && floating.Bounds.Height > plain.Bounds.Height,
+            "UseFloatingWatermark is UseFloatingPlaceholder, and it takes a strip above the box (" + floating.Bounds.Height + " vs " + plain.Bounds.Height + ")");
+        Check(sprites.Count(sp => sp.Data == "Name") == 1 && sprites.Any(sp => sp.Data == "Name" && sp.Position.Value.Y < floating.Bounds.Y + 12f),
+            "with text, the floating placeholder shows above it (and the plain one not at all)");
+    }
+
+    // TextDecoration: Stroke, StrokeThickness(+Unit), StrokeOffset, StrokeDashArray; Overline.
+    static void TextDecorationStrokeChecks()
+    {
+        var red = new Color(255, 0, 0);
+        var text = new T.Controls.TextBlock { Text = "decorated", TextDecorations = new T.Controls.Documents.TextDecorationCollection {
+            new T.Controls.Documents.TextDecoration { Location = T.Controls.Documents.TextDecorationLocation.Underline, Stroke = red,
+                StrokeThickness = 3, StrokeThicknessUnit = T.Controls.Documents.TextDecorationUnit.Pixel, StrokeOffset = 2,
+                StrokeOffsetUnit = T.Controls.Documents.TextDecorationUnit.Pixel } } };
+        var sprites = Frame(text);
+        var line = sprites.Where(sp => sp.Type == SpriteType.TEXTURE && sp.Color == red).ToList();
+        Check(line.Count == 1 && Math.Abs(line[0].Size.Value.Y - 3f) < .01f, "a decoration's Stroke and pixel StrokeThickness draw the line (" + line.Count + ")");
+
+        var dashed = new T.Controls.TextBlock { Text = "dashed text here", FontSize = 4f, TextDecorations = new T.Controls.Documents.TextDecorationCollection {
+            new T.Controls.Documents.TextDecoration { Location = T.Controls.Documents.TextDecorationLocation.Overline, Stroke = red,
+                StrokeThickness = 1, StrokeThicknessUnit = T.Controls.Documents.TextDecorationUnit.Pixel,
+                StrokeDashArray = new List<double> { 2, 2 } } } };
+        var dashes = Frame(dashed).Where(sp => sp.Type == SpriteType.TEXTURE && sp.Color == red).ToList();
+        Check(dashes.Count > 3, "StrokeDashArray draws the line as dashes (" + dashes.Count + ")");
+    }
+
+    // Menu: BorderBrush, BorderThickness, Padding; ContextMenu: Background, BorderBrush, BorderThickness, CornerRadius, Padding.
+    static void MenuChromeChecks()
+    {
+        var plain = new T.Controls.Menu();
+        plain.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        var padded = new T.Controls.Menu { Padding = new Vector4(5, 3, 5, 3), BorderThickness = new Vector4(1), BorderBrush = new Color(0, 255, 0) };
+        padded.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(padded);
+        var host = Host(panel, 300, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(Math.Abs(padded.Bounds.Height - plain.Bounds.Height - 8f) < .01f && Math.Abs(padded.Items[0].Bounds.X - padded.Bounds.X - 6f) < .01f,
+            "Menu.Padding and BorderThickness inset the items (" + (padded.Bounds.Height - plain.Bounds.Height) + ")");
+        Check(sprites.Any(sp => sp.Color == new Color(0, 255, 0)), "Menu.BorderBrush draws the border");
+        padded.CornerRadius = new Vector4(4);
+        padded.Background = new T.Styling.SolidColorBrush(new Color(70, 71, 72));
+        var rounded = new List<MySprite>();
+        host.InvalidateFrame();
+        host.Draw(rounded);
+        Check(rounded.Any(sp => sp.Color == new Color(70, 71, 72)) && rounded.Any(sp => sp.Color == new Color(0, 255, 0)),
+            "a Menu with CornerRadius still draws its background and border (rounded)");
+
+        var context = new T.Controls.ContextMenu { Padding = new Vector4(7), BorderBrush = new Color(1, 2, 3) };
+        var chrome = (T.Controls.Border)typeof(T.Controls.ContextMenu).GetField("_chrome", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(context);
+        Check(chrome.Padding == new Vector4(7) && chrome.BorderBrush == new Color(1, 2, 3), "ContextMenu's chrome properties go to its dropdown");
+        context.ClearValue(T.Controls.ContextMenu.PaddingProperty);
+        Check(chrome.Padding != new Vector4(7), "a cleared ContextMenu chrome property gives the dropdown back the theme's");
+    }
+
+    // Inline: Background, BaselineAlignment, Name, DataContext, Parent, TemplatedParent.
+    static void InlineElementChecks()
+    {
+        var big = new T.Controls.Documents.Run("BIG") { FontSize = 6f };
+        var top = new T.Controls.Documents.Run("top") { BaselineAlignment = T.Controls.Documents.BaselineAlignment.Top,
+            Background = new T.Styling.SolidColorBrush(new Color(9, 8, 7)), Name = "topRun" };
+        var bottom = new T.Controls.Documents.Run("bottom") { BaselineAlignment = T.Controls.Documents.BaselineAlignment.Bottom };
+        var span = new T.Controls.Documents.Span { DataContext = "spanData" };
+        span.Inlines.Add(top);
+        span.Inlines.Add(bottom);
+        var text = new T.Controls.TextBlock { DataContext = "blockData" };
+        text.Inlines.Add(big);
+        text.Inlines.Add(span);
+        var sprites = Frame(text);
+        MySprite bigSprite = sprites.First(sp => sp.Data == "BIG"), topSprite = sprites.First(sp => sp.Data == "top"),
+            bottomSprite = sprites.First(sp => sp.Data == "bottom");
+        Check(Math.Abs(topSprite.Position.Value.Y - bigSprite.Position.Value.Y) < .5f && bottomSprite.Position.Value.Y > topSprite.Position.Value.Y + 2f,
+            "BaselineAlignment Top and Bottom place the runs at the line's top and bottom (" + topSprite.Position.Value.Y + ", " + bottomSprite.Position.Value.Y + ")");
+        Check(sprites.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == new Color(9, 8, 7)), "an inline's Background is filled behind it");
+        Check(top.Parent == span && span.Parent == text && Equals(top.DataContext, "spanData") && Equals(big.DataContext, "blockData")
+            && top.Name == "topRun" && top.TemplatedParent == null, "inlines know their Parent and take its DataContext");
+    }
+
+    // TextPresenter: Background, CaretBlinkInterval.
+    static void TextPresenterChecks()
+    {
+        var presenter = new T.Controls.TextPresenter { Text = "abc", Width = 50, Height = 12, Background = new T.Styling.SolidColorBrush(new Color(4, 5, 6)) };
+        Check(Frame(presenter).Any(sp => sp.Color == new Color(4, 5, 6)), "TextPresenter.Background is filled behind the text");
+        var box = new T.Controls.TextBox { Width = 100, CaretBlinkInterval = TimeSpan.FromMilliseconds(300) };
+        Frame(box);
+        var inner = Descendants<T.Controls.TextPresenter>(box).FirstOrDefault();
+        Check(inner != null && inner.CaretBlinkInterval == TimeSpan.FromMilliseconds(300), "a TextBox keeps its CaretBlinkInterval on its presenter");
+    }
+
+    // Control.FocusAdorner: drawn over the element while its focus is visible; set in code or by a style.
+    static void FocusAdornerChecks()
+    {
+        var ring = new Color(250, 0, 250);
+        var first = new T.Controls.Button { Content = "one", FocusAdorner = new T.Styling.Template(() =>
+            new T.Controls.Border { BorderBrush = ring, BorderThickness = new Vector4(2) }) };
+        var second = new T.Controls.Button { Content = "two" };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(first);
+        panel.Add(second);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(!sprites.Any(sp => sp.Color == ring), "no focus adorner without focus");
+        host.VisualTree.Focus(first, true);
+        sprites.Clear();
+        host.InvalidateFrame();
+        host.Draw(sprites);
+        Check(first.IsFocused && first.IsFocusVisible && sprites.Any(sp => sp.Color == ring && sp.Position.HasValue &&
+                sp.Position.Value.Y < first.Bounds.Bottom + 1f),
+            "visible focus shows the FocusAdorner over the focused control (" + first.IsFocused + ", " + first.IsFocusVisible + ")");
+
+        // IsTemplateFocusTarget: the adorner surrounds the marked template part.
+        var targeted = new T.Controls.Button { Content = "t", Width = 80, Height = 30, FocusAdorner = new T.Styling.Template(() =>
+            new T.Controls.Border { BorderBrush = ring, BorderThickness = new Vector4(1) }) };
+        var targetedPanel = new T.Layout.StackPanel();
+        targetedPanel.Add(targeted);
+        var targetedHost = Host(targetedPanel, 200, 200);
+        var part = Descendants<T.Controls.ContentPresenter>(targeted).FirstOrDefault();
+        if (part != null)
+            T.Core.TemplatedControl.SetIsTemplateFocusTarget(part, true);
+        targetedHost.VisualTree.Focus(targeted, true);
+        var targetedSprites = new List<MySprite>();
+        targetedHost.InvalidateFrame();
+        targetedHost.Draw(targetedSprites);
+        var ringSprites = targetedSprites.Where(sp => sp.Color == ring && sp.Size.HasValue).ToList();
+        float ringWidth = ringSprites.Count == 0 ? -1f : ringSprites.Max(sp => sp.Size.Value.X);
+        Check(part != null && ringSprites.Count > 0 && ringWidth < targeted.Bounds.Width - .5f,
+            "the FocusAdorner surrounds the template part marked IsTemplateFocusTarget (" + ringWidth + " vs " + targeted.Bounds.Width + ")");
+
+        var styled = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\"><Style Selector=\"Button\"><Setter Property=\"FocusAdorner\">" +
+            "<Template><Border BorderBrush=\"#0A0B0C\" BorderThickness=\"1\" /></Template></Setter></Style></Styles>");
+        var styledButton = new T.Controls.Button { Content = "s" };
+        var styledPanel = new T.Layout.StackPanel { Styles = styled };
+        styledPanel.Add(styledButton);
+        Host(styledPanel, 100, 100);
+        var built = styledButton.FocusAdorner == null ? null : styledButton.FocusAdorner.Build() as T.Controls.Border;
+        Check(built != null && built.BorderBrush == new Color(10, 11, 12), "a style setter's <Template> sets FocusAdorner");
+    }
+
+    // Popup, ContextMenu: CustomPopupPlacementCallback (Placement Custom).
+    static void CustomPlacementChecks()
+    {
+        var target = new T.Controls.Border { Width = 20, Height = 10 };
+        var content = new T.Controls.Border { Width = 30, Height = 15 };
+        Vector2 seenSize = Vector2.Zero;
+        object seenTarget = null;
+        var popup = new T.Controls.Primitives.Popup { Child = content, PlacementTarget = target, Placement = T.Controls.Primitives.PlacementMode.Custom,
+            CustomPopupPlacementCallback = p =>
+            {
+                seenSize = p.PopupSize;
+                seenTarget = p.Target;
+                p.AnchorRectangle = new RectangleF(100, 50, 0, 0);
+                p.Anchor = T.Controls.Primitives.PopupAnchor.Top | T.Controls.Primitives.PopupAnchor.Left;
+                p.Gravity = T.Controls.Primitives.PopupGravity.Bottom | T.Controls.Primitives.PopupGravity.Right;
+                p.Offset = new Vector2(3, 4);
+            } };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(target);
+        panel.Add(popup);
+        var host = Host(panel, 300, 200);
+        popup.Open();
+        host.Draw(new List<MySprite>());
+        Check(seenSize == new Vector2(30, 15) && seenTarget == target && Math.Abs(content.Bounds.X - 103f) < .01f && Math.Abs(content.Bounds.Y - 54f) < .01f,
+            "CustomPopupPlacementCallback places a Custom popup (" + content.Bounds + ", size " + seenSize + ")");
+        var menu = new T.Controls.ContextMenu { CustomPopupPlacementCallback = p => { } };
+        Check(menu.CustomPopupPlacementCallback != null, "ContextMenu has CustomPopupPlacementCallback");
+    }
+
+    // ContentPresenter.RecognizesAccessKey.
+    static void AccessKeyChecks()
+    {
+        var presenter = new T.Controls.ContentPresenter { Content = "_Save as__copy", RecognizesAccessKey = true };
+        var sprites = Frame(presenter);
+        var texts = sprites.Where(sp => sp.Type == SpriteType.TEXT).Select(sp => sp.Data).ToList();
+        Check(string.Concat(texts).Replace(" ", "") == "Saveas_copy" && texts.Contains("S"),
+            "RecognizesAccessKey drops the marker and underlines the key (" + string.Join("|", texts) + ")");
+        var plain = new T.Controls.ContentPresenter { Content = "_Save" };
+        Check(Frame(plain).Any(sp => sp.Data == "_Save"), "without it the text shows as is");
+    }
+
+    // ComboBox.ItemsPanel.
+    static void ComboBoxItemsPanelChecks()
+    {
+        var combo = new T.Controls.ComboBox { Width = 200, ItemsSource = new List<object> { "a", "b", "c", "d" },
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.UniformGrid { Columns = 2 }) };
+        var host = Host(combo, 300, 400);
+        combo.IsDropDownOpen = true;
+        host.Draw(new List<MySprite>());
+        var items = (System.Collections.IList)typeof(T.Controls.ComboBox).GetField("_items",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(combo);
+        var first = (T.Core.VisualElement)items[0];
+        var second = (T.Core.VisualElement)items[1];
+        var third = (T.Core.VisualElement)items[2];
+        Check(Math.Abs(first.Bounds.Y - second.Bounds.Y) < .01f && second.Bounds.X > first.Bounds.X && third.Bounds.Y > first.Bounds.Y,
+            "ComboBox.ItemsPanel lays the options out in its panel (" + first.Bounds + ", " + second.Bounds + ")");
+        combo.ItemsPanel = null;
+        host.Draw(new List<MySprite>());
+        Check(second.Bounds.Y > first.Bounds.Y, "without it the options stack again");
+    }
+
+    // Menu, ContextMenu, MenuItem: ItemsPanel.
+    static void MenuItemsPanelChecks()
+    {
+        var menu = new T.Controls.Menu();
+        menu.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        menu.Items.Add(new T.Controls.MenuItem { Header = "Edit" });
+        var host = Host(menu, 300, 200);
+        Check(Math.Abs(menu.Items[0].Bounds.Y - menu.Items[1].Bounds.Y) < .01f, "a menu bar lays its items in a row");
+        menu.ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.StackPanel());
+        host.Draw(new List<MySprite>());
+        Check(menu.Items[1].Bounds.Y > menu.Items[0].Bounds.Y && menu.Items[0].Parent is T.Layout.StackPanel,
+            "Menu.ItemsPanel lays the items out in its panel (" + menu.Items[0].Bounds + ", " + menu.Items[1].Bounds + ")");
+        menu.ItemsPanel = null;
+        host.Draw(new List<MySprite>());
+        Check(menu.Items[0].Parent == menu && Math.Abs(menu.Items[0].Bounds.Y - menu.Items[1].Bounds.Y) < .01f, "cleared, the row is back");
+
+        var context = new T.Controls.ContextMenu { ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.UniformGrid { Columns = 2 }) };
+        context.Items.Add(new T.Controls.MenuItem { Header = "Cut" });
+        Check(context.Items[0].Parent is T.Layout.UniformGrid, "ContextMenu.ItemsPanel holds the items");
+        var parent = new T.Controls.MenuItem { Header = "More" };
+        parent.Items.Add(new T.Controls.MenuItem { Header = "One" });
+        parent.ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.WrapPanel());
+        Check(parent.Items[0].Parent is T.Layout.WrapPanel, "MenuItem.ItemsPanel holds the submenu's items");
+    }
+
+    // Gestures.Holding: IsHoldingEnabled, IsHoldWithMouseEnabled.
+    static void HoldingChecks()
+    {
+        var target = new T.Controls.Button { Content = "hold", Width = 50, Height = 50 };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(target);
+        var host = Host(panel, 100, 100);
+        var states = new List<T.Core.Input.HoldingState>();
+        panel.Holding += (sender, e) => states.Add(e.HoldingState);
+        var input = new ScriptedInput { Pointer = target.Bounds.Center };
+        Action hold = () =>
+        {
+            input.Primary = input.NewPrimary = true;
+            host.VisualTree.HandleInput(input);
+            input.NewPrimary = false;
+            System.Threading.Thread.Sleep(550);
+            host.VisualTree.HandleInput(input);
+            input.Primary = false;
+            input.NewPrimaryReleased = true;
+            host.VisualTree.HandleInput(input);
+            input.NewPrimaryReleased = false;
+        };
+        hold();
+        Check(states.Count == 0, "a held mouse press raises no Holding unless IsHoldWithMouseEnabled (as Avalonia)");
+        panel.IsHoldWithMouseEnabled = true;
+        hold();
+        Check(states.SequenceEqual(new[] { T.Core.Input.HoldingState.Started, T.Core.Input.HoldingState.Completed }),
+            "with IsHoldWithMouseEnabled on a container, holding starts after the hold time and completes on release (" + string.Join(",", states) + ")");
+        states.Clear();
+        target.IsHoldingEnabled = false;
+        hold();
+        Check(states.Count == 0, "IsHoldingEnabled false turns it off");
+        target.IsHoldingEnabled = true;
+        input.Primary = input.NewPrimary = true;
+        host.VisualTree.HandleInput(input);
+        input.NewPrimary = false;
+        System.Threading.Thread.Sleep(550);
+        host.VisualTree.HandleInput(input);
+        input.Pointer = target.Bounds.Center + new Vector2(10, 0);
+        host.VisualTree.HandleInput(input);
+        input.Primary = false;
+        input.NewPrimaryReleased = true;
+        host.VisualTree.HandleInput(input);
+        Check(states.SequenceEqual(new[] { T.Core.Input.HoldingState.Started, T.Core.Input.HoldingState.Cancelled }),
+            "moving away cancels a started hold (" + string.Join(",", states) + ")");
+    }
+
+    // InputElement: LosingFocus, GettingFocus (cancel, redirect).
+    static void FocusChangingChecks()
+    {
+        var a = new T.Controls.Button { Content = "a" };
+        var b = new T.Controls.Button { Content = "b" };
+        var c = new T.Controls.Button { Content = "c" };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(a);
+        panel.Add(b);
+        panel.Add(c);
+        var host = Host(panel, 100, 100);
+        var log = new List<string>();
+        panel.LosingFocus += (sender, e) => log.Add("losing " + ((T.Controls.Button)e.OldFocusedElement).Content);
+        panel.GettingFocus += (sender, e) => log.Add("getting " + ((T.Controls.Button)e.NewFocusedElement).Content);
+        a.Focus();
+        b.Focus();
+        Check(b.IsFocused && string.Join(",", log) == "getting a,losing a,getting b", "LosingFocus then GettingFocus are raised before focus moves (" + string.Join(",", log) + ")");
+        Action<object, T.Core.Input.FocusChangingEventArgs> cancel = (sender, e) => e.Cancel = true;
+        c.GettingFocus += cancel;
+        c.Focus();
+        Check(b.IsFocused && !c.IsFocused, "Cancel in GettingFocus keeps focus where it was");
+        c.GettingFocus -= cancel;
+        b.LosingFocus += (sender, e) => { if (e.NewFocusedElement == c) e.NewFocusedElement = a; };
+        c.Focus();
+        Check(a.IsFocused && !c.IsFocused, "setting NewFocusedElement redirects focus");
+    }
+
+    // StackPanel snap points; ScrollViewer snapping on the wheel.
+    static void SnapPointsChecks()
+    {
+        var stack = new T.Layout.StackPanel();
+        for (int i = 0; i < 10; i++)
+            stack.Add(new T.Controls.Border { Height = 30 });
+        var viewer = new T.Layout.ScrollViewer { Child = stack, Height = 50, Width = 100,
+            VerticalSnapPointsType = T.Controls.Primitives.SnapPointsType.MandatorySingle };
+        var host = Host(viewer, 100, 50);
+        var points = stack.GetIrregularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Near);
+        Check(points.Count == 10 && Math.Abs(points[1] - 30d) < .01d, "StackPanel reports each item's start as a snap point (" + string.Join(",", points) + ")");
+        double first;
+        double interval = stack.GetRegularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Center, out first);
+        Check(Math.Abs(interval - 30d) < .01d && Math.Abs(first - 15d) < .01d, "and regular ones at the first item's size");
+        var input = new ScriptedInput { Pointer = new Vector2(50, 25), Wheel = -120 };
+        host.VisualTree.HandleInput(input);
+        Check(Math.Abs(viewer.Offset.Y - 30f) < .01f, "MandatorySingle: one wheel step goes to the next snap point (" + viewer.Offset.Y + ")");
+        host.VisualTree.HandleInput(input);
+        Check(Math.Abs(viewer.Offset.Y - 60f) < .01f, "and the next (" + viewer.Offset.Y + ")");
+        int changed = 0;
+        stack.VerticalSnapPointsChanged += (sender, e) => changed++;
+        ((T.Controls.Border)stack.VisualChildren[0]).Height = 40;
+        host.Draw(new List<MySprite>());
+        Check(changed == 1, "VerticalSnapPointsChanged is raised when an item's size changes (" + changed + ")");
+
+        var virtualList = new T.Controls.ListBox { ItemsSource = Enumerable.Range(0, 50).Select(i => (object)("row " + i)).ToList(),
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.VirtualizingStackPanel()) };
+        Host(virtualList, 100, 80);
+        var panelOfList = Descendants<T.Layout.VirtualizingStackPanel>(virtualList).FirstOrDefault();
+        var listPoints = panelOfList == null ? null : panelOfList.GetIrregularSnapPoints(T.Core.Orientation.Vertical, T.Controls.Primitives.SnapPointsAlignment.Near);
+        Check(listPoints != null && listPoints.Count == 50 && listPoints[1] > 0d, "VirtualizingStackPanel reports a snap point per item, realized or not");
+    }
+
+    // Window (TopLevel): ClientSize, FrameSize.
+    static void WindowSizeChecks()
+    {
+        var window = new T.Controls.Window { Title = "w", Width = 200, Height = 150 };
+        Check(window.FrameSize == null, "FrameSize is null before layout");
+        Host(window, 400, 300);
+        Check(window.FrameSize.HasValue && window.FrameSize.Value.X >= window.ClientSize.X && window.FrameSize.Value.Y > window.ClientSize.Y &&
+              window.ClientSize.X > 0f, "ClientSize is the area inside the frame and title bar (" + window.ClientSize + " in " + window.FrameSize + ")");
+    }
+
+    // Label: BorderBrush, BorderThickness, CornerRadius.
+    static void LabelBorderChecks()
+    {
+        var plain = new T.Controls.Label { Content = "name" };
+        var bordered = new T.Controls.Label { Content = "name", BorderThickness = new Vector4(3), BorderBrush = new Color(1, 200, 3),
+            Background = new T.Styling.SolidColorBrush(new Color(9, 9, 90)), CornerRadius = new Vector4(4) };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(bordered);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(Math.Abs(bordered.DesiredSize.Y - plain.DesiredSize.Y - 6f) < .01f, "a label's BorderThickness moves its text in (" + bordered.DesiredSize + " vs " + plain.DesiredSize + ")");
+        Check(sprites.Any(sp => sp.Color == new Color(1, 200, 3)) && sprites.Any(sp => sp.Color == new Color(9, 9, 90)),
+            "the border and background are drawn");
+    }
+
+    // ListBox.Scroll.
+    static void ListBoxScrollChecks()
+    {
+        var list = new T.Controls.ListBox { ItemsSource = new List<object> { "a" } };
+        Check(list.Scroll == null, "a list outside any scroll viewer has no Scroll");
+        var viewer = new T.Layout.ScrollViewer { Child = list };
+        Check(list.Scroll == viewer, "ListBox.Scroll is the scroll viewer around it");
+    }
+
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.
     static void GridParityChecks()
     {
@@ -652,6 +1432,17 @@ static partial class Program
         T.Layout.Grid grid;
         T.Controls.GridSplitter splitter;
         T.Lcd.LcdGuiHost host;
+        var drags = new List<string>();
+        SplitterGrid(out grid, out splitter, out host, sp =>
+        {
+            sp.DragStarted += (o, e) => drags.Add("start");
+            sp.DragDelta += (o, e) => drags.Add("delta:" + e.Vector.X);
+            sp.DragCompleted += (o, e) => drags.Add("done:" + e.Vector.X);
+        });
+        Drag(host, new Vector2(105, 25), 12);
+        Check(string.Join(",", drags) == "start,delta:12,done:12" && Widths(grid) == "112,10,88",
+            "GridSplitter raises Thumb's DragStarted, DragDelta, DragCompleted while it resizes (" + string.Join(",", drags) + ")");
+
         SplitterGrid(out grid, out splitter, out host, sp => sp.DragIncrement = 5);
         Drag(host, new Vector2(105, 25), 13);
         Check(Widths(grid) == "115,10,85", "DragIncrement rounds a drag to its multiples (" + Widths(grid) + ")");
@@ -679,6 +1470,23 @@ static partial class Program
         });
         Check(during == "100,10,100" && previewDrawn && Widths(grid) == "120,10,80",
             "ShowsPreview draws a preview while dragging and resizes on release (" + during + " -> " + Widths(grid) + ", preview " + previewDrawn + ")");
+
+        // PreviewContent replaces the gray bar with the template's control, placed at the split.
+        T.Controls.Border previewBorder = null;
+        SplitterGrid(out grid, out splitter, out host, sp => { sp.ShowsPreview = true;
+            sp.PreviewContent = new T.Styling.Template(() => previewBorder = new T.Controls.Border { Background = new T.Styling.SolidColorBrush(new Color(200, 10, 10)) }); });
+        bool contentDrawn = false, grayDrawn = true;
+        T.Lcd.LcdGuiHost contentHost = host;
+        Drag(host, new Vector2(105, 25), 20, () =>
+        {
+            var sprites = new List<MySprite>();
+            contentHost.InvalidateFrame();
+            contentHost.Draw(sprites);
+            contentDrawn = sprites.Any(sp => sp.Color == new Color(200, 10, 10) && sp.Position.HasValue && sp.Position.Value.X > 115);
+            grayDrawn = sprites.Any(sp => sp.Color == new Color(128, 128, 128, 160));
+        });
+        Check(contentDrawn && !grayDrawn && previewBorder != null && !previewBorder.IsVisible && Widths(grid) == "120,10,80",
+            "PreviewContent shows its control at the split while dragging, then hides it (" + contentDrawn + ", gray " + grayDrawn + ")");
 
         SplitterGrid(out grid, out splitter, out host, sp => sp.KeyboardIncrement = 7);
         var input = new ScriptedInput();
@@ -872,6 +1680,25 @@ static partial class Program
         T.Controls.ToolTip.SetServiceEnabled(panel, false);
         host.MovePointer(a.Bounds.Center);
         Check(host.VisualTree.OpenToolTipTarget == null, "ServiceEnabled false on a panel turns its controls' tips off");
+
+        var placed = new T.Controls.Border { Width = 50, Height = 50 };
+        T.Controls.ToolTip.SetTip(placed, "placed tip");
+        T.Controls.ToolTip.SetShowDelay(placed, 0);
+        T.Controls.ToolTip.SetPlacement(placed, T.Controls.Primitives.PlacementMode.Custom);
+        T.Controls.ToolTip.SetCustomPopupPlacementCallback(placed, p =>
+        {
+            p.AnchorRectangle = new RectangleF(120, 10, 0, 0);
+            p.Anchor = T.Controls.Primitives.PopupAnchor.Top | T.Controls.Primitives.PopupAnchor.Left;
+            p.Gravity = T.Controls.Primitives.PopupGravity.Bottom | T.Controls.Primitives.PopupGravity.Right;
+            p.Offset = Vector2.Zero;
+        });
+        var placedHost = Host(placed, 300, 200);
+        placedHost.MovePointer(placed.Bounds.Center);
+        var tipSprites = new List<MySprite>();
+        placedHost.Draw(tipSprites);
+        var tipText = tipSprites.Where(sp => sp.Data == "placed tip").ToList();
+        Check(tipText.Count == 1 && tipText[0].Position.Value.X >= 120f && tipText[0].Position.Value.Y >= 10f,
+            "ToolTip.CustomPopupPlacementCallback places a Custom tip (" + (tipText.Count == 1 ? tipText[0].Position.Value.ToString() : "none") + ")");
     }
 
     // InputElement events: KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerWheelChanged, Tapped, DoubleTapped, RightTapped.

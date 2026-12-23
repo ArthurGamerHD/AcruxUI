@@ -3,6 +3,8 @@ using Acrux.Core;
 using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
+using Acrux.Controls.Primitives;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Rendering;
 using Acrux.Styling;
@@ -56,6 +58,53 @@ namespace Acrux.Controls
             StyledProperty.Register<GridSplitter, float>(nameof(KeyboardIncrement), 10f, UiInvalidation.None);
         public static readonly StyledProperty<bool> ShowsPreviewProperty =
             StyledProperty.Register<GridSplitter, bool>(nameof(ShowsPreview), false, UiInvalidation.None);
+
+        /// <summary>GridSplitter.PreviewContent: the control shown at the split while a ShowsPreview drag moves it, in
+        /// place of the default gray bar.</summary>
+        public static readonly StyledProperty<ITemplate<VisualElement>> PreviewContentProperty =
+            StyledProperty.Register<GridSplitter, ITemplate<VisualElement>>(nameof(PreviewContent), null, UiInvalidation.None);
+
+        public ITemplate<VisualElement> PreviewContent
+        {
+            get { return GetValue(PreviewContentProperty); }
+            set { SetValue(PreviewContentProperty, value); }
+        }
+
+        VisualElement _previewContent;
+        ITemplate<VisualElement> _previewBuiltFrom;
+
+        // Shows or hides the preview content, built from PreviewContent the first time it is shown (again when the
+        // template changes).
+        void ShowPreviewContent(bool show)
+        {
+            ITemplate<VisualElement> template = PreviewContent;
+            if (show && !ReferenceEquals(template, _previewBuiltFrom))
+            {
+                if (_previewContent != null)
+                    RemoveChild(_previewContent);
+                _previewBuiltFrom = template;
+                _previewContent = template == null ? null : template.Build();
+                if (_previewContent != null)
+                {
+                    _previewContent.IsHitTestVisible = false;
+                    AddChild(_previewContent);
+                }
+            }
+            if (_previewContent == null)
+                return;
+            _previewContent.IsVisible = show && template != null;
+            Invalidate(UiInvalidation.Arrange | UiInvalidation.Render);
+        }
+
+        protected override void ArrangeChildren(RectangleF bounds)
+        {
+            base.ArrangeChildren(bounds);
+            if (_previewContent == null || !_previewContent.IsVisible)
+                return;
+            Vector2 offset = _columns ? new Vector2(_moved, 0f) : new Vector2(0f, _moved);
+            _previewContent.Measure(bounds.Size);
+            _previewContent.Arrange(new RectangleF(bounds.Position + offset, bounds.Size));
+        }
 
         static readonly Color PreviewColor = new Color(128, 128, 128, 160);
 
@@ -128,7 +177,7 @@ namespace Acrux.Controls
 
         void DrawPreview(RenderContext context)
         {
-            if (!_previewing || _grid == null)
+            if (!_previewing || _grid == null || (_previewContent != null && _previewContent.IsVisible))
                 return;
             Vector2 offset = _columns ? new Vector2(_moved, 0f) : new Vector2(0f, _moved);
             context.Fill(new RectangleF(Bounds.Position + offset, Bounds.Size), PreviewColor);
@@ -140,10 +189,44 @@ namespace Acrux.Controls
             PseudoClasses.Set(PseudoClassNames.Pressed, IsPressed);
         }
 
+        // Avalonia's GridSplitter is a Thumb: it raises Thumb's drag events.
+        public static readonly RoutedEvent<VectorEventArgs> DragStartedEvent = Thumb.DragStartedEvent;
+        public static readonly RoutedEvent<VectorEventArgs> DragDeltaEvent = Thumb.DragDeltaEvent;
+        public static readonly RoutedEvent<VectorEventArgs> DragCompletedEvent = Thumb.DragCompletedEvent;
+
+        /// <summary>A drag started; e.Vector is the pointer's position.</summary>
+        public event Action<object, VectorEventArgs> DragStarted;
+        /// <summary>The pointer moved while dragging; e.Vector is the movement since the last DragDelta.</summary>
+        public event Action<object, VectorEventArgs> DragDelta;
+        /// <summary>A drag ended; e.Vector is the whole movement since DragStarted.</summary>
+        public event Action<object, VectorEventArgs> DragCompleted;
+
+        Vector2 _dragStart, _dragLast;
+        bool _dragging;
+
+        void RaiseDrag(RoutedEvent<VectorEventArgs> routedEvent, Action<object, VectorEventArgs> handler, Vector2 vector)
+        {
+            var e = new VectorEventArgs(routedEvent, this, vector);
+            if (handler != null)
+                handler(this, e);
+            routedEvent.RaiseClassHandlers(this, e);
+        }
+
+        void CompleteDrag()
+        {
+            if (!_dragging)
+                return;
+            _dragging = false;
+            RaiseDrag(DragCompletedEvent, DragCompleted, _dragLast - _dragStart);
+        }
+
         internal override void PointerPressedCore(Vector2 point)
         {
             if (BeginResize())
                 _pressedAt = point;
+            _dragStart = _dragLast = point;
+            _dragging = true;
+            RaiseDrag(DragStartedEvent, DragStarted, point);
         }
 
         // Finds the grid and the two definitions to resize, and records their sizes; false when the splitter is not
@@ -206,6 +289,12 @@ namespace Acrux.Controls
 
         internal override void PointerMovedCore(Vector2 point, Vector2 delta)
         {
+            if (_dragging && point != _dragLast)
+            {
+                Vector2 step = point - _dragLast;
+                _dragLast = point;
+                RaiseDrag(DragDeltaEvent, DragDelta, step);
+            }
             if (_grid == null)
                 return;
             float moved = _columns ? point.X - _pressedAt.X : point.Y - _pressedAt.Y;
@@ -217,6 +306,7 @@ namespace Acrux.Controls
             if (ShowsPreview)
             {
                 _previewing = true;
+                ShowPreviewContent(true);
                 Invalidate(UiInvalidation.Render);
                 return;
             }
@@ -286,18 +376,21 @@ namespace Acrux.Controls
             if (_grid != null && _previewing)
                 Resize(_moved);
             EndResize();
+            CompleteDrag();
         }
 
         internal override void PointerCaptureLostCore()
         {
             // A preview dropped mid-drag resizes nothing, as Avalonia cancels it.
             EndResize();
+            CompleteDrag();
         }
 
         void EndResize()
         {
             if (_previewing)
                 Invalidate(UiInvalidation.Render);
+            ShowPreviewContent(false);
             _grid = null;
             _startDefinitions = null;
             _previewing = false;

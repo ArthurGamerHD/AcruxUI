@@ -9,14 +9,26 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m3());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m5());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> TextAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.TextWrapping> TextWrappingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.TextWrapping>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.TextTrimming> TextTrimmingProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.TextTrimming>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m8());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> LineHeightProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> MaxLinesProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> RecognizesAccessKeyProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ContentPresenter.m11());
+        public bool RecognizesAccessKey { get { return __UiBridge_Acrux_Controls_ContentPresenter.m12(Native); } set { __UiBridge_Acrux_Controls_ContentPresenter.m13(Native, value); } }
+        public global::Acrux.Core.HorizontalAlignment TextAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_ContentPresenter.m14(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m15(Native, (int)(value)); } }
+        public global::Acrux.Controls.TextWrapping TextWrapping { get { return (global::Acrux.Controls.TextWrapping)(__UiBridge_Acrux_Controls_ContentPresenter.m16(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m17(Native, (int)(value)); } }
+        public global::Acrux.Controls.TextTrimming TextTrimming { get { return (global::Acrux.Controls.TextTrimming)(__UiBridge_Acrux_Controls_ContentPresenter.m18(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m19(Native, (int)(value)); } }
+        public float LineHeight { get { return __UiBridge_Acrux_Controls_ContentPresenter.m20(Native); } set { __UiBridge_Acrux_Controls_ContentPresenter.m21(Native, value); } }
+        public int MaxLines { get { return __UiBridge_Acrux_Controls_ContentPresenter.m22(Native); } set { __UiBridge_Acrux_Controls_ContentPresenter.m23(Native, value); } }
         public ContentPresenter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ContentPresenter.m6());
+            __AttachNative(__UiBridge_Acrux_Controls_ContentPresenter.m24());
         }
-        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ContentPresenter.m7(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m8(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ContentPresenter.m9(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m10(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_ContentPresenter.m11(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m12(Native, (int)(value)); } }
-        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_ContentPresenter.m13(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m14(Native, (int)(value)); } }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ContentPresenter.m25(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m26(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ContentPresenter.m27(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m28(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_ContentPresenter.m29(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m30(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_ContentPresenter.m31(Native)); } set { __UiBridge_Acrux_Controls_ContentPresenter.m32(Native, (int)(value)); } }
     }
     internal static class __UiBridge_Acrux_Controls_ContentPresenter
     {
@@ -27,14 +39,32 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
         internal static global::System.Func<object> m6;
-        internal static global::System.Func<object, object> m7;
-        internal static global::System.Action<object, object> m8;
-        internal static global::System.Func<object, object> m9;
-        internal static global::System.Action<object, object> m10;
-        internal static global::System.Func<object, int> m11;
-        internal static global::System.Action<object, int> m12;
-        internal static global::System.Func<object, int> m13;
-        internal static global::System.Action<object, int> m14;
+        internal static global::System.Func<object> m7;
+        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object, bool> m12;
+        internal static global::System.Action<object, bool> m13;
+        internal static global::System.Func<object, int> m14;
+        internal static global::System.Action<object, int> m15;
+        internal static global::System.Func<object, int> m16;
+        internal static global::System.Action<object, int> m17;
+        internal static global::System.Func<object, int> m18;
+        internal static global::System.Action<object, int> m19;
+        internal static global::System.Func<object, float> m20;
+        internal static global::System.Action<object, float> m21;
+        internal static global::System.Func<object, int> m22;
+        internal static global::System.Action<object, int> m23;
+        internal static global::System.Func<object> m24;
+        internal static global::System.Func<object, object> m25;
+        internal static global::System.Action<object, object> m26;
+        internal static global::System.Func<object, object> m27;
+        internal static global::System.Action<object, object> m28;
+        internal static global::System.Func<object, int> m29;
+        internal static global::System.Action<object, int> m30;
+        internal static global::System.Func<object, int> m31;
+        internal static global::System.Action<object, int> m32;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ContentPresenter.get_HostsTemplatedContent");
@@ -43,15 +73,33 @@ namespace Acrux.Controls
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_ContentTemplateProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_HorizontalContentAlignmentProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_VerticalContentAlignmentProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.ctor()");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ContentPresenter.get_Content");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ContentPresenter.set_Content");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ContentPresenter.get_ContentTemplate");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ContentPresenter.set_ContentTemplate");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_HorizontalContentAlignment");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_HorizontalContentAlignment");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_VerticalContentAlignment");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_VerticalContentAlignment");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_TextAlignmentProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_TextWrappingProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_TextTrimmingProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_LineHeightProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_MaxLinesProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.field_RecognizesAccessKeyProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ContentPresenter.get_RecognizesAccessKey");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ContentPresenter.set_RecognizesAccessKey");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_TextAlignment");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_TextAlignment");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_TextWrapping");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_TextWrapping");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_TextTrimming");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_TextTrimming");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ContentPresenter.get_LineHeight");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ContentPresenter.set_LineHeight");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_MaxLines");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_MaxLines");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ContentPresenter.ctor()");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ContentPresenter.get_Content");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ContentPresenter.set_Content");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ContentPresenter.get_ContentTemplate");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ContentPresenter.set_ContentTemplate");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_HorizontalContentAlignment");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_HorizontalContentAlignment");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ContentPresenter.get_VerticalContentAlignment");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ContentPresenter.set_VerticalContentAlignment");
         }
     }
 }

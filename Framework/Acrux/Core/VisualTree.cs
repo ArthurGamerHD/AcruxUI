@@ -125,6 +125,7 @@ namespace Acrux.Core
         VisualElement _middlePressed;
         VisualElement _secondaryPressed;
         VisualElement _focused;
+        bool _changingFocus;
         readonly List<VisualElement> _pointerOverPath = new List<VisualElement>();
         readonly List<VisualElement> _nextPointerOverPath = new List<VisualElement>();
         readonly List<VisualElement> _pressedPath = new List<VisualElement>();
@@ -480,11 +481,91 @@ namespace Acrux.Core
                     _drawnOverlays.Add(element);
                 }
             }
+            DrawFocusAdorner(root, context);
             var window = root as Window;
             if (window != null)
                 foreach (var dialog in new List<Window>(window.OwnedWindows))
                     if (dialog.WindowState != WindowState.Minimized)
                         DrawWindow(dialog, context);
+        }
+
+        // Press and hold (Gestures.Holding): a primary press kept within HoldSlop of where it went down for HoldTicks
+        // starts it on the pressed element (when holding with the mouse is enabled there); release completes it, moving
+        // away cancels it.
+        const long HoldTicks = 500 * TimeSpan.TicksPerMillisecond;
+        const float HoldSlop = 4f;
+        VisualElement _holdTarget;
+        Vector2 _holdAt;
+        long _holdSince;
+        bool _holding;
+
+        void UpdateHolding(IInputSource input, Vector2 pointer, VisualElement hit)
+        {
+            if (input.IsNewPrimaryButtonPressed())
+            {
+                _holding = false;
+                _holdTarget = hit != null && hit.InheritedFlag(VisualElement.IsHoldingEnabledProperty) &&
+                              hit.InheritedFlag(VisualElement.IsHoldWithMouseEnabledProperty) ? hit : null;
+                _holdAt = pointer;
+                _holdSince = DateTime.UtcNow.Ticks;
+                return;
+            }
+            if (_holdTarget == null)
+                return;
+            if (!input.IsPrimaryButtonPressed())
+            {
+                if (_holding)
+                    RaiseHolding(HoldingState.Completed);
+                _holdTarget = null;
+                _holding = false;
+                return;
+            }
+            if (Vector2.Distance(pointer, _holdAt) > HoldSlop)
+            {
+                if (_holding)
+                    RaiseHolding(HoldingState.Cancelled);
+                _holdTarget = null;
+                _holding = false;
+                return;
+            }
+            if (!_holding && DateTime.UtcNow.Ticks - _holdSince >= HoldTicks)
+            {
+                _holding = true;
+                RaiseHolding(HoldingState.Started);
+            }
+        }
+
+        void RaiseHolding(HoldingState state)
+        {
+            VisualElement target = _holdTarget;
+            VisualElement.Bubble(target, VisualElement.HoldingEvent,
+                new HoldingRoutedEventArgs(state, _holdAt, PointerType.Mouse) { Source = target }, VisualElement.RaiseHoldingOn);
+        }
+
+        // The focused element's FocusAdorner, over the window holding it while its focus is visible: laid out at the
+        // element's bounds and drawn through its ancestors' transforms.
+        void DrawFocusAdorner(VisualElement root, RenderContext context)
+        {
+            VisualElement focused = _focused;
+            if (focused == null || !focused.IsFocusVisible || !focused.Visible)
+                return;
+            VisualElement top = focused;
+            while ((top.Parent ?? top.OverlayOwner) != null)
+                top = top.Parent ?? top.OverlayOwner;
+            if (!ReferenceEquals(top, root))
+                return;
+            VisualElement adorner = focused.GetFocusAdorner();
+            if (adorner == null)
+                return;
+            // A template part marked IsTemplateFocusTarget is what the adorner surrounds.
+            var templated = focused as TemplatedControl;
+            VisualElement around = (templated == null ? null : templated.FindTemplateFocusTarget()) ?? focused;
+            adorner.OverlayOwner = around.Parent ?? around.OverlayOwner;
+            if (!ReferenceEquals(adorner.AttachedTextMetrics, _renderer.TextMetrics))
+                adorner.AttachTextMetrics(_renderer.TextMetrics);
+            adorner.Measure(around.Bounds.Size);
+            adorner.Arrange(around.Bounds);
+            DrawOverlay(adorner, context);
         }
 
         // An overlay is laid out in its owner's units, so it is drawn through the scales of the owner's ancestors (a
@@ -724,6 +805,7 @@ namespace Acrux.Core
 
             if (_pressed != null && input.IsPrimaryButtonPressed())
                 _pressed.PointerMovedCore(ToElementPoint(_pressed, pointer), ToElementDelta(_pressed, pointer, delta));
+            UpdateHolding(input, pointer, hit);
 
             if (input.IsNewPrimaryButtonReleased())
             {
@@ -1067,6 +1149,50 @@ namespace Acrux.Core
                 if (_focused != null)
                     _focused.IsFocusVisible = focusVisible;
                 return;
+            }
+            // LosingFocus on the element losing focus, then GettingFocus on the one taking it: either may cancel the
+            // move or redirect it. A focus change made from inside those handlers raises them no further.
+            if (!_changingFocus)
+            {
+                var changing = new FocusChangingEventArgs(VisualElement.LosingFocusEvent, _focused, element, method,
+                    input == null ? KeyModifiers.None : Modifiers(input));
+                _changingFocus = true;
+                try
+                {
+                    if (_focused != null)
+                    {
+                        changing.Source = _focused;
+                        VisualElement.Bubble(_focused, VisualElement.LosingFocusEvent, changing, VisualElement.RaiseLosingFocusOn);
+                    }
+                    if (!changing.Cancel && changing.NewFocusedElement != null)
+                    {
+                        changing.RoutedEvent = VisualElement.GettingFocusEvent;
+                        changing.Handled = false;
+                        changing.Source = changing.NewFocusedElement;
+                        VisualElement.Bubble(changing.NewFocusedElement, VisualElement.GettingFocusEvent, changing,
+                            VisualElement.RaiseGettingFocusOn);
+                    }
+                }
+                finally
+                {
+                    _changingFocus = false;
+                }
+                if (changing.Cancel)
+                    return;
+                if (!ReferenceEquals(changing.NewFocusedElement, element))
+                {
+                    // Redirected: moved there without asking again.
+                    _changingFocus = true;
+                    try
+                    {
+                        SetFocus(changing.NewFocusedElement, focusVisible, method, input);
+                    }
+                    finally
+                    {
+                        _changingFocus = false;
+                    }
+                    return;
+                }
             }
             if (_focused != null)
             {

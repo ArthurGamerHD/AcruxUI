@@ -5,188 +5,188 @@ namespace Acrux.Layout
     public sealed partial class ScrollViewer 
     {
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.ScrollerWidthPixelsProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollerWidthPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m0());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollerWidthPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m12());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarVisualWidthPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m1());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarVisualWidthPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m13());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarSideMarginPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m2());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarSideMarginPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m14());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarEndMarginPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m3());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarEndMarginPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m15());
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.ScrollBarMinimumThumbPixelsProperty.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarMinimumThumbPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m4());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ScrollBarMinimumThumbPixelsProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m16());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m18());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m30());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m19());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> ScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m31());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> VerticalScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m20());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> VerticalScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m32());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> VerticalScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m21());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> VerticalScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m33());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> HorizontalScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m22());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> HorizontalScrollBarTrackBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m34());
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> HorizontalScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m23());
+        internal static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> HorizontalScrollBarThumbBackgroundProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m35());
         [global::System.Obsolete("Set HorizontalScrollBarVisibility (Disabled turns scrolling off).")]
-        internal bool HorizontalScrollEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m24, "Acrux.Layout.ScrollViewer.HorizontalScrollEnabled", "Set HorizontalScrollBarVisibility (Disabled turns scrolling off).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m25, "Acrux.Layout.ScrollViewer.HorizontalScrollEnabled", "Set HorizontalScrollBarVisibility (Disabled turns scrolling off).")(Native, value); } }
+        internal bool HorizontalScrollEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m36, "Acrux.Layout.ScrollViewer.HorizontalScrollEnabled", "Set HorizontalScrollBarVisibility (Disabled turns scrolling off).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m37, "Acrux.Layout.ScrollViewer.HorizontalScrollEnabled", "Set HorizontalScrollBarVisibility (Disabled turns scrolling off).")(Native, value); } }
         [global::System.Obsolete("Set VerticalScrollBarVisibility (Disabled turns scrolling off).")]
-        internal bool VerticalScrollEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m26, "Acrux.Layout.ScrollViewer.VerticalScrollEnabled", "Set VerticalScrollBarVisibility (Disabled turns scrolling off).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m27, "Acrux.Layout.ScrollViewer.VerticalScrollEnabled", "Set VerticalScrollBarVisibility (Disabled turns scrolling off).")(Native, value); } }
+        internal bool VerticalScrollEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m38, "Acrux.Layout.ScrollViewer.VerticalScrollEnabled", "Set VerticalScrollBarVisibility (Disabled turns scrolling off).")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m39, "Acrux.Layout.ScrollViewer.VerticalScrollEnabled", "Set VerticalScrollBarVisibility (Disabled turns scrolling off).")(Native, value); } }
         [global::System.Obsolete("Set IsEnabled.")]
-        internal bool InputEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m28, "Acrux.Layout.ScrollViewer.InputEnabled", "Set IsEnabled.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m29, "Acrux.Layout.ScrollViewer.InputEnabled", "Set IsEnabled.")(Native, value); } }
+        internal bool InputEnabled { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m40, "Acrux.Layout.ScrollViewer.InputEnabled", "Set IsEnabled.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m41, "Acrux.Layout.ScrollViewer.InputEnabled", "Set IsEnabled.")(Native, value); } }
         [global::System.Obsolete("Use SmallChange.Y.")]
-        internal float WheelStep { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m30, "Acrux.Layout.ScrollViewer.WheelStep", "Use SmallChange.Y.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m31, "Acrux.Layout.ScrollViewer.WheelStep", "Use SmallChange.Y.")(Native, value); } }
+        internal float WheelStep { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m42, "Acrux.Layout.ScrollViewer.WheelStep", "Use SmallChange.Y.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m43, "Acrux.Layout.ScrollViewer.WheelStep", "Use SmallChange.Y.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels.")]
-        internal float ScrollerWidthPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m58, "Acrux.Layout.ScrollViewer.ScrollerWidthPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m59, "Acrux.Layout.ScrollViewer.ScrollerWidthPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels.")(Native, value); } }
+        internal float ScrollerWidthPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m70, "Acrux.Layout.ScrollViewer.ScrollerWidthPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m71, "Acrux.Layout.ScrollViewer.ScrollerWidthPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollerWidthPixels.")(Native, value); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal float ScrollBarVisualWidthPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m60, "Acrux.Layout.ScrollViewer.ScrollBarVisualWidthPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m61, "Acrux.Layout.ScrollViewer.ScrollBarVisualWidthPixels", "Style the template's ScrollBar instead.")(Native, value); } }
+        internal float ScrollBarVisualWidthPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m72, "Acrux.Layout.ScrollViewer.ScrollBarVisualWidthPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m73, "Acrux.Layout.ScrollViewer.ScrollBarVisualWidthPixels", "Style the template's ScrollBar instead.")(Native, value); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal float ScrollBarSideMarginPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m62, "Acrux.Layout.ScrollViewer.ScrollBarSideMarginPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m63, "Acrux.Layout.ScrollViewer.ScrollBarSideMarginPixels", "Style the template's ScrollBar instead.")(Native, value); } }
+        internal float ScrollBarSideMarginPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m74, "Acrux.Layout.ScrollViewer.ScrollBarSideMarginPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m75, "Acrux.Layout.ScrollViewer.ScrollBarSideMarginPixels", "Style the template's ScrollBar instead.")(Native, value); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal float ScrollBarEndMarginPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m64, "Acrux.Layout.ScrollViewer.ScrollBarEndMarginPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m65, "Acrux.Layout.ScrollViewer.ScrollBarEndMarginPixels", "Style the template's ScrollBar instead.")(Native, value); } }
+        internal float ScrollBarEndMarginPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m76, "Acrux.Layout.ScrollViewer.ScrollBarEndMarginPixels", "Style the template's ScrollBar instead.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m77, "Acrux.Layout.ScrollViewer.ScrollBarEndMarginPixels", "Style the template's ScrollBar instead.")(Native, value); } }
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels.")]
-        internal float ScrollBarMinimumThumbPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m66, "Acrux.Layout.ScrollViewer.ScrollBarMinimumThumbPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m67, "Acrux.Layout.ScrollViewer.ScrollBarMinimumThumbPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels.")(Native, value); } }
+        internal float ScrollBarMinimumThumbPixels { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m78, "Acrux.Layout.ScrollViewer.ScrollBarMinimumThumbPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m79, "Acrux.Layout.ScrollViewer.ScrollBarMinimumThumbPixels", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersScrollViewer.GetScrollBarMinimumThumbPixels.")(Native, value); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush ScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m68, "Acrux.Layout.ScrollViewer.ScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m69, "Acrux.Layout.ScrollViewer.ScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush ScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m80, "Acrux.Layout.ScrollViewer.ScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m81, "Acrux.Layout.ScrollViewer.ScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush ScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m70, "Acrux.Layout.ScrollViewer.ScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m71, "Acrux.Layout.ScrollViewer.ScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush ScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m82, "Acrux.Layout.ScrollViewer.ScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m83, "Acrux.Layout.ScrollViewer.ScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush VerticalScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m72, "Acrux.Layout.ScrollViewer.VerticalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m73, "Acrux.Layout.ScrollViewer.VerticalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush VerticalScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m84, "Acrux.Layout.ScrollViewer.VerticalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m85, "Acrux.Layout.ScrollViewer.VerticalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush VerticalScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m74, "Acrux.Layout.ScrollViewer.VerticalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m75, "Acrux.Layout.ScrollViewer.VerticalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush VerticalScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m86, "Acrux.Layout.ScrollViewer.VerticalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m87, "Acrux.Layout.ScrollViewer.VerticalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush HorizontalScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m76, "Acrux.Layout.ScrollViewer.HorizontalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m77, "Acrux.Layout.ScrollViewer.HorizontalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush HorizontalScrollBarTrackBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m88, "Acrux.Layout.ScrollViewer.HorizontalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m89, "Acrux.Layout.ScrollViewer.HorizontalScrollBarTrackBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal global::Acrux.Styling.BackgroundBrush HorizontalScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m78, "Acrux.Layout.ScrollViewer.HorizontalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m79, "Acrux.Layout.ScrollViewer.HorizontalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal global::Acrux.Styling.BackgroundBrush HorizontalScrollBarThumbBackground { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m90, "Acrux.Layout.ScrollViewer.HorizontalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native)); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m91, "Acrux.Layout.ScrollViewer.HorizontalScrollBarThumbBackground", "Style the template's ScrollBar instead.")(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
         [global::System.Obsolete("Use Offset.X.")]
-        internal float HorizontalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m80, "Acrux.Layout.ScrollViewer.HorizontalOffset", "Use Offset.X.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m81, "Acrux.Layout.ScrollViewer.HorizontalOffset", "Use Offset.X.")(Native, value); } }
+        internal float HorizontalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m92, "Acrux.Layout.ScrollViewer.HorizontalOffset", "Use Offset.X.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m93, "Acrux.Layout.ScrollViewer.HorizontalOffset", "Use Offset.X.")(Native, value); } }
         [global::System.Obsolete("Use Offset.Y.")]
-        internal float VerticalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m82, "Acrux.Layout.ScrollViewer.VerticalOffset", "Use Offset.Y.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m83, "Acrux.Layout.ScrollViewer.VerticalOffset", "Use Offset.Y.")(Native, value); } }
+        internal float VerticalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m94, "Acrux.Layout.ScrollViewer.VerticalOffset", "Use Offset.Y.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m95, "Acrux.Layout.ScrollViewer.VerticalOffset", "Use Offset.Y.")(Native, value); } }
         [global::System.Obsolete("Use Extent.X.")]
-        internal float ExtentWidth { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m84, "Acrux.Layout.ScrollViewer.ExtentWidth", "Use Extent.X.")(Native); } }
+        internal float ExtentWidth { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m96, "Acrux.Layout.ScrollViewer.ExtentWidth", "Use Extent.X.")(Native); } }
         [global::System.Obsolete("Use Extent.Y.")]
-        internal float ExtentHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m85, "Acrux.Layout.ScrollViewer.ExtentHeight", "Use Extent.Y.")(Native); } }
+        internal float ExtentHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m97, "Acrux.Layout.ScrollViewer.ExtentHeight", "Use Extent.Y.")(Native); } }
         [global::System.Obsolete("Use Viewport.X.")]
-        internal float ViewportWidth { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m86, "Acrux.Layout.ScrollViewer.ViewportWidth", "Use Viewport.X.")(Native); } }
+        internal float ViewportWidth { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m98, "Acrux.Layout.ScrollViewer.ViewportWidth", "Use Viewport.X.")(Native); } }
         [global::System.Obsolete("Use Viewport.Y.")]
-        internal float ViewportHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m87, "Acrux.Layout.ScrollViewer.ViewportHeight", "Use Viewport.Y.")(Native); } }
+        internal float ViewportHeight { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m99, "Acrux.Layout.ScrollViewer.ViewportHeight", "Use Viewport.Y.")(Native); } }
         [global::System.Obsolete("Use ScrollBarMaximum.X.")]
-        internal float MaxHorizontalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m89, "Acrux.Layout.ScrollViewer.MaxHorizontalOffset", "Use ScrollBarMaximum.X.")(Native); } }
+        internal float MaxHorizontalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m101, "Acrux.Layout.ScrollViewer.MaxHorizontalOffset", "Use ScrollBarMaximum.X.")(Native); } }
         [global::System.Obsolete("Use ScrollBarMaximum.Y.")]
-        internal float MaxVerticalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m90, "Acrux.Layout.ScrollViewer.MaxVerticalOffset", "Use ScrollBarMaximum.Y.")(Native); } }
+        internal float MaxVerticalOffset { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m102, "Acrux.Layout.ScrollViewer.MaxVerticalOffset", "Use ScrollBarMaximum.Y.")(Native); } }
         [global::System.Obsolete("Style the template's ScrollBar instead.")]
-        internal void SetScrollBarColors(global::VRageMath.Color @trackColor, global::VRageMath.Color @thumbColor)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m100, "Acrux.Layout.ScrollViewer.SetScrollBarColors", "Style the template's ScrollBar instead.")(Native, @trackColor, @thumbColor); }
+        internal void SetScrollBarColors(global::VRageMath.Color @trackColor, global::VRageMath.Color @thumbColor)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m112, "Acrux.Layout.ScrollViewer.SetScrollBarColors", "Style the template's ScrollBar instead.")(Native, @trackColor, @thumbColor); }
         [global::System.Obsolete("Call InvalidateMeasure.")]
-        internal void RefreshContentLayout()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m101, "Acrux.Layout.ScrollViewer.RefreshContentLayout", "Call InvalidateMeasure.")(Native); }
+        internal void RefreshContentLayout()  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Layout_ScrollViewer__Obsolete.m113, "Acrux.Layout.ScrollViewer.RefreshContentLayout", "Call InvalidateMeasure.")(Native); }
     }
     internal static class __UiBridge_Acrux_Layout_ScrollViewer__Obsolete
     {
-        internal static global::System.Func<object> m0;
-        internal static global::System.Func<object> m1;
-        internal static global::System.Func<object> m2;
-        internal static global::System.Func<object> m3;
-        internal static global::System.Func<object> m4;
-        internal static global::System.Func<object> m18;
-        internal static global::System.Func<object> m19;
-        internal static global::System.Func<object> m20;
-        internal static global::System.Func<object> m21;
-        internal static global::System.Func<object> m22;
-        internal static global::System.Func<object> m23;
-        internal static global::System.Func<object, bool> m24;
-        internal static global::System.Action<object, bool> m25;
-        internal static global::System.Func<object, bool> m26;
-        internal static global::System.Action<object, bool> m27;
-        internal static global::System.Func<object, bool> m28;
-        internal static global::System.Action<object, bool> m29;
-        internal static global::System.Func<object, float> m30;
-        internal static global::System.Action<object, float> m31;
-        internal static global::System.Func<object, float> m58;
-        internal static global::System.Action<object, float> m59;
-        internal static global::System.Func<object, float> m60;
-        internal static global::System.Action<object, float> m61;
-        internal static global::System.Func<object, float> m62;
-        internal static global::System.Action<object, float> m63;
-        internal static global::System.Func<object, float> m64;
-        internal static global::System.Action<object, float> m65;
-        internal static global::System.Func<object, float> m66;
-        internal static global::System.Action<object, float> m67;
-        internal static global::System.Func<object, object> m68;
-        internal static global::System.Action<object, object> m69;
-        internal static global::System.Func<object, object> m70;
-        internal static global::System.Action<object, object> m71;
-        internal static global::System.Func<object, object> m72;
-        internal static global::System.Action<object, object> m73;
-        internal static global::System.Func<object, object> m74;
-        internal static global::System.Action<object, object> m75;
-        internal static global::System.Func<object, object> m76;
-        internal static global::System.Action<object, object> m77;
-        internal static global::System.Func<object, object> m78;
-        internal static global::System.Action<object, object> m79;
-        internal static global::System.Func<object, float> m80;
-        internal static global::System.Action<object, float> m81;
-        internal static global::System.Func<object, float> m82;
-        internal static global::System.Action<object, float> m83;
-        internal static global::System.Func<object, float> m84;
-        internal static global::System.Func<object, float> m85;
-        internal static global::System.Func<object, float> m86;
-        internal static global::System.Func<object, float> m87;
-        internal static global::System.Func<object, float> m89;
-        internal static global::System.Func<object, float> m90;
-        internal static global::System.Action<object, global::VRageMath.Color, global::VRageMath.Color> m100;
-        internal static global::System.Action<object> m101;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object> m16;
+        internal static global::System.Func<object> m30;
+        internal static global::System.Func<object> m31;
+        internal static global::System.Func<object> m32;
+        internal static global::System.Func<object> m33;
+        internal static global::System.Func<object> m34;
+        internal static global::System.Func<object> m35;
+        internal static global::System.Func<object, bool> m36;
+        internal static global::System.Action<object, bool> m37;
+        internal static global::System.Func<object, bool> m38;
+        internal static global::System.Action<object, bool> m39;
+        internal static global::System.Func<object, bool> m40;
+        internal static global::System.Action<object, bool> m41;
+        internal static global::System.Func<object, float> m42;
+        internal static global::System.Action<object, float> m43;
+        internal static global::System.Func<object, float> m70;
+        internal static global::System.Action<object, float> m71;
+        internal static global::System.Func<object, float> m72;
+        internal static global::System.Action<object, float> m73;
+        internal static global::System.Func<object, float> m74;
+        internal static global::System.Action<object, float> m75;
+        internal static global::System.Func<object, float> m76;
+        internal static global::System.Action<object, float> m77;
+        internal static global::System.Func<object, float> m78;
+        internal static global::System.Action<object, float> m79;
+        internal static global::System.Func<object, object> m80;
+        internal static global::System.Action<object, object> m81;
+        internal static global::System.Func<object, object> m82;
+        internal static global::System.Action<object, object> m83;
+        internal static global::System.Func<object, object> m84;
+        internal static global::System.Action<object, object> m85;
+        internal static global::System.Func<object, object> m86;
+        internal static global::System.Action<object, object> m87;
+        internal static global::System.Func<object, object> m88;
+        internal static global::System.Action<object, object> m89;
+        internal static global::System.Func<object, object> m90;
+        internal static global::System.Action<object, object> m91;
+        internal static global::System.Func<object, float> m92;
+        internal static global::System.Action<object, float> m93;
+        internal static global::System.Func<object, float> m94;
+        internal static global::System.Action<object, float> m95;
+        internal static global::System.Func<object, float> m96;
+        internal static global::System.Func<object, float> m97;
+        internal static global::System.Func<object, float> m98;
+        internal static global::System.Func<object, float> m99;
+        internal static global::System.Func<object, float> m101;
+        internal static global::System.Func<object, float> m102;
+        internal static global::System.Action<object, global::VRageMath.Color, global::VRageMath.Color> m112;
+        internal static global::System.Action<object> m113;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollerWidthPixelsProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarVisualWidthPixelsProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarSideMarginPixelsProperty");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarEndMarginPixelsProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarMinimumThumbPixelsProperty");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarTrackBackgroundProperty");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarThumbBackgroundProperty");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarTrackBackgroundProperty");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarThumbBackgroundProperty");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarTrackBackgroundProperty");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarThumbBackgroundProperty");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollEnabled");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollEnabled");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollEnabled");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollEnabled");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_InputEnabled");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_InputEnabled");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_WheelStep");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_WheelStep");
-            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollerWidthPixels");
-            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollerWidthPixels");
-            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarVisualWidthPixels");
-            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarVisualWidthPixels");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarSideMarginPixels");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarSideMarginPixels");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarEndMarginPixels");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarEndMarginPixels");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarMinimumThumbPixels");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarMinimumThumbPixels");
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarTrackBackground");
-            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarTrackBackground");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarThumbBackground");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarThumbBackground");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarTrackBackground");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarTrackBackground");
-            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarThumbBackground");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarThumbBackground");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarTrackBackground");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarTrackBackground");
-            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarThumbBackground");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarThumbBackground");
-            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalOffset");
-            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalOffset");
-            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_VerticalOffset");
-            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_VerticalOffset");
-            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ExtentWidth");
-            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ExtentHeight");
-            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ViewportWidth");
-            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ViewportHeight");
-            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_MaxHorizontalOffset");
-            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_MaxVerticalOffset");
-            m100 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color, global::VRageMath.Color>>(api, "Acrux.Layout.ScrollViewer.SetScrollBarColors`0(global::VRageMath.Color,global::VRageMath.Color)");
-            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.RefreshContentLayout`0()");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollerWidthPixelsProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarVisualWidthPixelsProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarSideMarginPixelsProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarEndMarginPixelsProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarMinimumThumbPixelsProperty");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarTrackBackgroundProperty");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_ScrollBarThumbBackgroundProperty");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarTrackBackgroundProperty");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_VerticalScrollBarThumbBackgroundProperty");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarTrackBackgroundProperty");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.ScrollViewer.field_HorizontalScrollBarThumbBackgroundProperty");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollEnabled");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollEnabled");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollEnabled");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollEnabled");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.ScrollViewer.get_InputEnabled");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.ScrollViewer.set_InputEnabled");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_WheelStep");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_WheelStep");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollerWidthPixels");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollerWidthPixels");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarVisualWidthPixels");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarVisualWidthPixels");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarSideMarginPixels");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarSideMarginPixels");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarEndMarginPixels");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarEndMarginPixels");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarMinimumThumbPixels");
+            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarMinimumThumbPixels");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarTrackBackground");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarTrackBackground");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_ScrollBarThumbBackground");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_ScrollBarThumbBackground");
+            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarTrackBackground");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarTrackBackground");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_VerticalScrollBarThumbBackground");
+            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_VerticalScrollBarThumbBackground");
+            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarTrackBackground");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarTrackBackground");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalScrollBarThumbBackground");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalScrollBarThumbBackground");
+            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_HorizontalOffset");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_HorizontalOffset");
+            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_VerticalOffset");
+            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.ScrollViewer.set_VerticalOffset");
+            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ExtentWidth");
+            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ExtentHeight");
+            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ViewportWidth");
+            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_ViewportHeight");
+            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_MaxHorizontalOffset");
+            m102 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.ScrollViewer.get_MaxVerticalOffset");
+            m112 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color, global::VRageMath.Color>>(api, "Acrux.Layout.ScrollViewer.SetScrollBarColors`0(global::VRageMath.Color,global::VRageMath.Color)");
+            m113 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.ScrollViewer.RefreshContentLayout`0()");
         }
     }
 }

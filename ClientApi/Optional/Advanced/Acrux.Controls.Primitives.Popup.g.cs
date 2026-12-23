@@ -4,15 +4,15 @@ namespace Acrux.Controls.Primitives
 {
     public partial class Popup 
     {
-        protected virtual void OnOpening()  { __UiBridge_Acrux_Controls_Primitives_Popup__Advanced.m61(Native); }
-        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOpening_155() { OnOpening(); }
+        protected virtual void OnOpening()  { __UiBridge_Acrux_Controls_Primitives_Popup__Advanced.m64(Native); }
+        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOpening_172() { OnOpening(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Popup__Advanced
     {
-        internal static global::System.Action<object> m61;
+        internal static global::System.Action<object> m64;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.OnOpening`0()");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.OnOpening`0()");
         }
     }
 }

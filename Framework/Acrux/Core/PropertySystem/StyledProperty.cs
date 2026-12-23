@@ -10,6 +10,8 @@ namespace Acrux.Core.PropertySystem
     {
         UiInvalidation InvalidationFor(Control control);
         object DefaultValueFor(Control control);
+        // The value without animations or transitions.
+        object BaseValueFor(Control control);
     }
 
     internal static class StyledPropertyMetadata
@@ -138,6 +140,11 @@ namespace Acrux.Core.PropertySystem
         object IStyledPropertyMetadata.DefaultValueFor(Control control)
         {
             return GetDefaultValue(control);
+        }
+
+        object IStyledPropertyMetadata.BaseValueFor(Control control)
+        {
+            return control.GetBaseValue(this);
         }
 
         public object GetValueObject(Control control)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Styling;
+using Acrux.Interactivity;
 using VRageMath;
 
 namespace Acrux.Core
@@ -128,6 +129,32 @@ namespace Acrux.Core
         }
 
         protected VisualElement TemplateRoot => _templateRoot;
+
+        /// <summary>TemplatedControl.IsTemplateFocusTarget: marks the part of a control's template that the control's
+        /// FocusAdorner surrounds (by default, the whole control).</summary>
+        public static readonly StyledProperty<bool> IsTemplateFocusTargetProperty =
+            StyledProperty.RegisterAttached<Control, bool>(typeof(TemplatedControl), "IsTemplateFocusTarget", false);
+        public static bool GetIsTemplateFocusTarget(Control element) => element.GetValue(IsTemplateFocusTargetProperty);
+        public static void SetIsTemplateFocusTarget(Control element, bool value) => element.SetValue(IsTemplateFocusTargetProperty, value);
+
+        // The template part marked IsTemplateFocusTarget, or null.
+        internal VisualElement FindTemplateFocusTarget()
+        {
+            return _templateRoot == null ? null : FindFocusTarget(_templateRoot);
+        }
+
+        static VisualElement FindFocusTarget(VisualElement element)
+        {
+            if (element.GetValue(IsTemplateFocusTargetProperty))
+                return element;
+            foreach (VisualElement child in element.VisualChildren)
+            {
+                VisualElement found = FindFocusTarget(child);
+                if (found != null)
+                    return found;
+            }
+            return null;
+        }
         protected bool IsApplyingTemplate => _applyingTemplate;
 
         internal void EnsureTemplateApplied()
@@ -167,7 +194,36 @@ namespace Acrux.Core
             }
 
             OnApplyTemplate();
+            var applied = new TemplateAppliedEventArgs(new TemplateNameScope(_templateNames), this);
+            Action<object, TemplateAppliedEventArgs> handler = TemplateApplied;
+            if (handler != null)
+                handler(this, applied);
+            TemplateAppliedEvent.RaiseClassHandlers(this, applied);
             Invalidate(UiInvalidation.Measure | UiInvalidation.Arrange | UiInvalidation.Render);
+        }
+
+        public static readonly RoutedEvent<TemplateAppliedEventArgs> TemplateAppliedEvent =
+            RoutedEvent.Register<TemplatedControl, TemplateAppliedEventArgs>(nameof(TemplateApplied), RoutingStrategies.Direct);
+
+        /// <summary>Raised after the template is built (OnApplyTemplate has run), with its named parts.</summary>
+        public event Action<object, TemplateAppliedEventArgs> TemplateApplied;
+
+        /// <summary>Builds the template now, if it is not built yet (Avalonia's ApplyTemplate).</summary>
+        public void ApplyTemplate()
+        {
+            EnsureStyleApplied();
+            EnsureTemplateApplied();
+        }
+
+        sealed class TemplateNameScope : INameScope
+        {
+            readonly IDictionary<string, Control> _names;
+            public TemplateNameScope(IDictionary<string, Control> names) { _names = names; }
+            public object Find(string name)
+            {
+                Control value;
+                return name != null && _names.TryGetValue(name.Trim(), out value) ? value : null;
+            }
         }
 
         public Control GetTemplateChild(string name)
@@ -226,5 +282,24 @@ namespace Acrux.Core
             // Template visuals are owned by Template. Derived content controls clear
             // only their logical content through their own content property.
         }
+    }
+
+    /// <summary>INameScope (Avalonia): the named elements of a template.</summary>
+    public interface INameScope
+    {
+        object Find(string name);
+    }
+
+    /// <summary>TemplateAppliedEventArgs (Avalonia): TemplatedControl.TemplateApplied's arguments.</summary>
+    public sealed class TemplateAppliedEventArgs : RoutedEventArgs
+    {
+        public TemplateAppliedEventArgs(INameScope nameScope, object source)
+            : base(TemplatedControl.TemplateAppliedEvent, source)
+        {
+            NameScope = nameScope;
+        }
+
+        /// <summary>The template's named parts: Find("PART_Name").</summary>
+        public INameScope NameScope { get; }
     }
 }

@@ -33,6 +33,16 @@ namespace Acrux.Controls.Primitives
         public static readonly StyledProperty<PopupPositionerConstraintAdjustment> PlacementConstraintAdjustmentProperty =
             StyledProperty.Register<Popup, PopupPositionerConstraintAdjustment>(
                 nameof(PlacementConstraintAdjustment), PopupPositionerConstraintAdjustment.All);
+        public static readonly StyledProperty<CustomPopupPlacementCallback> CustomPopupPlacementCallbackProperty =
+            StyledProperty.Register<Popup, CustomPopupPlacementCallback>(nameof(CustomPopupPlacementCallback), null);
+
+        /// <summary>Popup.CustomPopupPlacementCallback: with Placement Custom, it decides where the popup goes.</summary>
+        public CustomPopupPlacementCallback CustomPopupPlacementCallback
+        {
+            get { return GetValue(CustomPopupPlacementCallbackProperty); }
+            set { SetValue(CustomPopupPlacementCallbackProperty, value); }
+        }
+
         public static readonly StyledProperty<RectangleF?> PlacementRectProperty =
             StyledProperty.Register<Popup, RectangleF?>(nameof(PlacementRect), null);
         public static readonly StyledProperty<VisualElement> PlacementTargetProperty =
@@ -264,8 +274,27 @@ namespace Acrux.Controls.Primitives
             PopupAnchor anchor;
             PopupGravity gravity;
             GetAnchorAndGravity(out anchor, out gravity);
-            child.Arrange(Position(anchorRect, size, anchor, gravity, new Vector2(HorizontalOffset, VerticalOffset), area,
-                PlacementConstraintAdjustment));
+            var offset = new Vector2(HorizontalOffset, VerticalOffset);
+            PopupPositionerConstraintAdjustment adjustment = PlacementConstraintAdjustment;
+            CustomPopupPlacementCallback custom = CustomPopupPlacementCallback;
+            if (Placement == PlacementMode.Custom && custom != null)
+            {
+                var parameters = new CustomPopupPlacement(size, PlacementTarget ?? this)
+                {
+                    AnchorRectangle = anchorRect,
+                    Anchor = anchor,
+                    Gravity = gravity,
+                    ConstraintAdjustment = adjustment,
+                    Offset = offset
+                };
+                custom(parameters);
+                anchorRect = parameters.AnchorRectangle;
+                anchor = parameters.Anchor;
+                gravity = parameters.Gravity;
+                adjustment = parameters.ConstraintAdjustment;
+                offset = parameters.Offset;
+            }
+            child.Arrange(Position(anchorRect, size, anchor, gravity, offset, area, adjustment));
         }
 
         RectangleF ConstraintBounds()

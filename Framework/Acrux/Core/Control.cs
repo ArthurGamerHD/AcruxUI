@@ -51,6 +51,9 @@ namespace Acrux.Core
         /// <summary>Visual.IsVisible, settable by styles (a local value wins, as in Avalonia).</summary>
         public static readonly StyledProperty<bool> IsVisibleProperty =
             StyledProperty.Register<Control, bool>(nameof(IsVisible), true, UiInvalidation.Measure);
+        /// <summary>Animatable.Transitions: animates the listed properties from their old value to their new one.</summary>
+        public static readonly StyledProperty<Acrux.Animation.Transitions> TransitionsProperty =
+            StyledProperty.Register<Control, Acrux.Animation.Transitions>(nameof(Transitions), null, UiInvalidation.None);
         public static readonly StyledProperty<Transform> RenderTransformProperty =
             StyledProperty.Register<Control, Transform>(
                 nameof(RenderTransform), null, UiInvalidation.Render);
@@ -671,7 +674,14 @@ namespace Acrux.Core
         void CaptureStyleValue(IStyledProperty property)
         {
             if (!_styleBatch.ContainsKey(property))
-                _styleBatch.Add(property, property.GetValueObject(this));
+                _styleBatch.Add(property, BatchValue(property));
+        }
+
+        // Compared without animations, so a change under a running transition or animation is still reported.
+        object BatchValue(IStyledProperty property)
+        {
+            var metadata = property as IStyledPropertyMetadata;
+            return metadata != null ? metadata.BaseValueFor(this) : property.GetValueObject(this);
         }
 
         void EndStyleBatch()
@@ -682,7 +692,7 @@ namespace Acrux.Core
                 return;
             foreach (KeyValuePair<IStyledProperty, object> entry in batch)
             {
-                if (Equals(entry.Value, entry.Key.GetValueObject(this)))
+                if (Equals(entry.Value, BatchValue(entry.Key)))
                     continue;
                 Invalidate(StyledPropertyMetadata.InvalidationOf(entry.Key, this));
                 RaisePropertyChanged(entry.Key);
@@ -837,7 +847,98 @@ namespace Acrux.Core
         {
             if (ReferenceEquals(property, IsVisibleProperty))
                 Visible = GetValue(IsVisibleProperty);
+            if (ReferenceEquals(property, TransitionsProperty))
+                TransitionsChanged();
+            else if (_transitionTracks != null && !_applyingTransition)
+                TransitionPropertyChanged(property);
             OnPropertyChanged(property);
+        }
+
+        public Acrux.Animation.Transitions Transitions
+        {
+            get { return GetValue(TransitionsProperty); }
+            set { SetValue(TransitionsProperty, value); }
+        }
+
+        // The tracks of the properties the transitions name (with their values before the latest change).
+        List<Acrux.Animation.TransitionTrack> _transitionTracks;
+        bool _applyingTransition;
+
+        // A transition's own value changes are not changes to animate.
+        internal void ApplyTransitionValue(Action apply)
+        {
+            bool applying = _applyingTransition;
+            _applyingTransition = true;
+            try { apply(); }
+            finally { _applyingTransition = applying; }
+        }
+
+        void TransitionsChanged()
+        {
+            List<Acrux.Animation.TransitionTrack> previous = _transitionTracks;
+            _transitionTracks = null;
+            Acrux.Animation.Transitions transitions = Transitions;
+            if (transitions != null && transitions.Count > 0)
+            {
+                IList<IStyledProperty> catalog = null;
+                foreach (Acrux.Animation.ITransition item in transitions)
+                {
+                    var transition = item as Acrux.Animation.TransitionBase;
+                    if (transition == null || string.IsNullOrEmpty(transition.PropertyName))
+                        continue;
+                    IStyledProperty property = transition.Property;
+                    if (property == null || !property.Matches(this))
+                    {
+                        property = null;
+                        if (catalog == null)
+                            catalog = StyledPropertyCatalog.Snapshot();
+                        for (int i = 0; i < catalog.Count && property == null; i++)
+                            if (string.Equals(catalog[i].Name, transition.PropertyName, StringComparison.Ordinal) && catalog[i].Matches(this))
+                                property = catalog[i];
+                    }
+                    if (property == null || !transition.Accepts(property.ValueType) || FindTrack(_transitionTracks, property) != null)
+                        continue;
+                    Acrux.Animation.TransitionTrack track = FindTrack(previous, property) ?? Acrux.Animation.TransitionTrack.Create(property);
+                    if (track == null)
+                        continue;
+                    track.Snapshot(this);
+                    if (_transitionTracks == null)
+                        _transitionTracks = new List<Acrux.Animation.TransitionTrack>();
+                    _transitionTracks.Add(track);
+                }
+            }
+            if (previous != null)
+                foreach (Acrux.Animation.TransitionTrack track in previous)
+                    if (FindTrack(_transitionTracks, track.Property) == null)
+                        track.Stop(this);
+        }
+
+        static Acrux.Animation.TransitionTrack FindTrack(List<Acrux.Animation.TransitionTrack> tracks, IStyledProperty property)
+        {
+            if (tracks != null)
+                foreach (Acrux.Animation.TransitionTrack track in tracks)
+                    if (ReferenceEquals(track.Property, property))
+                        return track;
+            return null;
+        }
+
+        void TransitionPropertyChanged(IStyledProperty property)
+        {
+            Acrux.Animation.TransitionTrack track = FindTrack(_transitionTracks, property);
+            if (track == null)
+                return;
+            Acrux.Animation.Transitions transitions = Transitions;
+            if (transitions == null)
+                return;
+            foreach (Acrux.Animation.ITransition item in transitions)
+            {
+                var transition = item as Acrux.Animation.TransitionBase;
+                if (transition != null && string.Equals(transition.PropertyName, property.Name, StringComparison.Ordinal))
+                {
+                    track.Changed(this, transition, StyleAnimationClock);
+                    return;
+                }
+            }
         }
 
         protected virtual void OnPropertyChanged(IStyledProperty property)

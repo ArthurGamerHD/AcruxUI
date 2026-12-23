@@ -38,14 +38,14 @@ namespace Acrux.Core
         bool __event_PointerEntered_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs> PointerEntered
         {
-            add { __event_PointerEntered += value; if (!__event_PointerEntered_subscribed && __UiBridge_Acrux_Core_VisualElement.m35 != null) { __event_PointerEntered_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d235 => __d235 == null ? null : new global::System.Action<object, object>((__p235_0, __p235_1) => __d235(global::Acrux.Toolkit.Ui.FromWire(__p235_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p235_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerEntered; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m35(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerEntered == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerEntered += value; if (!__event_PointerEntered_subscribed && __UiBridge_Acrux_Core_VisualElement.m35 != null) { __event_PointerEntered_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d260 => __d260 == null ? null : new global::System.Action<object, object>((__p260_0, __p260_1) => __d260(global::Acrux.Toolkit.Ui.FromWire(__p260_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p260_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerEntered; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m35(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerEntered == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerEntered -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs> __event_PointerExited;
         bool __event_PointerExited_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs> PointerExited
         {
-            add { __event_PointerExited += value; if (!__event_PointerExited_subscribed && __UiBridge_Acrux_Core_VisualElement.m36 != null) { __event_PointerExited_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d237 => __d237 == null ? null : new global::System.Action<object, object>((__p237_0, __p237_1) => __d237(global::Acrux.Toolkit.Ui.FromWire(__p237_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p237_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerExited; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m36(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerExited == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerExited += value; if (!__event_PointerExited_subscribed && __UiBridge_Acrux_Core_VisualElement.m36 != null) { __event_PointerExited_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d262 => __d262 == null ? null : new global::System.Action<object, object>((__p262_0, __p262_1) => __d262(global::Acrux.Toolkit.Ui.FromWire(__p262_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p262_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerExited; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m36(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerExited == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerExited -= value; }
         }
         static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.PointerPressedEventArgs> __field_PointerPressedEvent;
@@ -60,37 +60,37 @@ namespace Acrux.Core
         bool __event_PointerPressed_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerPressedEventArgs> PointerPressed
         {
-            add { __event_PointerPressed += value; if (!__event_PointerPressed_subscribed && __UiBridge_Acrux_Core_VisualElement.m41 != null) { __event_PointerPressed_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerPressedEventArgs>, global::System.Action<object, object>>)(__d239 => __d239 == null ? null : new global::System.Action<object, object>((__p239_0, __p239_1) => __d239(global::Acrux.Toolkit.Ui.FromWire(__p239_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPressedEventArgs>(__p239_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerPressedEventArgs>((__a0, __a1) => { var __h = __event_PointerPressed; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m41(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerPressed == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerPressed += value; if (!__event_PointerPressed_subscribed && __UiBridge_Acrux_Core_VisualElement.m41 != null) { __event_PointerPressed_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerPressedEventArgs>, global::System.Action<object, object>>)(__d264 => __d264 == null ? null : new global::System.Action<object, object>((__p264_0, __p264_1) => __d264(global::Acrux.Toolkit.Ui.FromWire(__p264_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPressedEventArgs>(__p264_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerPressedEventArgs>((__a0, __a1) => { var __h = __event_PointerPressed; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m41(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerPressed == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerPressed -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs> __event_PointerMoved;
         bool __event_PointerMoved_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs> PointerMoved
         {
-            add { __event_PointerMoved += value; if (!__event_PointerMoved_subscribed && __UiBridge_Acrux_Core_VisualElement.m42 != null) { __event_PointerMoved_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d241 => __d241 == null ? null : new global::System.Action<object, object>((__p241_0, __p241_1) => __d241(global::Acrux.Toolkit.Ui.FromWire(__p241_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p241_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerMoved; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m42(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerMoved == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerMoved += value; if (!__event_PointerMoved_subscribed && __UiBridge_Acrux_Core_VisualElement.m42 != null) { __event_PointerMoved_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>, global::System.Action<object, object>>)(__d266 => __d266 == null ? null : new global::System.Action<object, object>((__p266_0, __p266_1) => __d266(global::Acrux.Toolkit.Ui.FromWire(__p266_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__p266_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerEventArgs>((__a0, __a1) => { var __h = __event_PointerMoved; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m42(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerMoved == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerMoved -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs> __event_PointerReleased;
         bool __event_PointerReleased_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs> PointerReleased
         {
-            add { __event_PointerReleased += value; if (!__event_PointerReleased_subscribed && __UiBridge_Acrux_Core_VisualElement.m43 != null) { __event_PointerReleased_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs>, global::System.Action<object, object>>)(__d243 => __d243 == null ? null : new global::System.Action<object, object>((__p243_0, __p243_1) => __d243(global::Acrux.Toolkit.Ui.FromWire(__p243_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerReleasedEventArgs>(__p243_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs>((__a0, __a1) => { var __h = __event_PointerReleased; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m43(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerReleased == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerReleased += value; if (!__event_PointerReleased_subscribed && __UiBridge_Acrux_Core_VisualElement.m43 != null) { __event_PointerReleased_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs>, global::System.Action<object, object>>)(__d268 => __d268 == null ? null : new global::System.Action<object, object>((__p268_0, __p268_1) => __d268(global::Acrux.Toolkit.Ui.FromWire(__p268_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerReleasedEventArgs>(__p268_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerReleasedEventArgs>((__a0, __a1) => { var __h = __event_PointerReleased; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m43(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerReleased == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerReleased -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs> __event_PointerCaptureLost;
         bool __event_PointerCaptureLost_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs> PointerCaptureLost
         {
-            add { __event_PointerCaptureLost += value; if (!__event_PointerCaptureLost_subscribed && __UiBridge_Acrux_Core_VisualElement.m44 != null) { __event_PointerCaptureLost_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs>, global::System.Action<object, object>>)(__d245 => __d245 == null ? null : new global::System.Action<object, object>((__p245_0, __p245_1) => __d245(global::Acrux.Toolkit.Ui.FromWire(__p245_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerCaptureLostEventArgs>(__p245_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs>((__a0, __a1) => { var __h = __event_PointerCaptureLost; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m44(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerCaptureLost == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerCaptureLost += value; if (!__event_PointerCaptureLost_subscribed && __UiBridge_Acrux_Core_VisualElement.m44 != null) { __event_PointerCaptureLost_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs>, global::System.Action<object, object>>)(__d270 => __d270 == null ? null : new global::System.Action<object, object>((__p270_0, __p270_1) => __d270(global::Acrux.Toolkit.Ui.FromWire(__p270_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerCaptureLostEventArgs>(__p270_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerCaptureLostEventArgs>((__a0, __a1) => { var __h = __event_PointerCaptureLost; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m44(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerCaptureLost == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerCaptureLost -= value; }
         }
         protected virtual void OnPointerPressed(global::Acrux.Core.Input.PointerPressedEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m45(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
         protected virtual void OnPointerMoved(global::Acrux.Core.Input.PointerEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m46(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
         protected virtual void OnPointerReleased(global::Acrux.Core.Input.PointerReleasedEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m47(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
         protected virtual void OnPointerCaptureLost(global::Acrux.Core.Input.PointerCaptureLostEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m48(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs> RaisePointerPressedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs>>)(__d251 => __d251 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs>((__p251_0, __p251_1) => __d251(global::Acrux.Toolkit.Ui.Native(__p251_0), global::Acrux.Toolkit.Ui.Native(__p251_1)))))(__UiBridge_Acrux_Core_VisualElement.m49()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs> RaisePointerMovedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs>>)(__d253 => __d253 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs>((__p253_0, __p253_1) => __d253(global::Acrux.Toolkit.Ui.Native(__p253_0), global::Acrux.Toolkit.Ui.Native(__p253_1)))))(__UiBridge_Acrux_Core_VisualElement.m50()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs> RaisePointerReleasedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs>>)(__d255 => __d255 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs>((__p255_0, __p255_1) => __d255(global::Acrux.Toolkit.Ui.Native(__p255_0), global::Acrux.Toolkit.Ui.Native(__p255_1)))))(__UiBridge_Acrux_Core_VisualElement.m51()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs> RaisePointerPressedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs>>)(__d276 => __d276 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerPressedEventArgs>((__p276_0, __p276_1) => __d276(global::Acrux.Toolkit.Ui.Native(__p276_0), global::Acrux.Toolkit.Ui.Native(__p276_1)))))(__UiBridge_Acrux_Core_VisualElement.m49()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs> RaisePointerMovedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs>>)(__d278 => __d278 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerEventArgs>((__p278_0, __p278_1) => __d278(global::Acrux.Toolkit.Ui.Native(__p278_0), global::Acrux.Toolkit.Ui.Native(__p278_1)))))(__UiBridge_Acrux_Core_VisualElement.m50()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs> RaisePointerReleasedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs>>)(__d280 => __d280 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerReleasedEventArgs>((__p280_0, __p280_1) => __d280(global::Acrux.Toolkit.Ui.Native(__p280_0), global::Acrux.Toolkit.Ui.Native(__p280_1)))))(__UiBridge_Acrux_Core_VisualElement.m51()); } }
         internal void RaisePointerCaptureLost()  { __UiBridge_Acrux_Core_VisualElement.m52(Native); }
         static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.KeyEventArgs> __field_KeyDownEvent;
         public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.KeyEventArgs> KeyDownEvent { get { return __field_KeyDownEvent ?? (__field_KeyDownEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.KeyEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m53(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.KeyEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
@@ -110,177 +110,215 @@ namespace Acrux.Core
         public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs> DoubleTappedEvent { get { return __field_DoubleTappedEvent ?? (__field_DoubleTappedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m60(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
         static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs> __field_RightTappedEvent;
         public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs> RightTappedEvent { get { return __field_RightTappedEvent ?? (__field_RightTappedEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m61(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.TappedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs> __field_LosingFocusEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs> LosingFocusEvent { get { return __field_LosingFocusEvent ?? (__field_LosingFocusEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m62(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs> __field_GettingFocusEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs> GettingFocusEvent { get { return __field_GettingFocusEvent ?? (__field_GettingFocusEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m63(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.FocusChangingEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.HoldingRoutedEventArgs> __field_HoldingEvent;
+        public static global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.HoldingRoutedEventArgs> HoldingEvent { get { return __field_HoldingEvent ?? (__field_HoldingEvent = global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.HoldingRoutedEventArgs>>(__UiBridge_Acrux_Core_VisualElement.m64(), __n => { var __w = new global::Acrux.Interactivity.RoutedEvent<global::Acrux.Core.Input.HoldingRoutedEventArgs>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; })); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsHoldingEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m65());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsHoldWithMouseEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m66());
+        public bool IsHoldingEnabled { get { return __UiBridge_Acrux_Core_VisualElement.m67(Native); } set { __UiBridge_Acrux_Core_VisualElement.m68(Native, value); } }
+        public bool IsHoldWithMouseEnabled { get { return __UiBridge_Acrux_Core_VisualElement.m69(Native); } set { __UiBridge_Acrux_Core_VisualElement.m70(Native, value); } }
+        internal bool InheritedFlag(global::Acrux.Core.PropertySystem.StyledProperty<bool> @property)  { return __UiBridge_Acrux_Core_VisualElement.m71(Native, global::Acrux.Toolkit.Ui.Native(@property)); }
         global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs> __event_KeyDown;
         bool __event_KeyDown_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs> KeyDown
         {
-            add { __event_KeyDown += value; if (!__event_KeyDown_subscribed && __UiBridge_Acrux_Core_VisualElement.m62 != null) { __event_KeyDown_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>, global::System.Action<object, object>>)(__d257 => __d257 == null ? null : new global::System.Action<object, object>((__p257_0, __p257_1) => __d257(global::Acrux.Toolkit.Ui.FromWire(__p257_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__p257_1)))))(new global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>((__a0, __a1) => { var __h = __event_KeyDown; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m62(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_KeyDown == null) return; __forward(__w0, __w1); })); } }
+            add { __event_KeyDown += value; if (!__event_KeyDown_subscribed && __UiBridge_Acrux_Core_VisualElement.m72 != null) { __event_KeyDown_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>, global::System.Action<object, object>>)(__d282 => __d282 == null ? null : new global::System.Action<object, object>((__p282_0, __p282_1) => __d282(global::Acrux.Toolkit.Ui.FromWire(__p282_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__p282_1)))))(new global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>((__a0, __a1) => { var __h = __event_KeyDown; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m72(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_KeyDown == null) return; __forward(__w0, __w1); })); } }
             remove { __event_KeyDown -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs> __event_KeyUp;
         bool __event_KeyUp_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs> KeyUp
         {
-            add { __event_KeyUp += value; if (!__event_KeyUp_subscribed && __UiBridge_Acrux_Core_VisualElement.m63 != null) { __event_KeyUp_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>, global::System.Action<object, object>>)(__d259 => __d259 == null ? null : new global::System.Action<object, object>((__p259_0, __p259_1) => __d259(global::Acrux.Toolkit.Ui.FromWire(__p259_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__p259_1)))))(new global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>((__a0, __a1) => { var __h = __event_KeyUp; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m63(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_KeyUp == null) return; __forward(__w0, __w1); })); } }
+            add { __event_KeyUp += value; if (!__event_KeyUp_subscribed && __UiBridge_Acrux_Core_VisualElement.m73 != null) { __event_KeyUp_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>, global::System.Action<object, object>>)(__d284 => __d284 == null ? null : new global::System.Action<object, object>((__p284_0, __p284_1) => __d284(global::Acrux.Toolkit.Ui.FromWire(__p284_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__p284_1)))))(new global::System.Action<object, global::Acrux.Core.Input.KeyEventArgs>((__a0, __a1) => { var __h = __event_KeyUp; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m73(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_KeyUp == null) return; __forward(__w0, __w1); })); } }
             remove { __event_KeyUp -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs> __event_TextInput;
         bool __event_TextInput_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs> TextInput
         {
-            add { __event_TextInput += value; if (!__event_TextInput_subscribed && __UiBridge_Acrux_Core_VisualElement.m64 != null) { __event_TextInput_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs>, global::System.Action<object, object>>)(__d261 => __d261 == null ? null : new global::System.Action<object, object>((__p261_0, __p261_1) => __d261(global::Acrux.Toolkit.Ui.FromWire(__p261_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TextInputEventArgs>(__p261_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs>((__a0, __a1) => { var __h = __event_TextInput; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m64(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_TextInput == null) return; __forward(__w0, __w1); })); } }
+            add { __event_TextInput += value; if (!__event_TextInput_subscribed && __UiBridge_Acrux_Core_VisualElement.m74 != null) { __event_TextInput_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs>, global::System.Action<object, object>>)(__d286 => __d286 == null ? null : new global::System.Action<object, object>((__p286_0, __p286_1) => __d286(global::Acrux.Toolkit.Ui.FromWire(__p286_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TextInputEventArgs>(__p286_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TextInputEventArgs>((__a0, __a1) => { var __h = __event_TextInput; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m74(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_TextInput == null) return; __forward(__w0, __w1); })); } }
             remove { __event_TextInput -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs> __event_GotFocus;
         bool __event_GotFocus_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs> GotFocus
         {
-            add { __event_GotFocus += value; if (!__event_GotFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m65 != null) { __event_GotFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs>, global::System.Action<object, object>>)(__d263 => __d263 == null ? null : new global::System.Action<object, object>((__p263_0, __p263_1) => __d263(global::Acrux.Toolkit.Ui.FromWire(__p263_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.GotFocusEventArgs>(__p263_1)))))(new global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs>((__a0, __a1) => { var __h = __event_GotFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m65(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_GotFocus == null) return; __forward(__w0, __w1); })); } }
+            add { __event_GotFocus += value; if (!__event_GotFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m75 != null) { __event_GotFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs>, global::System.Action<object, object>>)(__d288 => __d288 == null ? null : new global::System.Action<object, object>((__p288_0, __p288_1) => __d288(global::Acrux.Toolkit.Ui.FromWire(__p288_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.GotFocusEventArgs>(__p288_1)))))(new global::System.Action<object, global::Acrux.Core.Input.GotFocusEventArgs>((__a0, __a1) => { var __h = __event_GotFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m75(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_GotFocus == null) return; __forward(__w0, __w1); })); } }
             remove { __event_GotFocus -= value; }
         }
         global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> __event_LostFocus;
         bool __event_LostFocus_subscribed;
         public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> LostFocus
         {
-            add { __event_LostFocus += value; if (!__event_LostFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m66 != null) { __event_LostFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d265 => __d265 == null ? null : new global::System.Action<object, object>((__p265_0, __p265_1) => __d265(global::Acrux.Toolkit.Ui.FromWire(__p265_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p265_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_LostFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m66(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_LostFocus == null) return; __forward(__w0, __w1); })); } }
+            add { __event_LostFocus += value; if (!__event_LostFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m76 != null) { __event_LostFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d290 => __d290 == null ? null : new global::System.Action<object, object>((__p290_0, __p290_1) => __d290(global::Acrux.Toolkit.Ui.FromWire(__p290_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p290_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_LostFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m76(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_LostFocus == null) return; __forward(__w0, __w1); })); } }
             remove { __event_LostFocus -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs> __event_PointerWheelChanged;
         bool __event_PointerWheelChanged_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs> PointerWheelChanged
         {
-            add { __event_PointerWheelChanged += value; if (!__event_PointerWheelChanged_subscribed && __UiBridge_Acrux_Core_VisualElement.m67 != null) { __event_PointerWheelChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs>, global::System.Action<object, object>>)(__d267 => __d267 == null ? null : new global::System.Action<object, object>((__p267_0, __p267_1) => __d267(global::Acrux.Toolkit.Ui.FromWire(__p267_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerWheelEventArgs>(__p267_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs>((__a0, __a1) => { var __h = __event_PointerWheelChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m67(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerWheelChanged == null) return; __forward(__w0, __w1); })); } }
+            add { __event_PointerWheelChanged += value; if (!__event_PointerWheelChanged_subscribed && __UiBridge_Acrux_Core_VisualElement.m77 != null) { __event_PointerWheelChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs>, global::System.Action<object, object>>)(__d292 => __d292 == null ? null : new global::System.Action<object, object>((__p292_0, __p292_1) => __d292(global::Acrux.Toolkit.Ui.FromWire(__p292_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerWheelEventArgs>(__p292_1)))))(new global::System.Action<object, global::Acrux.Core.Input.PointerWheelEventArgs>((__a0, __a1) => { var __h = __event_PointerWheelChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m77(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_PointerWheelChanged == null) return; __forward(__w0, __w1); })); } }
             remove { __event_PointerWheelChanged -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> __event_Tapped;
         bool __event_Tapped_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> Tapped
         {
-            add { __event_Tapped += value; if (!__event_Tapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m68 != null) { __event_Tapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d269 => __d269 == null ? null : new global::System.Action<object, object>((__p269_0, __p269_1) => __d269(global::Acrux.Toolkit.Ui.FromWire(__p269_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p269_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_Tapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m68(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Tapped == null) return; __forward(__w0, __w1); })); } }
+            add { __event_Tapped += value; if (!__event_Tapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m78 != null) { __event_Tapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d294 => __d294 == null ? null : new global::System.Action<object, object>((__p294_0, __p294_1) => __d294(global::Acrux.Toolkit.Ui.FromWire(__p294_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p294_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_Tapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m78(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Tapped == null) return; __forward(__w0, __w1); })); } }
             remove { __event_Tapped -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> __event_DoubleTapped;
         bool __event_DoubleTapped_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> DoubleTapped
         {
-            add { __event_DoubleTapped += value; if (!__event_DoubleTapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m69 != null) { __event_DoubleTapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d271 => __d271 == null ? null : new global::System.Action<object, object>((__p271_0, __p271_1) => __d271(global::Acrux.Toolkit.Ui.FromWire(__p271_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p271_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_DoubleTapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m69(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DoubleTapped == null) return; __forward(__w0, __w1); })); } }
+            add { __event_DoubleTapped += value; if (!__event_DoubleTapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m79 != null) { __event_DoubleTapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d296 => __d296 == null ? null : new global::System.Action<object, object>((__p296_0, __p296_1) => __d296(global::Acrux.Toolkit.Ui.FromWire(__p296_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p296_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_DoubleTapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m79(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_DoubleTapped == null) return; __forward(__w0, __w1); })); } }
             remove { __event_DoubleTapped -= value; }
         }
         global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> __event_RightTapped;
         bool __event_RightTapped_subscribed;
         public event global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs> RightTapped
         {
-            add { __event_RightTapped += value; if (!__event_RightTapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m70 != null) { __event_RightTapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d273 => __d273 == null ? null : new global::System.Action<object, object>((__p273_0, __p273_1) => __d273(global::Acrux.Toolkit.Ui.FromWire(__p273_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p273_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_RightTapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m70(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_RightTapped == null) return; __forward(__w0, __w1); })); } }
+            add { __event_RightTapped += value; if (!__event_RightTapped_subscribed && __UiBridge_Acrux_Core_VisualElement.m80 != null) { __event_RightTapped_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>, global::System.Action<object, object>>)(__d298 => __d298 == null ? null : new global::System.Action<object, object>((__p298_0, __p298_1) => __d298(global::Acrux.Toolkit.Ui.FromWire(__p298_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TappedEventArgs>(__p298_1)))))(new global::System.Action<object, global::Acrux.Core.Input.TappedEventArgs>((__a0, __a1) => { var __h = __event_RightTapped; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m80(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_RightTapped == null) return; __forward(__w0, __w1); })); } }
             remove { __event_RightTapped -= value; }
         }
-        protected virtual void OnKeyDown(global::Acrux.Core.Input.KeyEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m71(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        protected virtual void OnKeyUp(global::Acrux.Core.Input.KeyEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m72(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        protected virtual void OnTextInput(global::Acrux.Core.Input.TextInputEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m73(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        protected virtual void OnGotFocus(global::Acrux.Core.Input.GotFocusEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m74(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        protected virtual void OnLostFocus(global::Acrux.Interactivity.RoutedEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m75(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        protected virtual void OnPointerWheelChanged(global::Acrux.Core.Input.PointerWheelEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m76(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs> RaiseKeyDownOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>>)(__d281 => __d281 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>((__p281_0, __p281_1) => __d281(global::Acrux.Toolkit.Ui.Native(__p281_0), global::Acrux.Toolkit.Ui.Native(__p281_1)))))(__UiBridge_Acrux_Core_VisualElement.m77()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs> RaiseKeyUpOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>>)(__d283 => __d283 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>((__p283_0, __p283_1) => __d283(global::Acrux.Toolkit.Ui.Native(__p283_0), global::Acrux.Toolkit.Ui.Native(__p283_1)))))(__UiBridge_Acrux_Core_VisualElement.m78()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs> RaiseTextInputOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs>>)(__d285 => __d285 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs>((__p285_0, __p285_1) => __d285(global::Acrux.Toolkit.Ui.Native(__p285_0), global::Acrux.Toolkit.Ui.Native(__p285_1)))))(__UiBridge_Acrux_Core_VisualElement.m79()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs> RaiseGotFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs>>)(__d287 => __d287 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs>((__p287_0, __p287_1) => __d287(global::Acrux.Toolkit.Ui.Native(__p287_0), global::Acrux.Toolkit.Ui.Native(__p287_1)))))(__UiBridge_Acrux_Core_VisualElement.m80()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs> RaiseLostFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs>>)(__d289 => __d289 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs>((__p289_0, __p289_1) => __d289(global::Acrux.Toolkit.Ui.Native(__p289_0), global::Acrux.Toolkit.Ui.Native(__p289_1)))))(__UiBridge_Acrux_Core_VisualElement.m81()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs> RaisePointerWheelChangedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs>>)(__d291 => __d291 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs>((__p291_0, __p291_1) => __d291(global::Acrux.Toolkit.Ui.Native(__p291_0), global::Acrux.Toolkit.Ui.Native(__p291_1)))))(__UiBridge_Acrux_Core_VisualElement.m82()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d293 => __d293 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p293_0, __p293_1) => __d293(global::Acrux.Toolkit.Ui.Native(__p293_0), global::Acrux.Toolkit.Ui.Native(__p293_1)))))(__UiBridge_Acrux_Core_VisualElement.m83()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseDoubleTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d295 => __d295 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p295_0, __p295_1) => __d295(global::Acrux.Toolkit.Ui.Native(__p295_0), global::Acrux.Toolkit.Ui.Native(__p295_1)))))(__UiBridge_Acrux_Core_VisualElement.m84()); } }
-        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseRightTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d297 => __d297 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p297_0, __p297_1) => __d297(global::Acrux.Toolkit.Ui.Native(__p297_0), global::Acrux.Toolkit.Ui.Native(__p297_1)))))(__UiBridge_Acrux_Core_VisualElement.m85()); } }
-        internal static bool Bubble<TArgs>(global::Acrux.Core.VisualElement @source, global::Acrux.Interactivity.RoutedEvent<TArgs> @routedEvent, TArgs @e, global::System.Action<global::Acrux.Core.VisualElement, TArgs> @raiseOn) where TArgs : global::Acrux.Interactivity.RoutedEventArgs { return __UiBridge_Acrux_Core_VisualElement.m86(global::Acrux.Toolkit.Ui.Native(@source), global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.Native(@e), ((global::System.Func<global::System.Action<global::Acrux.Core.VisualElement, TArgs>, global::System.Action<object, object>>)(__d299 => __d299 == null ? null : new global::System.Action<object, object>((__p299_0, __p299_1) => __d299(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p299_0), global::Acrux.Toolkit.Ui.Wrap<TArgs>(__p299_1)))))(@raiseOn)); }
-        public bool IsPointerOver { get { return __UiBridge_Acrux_Core_VisualElement.m87(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m88(Native, value); } }
-        public bool IsPressed { get { return __UiBridge_Acrux_Core_VisualElement.m89(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m90(Native, value); } }
-        public bool IsFocused { get { return __UiBridge_Acrux_Core_VisualElement.m91(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m92(Native, value); } }
-        public bool IsFocusWithin { get { return __UiBridge_Acrux_Core_VisualElement.m93(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m94(Native, value); } }
-        public bool IsFocusVisible { get { return __UiBridge_Acrux_Core_VisualElement.m95(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m96(Native, value); } }
-        public bool AcceptsKeyboardFocus { get { return __UiBridge_Acrux_Core_VisualElement.m97(Native); } }
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> FocusableProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m98());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsHitTestVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m99());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsTabStopProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m100());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> TabIndexProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m101());
-        public bool Focusable { get { return __UiBridge_Acrux_Core_VisualElement.m102(Native); } set { __UiBridge_Acrux_Core_VisualElement.m103(Native, value); } }
-        public bool IsHitTestVisible { get { return __UiBridge_Acrux_Core_VisualElement.m104(Native); } set { __UiBridge_Acrux_Core_VisualElement.m105(Native, value); } }
-        public bool IsTabStop { get { return __UiBridge_Acrux_Core_VisualElement.m106(Native); } set { __UiBridge_Acrux_Core_VisualElement.m107(Native, value); } }
-        public int TabIndex { get { return __UiBridge_Acrux_Core_VisualElement.m108(Native); } set { __UiBridge_Acrux_Core_VisualElement.m109(Native, value); } }
-        public bool IsKeyboardFocusWithin { get { return __UiBridge_Acrux_Core_VisualElement.m110(Native); } }
-        internal bool HandlesTabKey { get { return __UiBridge_Acrux_Core_VisualElement.m111(Native); } }
-        public bool IsEffectivelyEnabled { get { return __UiBridge_Acrux_Core_VisualElement.m112(Native); } }
-        public object DataContext { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Core_VisualElement.m113(Native)); } set { __UiBridge_Acrux_Core_VisualElement.m114(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public void ClearDataContext()  { __UiBridge_Acrux_Core_VisualElement.m115(Native); }
-        public global::Acrux.Core.Binding.CompiledBinding<TSource, TValue> Bind<TSource, TValue>(global::System.Func<TSource, TValue> @getter, global::System.Action<TValue> @setter, string @propertyName) where TSource : class { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>>(__UiBridge_Acrux_Core_VisualElement.m116(Native, ((global::System.Func<global::System.Func<TSource, TValue>, global::System.Func<object, object>>)(__d302 => __d302 == null ? null : new global::System.Func<object, object>((__p302_0) => global::Acrux.Toolkit.Ui.ToWire(__d302(global::Acrux.Toolkit.Ui.FromWire<TSource>(__p302_0))))))(@getter), ((global::System.Func<global::System.Action<TValue>, global::System.Action<object>>)(__d303 => __d303 == null ? null : new global::System.Action<object>((__p303_0) => __d303(global::Acrux.Toolkit.Ui.FromWire<TValue>(__p303_0)))))(@setter), @propertyName), __n => { var __w = new global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; }); }
-        public T Add<T>(T @child) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(__UiBridge_Acrux_Core_VisualElement.m117(Native, global::Acrux.Toolkit.Ui.Native(@child))); }
-        public T AddChild<T>(T @child) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(__UiBridge_Acrux_Core_VisualElement.m118(Native, global::Acrux.Toolkit.Ui.Native(@child))); }
-        protected virtual void ValidateChildForAdd(global::Acrux.Core.VisualElement @child)  { __UiBridge_Acrux_Core_VisualElement.m119(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
-        public void AddChildren(global::System.Collections.Generic.IEnumerable<global::Acrux.Core.VisualElement> @children)  { __UiBridge_Acrux_Core_VisualElement.m120(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.VisualElement>(@children, __x90 => (object)global::Acrux.Toolkit.Ui.Native(__x90))); }
-        public virtual bool RemoveChild(global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Core_VisualElement.m121(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
-        public virtual void ClearChildren()  { __UiBridge_Acrux_Core_VisualElement.m122(Native); }
-        public bool MoveChild(global::Acrux.Core.VisualElement @child, int @index)  { return __UiBridge_Acrux_Core_VisualElement.m123(Native, global::Acrux.Toolkit.Ui.Native(@child), @index); }
-        internal void InheritDataContext(object @value)  { __UiBridge_Acrux_Core_VisualElement.m124(Native, global::Acrux.Toolkit.Ui.ToWire(@value)); }
-        public global::Acrux.Core.Binding.CompiledBinding<TSource, TValue> BindDataContext<TSource, TValue>(global::System.Func<TSource, TValue> @getter, string @propertyName) where TSource : class { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>>(__UiBridge_Acrux_Core_VisualElement.m125(Native, ((global::System.Func<global::System.Func<TSource, TValue>, global::System.Func<object, object>>)(__d308 => __d308 == null ? null : new global::System.Func<object, object>((__p308_0) => global::Acrux.Toolkit.Ui.ToWire(__d308(global::Acrux.Toolkit.Ui.FromWire<TSource>(__p308_0))))))(@getter), @propertyName), __n => { var __w = new global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; }); }
-        internal global::Acrux.Core.VisualElement HitTest(global::VRageMath.Vector2 @point)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m126(Native, @point)); }
-        public global::Acrux.Core.VisualElement InputHitTest(global::VRageMath.Vector2 @point)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m127(Native, @point)); }
-        public global::Acrux.Core.VisualElement InputHitTest(global::VRageMath.Vector2 @point, global::System.Func<global::Acrux.Core.VisualElement, bool> @filter)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m128(Native, @point, ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, bool>, global::System.Func<object, bool>>)(__d310 => __d310 == null ? null : new global::System.Func<object, bool>((__p310_0) => __d310(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p310_0)))))(@filter))); }
-        public global::VRageMath.Vector2? TranslatePoint(global::VRageMath.Vector2 @point, global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_VisualElement.m129(Native, @point, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
-        internal global::VRageMath.Vector2 LayoutToTree(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m130(Native, @point); }
-        internal global::VRageMath.Vector2 TreeToLayout(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m131(Native, @point); }
-        protected virtual bool HitTestSelf(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m132(Native, @point); }
-        internal virtual global::VRageMath.Vector2 MapPointToChildren(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m133(Native, @point); }
-        internal virtual global::VRageMath.Vector2 MapPointFromChildren(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m134(Native, @point); }
-        internal void DrawTree(global::Acrux.Rendering.RenderContext @context)  { __UiBridge_Acrux_Core_VisualElement.m135(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
-        protected virtual global::System.IDisposable BeginChildDraw(global::Acrux.Rendering.RenderContext @context, global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Core_VisualElement.m136(Native, global::Acrux.Toolkit.Ui.Native(@context), global::Acrux.Toolkit.Ui.Native(@child)); }
-        internal virtual global::System.IDisposable PushChildTransform(global::Acrux.Rendering.RenderContext @context)  { return __UiBridge_Acrux_Core_VisualElement.m137(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
-        protected virtual void DrawSelf(global::Acrux.Rendering.RenderContext @context)  { __UiBridge_Acrux_Core_VisualElement.m138(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
-        internal virtual bool OverlayContains(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m139(Native, @point); }
-        internal virtual void PointerHovered(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m144(Native, @point); }
-        internal virtual global::Acrux.Core.Input.PointerCursor GetPointerCursor(global::VRageMath.Vector2 @point)  { return (global::Acrux.Core.Input.PointerCursor)(__UiBridge_Acrux_Core_VisualElement.m145(Native, @point)); }
-        internal virtual bool PointerScrolled(global::VRageMath.Vector2 @point, int @delta)  { return __UiBridge_Acrux_Core_VisualElement.m146(Native, @point, @delta); }
-        internal virtual void KeyboardInput(global::Acrux.Core.IInputSource @input)  { __UiBridge_Acrux_Core_VisualElement.m147(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input)); }
-        internal virtual void MiddlePointerPressed(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m148(Native, @point); }
-        internal virtual void MiddlePointerMoved(global::VRageMath.Vector2 @point, global::VRageMath.Vector2 @delta)  { __UiBridge_Acrux_Core_VisualElement.m149(Native, @point, @delta); }
-        internal virtual void MiddlePointerReleased(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m150(Native, @point); }
-        internal virtual void SecondaryPointerPressed(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m151(Native, @point); }
-        internal virtual void SecondaryPointerMoved(global::VRageMath.Vector2 @point, global::VRageMath.Vector2 @delta)  { __UiBridge_Acrux_Core_VisualElement.m152(Native, @point, @delta); }
-        internal virtual void SecondaryPointerReleased(global::VRageMath.Vector2 @point, bool @clicked)  { __UiBridge_Acrux_Core_VisualElement.m153(Native, @point, @clicked); }
-        internal bool HandlesSecondaryClick { get { return __UiBridge_Acrux_Core_VisualElement.m154(Native); } }
-        public global::System.Action ContextRequested { get { return __UiBridge_Acrux_Core_VisualElement.m155(Native); } set { __UiBridge_Acrux_Core_VisualElement.m156(Native, value); } }
+        global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs> __event_LosingFocus;
+        bool __event_LosingFocus_subscribed;
+        public event global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs> LosingFocus
+        {
+            add { __event_LosingFocus += value; if (!__event_LosingFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m81 != null) { __event_LosingFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs>, global::System.Action<object, object>>)(__d300 => __d300 == null ? null : new global::System.Action<object, object>((__p300_0, __p300_1) => __d300(global::Acrux.Toolkit.Ui.FromWire(__p300_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.FocusChangingEventArgs>(__p300_1)))))(new global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs>((__a0, __a1) => { var __h = __event_LosingFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m81(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_LosingFocus == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_LosingFocus -= value; }
+        }
+        global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs> __event_GettingFocus;
+        bool __event_GettingFocus_subscribed;
+        public event global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs> GettingFocus
+        {
+            add { __event_GettingFocus += value; if (!__event_GettingFocus_subscribed && __UiBridge_Acrux_Core_VisualElement.m82 != null) { __event_GettingFocus_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs>, global::System.Action<object, object>>)(__d302 => __d302 == null ? null : new global::System.Action<object, object>((__p302_0, __p302_1) => __d302(global::Acrux.Toolkit.Ui.FromWire(__p302_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.FocusChangingEventArgs>(__p302_1)))))(new global::System.Action<object, global::Acrux.Core.Input.FocusChangingEventArgs>((__a0, __a1) => { var __h = __event_GettingFocus; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m82(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_GettingFocus == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_GettingFocus -= value; }
+        }
+        global::System.Action<object, global::Acrux.Core.Input.HoldingRoutedEventArgs> __event_Holding;
+        bool __event_Holding_subscribed;
+        public event global::System.Action<object, global::Acrux.Core.Input.HoldingRoutedEventArgs> Holding
+        {
+            add { __event_Holding += value; if (!__event_Holding_subscribed && __UiBridge_Acrux_Core_VisualElement.m83 != null) { __event_Holding_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.Input.HoldingRoutedEventArgs>, global::System.Action<object, object>>)(__d304 => __d304 == null ? null : new global::System.Action<object, object>((__p304_0, __p304_1) => __d304(global::Acrux.Toolkit.Ui.FromWire(__p304_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.HoldingRoutedEventArgs>(__p304_1)))))(new global::System.Action<object, global::Acrux.Core.Input.HoldingRoutedEventArgs>((__a0, __a1) => { var __h = __event_Holding; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_VisualElement.m83(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Holding == null) return; __forward(__w0, __w1); })); } }
+            remove { __event_Holding -= value; }
+        }
+        protected virtual void OnKeyDown(global::Acrux.Core.Input.KeyEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m84(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void OnKeyUp(global::Acrux.Core.Input.KeyEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m85(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void OnTextInput(global::Acrux.Core.Input.TextInputEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m86(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void OnGotFocus(global::Acrux.Core.Input.GotFocusEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m87(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void OnLostFocus(global::Acrux.Interactivity.RoutedEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m88(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        protected virtual void OnPointerWheelChanged(global::Acrux.Core.Input.PointerWheelEventArgs @e)  { __UiBridge_Acrux_Core_VisualElement.m89(Native, global::Acrux.Toolkit.Ui.Native(@e)); }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs> RaiseKeyDownOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>>)(__d312 => __d312 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>((__p312_0, __p312_1) => __d312(global::Acrux.Toolkit.Ui.Native(__p312_0), global::Acrux.Toolkit.Ui.Native(__p312_1)))))(__UiBridge_Acrux_Core_VisualElement.m90()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs> RaiseKeyUpOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>>)(__d314 => __d314 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.KeyEventArgs>((__p314_0, __p314_1) => __d314(global::Acrux.Toolkit.Ui.Native(__p314_0), global::Acrux.Toolkit.Ui.Native(__p314_1)))))(__UiBridge_Acrux_Core_VisualElement.m91()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs> RaiseTextInputOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs>>)(__d316 => __d316 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TextInputEventArgs>((__p316_0, __p316_1) => __d316(global::Acrux.Toolkit.Ui.Native(__p316_0), global::Acrux.Toolkit.Ui.Native(__p316_1)))))(__UiBridge_Acrux_Core_VisualElement.m92()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs> RaiseGotFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs>>)(__d318 => __d318 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.GotFocusEventArgs>((__p318_0, __p318_1) => __d318(global::Acrux.Toolkit.Ui.Native(__p318_0), global::Acrux.Toolkit.Ui.Native(__p318_1)))))(__UiBridge_Acrux_Core_VisualElement.m93()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs> RaiseLostFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs>>)(__d320 => __d320 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Interactivity.RoutedEventArgs>((__p320_0, __p320_1) => __d320(global::Acrux.Toolkit.Ui.Native(__p320_0), global::Acrux.Toolkit.Ui.Native(__p320_1)))))(__UiBridge_Acrux_Core_VisualElement.m94()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs> RaisePointerWheelChangedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs>>)(__d322 => __d322 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.PointerWheelEventArgs>((__p322_0, __p322_1) => __d322(global::Acrux.Toolkit.Ui.Native(__p322_0), global::Acrux.Toolkit.Ui.Native(__p322_1)))))(__UiBridge_Acrux_Core_VisualElement.m95()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d324 => __d324 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p324_0, __p324_1) => __d324(global::Acrux.Toolkit.Ui.Native(__p324_0), global::Acrux.Toolkit.Ui.Native(__p324_1)))))(__UiBridge_Acrux_Core_VisualElement.m96()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseDoubleTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d326 => __d326 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p326_0, __p326_1) => __d326(global::Acrux.Toolkit.Ui.Native(__p326_0), global::Acrux.Toolkit.Ui.Native(__p326_1)))))(__UiBridge_Acrux_Core_VisualElement.m97()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs> RaiseRightTappedOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>>)(__d328 => __d328 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.TappedEventArgs>((__p328_0, __p328_1) => __d328(global::Acrux.Toolkit.Ui.Native(__p328_0), global::Acrux.Toolkit.Ui.Native(__p328_1)))))(__UiBridge_Acrux_Core_VisualElement.m98()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.HoldingRoutedEventArgs> RaiseHoldingOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.HoldingRoutedEventArgs>>)(__d330 => __d330 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.HoldingRoutedEventArgs>((__p330_0, __p330_1) => __d330(global::Acrux.Toolkit.Ui.Native(__p330_0), global::Acrux.Toolkit.Ui.Native(__p330_1)))))(__UiBridge_Acrux_Core_VisualElement.m99()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs> RaiseLosingFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs>>)(__d332 => __d332 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs>((__p332_0, __p332_1) => __d332(global::Acrux.Toolkit.Ui.Native(__p332_0), global::Acrux.Toolkit.Ui.Native(__p332_1)))))(__UiBridge_Acrux_Core_VisualElement.m100()); } }
+        internal static global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs> RaiseGettingFocusOn { get { return ((global::System.Func<global::System.Action<object, object>, global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs>>)(__d334 => __d334 == null ? null : new global::System.Action<global::Acrux.Core.VisualElement, global::Acrux.Core.Input.FocusChangingEventArgs>((__p334_0, __p334_1) => __d334(global::Acrux.Toolkit.Ui.Native(__p334_0), global::Acrux.Toolkit.Ui.Native(__p334_1)))))(__UiBridge_Acrux_Core_VisualElement.m101()); } }
+        internal static bool Bubble<TArgs>(global::Acrux.Core.VisualElement @source, global::Acrux.Interactivity.RoutedEvent<TArgs> @routedEvent, TArgs @e, global::System.Action<global::Acrux.Core.VisualElement, TArgs> @raiseOn) where TArgs : global::Acrux.Interactivity.RoutedEventArgs { return __UiBridge_Acrux_Core_VisualElement.m102(global::Acrux.Toolkit.Ui.Native(@source), global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.Native(@e), ((global::System.Func<global::System.Action<global::Acrux.Core.VisualElement, TArgs>, global::System.Action<object, object>>)(__d336 => __d336 == null ? null : new global::System.Action<object, object>((__p336_0, __p336_1) => __d336(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p336_0), global::Acrux.Toolkit.Ui.Wrap<TArgs>(__p336_1)))))(@raiseOn)); }
+        public bool IsPointerOver { get { return __UiBridge_Acrux_Core_VisualElement.m103(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m104(Native, value); } }
+        public bool IsPressed { get { return __UiBridge_Acrux_Core_VisualElement.m105(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m106(Native, value); } }
+        public bool IsFocused { get { return __UiBridge_Acrux_Core_VisualElement.m107(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m108(Native, value); } }
+        public bool IsFocusWithin { get { return __UiBridge_Acrux_Core_VisualElement.m109(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m110(Native, value); } }
+        public bool IsFocusVisible { get { return __UiBridge_Acrux_Core_VisualElement.m111(Native); } internal set { __UiBridge_Acrux_Core_VisualElement.m112(Native, value); } }
+        public bool AcceptsKeyboardFocus { get { return __UiBridge_Acrux_Core_VisualElement.m113(Native); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>> FocusAdornerProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m114());
+        public global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement> FocusAdorner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ITemplate<global::Acrux.Core.VisualElement>>(__UiBridge_Acrux_Core_VisualElement.m115(Native)); } set { __UiBridge_Acrux_Core_VisualElement.m116(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_ITemplate_T_.Export<global::Acrux.Core.VisualElement>(value)); } }
+        internal global::Acrux.Core.VisualElement GetFocusAdorner()  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m117(Native)); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> FocusableProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m118());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsHitTestVisibleProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m119());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsTabStopProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m120());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> TabIndexProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Core_VisualElement.m121());
+        public bool Focusable { get { return __UiBridge_Acrux_Core_VisualElement.m122(Native); } set { __UiBridge_Acrux_Core_VisualElement.m123(Native, value); } }
+        public bool IsHitTestVisible { get { return __UiBridge_Acrux_Core_VisualElement.m124(Native); } set { __UiBridge_Acrux_Core_VisualElement.m125(Native, value); } }
+        public bool IsTabStop { get { return __UiBridge_Acrux_Core_VisualElement.m126(Native); } set { __UiBridge_Acrux_Core_VisualElement.m127(Native, value); } }
+        public int TabIndex { get { return __UiBridge_Acrux_Core_VisualElement.m128(Native); } set { __UiBridge_Acrux_Core_VisualElement.m129(Native, value); } }
+        public bool IsKeyboardFocusWithin { get { return __UiBridge_Acrux_Core_VisualElement.m130(Native); } }
+        internal bool HandlesTabKey { get { return __UiBridge_Acrux_Core_VisualElement.m131(Native); } }
+        public bool IsEffectivelyEnabled { get { return __UiBridge_Acrux_Core_VisualElement.m132(Native); } }
+        public object DataContext { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Core_VisualElement.m133(Native)); } set { __UiBridge_Acrux_Core_VisualElement.m134(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public void ClearDataContext()  { __UiBridge_Acrux_Core_VisualElement.m135(Native); }
+        public global::Acrux.Core.Binding.CompiledBinding<TSource, TValue> Bind<TSource, TValue>(global::System.Func<TSource, TValue> @getter, global::System.Action<TValue> @setter, string @propertyName) where TSource : class { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>>(__UiBridge_Acrux_Core_VisualElement.m136(Native, ((global::System.Func<global::System.Func<TSource, TValue>, global::System.Func<object, object>>)(__d339 => __d339 == null ? null : new global::System.Func<object, object>((__p339_0) => global::Acrux.Toolkit.Ui.ToWire(__d339(global::Acrux.Toolkit.Ui.FromWire<TSource>(__p339_0))))))(@getter), ((global::System.Func<global::System.Action<TValue>, global::System.Action<object>>)(__d340 => __d340 == null ? null : new global::System.Action<object>((__p340_0) => __d340(global::Acrux.Toolkit.Ui.FromWire<TValue>(__p340_0)))))(@setter), @propertyName), __n => { var __w = new global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; }); }
+        public T Add<T>(T @child) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(__UiBridge_Acrux_Core_VisualElement.m137(Native, global::Acrux.Toolkit.Ui.Native(@child))); }
+        public T AddChild<T>(T @child) where T : global::Acrux.Core.VisualElement { return global::Acrux.Toolkit.Ui.Wrap<T>(__UiBridge_Acrux_Core_VisualElement.m138(Native, global::Acrux.Toolkit.Ui.Native(@child))); }
+        protected virtual void ValidateChildForAdd(global::Acrux.Core.VisualElement @child)  { __UiBridge_Acrux_Core_VisualElement.m139(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
+        public void AddChildren(global::System.Collections.Generic.IEnumerable<global::Acrux.Core.VisualElement> @children)  { __UiBridge_Acrux_Core_VisualElement.m140(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.VisualElement>(@children, __x90 => (object)global::Acrux.Toolkit.Ui.Native(__x90))); }
+        public virtual bool RemoveChild(global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Core_VisualElement.m141(Native, global::Acrux.Toolkit.Ui.Native(@child)); }
+        public virtual void ClearChildren()  { __UiBridge_Acrux_Core_VisualElement.m142(Native); }
+        public bool MoveChild(global::Acrux.Core.VisualElement @child, int @index)  { return __UiBridge_Acrux_Core_VisualElement.m143(Native, global::Acrux.Toolkit.Ui.Native(@child), @index); }
+        internal void InheritDataContext(object @value)  { __UiBridge_Acrux_Core_VisualElement.m144(Native, global::Acrux.Toolkit.Ui.ToWire(@value)); }
+        public global::Acrux.Core.Binding.CompiledBinding<TSource, TValue> BindDataContext<TSource, TValue>(global::System.Func<TSource, TValue> @getter, string @propertyName) where TSource : class { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>>(__UiBridge_Acrux_Core_VisualElement.m145(Native, ((global::System.Func<global::System.Func<TSource, TValue>, global::System.Func<object, object>>)(__d345 => __d345 == null ? null : new global::System.Func<object, object>((__p345_0) => global::Acrux.Toolkit.Ui.ToWire(__d345(global::Acrux.Toolkit.Ui.FromWire<TSource>(__p345_0))))))(@getter), @propertyName), __n => { var __w = new global::Acrux.Core.Binding.CompiledBinding<TSource, TValue>(global::Acrux.Toolkit.Deferred.Value); __w.__AttachNative(__n); return __w; }); }
+        internal global::Acrux.Core.VisualElement HitTest(global::VRageMath.Vector2 @point)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m146(Native, @point)); }
+        public global::Acrux.Core.VisualElement InputHitTest(global::VRageMath.Vector2 @point)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m147(Native, @point)); }
+        public global::Acrux.Core.VisualElement InputHitTest(global::VRageMath.Vector2 @point, global::System.Func<global::Acrux.Core.VisualElement, bool> @filter)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Core_VisualElement.m148(Native, @point, ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, bool>, global::System.Func<object, bool>>)(__d347 => __d347 == null ? null : new global::System.Func<object, bool>((__p347_0) => __d347(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p347_0)))))(@filter))); }
+        public global::VRageMath.Vector2? TranslatePoint(global::VRageMath.Vector2 @point, global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_VisualElement.m149(Native, @point, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
+        internal global::VRageMath.Vector2 LayoutToTree(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m150(Native, @point); }
+        internal global::VRageMath.Vector2 TreeToLayout(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m151(Native, @point); }
+        protected virtual bool HitTestSelf(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m152(Native, @point); }
+        internal virtual global::VRageMath.Vector2 MapPointToChildren(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m153(Native, @point); }
+        internal virtual global::VRageMath.Vector2 MapPointFromChildren(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m154(Native, @point); }
+        internal void DrawTree(global::Acrux.Rendering.RenderContext @context)  { __UiBridge_Acrux_Core_VisualElement.m155(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
+        protected virtual global::System.IDisposable BeginChildDraw(global::Acrux.Rendering.RenderContext @context, global::Acrux.Core.VisualElement @child)  { return __UiBridge_Acrux_Core_VisualElement.m156(Native, global::Acrux.Toolkit.Ui.Native(@context), global::Acrux.Toolkit.Ui.Native(@child)); }
+        internal virtual global::System.IDisposable PushChildTransform(global::Acrux.Rendering.RenderContext @context)  { return __UiBridge_Acrux_Core_VisualElement.m157(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
+        protected virtual void DrawSelf(global::Acrux.Rendering.RenderContext @context)  { __UiBridge_Acrux_Core_VisualElement.m158(Native, global::Acrux.Toolkit.Ui.Native(@context)); }
+        internal virtual bool OverlayContains(global::VRageMath.Vector2 @point)  { return __UiBridge_Acrux_Core_VisualElement.m159(Native, @point); }
+        internal virtual void PointerHovered(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m164(Native, @point); }
+        internal virtual global::Acrux.Core.Input.PointerCursor GetPointerCursor(global::VRageMath.Vector2 @point)  { return (global::Acrux.Core.Input.PointerCursor)(__UiBridge_Acrux_Core_VisualElement.m165(Native, @point)); }
+        internal virtual bool PointerScrolled(global::VRageMath.Vector2 @point, int @delta)  { return __UiBridge_Acrux_Core_VisualElement.m166(Native, @point, @delta); }
+        internal virtual void KeyboardInput(global::Acrux.Core.IInputSource @input)  { __UiBridge_Acrux_Core_VisualElement.m167(Native, global::Acrux.Core.__UiBridge_Acrux_Core_IInputSource.Export(@input)); }
+        internal virtual void MiddlePointerPressed(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m168(Native, @point); }
+        internal virtual void MiddlePointerMoved(global::VRageMath.Vector2 @point, global::VRageMath.Vector2 @delta)  { __UiBridge_Acrux_Core_VisualElement.m169(Native, @point, @delta); }
+        internal virtual void MiddlePointerReleased(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m170(Native, @point); }
+        internal virtual void SecondaryPointerPressed(global::VRageMath.Vector2 @point)  { __UiBridge_Acrux_Core_VisualElement.m171(Native, @point); }
+        internal virtual void SecondaryPointerMoved(global::VRageMath.Vector2 @point, global::VRageMath.Vector2 @delta)  { __UiBridge_Acrux_Core_VisualElement.m172(Native, @point, @delta); }
+        internal virtual void SecondaryPointerReleased(global::VRageMath.Vector2 @point, bool @clicked)  { __UiBridge_Acrux_Core_VisualElement.m173(Native, @point, @clicked); }
+        internal bool HandlesSecondaryClick { get { return __UiBridge_Acrux_Core_VisualElement.m174(Native); } }
+        public global::System.Action ContextRequested { get { return __UiBridge_Acrux_Core_VisualElement.m175(Native); } set { __UiBridge_Acrux_Core_VisualElement.m176(Native, value); } }
         protected VisualElement() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Core_VisualElement.m157(this));
+            __AttachNative(__UiBridge_Acrux_Core_VisualElement.m177(this));
         }
-        internal void __Hook_Acrux_Core_VisualElement_OnLoadedTreeChanged_230(bool __w_loaded) { OnLoadedTreeChanged(__w_loaded); }
-        internal object __Hook_Acrux_Core_VisualElement_SetEnabled_231(bool __w_enabled) { return global::Acrux.Toolkit.Ui.Native(SetEnabled(__w_enabled)); }
-        internal void __Hook_Acrux_Core_VisualElement_SetRect_232(global::VRageMath.RectangleF __w_bounds) { SetRect(__w_bounds); }
-        internal void __Hook_Acrux_Core_VisualElement_OnPointerPressed_245(object __w_e) { OnPointerPressed(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPressedEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnPointerMoved_246(object __w_e) { OnPointerMoved(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnPointerReleased_247(object __w_e) { OnPointerReleased(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerReleasedEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnPointerCaptureLost_248(object __w_e) { OnPointerCaptureLost(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerCaptureLostEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnKeyDown_273(object __w_e) { OnKeyDown(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnKeyUp_274(object __w_e) { OnKeyUp(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnTextInput_275(object __w_e) { OnTextInput(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TextInputEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnGotFocus_276(object __w_e) { OnGotFocus(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.GotFocusEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnLostFocus_277(object __w_e) { OnLostFocus(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_OnPointerWheelChanged_278(object __w_e) { OnPointerWheelChanged(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerWheelEventArgs>(__w_e)); }
-        internal void __Hook_Acrux_Core_VisualElement_ValidateChildForAdd_303(object __w_child) { ValidateChildForAdd(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
-        internal bool __Hook_Acrux_Core_VisualElement_RemoveChild_304(object __w_child) { return RemoveChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
-        internal void __Hook_Acrux_Core_VisualElement_ClearChildren_305() { ClearChildren(); }
-        internal bool __Hook_Acrux_Core_VisualElement_HitTestSelf_310(global::VRageMath.Vector2 __w_point) { return HitTestSelf(__w_point); }
-        internal global::VRageMath.Vector2 __Hook_Acrux_Core_VisualElement_MapPointToChildren_311(global::VRageMath.Vector2 __w_point) { return MapPointToChildren(__w_point); }
-        internal global::VRageMath.Vector2 __Hook_Acrux_Core_VisualElement_MapPointFromChildren_312(global::VRageMath.Vector2 __w_point) { return MapPointFromChildren(__w_point); }
-        internal global::System.IDisposable __Hook_Acrux_Core_VisualElement_BeginChildDraw_313(object __w_context, object __w_child) { return BeginChildDraw(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
-        internal global::System.IDisposable __Hook_Acrux_Core_VisualElement_PushChildTransform_314(object __w_context) { return PushChildTransform(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context)); }
-        internal void __Hook_Acrux_Core_VisualElement_DrawSelf_315(object __w_context) { DrawSelf(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context)); }
-        internal bool __Hook_Acrux_Core_VisualElement_OverlayContains_316(global::VRageMath.Vector2 __w_point) { return OverlayContains(__w_point); }
-        internal void __Hook_Acrux_Core_VisualElement_PointerHovered_321(global::VRageMath.Vector2 __w_point) { PointerHovered(__w_point); }
-        internal byte __Hook_Acrux_Core_VisualElement_GetPointerCursor_322(global::VRageMath.Vector2 __w_point) { return (byte)(GetPointerCursor(__w_point)); }
-        internal bool __Hook_Acrux_Core_VisualElement_PointerScrolled_323(global::VRageMath.Vector2 __w_point, int __w_delta) { return PointerScrolled(__w_point, __w_delta); }
-        internal void __Hook_Acrux_Core_VisualElement_KeyboardInput_324(object __w_input) { KeyboardInput(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.IInputSource>(__w_input)); }
-        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerPressed_325(global::VRageMath.Vector2 __w_point) { MiddlePointerPressed(__w_point); }
-        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerMoved_326(global::VRageMath.Vector2 __w_point, global::VRageMath.Vector2 __w_delta) { MiddlePointerMoved(__w_point, __w_delta); }
-        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerReleased_327(global::VRageMath.Vector2 __w_point) { MiddlePointerReleased(__w_point); }
-        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerPressed_328(global::VRageMath.Vector2 __w_point) { SecondaryPointerPressed(__w_point); }
-        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerMoved_329(global::VRageMath.Vector2 __w_point, global::VRageMath.Vector2 __w_delta) { SecondaryPointerMoved(__w_point, __w_delta); }
-        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerReleased_330(global::VRageMath.Vector2 __w_point, bool __w_clicked) { SecondaryPointerReleased(__w_point, __w_clicked); }
+        internal void __Hook_Acrux_Core_VisualElement_OnLoadedTreeChanged_255(bool __w_loaded) { OnLoadedTreeChanged(__w_loaded); }
+        internal object __Hook_Acrux_Core_VisualElement_SetEnabled_256(bool __w_enabled) { return global::Acrux.Toolkit.Ui.Native(SetEnabled(__w_enabled)); }
+        internal void __Hook_Acrux_Core_VisualElement_SetRect_257(global::VRageMath.RectangleF __w_bounds) { SetRect(__w_bounds); }
+        internal void __Hook_Acrux_Core_VisualElement_OnPointerPressed_270(object __w_e) { OnPointerPressed(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerPressedEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnPointerMoved_271(object __w_e) { OnPointerMoved(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnPointerReleased_272(object __w_e) { OnPointerReleased(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerReleasedEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnPointerCaptureLost_273(object __w_e) { OnPointerCaptureLost(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerCaptureLostEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnKeyDown_304(object __w_e) { OnKeyDown(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnKeyUp_305(object __w_e) { OnKeyUp(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.KeyEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnTextInput_306(object __w_e) { OnTextInput(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.TextInputEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnGotFocus_307(object __w_e) { OnGotFocus(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.GotFocusEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnLostFocus_308(object __w_e) { OnLostFocus(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_OnPointerWheelChanged_309(object __w_e) { OnPointerWheelChanged(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Input.PointerWheelEventArgs>(__w_e)); }
+        internal void __Hook_Acrux_Core_VisualElement_ValidateChildForAdd_340(object __w_child) { ValidateChildForAdd(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
+        internal bool __Hook_Acrux_Core_VisualElement_RemoveChild_341(object __w_child) { return RemoveChild(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
+        internal void __Hook_Acrux_Core_VisualElement_ClearChildren_342() { ClearChildren(); }
+        internal bool __Hook_Acrux_Core_VisualElement_HitTestSelf_347(global::VRageMath.Vector2 __w_point) { return HitTestSelf(__w_point); }
+        internal global::VRageMath.Vector2 __Hook_Acrux_Core_VisualElement_MapPointToChildren_348(global::VRageMath.Vector2 __w_point) { return MapPointToChildren(__w_point); }
+        internal global::VRageMath.Vector2 __Hook_Acrux_Core_VisualElement_MapPointFromChildren_349(global::VRageMath.Vector2 __w_point) { return MapPointFromChildren(__w_point); }
+        internal global::System.IDisposable __Hook_Acrux_Core_VisualElement_BeginChildDraw_350(object __w_context, object __w_child) { return BeginChildDraw(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__w_child)); }
+        internal global::System.IDisposable __Hook_Acrux_Core_VisualElement_PushChildTransform_351(object __w_context) { return PushChildTransform(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context)); }
+        internal void __Hook_Acrux_Core_VisualElement_DrawSelf_352(object __w_context) { DrawSelf(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Rendering.RenderContext>(__w_context)); }
+        internal bool __Hook_Acrux_Core_VisualElement_OverlayContains_353(global::VRageMath.Vector2 __w_point) { return OverlayContains(__w_point); }
+        internal void __Hook_Acrux_Core_VisualElement_PointerHovered_358(global::VRageMath.Vector2 __w_point) { PointerHovered(__w_point); }
+        internal byte __Hook_Acrux_Core_VisualElement_GetPointerCursor_359(global::VRageMath.Vector2 __w_point) { return (byte)(GetPointerCursor(__w_point)); }
+        internal bool __Hook_Acrux_Core_VisualElement_PointerScrolled_360(global::VRageMath.Vector2 __w_point, int __w_delta) { return PointerScrolled(__w_point, __w_delta); }
+        internal void __Hook_Acrux_Core_VisualElement_KeyboardInput_361(object __w_input) { KeyboardInput(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.IInputSource>(__w_input)); }
+        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerPressed_362(global::VRageMath.Vector2 __w_point) { MiddlePointerPressed(__w_point); }
+        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerMoved_363(global::VRageMath.Vector2 __w_point, global::VRageMath.Vector2 __w_delta) { MiddlePointerMoved(__w_point, __w_delta); }
+        internal void __Hook_Acrux_Core_VisualElement_MiddlePointerReleased_364(global::VRageMath.Vector2 __w_point) { MiddlePointerReleased(__w_point); }
+        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerPressed_365(global::VRageMath.Vector2 __w_point) { SecondaryPointerPressed(__w_point); }
+        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerMoved_366(global::VRageMath.Vector2 __w_point, global::VRageMath.Vector2 __w_delta) { SecondaryPointerMoved(__w_point, __w_delta); }
+        internal void __Hook_Acrux_Core_VisualElement_SecondaryPointerReleased_367(global::VRageMath.Vector2 __w_point, bool __w_clicked) { SecondaryPointerReleased(__w_point, __w_clicked); }
         void global::Acrux.Core.IControlContainer.AddTemplateChild(global::Acrux.Core.Control @child) { new global::Acrux.Core.__Proxy_Acrux_Core_IControlContainer(Native, true).AddTemplateChild(@child); }
     }
     internal static class __UiBridge_Acrux_Core_VisualElement
@@ -347,98 +385,118 @@ namespace Acrux.Core
         internal static global::System.Func<object> m59;
         internal static global::System.Func<object> m60;
         internal static global::System.Func<object> m61;
-        internal static global::System.Action<object, global::System.Action<object, object>> m62;
-        internal static global::System.Action<object, global::System.Action<object, object>> m63;
-        internal static global::System.Action<object, global::System.Action<object, object>> m64;
-        internal static global::System.Action<object, global::System.Action<object, object>> m65;
-        internal static global::System.Action<object, global::System.Action<object, object>> m66;
-        internal static global::System.Action<object, global::System.Action<object, object>> m67;
-        internal static global::System.Action<object, global::System.Action<object, object>> m68;
-        internal static global::System.Action<object, global::System.Action<object, object>> m69;
-        internal static global::System.Action<object, global::System.Action<object, object>> m70;
-        internal static global::System.Action<object, object> m71;
-        internal static global::System.Action<object, object> m72;
-        internal static global::System.Action<object, object> m73;
-        internal static global::System.Action<object, object> m74;
-        internal static global::System.Action<object, object> m75;
-        internal static global::System.Action<object, object> m76;
-        internal static global::System.Func<global::System.Action<object, object>> m77;
-        internal static global::System.Func<global::System.Action<object, object>> m78;
-        internal static global::System.Func<global::System.Action<object, object>> m79;
-        internal static global::System.Func<global::System.Action<object, object>> m80;
-        internal static global::System.Func<global::System.Action<object, object>> m81;
-        internal static global::System.Func<global::System.Action<object, object>> m82;
-        internal static global::System.Func<global::System.Action<object, object>> m83;
-        internal static global::System.Func<global::System.Action<object, object>> m84;
-        internal static global::System.Func<global::System.Action<object, object>> m85;
-        internal static global::System.Func<object, object, object, global::System.Action<object, object>, bool> m86;
-        internal static global::System.Func<object, bool> m87;
-        internal static global::System.Action<object, bool> m88;
-        internal static global::System.Func<object, bool> m89;
-        internal static global::System.Action<object, bool> m90;
-        internal static global::System.Func<object, bool> m91;
-        internal static global::System.Action<object, bool> m92;
-        internal static global::System.Func<object, bool> m93;
-        internal static global::System.Action<object, bool> m94;
-        internal static global::System.Func<object, bool> m95;
-        internal static global::System.Action<object, bool> m96;
-        internal static global::System.Func<object, bool> m97;
-        internal static global::System.Func<object> m98;
-        internal static global::System.Func<object> m99;
-        internal static global::System.Func<object> m100;
-        internal static global::System.Func<object> m101;
-        internal static global::System.Func<object, bool> m102;
-        internal static global::System.Action<object, bool> m103;
-        internal static global::System.Func<object, bool> m104;
-        internal static global::System.Action<object, bool> m105;
-        internal static global::System.Func<object, bool> m106;
-        internal static global::System.Action<object, bool> m107;
-        internal static global::System.Func<object, int> m108;
-        internal static global::System.Action<object, int> m109;
-        internal static global::System.Func<object, bool> m110;
+        internal static global::System.Func<object> m62;
+        internal static global::System.Func<object> m63;
+        internal static global::System.Func<object> m64;
+        internal static global::System.Func<object> m65;
+        internal static global::System.Func<object> m66;
+        internal static global::System.Func<object, bool> m67;
+        internal static global::System.Action<object, bool> m68;
+        internal static global::System.Func<object, bool> m69;
+        internal static global::System.Action<object, bool> m70;
+        internal static global::System.Func<object, object, bool> m71;
+        internal static global::System.Action<object, global::System.Action<object, object>> m72;
+        internal static global::System.Action<object, global::System.Action<object, object>> m73;
+        internal static global::System.Action<object, global::System.Action<object, object>> m74;
+        internal static global::System.Action<object, global::System.Action<object, object>> m75;
+        internal static global::System.Action<object, global::System.Action<object, object>> m76;
+        internal static global::System.Action<object, global::System.Action<object, object>> m77;
+        internal static global::System.Action<object, global::System.Action<object, object>> m78;
+        internal static global::System.Action<object, global::System.Action<object, object>> m79;
+        internal static global::System.Action<object, global::System.Action<object, object>> m80;
+        internal static global::System.Action<object, global::System.Action<object, object>> m81;
+        internal static global::System.Action<object, global::System.Action<object, object>> m82;
+        internal static global::System.Action<object, global::System.Action<object, object>> m83;
+        internal static global::System.Action<object, object> m84;
+        internal static global::System.Action<object, object> m85;
+        internal static global::System.Action<object, object> m86;
+        internal static global::System.Action<object, object> m87;
+        internal static global::System.Action<object, object> m88;
+        internal static global::System.Action<object, object> m89;
+        internal static global::System.Func<global::System.Action<object, object>> m90;
+        internal static global::System.Func<global::System.Action<object, object>> m91;
+        internal static global::System.Func<global::System.Action<object, object>> m92;
+        internal static global::System.Func<global::System.Action<object, object>> m93;
+        internal static global::System.Func<global::System.Action<object, object>> m94;
+        internal static global::System.Func<global::System.Action<object, object>> m95;
+        internal static global::System.Func<global::System.Action<object, object>> m96;
+        internal static global::System.Func<global::System.Action<object, object>> m97;
+        internal static global::System.Func<global::System.Action<object, object>> m98;
+        internal static global::System.Func<global::System.Action<object, object>> m99;
+        internal static global::System.Func<global::System.Action<object, object>> m100;
+        internal static global::System.Func<global::System.Action<object, object>> m101;
+        internal static global::System.Func<object, object, object, global::System.Action<object, object>, bool> m102;
+        internal static global::System.Func<object, bool> m103;
+        internal static global::System.Action<object, bool> m104;
+        internal static global::System.Func<object, bool> m105;
+        internal static global::System.Action<object, bool> m106;
+        internal static global::System.Func<object, bool> m107;
+        internal static global::System.Action<object, bool> m108;
+        internal static global::System.Func<object, bool> m109;
+        internal static global::System.Action<object, bool> m110;
         internal static global::System.Func<object, bool> m111;
-        internal static global::System.Func<object, bool> m112;
-        internal static global::System.Func<object, object> m113;
-        internal static global::System.Action<object, object> m114;
-        internal static global::System.Action<object> m115;
-        internal static global::System.Func<object, global::System.Func<object, object>, global::System.Action<object>, string, object> m116;
-        internal static global::System.Func<object, object, object> m117;
-        internal static global::System.Func<object, object, object> m118;
-        internal static global::System.Action<object, object> m119;
-        internal static global::System.Action<object, object> m120;
-        internal static global::System.Func<object, object, bool> m121;
-        internal static global::System.Action<object> m122;
-        internal static global::System.Func<object, object, int, bool> m123;
-        internal static global::System.Action<object, object> m124;
-        internal static global::System.Func<object, global::System.Func<object, object>, string, object> m125;
-        internal static global::System.Func<object, global::VRageMath.Vector2, object> m126;
-        internal static global::System.Func<object, global::VRageMath.Vector2, object> m127;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::System.Func<object, bool>, object> m128;
-        internal static global::System.Func<object, global::VRageMath.Vector2, object, global::VRageMath.Vector2?> m129;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m130;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m131;
-        internal static global::System.Func<object, global::VRageMath.Vector2, bool> m132;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m133;
-        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m134;
-        internal static global::System.Action<object, object> m135;
-        internal static global::System.Func<object, object, object, global::System.IDisposable> m136;
-        internal static global::System.Func<object, object, global::System.IDisposable> m137;
-        internal static global::System.Action<object, object> m138;
-        internal static global::System.Func<object, global::VRageMath.Vector2, bool> m139;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m144;
-        internal static global::System.Func<object, global::VRageMath.Vector2, byte> m145;
-        internal static global::System.Func<object, global::VRageMath.Vector2, int, bool> m146;
-        internal static global::System.Action<object, object> m147;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m148;
-        internal static global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m149;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m150;
-        internal static global::System.Action<object, global::VRageMath.Vector2> m151;
-        internal static global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m152;
-        internal static global::System.Action<object, global::VRageMath.Vector2, bool> m153;
-        internal static global::System.Func<object, bool> m154;
-        internal static global::System.Func<object, global::System.Action> m155;
-        internal static global::System.Action<object, global::System.Action> m156;
-        internal static global::System.Func<object, object> m157;
+        internal static global::System.Action<object, bool> m112;
+        internal static global::System.Func<object, bool> m113;
+        internal static global::System.Func<object> m114;
+        internal static global::System.Func<object, object> m115;
+        internal static global::System.Action<object, object> m116;
+        internal static global::System.Func<object, object> m117;
+        internal static global::System.Func<object> m118;
+        internal static global::System.Func<object> m119;
+        internal static global::System.Func<object> m120;
+        internal static global::System.Func<object> m121;
+        internal static global::System.Func<object, bool> m122;
+        internal static global::System.Action<object, bool> m123;
+        internal static global::System.Func<object, bool> m124;
+        internal static global::System.Action<object, bool> m125;
+        internal static global::System.Func<object, bool> m126;
+        internal static global::System.Action<object, bool> m127;
+        internal static global::System.Func<object, int> m128;
+        internal static global::System.Action<object, int> m129;
+        internal static global::System.Func<object, bool> m130;
+        internal static global::System.Func<object, bool> m131;
+        internal static global::System.Func<object, bool> m132;
+        internal static global::System.Func<object, object> m133;
+        internal static global::System.Action<object, object> m134;
+        internal static global::System.Action<object> m135;
+        internal static global::System.Func<object, global::System.Func<object, object>, global::System.Action<object>, string, object> m136;
+        internal static global::System.Func<object, object, object> m137;
+        internal static global::System.Func<object, object, object> m138;
+        internal static global::System.Action<object, object> m139;
+        internal static global::System.Action<object, object> m140;
+        internal static global::System.Func<object, object, bool> m141;
+        internal static global::System.Action<object> m142;
+        internal static global::System.Func<object, object, int, bool> m143;
+        internal static global::System.Action<object, object> m144;
+        internal static global::System.Func<object, global::System.Func<object, object>, string, object> m145;
+        internal static global::System.Func<object, global::VRageMath.Vector2, object> m146;
+        internal static global::System.Func<object, global::VRageMath.Vector2, object> m147;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::System.Func<object, bool>, object> m148;
+        internal static global::System.Func<object, global::VRageMath.Vector2, object, global::VRageMath.Vector2?> m149;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m150;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m151;
+        internal static global::System.Func<object, global::VRageMath.Vector2, bool> m152;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m153;
+        internal static global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m154;
+        internal static global::System.Action<object, object> m155;
+        internal static global::System.Func<object, object, object, global::System.IDisposable> m156;
+        internal static global::System.Func<object, object, global::System.IDisposable> m157;
+        internal static global::System.Action<object, object> m158;
+        internal static global::System.Func<object, global::VRageMath.Vector2, bool> m159;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m164;
+        internal static global::System.Func<object, global::VRageMath.Vector2, byte> m165;
+        internal static global::System.Func<object, global::VRageMath.Vector2, int, bool> m166;
+        internal static global::System.Action<object, object> m167;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m168;
+        internal static global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m169;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m170;
+        internal static global::System.Action<object, global::VRageMath.Vector2> m171;
+        internal static global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2> m172;
+        internal static global::System.Action<object, global::VRageMath.Vector2, bool> m173;
+        internal static global::System.Func<object, bool> m174;
+        internal static global::System.Func<object, global::System.Action> m175;
+        internal static global::System.Action<object, global::System.Action> m176;
+        internal static global::System.Func<object, object> m177;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsAttachingBindings");
@@ -503,98 +561,118 @@ namespace Acrux.Core
             m59 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_TappedEvent");
             m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_DoubleTappedEvent");
             m61 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_RightTappedEvent");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_KeyDown");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_KeyUp");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_TextInput");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_GotFocus");
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_LostFocus");
-            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_PointerWheelChanged");
-            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_Tapped");
-            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_DoubleTapped");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_RightTapped");
-            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnKeyDown`0(object)");
-            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnKeyUp`0(object)");
-            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnTextInput`0(object)");
-            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnGotFocus`0(object)");
-            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnLostFocus`0(object)");
-            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnPointerWheelChanged`0(object)");
-            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseKeyDownOn");
-            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseKeyUpOn");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseTextInputOn");
-            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseGotFocusOn");
-            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseLostFocusOn");
-            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaisePointerWheelChangedOn");
-            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseTappedOn");
-            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseDoubleTappedOn");
-            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseRightTappedOn");
-            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::System.Action<object, object>, bool>>(api, "Acrux.Core.VisualElement.Bubble`1(object,object,object,global::System.Action<object, object>)s");
-            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsPointerOver");
-            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsPointerOver");
-            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsPressed");
-            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsPressed");
-            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocused");
-            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocused");
-            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocusWithin");
-            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocusWithin");
-            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocusVisible");
-            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocusVisible");
-            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_AcceptsKeyboardFocus");
-            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_FocusableProperty");
-            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsHitTestVisibleProperty");
-            m100 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsTabStopProperty");
-            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_TabIndexProperty");
-            m102 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_Focusable");
-            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_Focusable");
-            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsHitTestVisible");
-            m105 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsHitTestVisible");
-            m106 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsTabStop");
-            m107 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsTabStop");
-            m108 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.VisualElement.get_TabIndex");
-            m109 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.VisualElement.set_TabIndex");
-            m110 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsKeyboardFocusWithin");
-            m111 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_HandlesTabKey");
-            m112 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsEffectivelyEnabled");
-            m113 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.get_DataContext");
-            m114 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.set_DataContext");
-            m115 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualElement.ClearDataContext`0()");
-            m116 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, object>, global::System.Action<object>, string, object>>(api, "Acrux.Core.VisualElement.Bind`2(global::System.Func<object, object>,global::System.Action<object>,string)");
-            m117 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.VisualElement.Add`1(object)");
-            m118 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.VisualElement.AddChild`1(object)");
-            m119 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.ValidateChildForAdd`0(object)");
-            m120 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.AddChildren`0(object)");
-            m121 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualElement.RemoveChild`0(object)");
-            m122 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualElement.ClearChildren`0()");
-            m123 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, int, bool>>(api, "Acrux.Core.VisualElement.MoveChild`0(object,int)");
-            m124 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.InheritDataContext`0(object)");
-            m125 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, object>, string, object>>(api, "Acrux.Core.VisualElement.BindDataContext`2(global::System.Func<object, object>,string)");
-            m126 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object>>(api, "Acrux.Core.VisualElement.HitTest`0(global::VRageMath.Vector2)");
-            m127 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object>>(api, "Acrux.Core.VisualElement.InputHitTest`0(global::VRageMath.Vector2)");
-            m128 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::System.Func<object, bool>, object>>(api, "Acrux.Core.VisualElement.InputHitTest`0(global::VRageMath.Vector2,global::System.Func<object, bool>)");
-            m129 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object, global::VRageMath.Vector2?>>(api, "Acrux.Core.VisualElement.TranslatePoint`0(global::VRageMath.Vector2,object)");
-            m130 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.LayoutToTree`0(global::VRageMath.Vector2)");
-            m131 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.TreeToLayout`0(global::VRageMath.Vector2)");
-            m132 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.HitTestSelf`0(global::VRageMath.Vector2)");
-            m133 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MapPointToChildren`0(global::VRageMath.Vector2)");
-            m134 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MapPointFromChildren`0(global::VRageMath.Vector2)");
-            m135 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.DrawTree`0(object)");
-            m136 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::System.IDisposable>>(api, "Acrux.Core.VisualElement.BeginChildDraw`0(object,object)");
-            m137 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.IDisposable>>(api, "Acrux.Core.VisualElement.PushChildTransform`0(object)");
-            m138 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.DrawSelf`0(object)");
-            m139 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.OverlayContains`0(global::VRageMath.Vector2)");
-            m144 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.PointerHovered`0(global::VRageMath.Vector2)");
-            m145 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, byte>>(api, "Acrux.Core.VisualElement.GetPointerCursor`0(global::VRageMath.Vector2)");
-            m146 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, int, bool>>(api, "Acrux.Core.VisualElement.PointerScrolled`0(global::VRageMath.Vector2,int)");
-            m147 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.KeyboardInput`0(object)");
-            m148 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerPressed`0(global::VRageMath.Vector2)");
-            m149 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2)");
-            m150 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerReleased`0(global::VRageMath.Vector2)");
-            m151 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.SecondaryPointerPressed`0(global::VRageMath.Vector2)");
-            m152 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.SecondaryPointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2)");
-            m153 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.SecondaryPointerReleased`0(global::VRageMath.Vector2,bool)");
-            m154 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_HandlesSecondaryClick");
-            m155 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Core.VisualElement.get_ContextRequested");
-            m156 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Core.VisualElement.set_ContextRequested");
-            m157 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.ctor()#remote");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_LosingFocusEvent");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_GettingFocusEvent");
+            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_HoldingEvent");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsHoldingEnabledProperty");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsHoldWithMouseEnabledProperty");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsHoldingEnabled");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsHoldingEnabled");
+            m69 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsHoldWithMouseEnabled");
+            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsHoldWithMouseEnabled");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualElement.InheritedFlag`0(object)");
+            m72 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_KeyDown");
+            m73 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_KeyUp");
+            m74 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_TextInput");
+            m75 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_GotFocus");
+            m76 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_LostFocus");
+            m77 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_PointerWheelChanged");
+            m78 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_Tapped");
+            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_DoubleTapped");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_RightTapped");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_LosingFocus");
+            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_GettingFocus");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.add_Holding");
+            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnKeyDown`0(object)");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnKeyUp`0(object)");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnTextInput`0(object)");
+            m87 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnGotFocus`0(object)");
+            m88 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnLostFocus`0(object)");
+            m89 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.OnPointerWheelChanged`0(object)");
+            m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseKeyDownOn");
+            m91 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseKeyUpOn");
+            m92 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseTextInputOn");
+            m93 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseGotFocusOn");
+            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseLostFocusOn");
+            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaisePointerWheelChangedOn");
+            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseTappedOn");
+            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseDoubleTappedOn");
+            m98 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseRightTappedOn");
+            m99 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseHoldingOn");
+            m100 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseLosingFocusOn");
+            m101 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, object>>>(api, "Acrux.Core.VisualElement.field_RaiseGettingFocusOn");
+            m102 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::System.Action<object, object>, bool>>(api, "Acrux.Core.VisualElement.Bubble`1(object,object,object,global::System.Action<object, object>)s");
+            m103 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsPointerOver");
+            m104 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsPointerOver");
+            m105 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsPressed");
+            m106 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsPressed");
+            m107 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocused");
+            m108 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocused");
+            m109 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocusWithin");
+            m110 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocusWithin");
+            m111 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsFocusVisible");
+            m112 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsFocusVisible");
+            m113 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_AcceptsKeyboardFocus");
+            m114 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_FocusAdornerProperty");
+            m115 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.get_FocusAdorner");
+            m116 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.set_FocusAdorner");
+            m117 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.GetFocusAdorner`0()");
+            m118 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_FocusableProperty");
+            m119 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsHitTestVisibleProperty");
+            m120 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_IsTabStopProperty");
+            m121 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Core.VisualElement.field_TabIndexProperty");
+            m122 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_Focusable");
+            m123 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_Focusable");
+            m124 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsHitTestVisible");
+            m125 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsHitTestVisible");
+            m126 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsTabStop");
+            m127 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Core.VisualElement.set_IsTabStop");
+            m128 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.VisualElement.get_TabIndex");
+            m129 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Core.VisualElement.set_TabIndex");
+            m130 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsKeyboardFocusWithin");
+            m131 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_HandlesTabKey");
+            m132 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_IsEffectivelyEnabled");
+            m133 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.get_DataContext");
+            m134 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.set_DataContext");
+            m135 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualElement.ClearDataContext`0()");
+            m136 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, object>, global::System.Action<object>, string, object>>(api, "Acrux.Core.VisualElement.Bind`2(global::System.Func<object, object>,global::System.Action<object>,string)");
+            m137 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.VisualElement.Add`1(object)");
+            m138 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object>>(api, "Acrux.Core.VisualElement.AddChild`1(object)");
+            m139 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.ValidateChildForAdd`0(object)");
+            m140 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.AddChildren`0(object)");
+            m141 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Core.VisualElement.RemoveChild`0(object)");
+            m142 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.VisualElement.ClearChildren`0()");
+            m143 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, int, bool>>(api, "Acrux.Core.VisualElement.MoveChild`0(object,int)");
+            m144 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.InheritDataContext`0(object)");
+            m145 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Func<object, object>, string, object>>(api, "Acrux.Core.VisualElement.BindDataContext`2(global::System.Func<object, object>,string)");
+            m146 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object>>(api, "Acrux.Core.VisualElement.HitTest`0(global::VRageMath.Vector2)");
+            m147 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object>>(api, "Acrux.Core.VisualElement.InputHitTest`0(global::VRageMath.Vector2)");
+            m148 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::System.Func<object, bool>, object>>(api, "Acrux.Core.VisualElement.InputHitTest`0(global::VRageMath.Vector2,global::System.Func<object, bool>)");
+            m149 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, object, global::VRageMath.Vector2?>>(api, "Acrux.Core.VisualElement.TranslatePoint`0(global::VRageMath.Vector2,object)");
+            m150 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.LayoutToTree`0(global::VRageMath.Vector2)");
+            m151 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.TreeToLayout`0(global::VRageMath.Vector2)");
+            m152 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.HitTestSelf`0(global::VRageMath.Vector2)");
+            m153 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MapPointToChildren`0(global::VRageMath.Vector2)");
+            m154 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MapPointFromChildren`0(global::VRageMath.Vector2)");
+            m155 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.DrawTree`0(object)");
+            m156 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::System.IDisposable>>(api, "Acrux.Core.VisualElement.BeginChildDraw`0(object,object)");
+            m157 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::System.IDisposable>>(api, "Acrux.Core.VisualElement.PushChildTransform`0(object)");
+            m158 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.DrawSelf`0(object)");
+            m159 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.OverlayContains`0(global::VRageMath.Vector2)");
+            m164 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.PointerHovered`0(global::VRageMath.Vector2)");
+            m165 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, byte>>(api, "Acrux.Core.VisualElement.GetPointerCursor`0(global::VRageMath.Vector2)");
+            m166 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2, int, bool>>(api, "Acrux.Core.VisualElement.PointerScrolled`0(global::VRageMath.Vector2,int)");
+            m167 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Core.VisualElement.KeyboardInput`0(object)");
+            m168 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerPressed`0(global::VRageMath.Vector2)");
+            m169 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2)");
+            m170 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.MiddlePointerReleased`0(global::VRageMath.Vector2)");
+            m171 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.SecondaryPointerPressed`0(global::VRageMath.Vector2)");
+            m172 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>(api, "Acrux.Core.VisualElement.SecondaryPointerMoved`0(global::VRageMath.Vector2,global::VRageMath.Vector2)");
+            m173 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector2, bool>>(api, "Acrux.Core.VisualElement.SecondaryPointerReleased`0(global::VRageMath.Vector2,bool)");
+            m174 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Core.VisualElement.get_HandlesSecondaryClick");
+            m175 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Core.VisualElement.get_ContextRequested");
+            m176 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Core.VisualElement.set_ContextRequested");
+            m177 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.VisualElement.ctor()#remote");
         }
     }
 }

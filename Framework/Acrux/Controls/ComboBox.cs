@@ -211,6 +211,8 @@ namespace Acrux.Controls
                 }
                 OnDropDownOpenChanged(IsDropDownOpen);
             }
+            else if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
             else if (property == ItemTemplateProperty || property == SelectionBoxItemTemplateProperty)
             {
                 OnItemTemplateChanged();
@@ -226,6 +228,11 @@ namespace Acrux.Controls
             else if (property == SelectedItemProperty)
             {
                 OnSelectedItemChanged();
+            }
+            else if (property == SelectedValueProperty && !_syncingSelection)
+            {
+                int index = IndexOf(SelectedValue);
+                ApplySelection(index >= 0 || _options.Count == 0 ? index : SelectedIndex);
             }
         }
         internal float OptionHeight
@@ -280,12 +287,87 @@ namespace Acrux.Controls
         bool _itemsDirty;
         // Set while the selection properties are written from inside, so their change handlers do not re-enter.
         bool _syncingSelection;
+
+        public static readonly StyledProperty<object> SelectedValueProperty =
+            StyledProperty.Register<ComboBox, object>(nameof(SelectedValue), null);
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(IsTextSearchEnabled), true);
+        public static readonly StyledProperty<bool> WrapSelectionProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(WrapSelection), false);
+
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>Typing selects the first option whose text starts with what was typed (true, as Avalonia's ComboBox).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        public static readonly StyledProperty<bool> AutoScrollToSelectedItemProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(AutoScrollToSelectedItem), true);
+
+        /// <summary>SelectingItemsControl.AutoScrollToSelectedItem: whether the opening dropdown scrolls to the
+        /// selected option (true, as Avalonia).</summary>
+        public bool AutoScrollToSelectedItem
+        {
+            get { return GetValue(AutoScrollToSelectedItemProperty); }
+            set { SetValue(AutoScrollToSelectedItemProperty, value); }
+        }
+
+        /// <summary>Whether the arrow keys go round from the last option to the first, and back.</summary>
+        public bool WrapSelection
+        {
+            get { return GetValue(WrapSelectionProperty); }
+            set { SetValue(WrapSelectionProperty, value); }
+        }
+
+        /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
+        /// setting it selects the item equal to it.</summary>
+        public object SelectedValue
+        {
+            get { return GetValue(SelectedValueProperty); }
+            set { SetValue(SelectedValueProperty, value); }
+        }
         static readonly Acrux.Styling.RotateTransform DownwardIndicator = new Acrux.Styling.RotateTransform(180f);
         Border _headerIndicator;
         readonly Border _popup;
         readonly ScrollViewer _popupScroller;
-        readonly StackPanel _popupPanel;
+        readonly StackPanel _defaultPopupPanel;
+        // The panel the options are in: the default stack, or one built from ItemsPanel.
+        Panel _popupPanel;
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<ComboBox, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the dropdown's options are laid out in (null: one column, each
+        /// option OptionHeight tall).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        // Moves the options into the panel ItemsPanel builds (or back into the default stack).
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? _defaultPopupPanel : template.Build() ?? _defaultPopupPanel;
+            if (ReferenceEquals(next, _popupPanel))
+                return;
+            for (int i = 0; i < _items.Count; i++)
+                _popupPanel.RemoveChild(_items[i]);
+            _popupPanel = next;
+            for (int i = 0; i < _items.Count; i++)
+                _popupPanel.Add(_items[i]);
+            _popupScroller.Child = _popupPanel;
+            if (IsOpen)
+                UpdateOverlayLayout();
+        }
         float _layoutScale = 1f;
+
+        /// <summary>ItemsControl.ItemCount: the number of options.</summary>
+        public int ItemCount => _options.Count;
 
         public ComboBox()
             : this(null)
@@ -303,7 +385,7 @@ namespace Acrux.Controls
             SelectionChangedCallback = selectionChanged;
             StateChanged = stateChanged;
 
-            _popupPanel = new StackPanel();
+            _popupPanel = _defaultPopupPanel = new StackPanel();
             _popupScroller = new ScrollViewer
             {
                 Child = _popupPanel,
@@ -458,6 +540,7 @@ namespace Acrux.Controls
             {
                 SelectedIndex = item == null && index >= _options.Count ? -1 : index;
                 SelectedItem = item;
+                SelectedValue = item;
             }
             finally
             {
@@ -495,7 +578,10 @@ namespace Acrux.Controls
             {
                 UpdateOverlayLayout();
                 int selectedIndex = SelectedIndex;
-                if (selectedIndex >= 0)
+                if (selectedIndex >= 0 && selectedIndex < _items.Count && AutoScrollToSelectedItem && !ReferenceEquals(_popupPanel, _defaultPopupPanel))
+                    _popupScroller.VerticalOffset = Math.Max(0f, _items[selectedIndex].Bounds.Y - _popupPanel.Bounds.Y -
+                        _popup.Bounds.Height * 0.5f);
+                else if (selectedIndex >= 0 && AutoScrollToSelectedItem)
                     _popupScroller.VerticalOffset = Math.Max(0f,
                         selectedIndex * (OptionHeight + Spacing * _layoutScale) -
                         _popup.Bounds.Height * 0.5f);
@@ -567,13 +653,23 @@ namespace Acrux.Controls
                 Toggle();
                 return;
             }
+            if (IsTextSearchEnabled && _options.Count > 0)
+            {
+                int found = _textSearch.Find(input.TextInput, _options.Count, i => LabelOf(_options[i]));
+                if (found >= 0)
+                {
+                    SelectOption(found, false);
+                    return;
+                }
+            }
             if (!IsOpen || _options.Count == 0)
                 return;
             int index = SelectedIndex;
+            int count = _options.Count;
             if (input.IsNewKeyPressed(Key.Down))
-                SelectOption(Math.Min(_options.Count - 1, Math.Max(0, index + 1)), false);
+                SelectOption(WrapSelection && index >= count - 1 ? 0 : Math.Min(count - 1, Math.Max(0, index + 1)), false);
             else if (input.IsNewKeyPressed(Key.Up))
-                SelectOption(Math.Max(0, index - 1), false);
+                SelectOption(WrapSelection && index <= 0 ? count - 1 : Math.Max(0, index - 1), false);
         }
 
         // Shows the selected option through the item template; false to use the header text.
@@ -727,12 +823,20 @@ namespace Acrux.Controls
             if (!IsOpen)
                 return;
             float spacing = Spacing * _layoutScale;
-            _popupPanel.Spacing = spacing;
+            _defaultPopupPanel.Spacing = spacing;
             for (int i = 0; i < _items.Count; i++)
                 _items[i].Height = OptionHeight;
             Vector4 popupPadding = EffectivePopupPadding;
-            float height = BorderThickness.Y + BorderThickness.W + popupPadding.Y + popupPadding.W +
-                _items.Count * OptionHeight + Math.Max(0, _items.Count - 1) * spacing;
+            float content;
+            if (ReferenceEquals(_popupPanel, _defaultPopupPanel))
+                content = _items.Count * OptionHeight + Math.Max(0, _items.Count - 1) * spacing;
+            else
+            {
+                // A custom panel: as tall as it measures across the dropdown's inner width.
+                float inner = Math.Max(1f, Bounds.Width - BorderThickness.X - BorderThickness.Z - popupPadding.X - popupPadding.Z);
+                content = _popupPanel.Measure(new Vector2(inner, float.PositiveInfinity)).Y;
+            }
+            float height = BorderThickness.Y + BorderThickness.W + popupPadding.Y + popupPadding.W + content;
             height = Math.Min(Math.Max(0f, MaxDropDownHeight), height);
             RectangleF area = ConstraintBounds();
             float below = Math.Max(0f, area.Bottom - Bounds.Bottom);

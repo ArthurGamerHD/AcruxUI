@@ -1710,6 +1710,16 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 EmitBrush(builder, target, property, values[0], indent);
                 return;
             }
+            if (values.Length == 1 && values[0].Name.LocalName == "Template")
+            {
+                EmitControlFactoryTemplate(builder, target, property, values[0], dataType, indent);
+                return;
+            }
+            if (values.Length == 1 && values[0].Name.LocalName == "Transitions")
+            {
+                EmitTransitions(builder, target, targetType, property, values[0], indent);
+                return;
+            }
             if (values.Length == 1 && IsGradientBrush(values[0].Name.LocalName))
             {
                 EmitGradientBrush(builder, target, property, values[0], indent);
@@ -1963,6 +1973,106 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                    "f, global::Acrux.Styling.RelativeUnit." + (relative ? "Relative" : "Absolute") + ")";
         }
 
+        static readonly string[] TransitionNames =
+        {
+            "DoubleTransition", "FloatTransition", "IntegerTransition", "BrushTransition", "ColorTransition",
+            "ThicknessTransition", "CornerRadiusTransition", "VectorTransition", "PointTransition", "SizeTransition"
+        };
+
+        // <Transitions> in a property element: each transition built with its property's static field, found on the
+        // element's type or its bases.
+        void EmitTransitions(StringBuilder builder, string target, INamedTypeSymbol targetType, IPropertySymbol property,
+            XElement transitions, int indent)
+        {
+            var items = new List<string>();
+            foreach (XElement transition in transitions.Elements())
+            {
+                string name = transition.Name.LocalName;
+                if (Array.IndexOf(TransitionNames, name) < 0)
+                {
+                    Error(UnsupportedMarkup, "Unknown transition '" + name + "'.");
+                    return;
+                }
+                var setters = new List<string>();
+                foreach (XAttribute attribute in transition.Attributes())
+                {
+                    if (attribute.IsNamespaceDeclaration || IsXamlNamespace(attribute.Name.NamespaceName))
+                        continue;
+                    string value = attribute.Value.Trim();
+                    switch (attribute.Name.LocalName)
+                    {
+                        case "Property":
+                        {
+                            int dot = value.LastIndexOf('.');
+                            string propertyName = dot >= 0 ? value.Substring(dot + 1) : value;
+                            IFieldSymbol field = null;
+                            for (INamedTypeSymbol type = targetType; type != null && field == null; type = type.BaseType)
+                                field = type.GetMembers(propertyName + "Property").OfType<IFieldSymbol>().FirstOrDefault(f => f.IsStatic);
+                            if (field == null)
+                            {
+                                Error(UnknownProperty, "Transition property '" + propertyName + "' is not a styled property of '" + targetType.Name + "'.");
+                                return;
+                            }
+                            setters.Add("Property = " + field.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "." + field.Name);
+                            break;
+                        }
+                        case "Duration":
+                        case "Delay":
+                        {
+                            TimeSpan span;
+                            if (!TimeSpan.TryParse(value, CultureInfo.InvariantCulture, out span))
+                            {
+                                Error(UnsupportedMarkup, "Transition " + attribute.Name.LocalName + " '" + value + "' is not a time span.");
+                                return;
+                            }
+                            setters.Add(attribute.Name.LocalName + " = new global::System.TimeSpan(" + span.Ticks.ToString(CultureInfo.InvariantCulture) + "L)");
+                            break;
+                        }
+                        case "Easing":
+                        {
+                            string mode = TransitionEasing(value);
+                            if (mode == null)
+                            {
+                                Error(UnsupportedMarkup, "Unsupported transition Easing '" + value + "'.");
+                                return;
+                            }
+                            setters.Add("Easing = global::Acrux.Animation.EasingMode." + mode);
+                            break;
+                        }
+                        default:
+                            Error(UnknownProperty, "Unknown property '" + name + "." + attribute.Name.LocalName + "'.");
+                            return;
+                    }
+                }
+                items.Add("new global::Acrux.Animation." + name + " { " + string.Join(", ", setters) + " }");
+            }
+            AppendIndent(builder, indent);
+            builder.Append(target);
+            builder.Append('.');
+            builder.Append(property.Name);
+            builder.Append(" = new global::Acrux.Animation.Transitions { ");
+            builder.Append(string.Join(", ", items));
+            builder.AppendLine(" };");
+        }
+
+        static string TransitionEasing(string value)
+        {
+            switch (value)
+            {
+                case "LinearEasing": return "Linear";
+                case "QuadraticEaseIn": return "EaseInQuadratic";
+                case "QuadraticEaseOut": return "EaseOutQuadratic";
+                case "QuadraticEaseInOut": return "EaseInOutQuadratic";
+                case "CubicEaseIn": return "EaseInCubic";
+                case "CubicEaseOut": return "EaseOutCubic";
+                case "CubicEaseInOut": return "EaseInOutCubic";
+                case "Linear": case "EaseInQuadratic": case "EaseOutQuadratic": case "EaseInOutQuadratic":
+                case "EaseInCubic": case "EaseOutCubic": case "EaseInOutCubic":
+                    return value;
+                default: return null;
+            }
+        }
+
         void EmitBrush(
             StringBuilder builder,
             string target,
@@ -1990,6 +2100,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                         setters.Add("Stretch = global::Acrux.Styling.Stretch." + attribute.Value.Trim());
                     else if (attribute.Name.LocalName == "TileMode")
                         setters.Add("TileMode = global::Acrux.Styling.TileMode." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "AlignmentX")
+                        setters.Add("AlignmentX = global::Acrux.Styling.AlignmentX." + attribute.Value.Trim());
+                    else if (attribute.Name.LocalName == "AlignmentY")
+                        setters.Add("AlignmentY = global::Acrux.Styling.AlignmentY." + attribute.Value.Trim());
                     else if (attribute.Name.LocalName == "SourceRect")
                         setters.Add("SourceRect = global::Acrux.Styling.RelativeRect.Parse(" + SymbolDisplay.FormatLiteral(attribute.Value, true) + ")");
                     else if (attribute.Name.LocalName == "DestinationRect")
@@ -2226,6 +2340,31 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     .Append(templateDataType.WithNullableAnnotation(NullableAnnotation.NotAnnotated)
                         .ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
             builder.Append(')').AppendLine(suffix);
+        }
+
+        // <Template> (Avalonia's): a control built afresh each time, for an ITemplate<Control> property.
+        void EmitControlFactoryTemplate(StringBuilder builder, string target, IPropertySymbol property,
+            XElement template, ITypeSymbol dataType, int indent)
+        {
+            XElement[] children = GetVisualChildren(template).ToArray();
+            if (children.Length != 1)
+            {
+                Error(InvalidView, "Template requires exactly one control root.");
+                return;
+            }
+            AppendIndent(builder, indent);
+            builder.Append(target).Append('.').Append(property.Name);
+            builder.AppendLine(" = new global::Acrux.Styling.Template(delegate()");
+            AppendIndent(builder, indent);
+            builder.AppendLine("{");
+            EmittedNode root = EmitVisual(builder, children[0], dataType, true, indent + 1);
+            if (root != null)
+            {
+                AppendIndent(builder, indent + 1);
+                builder.Append("return ").Append(root.Variable).AppendLine(";");
+            }
+            AppendIndent(builder, indent);
+            builder.AppendLine("});");
         }
 
         void EmitItemsPanelTemplate(StringBuilder builder, string target, IPropertySymbol property,

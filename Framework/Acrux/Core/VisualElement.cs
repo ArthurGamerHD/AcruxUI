@@ -334,6 +334,45 @@ namespace Acrux.Core
             RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(DoubleTapped), RoutingStrategies.Bubble);
         public static readonly RoutedEvent<TappedEventArgs> RightTappedEvent =
             RoutedEvent.Register<VisualElement, TappedEventArgs>(nameof(RightTapped), RoutingStrategies.Bubble);
+        /// <summary>InputElement.LosingFocusEvent: before the focused element (or one inside this) loses focus.</summary>
+        public static readonly RoutedEvent<FocusChangingEventArgs> LosingFocusEvent =
+            RoutedEvent.Register<VisualElement, FocusChangingEventArgs>(nameof(LosingFocus), RoutingStrategies.Bubble);
+        /// <summary>InputElement.GettingFocusEvent: before this element (or one inside it) takes focus.</summary>
+        public static readonly RoutedEvent<FocusChangingEventArgs> GettingFocusEvent =
+            RoutedEvent.Register<VisualElement, FocusChangingEventArgs>(nameof(GettingFocus), RoutingStrategies.Bubble);
+        /// <summary>Gestures.HoldingEvent: a press held without moving away (see IsHoldingEnabled, IsHoldWithMouseEnabled).</summary>
+        public static readonly RoutedEvent<HoldingRoutedEventArgs> HoldingEvent =
+            RoutedEvent.Register<VisualElement, HoldingRoutedEventArgs>(nameof(Holding), RoutingStrategies.Bubble);
+
+        /// <summary>InputElement.IsHoldingEnabled: whether a held press raises Holding here (true by default). Taken by
+        /// the elements inside unless they set their own.</summary>
+        public static readonly StyledProperty<bool> IsHoldingEnabledProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsHoldingEnabled), true, UiInvalidation.None);
+        /// <summary>InputElement.IsHoldWithMouseEnabled: whether a held mouse button counts as holding (false by default,
+        /// as Avalonia; the SE pointer is a mouse). Taken by the elements inside unless they set their own.</summary>
+        public static readonly StyledProperty<bool> IsHoldWithMouseEnabledProperty =
+            StyledProperty.Register<VisualElement, bool>(nameof(IsHoldWithMouseEnabled), false, UiInvalidation.None);
+
+        public bool IsHoldingEnabled
+        {
+            get { return GetValue(IsHoldingEnabledProperty); }
+            set { SetValue(IsHoldingEnabledProperty, value); }
+        }
+
+        public bool IsHoldWithMouseEnabled
+        {
+            get { return GetValue(IsHoldWithMouseEnabledProperty); }
+            set { SetValue(IsHoldWithMouseEnabledProperty, value); }
+        }
+
+        // An inherited flag, as Avalonia's: the nearest element (this one or a container) with its own value decides.
+        internal bool InheritedFlag(StyledProperty<bool> property)
+        {
+            for (VisualElement element = this; element != null; element = element.Parent ?? element.OverlayOwner)
+                if (element.IsSet(property))
+                    return element.GetValue(property);
+            return GetValue(property);
+        }
 
         /// <summary>
         /// A key went down while this element (or one inside it) has focus; bubbles up from the focused element. Marking
@@ -356,6 +395,15 @@ namespace Acrux.Core
         public event Action<object, TappedEventArgs> DoubleTapped;
         /// <summary>A secondary (right) click: pressed and released on the same element.</summary>
         public event Action<object, TappedEventArgs> RightTapped;
+        /// <summary>InputElement.LosingFocus: focus is about to leave this element (or one inside it); Cancel keeps it,
+        /// NewFocusedElement redirects it.</summary>
+        public event Action<object, FocusChangingEventArgs> LosingFocus;
+        /// <summary>InputElement.GettingFocus: this element (or one inside it) is about to take focus; Cancel refuses it,
+        /// NewFocusedElement redirects it.</summary>
+        public event Action<object, FocusChangingEventArgs> GettingFocus;
+        /// <summary>Gestures.Holding: a press held past the hold time (Started), then released (Completed) or moved
+        /// away (Cancelled).</summary>
+        public event Action<object, HoldingRoutedEventArgs> Holding;
 
         protected virtual void OnKeyDown(KeyEventArgs e) { }
         protected virtual void OnKeyUp(KeyEventArgs e) { }
@@ -374,6 +422,9 @@ namespace Acrux.Core
         internal static readonly Action<VisualElement, TappedEventArgs> RaiseTappedOn = (el, e) => Invoke(el.Tapped, el, e);
         internal static readonly Action<VisualElement, TappedEventArgs> RaiseDoubleTappedOn = (el, e) => Invoke(el.DoubleTapped, el, e);
         internal static readonly Action<VisualElement, TappedEventArgs> RaiseRightTappedOn = (el, e) => Invoke(el.RightTapped, el, e);
+        internal static readonly Action<VisualElement, HoldingRoutedEventArgs> RaiseHoldingOn = (el, e) => Invoke(el.Holding, el, e);
+        internal static readonly Action<VisualElement, FocusChangingEventArgs> RaiseLosingFocusOn = (el, e) => Invoke(el.LosingFocus, el, e);
+        internal static readonly Action<VisualElement, FocusChangingEventArgs> RaiseGettingFocusOn = (el, e) => Invoke(el.GettingFocus, el, e);
 
         // Instance handlers skip an event already handled, as Avalonia's do by default.
         static void Invoke<TArgs>(Action<object, TArgs> handler, VisualElement sender, TArgs e) where TArgs : RoutedEventArgs
@@ -450,6 +501,34 @@ namespace Acrux.Core
             }
         }
         public virtual bool AcceptsKeyboardFocus => false;
+
+        /// <summary>Control.FocusAdorner: the control drawn over the element (at its bounds, above its window's
+        /// content and popups) while it has visible keyboard focus (:focus-visible). Null: none.</summary>
+        public static readonly StyledProperty<ITemplate<VisualElement>> FocusAdornerProperty =
+            StyledProperty.Register<VisualElement, ITemplate<VisualElement>>(nameof(FocusAdorner), null, UiInvalidation.Render);
+
+        public ITemplate<VisualElement> FocusAdorner
+        {
+            get { return GetValue(FocusAdornerProperty); }
+            set { SetValue(FocusAdornerProperty, value); }
+        }
+
+        VisualElement _focusAdorner;
+        ITemplate<VisualElement> _focusAdornerFrom;
+
+        // The adorner built from FocusAdorner, kept until the template changes.
+        internal VisualElement GetFocusAdorner()
+        {
+            ITemplate<VisualElement> template = FocusAdorner;
+            if (template == null)
+                return null;
+            if (!ReferenceEquals(template, _focusAdornerFrom))
+            {
+                _focusAdornerFrom = template;
+                _focusAdorner = template.Build();
+            }
+            return _focusAdorner;
+        }
 
         /// <summary>InputElement.Focusable: whether the element can take keyboard focus. While unset, the control's own default.</summary>
         public static readonly StyledProperty<bool> FocusableProperty =

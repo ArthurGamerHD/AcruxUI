@@ -37,6 +37,11 @@
     <Setter Property="PlaceholderForeground" Value="#676d7b" />
   </Style>
   <!-- A multi-line box grows with its lines (MinLines, MaxLines) from the one-line height. -->
+  <!-- The floating placeholder takes a strip above the box. -->
+  <Style Selector="TextBox[UseFloatingPlaceholder=True]">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
   <Style Selector="TextBox[AcceptsReturn=True]">
     <Setter Property="Height" Value="NaN" />
     <Setter Property="MinHeight" Value="34" />

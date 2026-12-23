@@ -35,6 +35,35 @@ namespace Acrux.Controls
             StyledProperty.Register<ToggleSwitch, IDataTemplate>(nameof(OffContentTemplate), null);
         public static readonly StyledProperty<IDataTemplate> OnContentTemplateProperty =
             StyledProperty.Register<ToggleSwitch, IDataTemplate>(nameof(OnContentTemplate), null);
+        /// <summary>ToggleSwitch.KnobTransitions: how the knob moves. Its first transition's Duration and Easing
+        /// time the knob (whatever property it names); an empty list moves it at once. Unset: the theme's motion.</summary>
+        public static readonly StyledProperty<Acrux.Animation.Transitions> KnobTransitionsProperty =
+            StyledProperty.Register<ToggleSwitch, Acrux.Animation.Transitions>(nameof(KnobTransitions), null, UiInvalidation.Render);
+
+        public Acrux.Animation.Transitions KnobTransitions
+        {
+            get { return GetValue(KnobTransitionsProperty); }
+            set { SetValue(KnobTransitionsProperty, value); }
+        }
+
+        // The knob's motion: frames and curve (SmoothStep, the theme's, unless KnobTransitions says otherwise).
+        int KnobFrames(out Acrux.Animation.EasingMode easing)
+        {
+            easing = Acrux.Animation.EasingMode.SmoothStep;
+            Acrux.Animation.Transitions transitions = KnobTransitions;
+            if (transitions == null)
+                return TransitionFrames;
+            foreach (Acrux.Animation.ITransition item in transitions)
+            {
+                var transition = item as Acrux.Animation.TransitionBase;
+                if (transition == null)
+                    continue;
+                easing = transition.Easing;
+                return (int)Math.Round((transition.Delay + transition.Duration).TotalSeconds * 60d);
+            }
+            return 0;
+        }
+
         internal static readonly StyledProperty<int> TransitionFramesProperty =
             StyledProperty.RegisterInternal<ToggleSwitch, int>(nameof(TransitionFrames), 9);
         internal static readonly StyledProperty<float> DarkenProperty =
@@ -279,10 +308,11 @@ namespace Acrux.Controls
 
         float EvaluatePosition(int frame)
         {
-            int duration = Math.Max(1, TransitionFrames);
+            Acrux.Animation.EasingMode easing;
+            int duration = Math.Max(1, KnobFrames(out easing));
             int elapsed = Math.Max(0, unchecked(frame - _animationStartFrame));
             float amount = MathHelper.Clamp(elapsed / (float)duration, 0f, 1f);
-            float eased = amount * amount * (3f - 2f * amount);
+            float eased = Acrux.Animation.Easings.Apply(easing, amount);
             return MathHelper.Lerp(
                 _animationStartPosition, _animationTarget ? 1f : 0f, eased);
         }

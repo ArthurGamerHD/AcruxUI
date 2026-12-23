@@ -14,6 +14,21 @@ static partial class Program
         ControlParityChecks();
         VisualParityChecks();
         InputElementParityChecks();
+        TextBlockParityChecks();
+    }
+
+    // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
+    static List<MySprite> Frame(T.Core.VisualElement element, float width = 200, float height = 100)
+    {
+        var holder = new T.Layout.Grid();
+        element.HorizontalAlignment = T.Core.HorizontalAlignment.Left;
+        element.VerticalAlignment = T.Core.VerticalAlignment.Top;
+        holder.AddChild(element);
+        var frame = new List<MySprite>();
+        var host = Host(holder, width, height);
+        host.InvalidateFrame();
+        host.Draw(frame);
+        return frame;
     }
 
     /// <summary>A scripted input source: a pointer position, held keys and the keys newly pressed this pass.</summary>
@@ -171,5 +186,46 @@ static partial class Program
         var hitHost = Host(grid, 40, 40);
         hitHost.MovePointer(new Vector2(20, 20));
         Check(below.IsPointerOver && !above.IsPointerOver, "the pointer passes through an element with IsHitTestVisible false");
+    }
+
+    // TextBlock: FontWeight, FontStyle, Padding, MaxLines, LineHeight, LineSpacing, TextDecorations, Background.
+    static void TextBlockParityChecks()
+    {
+        var bold = new T.Controls.TextBlock { Text = "bold", FontWeight = T.Controls.Documents.FontWeight.Bold, FontStyle = T.Controls.Documents.FontStyle.Italic };
+        var boldSprite = Frame(bold).FirstOrDefault(sp => sp.Data == "bold");
+        Check(boldSprite.FontId == "White-Bold-Italic", "FontWeight Bold with FontStyle Italic draws the family's -Bold-Italic variant (" + boldSprite.FontId + ")");
+
+        var plain = new T.Controls.TextBlock { Text = "pad" };
+        Frame(plain);
+        var padded = new T.Controls.TextBlock { Text = "pad", Padding = new Vector4(5, 3, 7, 2) };
+        var paddedSprite = Frame(padded).FirstOrDefault(sp => sp.Data == "pad");
+        Check(Math.Abs(padded.DesiredSize.X - plain.DesiredSize.X - 12f) < .01f && Math.Abs(padded.DesiredSize.Y - plain.DesiredSize.Y - 5f) < .01f,
+            "Padding adds to the desired size (" + plain.DesiredSize + " -> " + padded.DesiredSize + ")");
+        Check(paddedSprite.Position.HasValue && paddedSprite.Position.Value.X >= 5f, "Padding moves the text in (" + paddedSprite.Position + ")");
+
+        var limited = new T.Controls.TextBlock { Text = "one\ntwo\nthree", MaxLines = 2 };
+        var limitedSprites = Frame(limited);
+        Check(limitedSprites.Any(sp => sp.Data == "one\ntwo") && !limitedSprites.Any(sp => sp.Data != null && sp.Data.Contains("three")),
+            "MaxLines keeps only the first lines (" + string.Join("|", limitedSprites.Select(sp => sp.Data)) + ")");
+
+        var spaced = new T.Controls.TextBlock { Text = "a\nb", LineHeight = 20 };
+        var spacedSprites = Frame(spaced).Where(sp => sp.Data == "a" || sp.Data == "b").ToList();
+        Check(spacedSprites.Count == 2 && Math.Abs(spacedSprites[1].Position.Value.Y - spacedSprites[0].Position.Value.Y - 20f) < .01f &&
+              Math.Abs(spaced.DesiredSize.Y - 40f) < .01f,
+            "LineHeight places each line its height apart (" + string.Join(", ", spacedSprites.Select(sp => sp.Position)) + ", height " + spaced.DesiredSize.Y + ")");
+        var gapped = new T.Controls.TextBlock { Text = "a\nb", LineSpacing = 4 };
+        Frame(gapped);
+        var single = new T.Controls.TextBlock { Text = "a" };
+        Frame(single);
+        Check(Math.Abs(gapped.DesiredSize.Y - (2f * single.DesiredSize.Y + 4f)) < .05f,
+            "LineSpacing adds space between lines (line " + single.DesiredSize.Y + ", two lines " + gapped.DesiredSize.Y + ")");
+
+        var underlined = new T.Controls.TextBlock { Text = "under", Foreground = Color.Yellow, TextDecorations = T.Controls.Documents.TextDecorations.Underline };
+        var underSprites = Frame(underlined);
+        Check(underSprites.Any(sp => sp.Data == "under") && underSprites.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == Color.Yellow),
+            "TextDecorations Underline draws a line in the text's color");
+
+        var backed = new T.Controls.TextBlock { Text = "bg", Background = new T.Styling.SolidColorBrush(Color.Purple) };
+        Check(Frame(backed).Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == Color.Purple), "Background fills behind the text");
     }
 }

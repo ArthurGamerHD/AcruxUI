@@ -61,6 +61,7 @@ static partial class Program
         FloatingPlaceholderChecks();
         TextDecorationStrokeChecks();
         MenuChromeChecks();
+        InlineElementChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -942,6 +943,29 @@ static partial class Program
         Check(chrome.Padding == new Vector4(7) && chrome.BorderBrush == new Color(1, 2, 3), "ContextMenu's chrome properties go to its dropdown");
         context.ClearValue(T.Controls.ContextMenu.PaddingProperty);
         Check(chrome.Padding != new Vector4(7), "a cleared ContextMenu chrome property gives the dropdown back the theme's");
+    }
+
+    // Inline: Background, BaselineAlignment, Name, DataContext, Parent, TemplatedParent.
+    static void InlineElementChecks()
+    {
+        var big = new T.Controls.Documents.Run("BIG") { FontSize = 6f };
+        var top = new T.Controls.Documents.Run("top") { BaselineAlignment = T.Controls.Documents.BaselineAlignment.Top,
+            Background = new T.Styling.SolidColorBrush(new Color(9, 8, 7)), Name = "topRun" };
+        var bottom = new T.Controls.Documents.Run("bottom") { BaselineAlignment = T.Controls.Documents.BaselineAlignment.Bottom };
+        var span = new T.Controls.Documents.Span { DataContext = "spanData" };
+        span.Inlines.Add(top);
+        span.Inlines.Add(bottom);
+        var text = new T.Controls.TextBlock { DataContext = "blockData" };
+        text.Inlines.Add(big);
+        text.Inlines.Add(span);
+        var sprites = Frame(text);
+        MySprite bigSprite = sprites.First(sp => sp.Data == "BIG"), topSprite = sprites.First(sp => sp.Data == "top"),
+            bottomSprite = sprites.First(sp => sp.Data == "bottom");
+        Check(Math.Abs(topSprite.Position.Value.Y - bigSprite.Position.Value.Y) < .5f && bottomSprite.Position.Value.Y > topSprite.Position.Value.Y + 2f,
+            "BaselineAlignment Top and Bottom place the runs at the line's top and bottom (" + topSprite.Position.Value.Y + ", " + bottomSprite.Position.Value.Y + ")");
+        Check(sprites.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == new Color(9, 8, 7)), "an inline's Background is filled behind it");
+        Check(top.Parent == span && span.Parent == text && Equals(top.DataContext, "spanData") && Equals(big.DataContext, "blockData")
+            && top.Name == "topRun" && top.TemplatedParent == null, "inlines know their Parent and take its DataContext");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

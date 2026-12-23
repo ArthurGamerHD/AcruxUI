@@ -128,6 +128,8 @@ namespace Acrux.Controls
             public FontStyle Style;
             // The decorations in effect: the block's, then each enclosing inline's added.
             public List<TextDecoration> Decorations;
+            public BackgroundBrush Background;
+            public BaselineAlignment? Baseline;
         }
 
         sealed class InlinePiece
@@ -715,6 +717,8 @@ namespace Acrux.Controls
                     continue;
                 RectangleF rect = Offset(piece.Rect, ContentBounds.Position);
                 Color color = piece.Style.ColorSet ? piece.Style.Color : foreground;
+                if (piece.Style.Background != null)
+                    context.Fill(rect, piece.Style.Background);
                 context.Text(piece.Style.Family, piece.Text, rect.Position, piece.Style.Size, color,
                     HorizontalAlignment.Left, VerticalAlignment.Top, shadow);
                 float thickness = Math.Max(1f, piece.Style.Size * 2f);
@@ -746,7 +750,7 @@ namespace Acrux.Controls
             TextDecorationCollection decorations = TextDecorations;
             if (decorations != null && decorations.Count > 0)
                 root.Decorations = new List<TextDecoration>(decorations);
-            Collect(_inlines, root, children);
+            Collect(_inlines, root, children, this);
             for (int i = _inlineChildren.Count - 1; i >= 0; i--)
                 if (!children.Contains(_inlineChildren[i]))
                     RemoveChild(_inlineChildren[i]);
@@ -758,7 +762,7 @@ namespace Acrux.Controls
             _inlineLayoutWidth = -1f;
         }
 
-        void Collect(IList<Inline> inlines, InlineStyle parent, List<VisualElement> children)
+        void Collect(IList<Inline> inlines, InlineStyle parent, List<VisualElement> children, object owner)
         {
             if (inlines == null)
                 return;
@@ -767,6 +771,7 @@ namespace Acrux.Controls
                 Inline inline = inlines[i];
                 if (inline == null)
                     continue;
+                inline.Parent = owner;
                 InlineStyle style = Apply(parent, inline);
                 if (inline is LineBreak)
                 {
@@ -786,7 +791,7 @@ namespace Acrux.Controls
                 var span = inline as Span;
                 if (span != null)
                 {
-                    Collect(span.Inlines, style, children);
+                    Collect(span.Inlines, style, children, span);
                     continue;
                 }
                 var run = inline as Run;
@@ -830,6 +835,10 @@ namespace Acrux.Controls
                 style.Weight = inline.FontWeight.Value;
             if (inline.FontStyle.HasValue)
                 style.Style = inline.FontStyle.Value;
+            if (inline.Background != null)
+                style.Background = inline.Background;
+            if (inline.BaselineAlignment.HasValue)
+                style.Baseline = inline.BaselineAlignment;
             if (inline.TextDecorations != null && inline.TextDecorations.Count > 0)
             {
                 var combined = style.Decorations == null ? new List<TextDecoration>() : new List<TextDecoration>(style.Decorations);
@@ -916,8 +925,30 @@ namespace Acrux.Controls
                 InlinePiece piece = _pieces[i];
                 RectangleF rect = piece.Rect;
                 rect.X += Math.Max(0f, shift);
-                rect.Y += (lineHeight - rect.Height) * .5f;
+                rect.Y += LineOffset(piece.Style.Baseline, lineHeight, rect.Height);
                 piece.Rect = rect;
+            }
+        }
+
+        // Where a piece rect.Height tall sits in a line lineHeight tall. Glyph boxes share their proportions, so the
+        // baseline lines up with the bottom; superscript sits at the top, subscript a fifth of its height below the
+        // baseline.
+        static float LineOffset(BaselineAlignment? alignment, float lineHeight, float height)
+        {
+            if (!alignment.HasValue)
+                return (lineHeight - height) * .5f;
+            switch (alignment.Value)
+            {
+                case BaselineAlignment.Top:
+                case BaselineAlignment.TextTop:
+                case BaselineAlignment.Superscript:
+                    return 0f;
+                case BaselineAlignment.Center:
+                    return (lineHeight - height) * .5f;
+                case BaselineAlignment.Subscript:
+                    return lineHeight - height + height * .2f;
+                default:
+                    return lineHeight - height;
             }
         }
 

@@ -623,6 +623,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContentPresenter", typeof(global::Acrux.Controls.ContentPresenter));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.ContextMenu", typeof(global::Acrux.Controls.ContextMenu));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Dock", typeof(global::Acrux.Controls.Dock));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.BaselineAlignment", typeof(global::Acrux.Controls.Documents.BaselineAlignment));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.Bold", typeof(global::Acrux.Controls.Documents.Bold));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.FontStyle", typeof(global::Acrux.Controls.Documents.FontStyle));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Documents.FontWeight", typeof(global::Acrux.Controls.Documents.FontWeight));
@@ -947,6 +948,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.ContentPresenter": { global::Acrux.Controls.ContentPresenter v; return p.TryGetResource<global::Acrux.Controls.ContentPresenter>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.ContextMenu": { global::Acrux.Controls.ContextMenu v; return p.TryGetResource<global::Acrux.Controls.ContextMenu>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Dock": { global::Acrux.Controls.Dock v; return p.TryGetResource<global::Acrux.Controls.Dock>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.Documents.BaselineAlignment": { global::Acrux.Controls.Documents.BaselineAlignment v; return p.TryGetResource<global::Acrux.Controls.Documents.BaselineAlignment>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.Bold": { global::Acrux.Controls.Documents.Bold v; return p.TryGetResource<global::Acrux.Controls.Documents.Bold>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.FontStyle": { global::Acrux.Controls.Documents.FontStyle v; return p.TryGetResource<global::Acrux.Controls.Documents.FontStyle>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Documents.FontWeight": { global::Acrux.Controls.Documents.FontWeight v; return p.TryGetResource<global::Acrux.Controls.Documents.FontWeight>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

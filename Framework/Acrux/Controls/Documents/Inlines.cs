@@ -168,15 +168,63 @@ namespace Acrux.Controls.Documents
         }
     }
 
+    /// <summary>BaselineAlignment: where an inline sits in the height of its line.</summary>
+    public enum BaselineAlignment
+    {
+        Top,
+        Center,
+        Bottom,
+        Baseline,
+        TextTop,
+        TextBottom,
+        Subscript,
+        Superscript
+    }
+
     /// <summary>Inline: a piece of text content with optional formatting overrides.</summary>
     public abstract class Inline
     {
+        object _dataContext;
+
         public string FontFamily { get; set; }
         public float? FontSize { get; set; }
         public Color? Foreground { get; set; }
         public FontWeight? FontWeight { get; set; }
         public FontStyle? FontStyle { get; set; }
         public TextDecorationCollection TextDecorations { get; set; }
+
+        /// <summary>TextElement.Background: filled behind the inline's text (and a span's contents).</summary>
+        public Acrux.Styling.BackgroundBrush Background { get; set; }
+
+        /// <summary>Inline.BaselineAlignment: where the inline sits in its line. Unset (null), it is centered in the
+        /// line, as Acrux always placed inlines.</summary>
+        public BaselineAlignment? BaselineAlignment { get; set; }
+
+        /// <summary>StyledElement.Name.</summary>
+        public string Name { get; set; }
+
+        /// <summary>StyledElement.DataContext: the inline's own, or else its parent's.</summary>
+        public object DataContext
+        {
+            get
+            {
+                if (_dataContext != null)
+                    return _dataContext;
+                var inline = Parent as Inline;
+                if (inline != null)
+                    return inline.DataContext;
+                var element = Parent as VisualElement;
+                return element != null ? element.DataContext : null;
+            }
+            set { _dataContext = value; }
+        }
+
+        /// <summary>StyledElement.Parent: the span or the text block holding the inline (once the text block has
+        /// laid its inlines out).</summary>
+        public object Parent { get; internal set; }
+
+        /// <summary>StyledElement.TemplatedParent: inlines are never part of a control template.</summary>
+        public object TemplatedParent => null;
     }
 
     public sealed class InlineCollection : List<Inline>

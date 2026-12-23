@@ -10,9 +10,15 @@ namespace Acrux.Controls.Documents
         public global::Acrux.Controls.Documents.FontWeight? FontWeight { get { return (global::Acrux.Controls.Documents.FontWeight?)(__UiBridge_Acrux_Controls_Documents_Inline.m6(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m7(Native, (int?)(value)); } }
         public global::Acrux.Controls.Documents.FontStyle? FontStyle { get { return (global::Acrux.Controls.Documents.FontStyle?)(__UiBridge_Acrux_Controls_Documents_Inline.m8(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m9(Native, (int?)(value)); } }
         public global::Acrux.Controls.Documents.TextDecorationCollection TextDecorations { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Documents.TextDecorationCollection>(__UiBridge_Acrux_Controls_Documents_Inline.m10(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m11(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Documents_Inline.m12(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m13(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::Acrux.Controls.Documents.BaselineAlignment? BaselineAlignment { get { return (global::Acrux.Controls.Documents.BaselineAlignment?)(__UiBridge_Acrux_Controls_Documents_Inline.m14(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m15(Native, (int?)(value)); } }
+        public string Name { get { return __UiBridge_Acrux_Controls_Documents_Inline.m16(Native); } set { __UiBridge_Acrux_Controls_Documents_Inline.m17(Native, value); } }
+        public object DataContext { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Documents_Inline.m18(Native)); } set { __UiBridge_Acrux_Controls_Documents_Inline.m19(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object Parent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Documents_Inline.m20(Native)); } internal set { __UiBridge_Acrux_Controls_Documents_Inline.m21(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object TemplatedParent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Documents_Inline.m22(Native)); } }
         protected Inline() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Documents_Inline.m12(this));
+            __AttachNative(__UiBridge_Acrux_Controls_Documents_Inline.m23(this));
         }
     }
     internal static class __UiBridge_Acrux_Controls_Documents_Inline
@@ -30,6 +36,17 @@ namespace Acrux.Controls.Documents
         internal static global::System.Func<object, object> m10;
         internal static global::System.Action<object, object> m11;
         internal static global::System.Func<object, object> m12;
+        internal static global::System.Action<object, object> m13;
+        internal static global::System.Func<object, int?> m14;
+        internal static global::System.Action<object, int?> m15;
+        internal static global::System.Func<object, string> m16;
+        internal static global::System.Action<object, string> m17;
+        internal static global::System.Func<object, object> m18;
+        internal static global::System.Action<object, object> m19;
+        internal static global::System.Func<object, object> m20;
+        internal static global::System.Action<object, object> m21;
+        internal static global::System.Func<object, object> m22;
+        internal static global::System.Func<object, object> m23;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Documents.Inline.get_FontFamily");
@@ -44,7 +61,18 @@ namespace Acrux.Controls.Documents
             m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int?>>(api, "Acrux.Controls.Documents.Inline.set_FontStyle");
             m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.get_TextDecorations");
             m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Documents.Inline.set_TextDecorations");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.ctor()#remote");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.get_Background");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Documents.Inline.set_Background");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int?>>(api, "Acrux.Controls.Documents.Inline.get_BaselineAlignment");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int?>>(api, "Acrux.Controls.Documents.Inline.set_BaselineAlignment");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Documents.Inline.get_Name");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Documents.Inline.set_Name");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.get_DataContext");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Documents.Inline.set_DataContext");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.get_Parent");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Documents.Inline.set_Parent");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.get_TemplatedParent");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Documents.Inline.ctor()#remote");
         }
     }
 }

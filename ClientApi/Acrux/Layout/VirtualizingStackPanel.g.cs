@@ -4,17 +4,33 @@ namespace Acrux.Layout
     public sealed partial class VirtualizingStackPanel : global::Acrux.Layout.Panel, global::Acrux.Extensions.IVirtualizingItemsPanel 
     {
         internal VirtualizingStackPanel(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation> OrientationProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.Orientation>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<double> CacheLengthProperty = global::Acrux.Core.PropertySystem.StyledProperty<double>.Lazy(() => __UiBridge_Acrux_Layout_VirtualizingStackPanel.m1());
+        public global::Acrux.Core.Orientation Orientation { get { return (global::Acrux.Core.Orientation)(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m2(Native)); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m3(Native, (int)(value)); } }
+        public double CacheLength { get { return __UiBridge_Acrux_Layout_VirtualizingStackPanel.m4(Native); } set { __UiBridge_Acrux_Layout_VirtualizingStackPanel.m5(Native, value); } }
         public VirtualizingStackPanel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m0());
+            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingStackPanel.m6());
         }
     }
     internal static class __UiBridge_Acrux_Layout_VirtualizingStackPanel
     {
         internal static global::System.Func<object> m0;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object, int> m2;
+        internal static global::System.Action<object, int> m3;
+        internal static global::System.Func<object, double> m4;
+        internal static global::System.Action<object, double> m5;
+        internal static global::System.Func<object> m6;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_OrientationProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.field_CacheLengthProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.get_Orientation");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.VirtualizingStackPanel.set_Orientation");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.get_CacheLength");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, double>>(api, "Acrux.Layout.VirtualizingStackPanel.set_CacheLength");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingStackPanel.ctor()");
         }
     }
 }

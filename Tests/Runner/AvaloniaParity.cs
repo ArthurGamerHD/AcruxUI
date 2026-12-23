@@ -54,6 +54,7 @@ static partial class Program
         SelectedValueChecks();
         TextSearchChecks();
         ContentPresenterTextChecks();
+        VirtualizingStackPanelChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -757,6 +758,29 @@ static partial class Program
               text.TextAlignment == T.Core.HorizontalAlignment.Right && text.LineHeight == 12f,
             "ContentPresenter's text settings reach the TextBlock shown for text content");
         Check(Math.Abs(presenter.DesiredSize.Y - 24f) < 1f, "MaxLines=2 with LineHeight=12 keeps text content two lines tall (" + presenter.DesiredSize + ")");
+    }
+
+    // VirtualizingStackPanel: Orientation, CacheLength.
+    static void VirtualizingStackPanelChecks()
+    {
+        var items = Enumerable.Range(0, 200).Select(i => (object)("i" + i)).ToList();
+        Func<double, T.Controls.ItemsControl> make = cache => new T.Controls.ItemsControl
+        {
+            ItemsSource = items,
+            ItemTemplate = new T.Styling.DataTemplate(value => new T.Controls.Border { Width = 20, Height = 20 }),
+            ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.VirtualizingStackPanel
+                { Orientation = T.Core.Orientation.Horizontal, CacheLength = cache })
+        };
+        Func<T.Controls.ItemsControl, int> realized = control => control.ItemsPanelRoot.VisualChildren.Count(c => !(c is T.Core.Control) || ((T.Core.Control)c).IsVisible);
+        var plain = make(0);
+        var scroll = new T.Layout.ScrollViewer { Content = plain, HorizontalScrollBarVisibility = T.Controls.Primitives.ScrollBarVisibility.Auto };
+        Host(scroll, 100, 40);
+        var panel = (T.Layout.VirtualizingStackPanel)plain.ItemsPanelRoot;
+        Check(panel.DesiredSize.X >= 200 * 20 - 1 && realized(plain) < 20,
+            "a horizontal VirtualizingStackPanel stacks items across and realizes only those near the viewport (" + panel.DesiredSize + ", " + realized(plain) + ")");
+        var cached = make(2);
+        Host(new T.Layout.ScrollViewer { Content = cached, HorizontalScrollBarVisibility = T.Controls.Primitives.ScrollBarVisibility.Auto }, 100, 40);
+        Check(realized(cached) > realized(plain) + 8, "CacheLength keeps more items realized past the viewport (" + realized(cached) + " vs " + realized(plain) + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

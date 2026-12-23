@@ -24,6 +24,7 @@ static partial class Program
         ExpanderChecks();
         LabelParityChecks();
         LayoutTransformParityChecks();
+        ToolTipParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -593,5 +594,45 @@ static partial class Program
         control.UseRenderTransform = false;
         Frame(control, 200, 200);
         Check(Math.Abs(control.DesiredSize.X - 80f) < .01f, "without it the layout is scaled (" + control.DesiredSize + ")");
+    }
+
+    // ToolTip: ShowOnDisabled, BetweenShowDelay, ServiceEnabled.
+    static void ToolTipParityChecks()
+    {
+        var a = new T.Controls.Border { Width = 50, Height = 50 };
+        var b = new T.Controls.Border { Width = 50, Height = 50 };
+        T.Controls.ToolTip.SetTip(a, "tip a");
+        T.Controls.ToolTip.SetTip(b, "tip b");
+        T.Controls.ToolTip.SetShowDelay(a, 0);
+        T.Controls.ToolTip.SetShowDelay(b, 100000);
+        var panel = new T.Layout.StackPanel { Orientation = T.Layout.StackOrientation.Horizontal };
+        panel.AddChild(a);
+        panel.AddChild(b);
+        var host = Host(panel, 200, 100);
+        host.MovePointer(a.Bounds.Center);
+        Check(ReferenceEquals(host.VisualTree.OpenToolTipTarget, a), "a tip with ShowDelay 0 opens at once");
+        host.MovePointer(b.Bounds.Center);
+        Check(ReferenceEquals(host.VisualTree.OpenToolTipTarget, b),
+            "moving straight on to another tip shows it within BetweenShowDelay, before its ShowDelay");
+        host.MovePointer(new Vector2(150, 50));
+        T.Controls.ToolTip.SetBetweenShowDelay(b, 0);
+        System.Threading.Thread.Sleep(5);
+        host.MovePointer(a.Bounds.Center);
+        host.MovePointer(b.Bounds.Center);
+        Check(host.VisualTree.OpenToolTipTarget == null, "BetweenShowDelay 0 waits for the ShowDelay again");
+
+        host.MovePointer(new Vector2(150, 50));
+        a.IsEnabled = false;
+        host.MovePointer(a.Bounds.Center);
+        Check(host.VisualTree.OpenToolTipTarget == null, "a disabled control shows no tip");
+        T.Controls.ToolTip.SetShowOnDisabled(a, true);
+        host.MovePointer(a.Bounds.Center + new Vector2(1, 0));
+        Check(ReferenceEquals(host.VisualTree.OpenToolTipTarget, a), "ShowOnDisabled shows it anyway");
+        a.IsEnabled = true;
+
+        host.MovePointer(new Vector2(150, 50));
+        T.Controls.ToolTip.SetServiceEnabled(panel, false);
+        host.MovePointer(a.Bounds.Center);
+        Check(host.VisualTree.OpenToolTipTarget == null, "ServiceEnabled false on a panel turns its controls' tips off");
     }
 }

@@ -28,6 +28,15 @@ namespace Acrux.Controls
             StyledProperty.RegisterAttached<Control, float>(typeof(ToolTip), "VerticalOffset", 20f);
         public static readonly StyledProperty<bool> IsOpenProperty =
             StyledProperty.RegisterAttached<Control, bool>(typeof(ToolTip), "IsOpen", false);
+        /// <summary>ToolTip.ShowOnDisabled: whether a disabled control still shows its tip (false, as Avalonia's).</summary>
+        public static readonly StyledProperty<bool> ShowOnDisabledProperty =
+            StyledProperty.RegisterAttached<Control, bool>(typeof(ToolTip), "ShowOnDisabled", false);
+        /// <summary>ToolTip.BetweenShowDelay: moving from one tip to another within this many milliseconds shows the next at once.</summary>
+        public static readonly StyledProperty<int> BetweenShowDelayProperty =
+            StyledProperty.RegisterAttached<Control, int>(typeof(ToolTip), "BetweenShowDelay", 100);
+        /// <summary>ToolTip.ServiceEnabled: false turns tooltips off for the control and everything in it.</summary>
+        public static readonly StyledProperty<bool> ServiceEnabledProperty =
+            StyledProperty.RegisterAttached<Control, bool>(typeof(ToolTip), "ServiceEnabled", true);
 
         readonly Border _chrome;
         readonly TextBlock _text;
@@ -75,6 +84,12 @@ namespace Acrux.Controls
         public static void SetVerticalOffset(Control element, float value) => element.SetValue(VerticalOffsetProperty, value);
         public static bool GetIsOpen(Control element) => element.GetValue(IsOpenProperty);
         public static void SetIsOpen(Control element, bool value) => element.SetValue(IsOpenProperty, value);
+        public static bool GetShowOnDisabled(Control element) => element.GetValue(ShowOnDisabledProperty);
+        public static void SetShowOnDisabled(Control element, bool value) => element.SetValue(ShowOnDisabledProperty, value);
+        public static int GetBetweenShowDelay(Control element) => element.GetValue(BetweenShowDelayProperty);
+        public static void SetBetweenShowDelay(Control element, int value) => element.SetValue(BetweenShowDelayProperty, value);
+        public static bool GetServiceEnabled(Control element) => element.GetValue(ServiceEnabledProperty);
+        public static void SetServiceEnabled(Control element, bool value) => element.SetValue(ServiceEnabledProperty, value);
 
         protected override bool HitTestSelf(Vector2 point)
         {

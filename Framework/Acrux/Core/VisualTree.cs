@@ -39,6 +39,8 @@ namespace Acrux.Core
         readonly ToolTip _toolTip = new ToolTip();
         Control _toolTipTarget;
         long _toolTipSince;
+        // When the last tip closed because the pointer left its control, for ToolTip.BetweenShowDelay.
+        long _toolTipClosedAt = long.MinValue;
         bool _toolTipOpen;
         bool _toolTipSuppressed;
         bool _toolTipChanged;
@@ -209,6 +211,8 @@ namespace Acrux.Core
             long now = DateTime.UtcNow.Ticks;
             if (!ReferenceEquals(target, _toolTipTarget))
             {
+                if (_toolTipOpen)
+                    _toolTipClosedAt = now;
                 CloseToolTip();
                 _toolTipTarget = target;
                 _toolTipSince = now;
@@ -232,6 +236,10 @@ namespace Acrux.Core
                 return;
             }
             long delay = Math.Max(0, ToolTip.GetShowDelay(target)) * TimeSpan.TicksPerMillisecond;
+            // Moving straight on from another tip shows this one at once.
+            if (_toolTipClosedAt != long.MinValue &&
+                _toolTipSince - _toolTipClosedAt < Math.Max(0, ToolTip.GetBetweenShowDelay(target)) * TimeSpan.TicksPerMillisecond)
+                delay = 0;
             if (now - _toolTipSince < delay)
                 return;
             _toolTip.Content = tip;
@@ -319,7 +327,8 @@ namespace Acrux.Core
 
         static Control FindToolTipTarget(VisualElement element, Vector2 point)
         {
-            if (element == null || !element.Visible || !element.IsHitTestVisible || !element.Bounds.Contains(point))
+            if (element == null || !element.Visible || !element.IsHitTestVisible || !element.Bounds.Contains(point) ||
+                !ToolTip.GetServiceEnabled(element))
                 return null;
             IReadOnlyList<VisualElement> children = element.ChildrenInZOrder();
             Vector2 childPoint = element.MapPointToChildren(point);
@@ -329,7 +338,9 @@ namespace Acrux.Core
                 if (found != null)
                     return found;
             }
-            return ToolTip.GetTip(element) != null ? element : null;
+            return ToolTip.GetTip(element) != null && (element.IsEffectivelyEnabled || ToolTip.GetShowOnDisabled(element))
+                ? element
+                : null;
         }
 
         /// <summary>

@@ -4,24 +4,54 @@ namespace Acrux.Controls
     public partial class UserControl : global::Acrux.Layout.Decorator 
     {
         protected internal UserControl(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
-        public global::Acrux.Core.VisualElement Content { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_UserControl.m0(Native)); } set { __UiBridge_Acrux_Controls_UserControl.m1(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> ContentProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_UserControl.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_UserControl.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_UserControl.m2());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_UserControl.m3());
         public UserControl() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.UserControl) ? __UiBridge_Acrux_Controls_UserControl.m2() : __UiBridge_Acrux_Controls_UserControl.m3(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.UserControl) ? __UiBridge_Acrux_Controls_UserControl.m4() : __UiBridge_Acrux_Controls_UserControl.m5(this));
         }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_UserControl.m6(Native)); } set { __UiBridge_Acrux_Controls_UserControl.m7(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_UserControl.m8(Native)); } set { __UiBridge_Acrux_Controls_UserControl.m9(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_UserControl.m10(Native)); } set { __UiBridge_Acrux_Controls_UserControl.m11(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_UserControl.m12(Native)); } set { __UiBridge_Acrux_Controls_UserControl.m13(Native, (int)(value)); } }
+        internal void EnsureContent()  { __UiBridge_Acrux_Controls_UserControl.m14(Native); }
     }
     internal static class __UiBridge_Acrux_Controls_UserControl
     {
-        internal static global::System.Func<object, object> m0;
-        internal static global::System.Action<object, object> m1;
+        internal static global::System.Func<object> m0;
+        internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
-        internal static global::System.Func<object, object> m3;
+        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object, object> m5;
+        internal static global::System.Func<object, object> m6;
+        internal static global::System.Action<object, object> m7;
+        internal static global::System.Func<object, object> m8;
+        internal static global::System.Action<object, object> m9;
+        internal static global::System.Func<object, int> m10;
+        internal static global::System.Action<object, int> m11;
+        internal static global::System.Func<object, int> m12;
+        internal static global::System.Action<object, int> m13;
+        internal static global::System.Action<object> m14;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.UserControl.get_Content");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.UserControl.set_Content");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.ctor()");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.UserControl.ctor()#remote");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.field_ContentProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.field_ContentTemplateProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.field_HorizontalContentAlignmentProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.field_VerticalContentAlignmentProperty");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.UserControl.ctor()");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.UserControl.ctor()#remote");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.UserControl.get_Content");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.UserControl.set_Content");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.UserControl.get_ContentTemplate");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.UserControl.set_ContentTemplate");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.UserControl.get_HorizontalContentAlignment");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.UserControl.set_HorizontalContentAlignment");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.UserControl.get_VerticalContentAlignment");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.UserControl.set_VerticalContentAlignment");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.UserControl.EnsureContent`0()");
         }
     }
 }

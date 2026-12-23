@@ -340,6 +340,7 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            EnsureContent();
             return availableSize;
         }
 
@@ -374,7 +375,10 @@ namespace Acrux.Controls
                     Math.Max(0f, _clientBounds.Width - padding.X - padding.Z),
                     Math.Max(0f, _clientBounds.Height - padding.Y - padding.W));
                 content.Measure(slot.Size);
-                content.ArrangeInSlot(slot);
+                if (HorizontalContentAlignment == HorizontalAlignment.Stretch && VerticalContentAlignment == VerticalAlignment.Stretch)
+                    content.ArrangeInSlot(slot);
+                else
+                    ContentSlot.ArrangeAligned(content, slot, Vector4.Zero, HorizontalContentAlignment, VerticalContentAlignment);
             }
 
             _frame.Visible = framed;

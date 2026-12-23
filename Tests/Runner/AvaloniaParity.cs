@@ -46,6 +46,7 @@ static partial class Program
         TextBoxCaretAndAlignmentChecks();
         AlignmentAndTemplateAppliedChecks();
         ButtonContentTemplateChecks();
+        UserControlContentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -576,6 +577,27 @@ static partial class Program
         host.Draw(sprites);
         Check(sprites.Any(sp => sp.Data == "5") && !sprites.Any(sp => sp.Data == "item 5"),
             "clearing ContentTemplate shows the value as text again");
+    }
+
+    // UserControl and Window: a value Content, ContentTemplate, Horizontal/VerticalContentAlignment.
+    static void UserControlContentChecks()
+    {
+        var view = new T.Controls.UserControl { Content = "vm",
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "view of " + value }) };
+        var sprites = Frame(view);
+        Check(sprites.Any(sp => sp.Data == "view of vm") && Equals(view.Content, "vm"), "UserControl builds a value Content through ContentTemplate");
+
+        var child = new T.Controls.Border { Width = 20, Height = 10 };
+        var aligned = new T.Controls.UserControl { Content = child, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right,
+            VerticalContentAlignment = T.Core.VerticalAlignment.Bottom };
+        Host(aligned, 100, 50);
+        Check(Math.Abs(child.Bounds.Right - 100f) < .5f && Math.Abs(child.Bounds.Bottom - 50f) < .5f && Math.Abs(child.Bounds.Width - 20f) < .5f,
+            "UserControl content alignment puts its content at the bottom right (" + child.Bounds + ")");
+
+        var legacy = new T.Controls.UserControl();
+        var direct = new T.Controls.Border();
+        legacy.Child = direct;
+        Check(ReferenceEquals(legacy.Content, direct), "a Child set directly is still the UserControl's Content");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

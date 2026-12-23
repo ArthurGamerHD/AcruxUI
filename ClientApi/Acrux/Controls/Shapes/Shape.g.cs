@@ -8,13 +8,24 @@ namespace Acrux.Controls.Shapes
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush> StrokeProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.BackgroundBrush>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> StrokeThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Shapes.PenLineCap> StrokeLineCapProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Shapes.PenLineCap>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m3());
-        public global::Acrux.Styling.BackgroundBrush Fill { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Shapes_Shape.m4(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m5(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public global::Acrux.Styling.BackgroundBrush Stroke { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Shapes_Shape.m6(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m7(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public float StrokeThickness { get { return __UiBridge_Acrux_Controls_Shapes_Shape.m8(Native); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m9(Native, value); } }
-        public global::Acrux.Controls.Shapes.PenLineCap StrokeLineCap { get { return (global::Acrux.Controls.Shapes.PenLineCap)(__UiBridge_Acrux_Controls_Shapes_Shape.m10(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m11(Native, (int)(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Shapes.PenLineJoin> StrokeJoinProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Shapes.PenLineJoin>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m4());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> StrokeMiterLimitProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m5());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Media.DashArray> StrokeDashArrayProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Media.DashArray>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m6());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> StrokeDashOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m7());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Stretch> StretchProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Stretch>.Lazy(() => __UiBridge_Acrux_Controls_Shapes_Shape.m8());
+        public global::Acrux.Styling.BackgroundBrush Fill { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Shapes_Shape.m9(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m10(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::Acrux.Styling.BackgroundBrush Stroke { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_Shapes_Shape.m11(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m12(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public float StrokeThickness { get { return __UiBridge_Acrux_Controls_Shapes_Shape.m13(Native); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m14(Native, value); } }
+        public global::Acrux.Controls.Shapes.PenLineCap StrokeLineCap { get { return (global::Acrux.Controls.Shapes.PenLineCap)(__UiBridge_Acrux_Controls_Shapes_Shape.m15(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m16(Native, (int)(value)); } }
+        public global::Acrux.Controls.Shapes.PenLineJoin StrokeJoin { get { return (global::Acrux.Controls.Shapes.PenLineJoin)(__UiBridge_Acrux_Controls_Shapes_Shape.m17(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m18(Native, (int)(value)); } }
+        public float StrokeMiterLimit { get { return __UiBridge_Acrux_Controls_Shapes_Shape.m19(Native); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m20(Native, value); } }
+        public global::Acrux.Media.DashArray StrokeDashArray { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Media.DashArray>(__UiBridge_Acrux_Controls_Shapes_Shape.m21(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m22(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public float StrokeDashOffset { get { return __UiBridge_Acrux_Controls_Shapes_Shape.m23(Native); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m24(Native, value); } }
+        public global::Acrux.Styling.Stretch Stretch { get { return (global::Acrux.Styling.Stretch)(__UiBridge_Acrux_Controls_Shapes_Shape.m25(Native)); } set { __UiBridge_Acrux_Controls_Shapes_Shape.m26(Native, (int)(value)); } }
+        internal float[] DashPattern(float @width)  { return __UiBridge_Acrux_Controls_Shapes_Shape.m27(Native, @width); }
         protected Shape() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Shapes_Shape.m12(this));
+            __AttachNative(__UiBridge_Acrux_Controls_Shapes_Shape.m28(this));
         }
     }
     internal static class __UiBridge_Acrux_Controls_Shapes_Shape
@@ -23,30 +34,62 @@ namespace Acrux.Controls.Shapes
         internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m3;
-        internal static global::System.Func<object, object> m4;
-        internal static global::System.Action<object, object> m5;
-        internal static global::System.Func<object, object> m6;
-        internal static global::System.Action<object, object> m7;
-        internal static global::System.Func<object, float> m8;
-        internal static global::System.Action<object, float> m9;
-        internal static global::System.Func<object, int> m10;
-        internal static global::System.Action<object, int> m11;
-        internal static global::System.Func<object, object> m12;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object> m5;
+        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object> m7;
+        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object, object> m9;
+        internal static global::System.Action<object, object> m10;
+        internal static global::System.Func<object, object> m11;
+        internal static global::System.Action<object, object> m12;
+        internal static global::System.Func<object, float> m13;
+        internal static global::System.Action<object, float> m14;
+        internal static global::System.Func<object, int> m15;
+        internal static global::System.Action<object, int> m16;
+        internal static global::System.Func<object, int> m17;
+        internal static global::System.Action<object, int> m18;
+        internal static global::System.Func<object, float> m19;
+        internal static global::System.Action<object, float> m20;
+        internal static global::System.Func<object, object> m21;
+        internal static global::System.Action<object, object> m22;
+        internal static global::System.Func<object, float> m23;
+        internal static global::System.Action<object, float> m24;
+        internal static global::System.Func<object, int> m25;
+        internal static global::System.Action<object, int> m26;
+        internal static global::System.Func<object, float, float[]> m27;
+        internal static global::System.Func<object, object> m28;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_FillProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeThicknessProperty");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeLineCapProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.get_Fill");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Shapes.Shape.set_Fill");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.get_Stroke");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Shapes.Shape.set_Stroke");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeThickness");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeThickness");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeLineCap");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeLineCap");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.ctor()#remote");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeJoinProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeMiterLimitProperty");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeDashArrayProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StrokeDashOffsetProperty");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Shapes.Shape.field_StretchProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.get_Fill");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Shapes.Shape.set_Fill");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.get_Stroke");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Shapes.Shape.set_Stroke");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeThickness");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeThickness");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeLineCap");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeLineCap");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeJoin");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeJoin");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeMiterLimit");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeMiterLimit");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeDashArray");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeDashArray");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Shapes.Shape.get_StrokeDashOffset");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Shapes.Shape.set_StrokeDashOffset");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Shapes.Shape.get_Stretch");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Shapes.Shape.set_Stretch");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, float[]>>(api, "Acrux.Controls.Shapes.Shape.DashPattern`0(float)");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Shapes.Shape.ctor()#remote");
         }
     }
 }

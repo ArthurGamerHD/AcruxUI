@@ -140,6 +140,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core\Input\PointerEventArgs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Input\InputEventArgs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\LegacyBridgeAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Media\DashArray.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Rendering\StrokeRasterizer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Invalidation\UiInvalidation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\PropertySystem\PropertyStore.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\PropertySystem\StyledProperty.cs" />

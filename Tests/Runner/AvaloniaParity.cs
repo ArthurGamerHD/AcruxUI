@@ -27,6 +27,7 @@ static partial class Program
         ToolTipParityChecks();
         InputEventChecks();
         PointerEventChecks();
+        ShapeParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -656,6 +657,69 @@ static partial class Program
     }
 
     // InputElement events: KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerWheelChanged, Tapped, DoubleTapped, RightTapped.
+    // Strokes one polyline into a w x h canvas with the toolkit's StrokeRasterizer; returns the alpha at each probe.
+    static byte[] StrokeAlpha(int w, int h, Vector2[] points, bool closed, float width, T.Controls.Shapes.PenLineCap cap,
+        T.Controls.Shapes.PenLineJoin join, float miterLimit, float[] dashes, float dashOffset, params Vector2I[] probes)
+    {
+        var pixels = new byte[w * h * 4];
+        var canvas = new T.Rendering.PixelCanvas(pixels, w, h);
+        Type rasterizer = typeof(T.Rendering.PixelCanvas).Assembly.GetType("Acrux.Rendering.StrokeRasterizer");
+        var polylines = new List<KeyValuePair<Vector2[], bool>> { new KeyValuePair<Vector2[], bool>(points, closed) };
+        rasterizer.GetMethod("Stroke", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public)
+            .Invoke(null, new object[] { canvas, polylines, width, cap, join, miterLimit, dashes, dashOffset, Color.White });
+        return probes.Select(p => pixels[(p.Y * w + p.X) * 4 + 3]).ToArray();
+    }
+
+    static void ShapeParityChecks()
+    {
+        var flat = T.Controls.Shapes.PenLineCap.Flat;
+        var miter = T.Controls.Shapes.PenLineJoin.Miter;
+        var line = new[] { new Vector2(5, 10), new Vector2(15, 10) };
+        byte[] a = StrokeAlpha(30, 20, line, false, 4f, flat, miter, 10f, null, 0f, new Vector2I(3, 10), new Vector2I(10, 10));
+        byte[] b = StrokeAlpha(30, 20, line, false, 4f, T.Controls.Shapes.PenLineCap.Square, miter, 10f, null, 0f, new Vector2I(3, 10));
+        byte[] c = StrokeAlpha(30, 20, line, false, 4f, T.Controls.Shapes.PenLineCap.Round, miter, 10f, null, 0f, new Vector2I(4, 10));
+        Check(a[0] == 0 && a[1] == 255 && b[0] == 255 && c[0] > 200,
+            "StrokeLineCap: flat ends at the point, square goes half the width past it, round rounds it (" + a[0] + "," + b[0] + "," + c[0] + ")");
+
+        var corner = new[] { new Vector2(5, 5), new Vector2(15, 5), new Vector2(15, 15) };
+        var outer = new Vector2I(17, 2);
+        byte mitered = StrokeAlpha(30, 20, corner, false, 6f, flat, miter, 10f, null, 0f, outer)[0];
+        byte beveled = StrokeAlpha(30, 20, corner, false, 6f, flat, T.Controls.Shapes.PenLineJoin.Bevel, 10f, null, 0f, outer)[0];
+        byte limited = StrokeAlpha(30, 20, corner, false, 6f, flat, miter, 1f, null, 0f, outer)[0];
+        byte rounded = StrokeAlpha(30, 20, corner, false, 6f, flat, T.Controls.Shapes.PenLineJoin.Round, 10f, null, 0f, new Vector2I(17, 3))[0];
+        Check(mitered > 200 && beveled < 50 && limited < 50 && rounded > 100,
+            "StrokeJoin: a miter fills the corner, a bevel cuts it, past StrokeMiterLimit it bevels, round rounds it (" +
+            mitered + "," + beveled + "," + limited + "," + rounded + ")");
+
+        var dashLine = new[] { new Vector2(0, 10), new Vector2(30, 10) };
+        byte[] dashed = StrokeAlpha(30, 20, dashLine, false, 2f, flat, miter, 10f, new[] { 4f, 4f }, 0f,
+            new Vector2I(1, 10), new Vector2I(5, 10), new Vector2I(9, 10));
+        byte[] shifted = StrokeAlpha(30, 20, dashLine, false, 2f, flat, miter, 10f, new[] { 4f, 4f }, 4f, new Vector2I(1, 10), new Vector2I(5, 10));
+        Check(dashed[0] == 255 && dashed[1] == 0 && dashed[2] == 255 && shifted[0] == 0 && shifted[1] == 255,
+            "dashes alternate on and off; the offset shifts the pattern (" + string.Join(",", dashed) + " / " + string.Join(",", shifted) + ")");
+
+        var dashArray = T.Media.DashArray.Parse("4,2 1");
+        var path = new T.Controls.Shapes.Path { StrokeDashArray = dashArray, StrokeThickness = 2f };
+        Check(dashArray.Count == 3 && dashArray[2] == 1f && path.StrokeJoin == miter && path.StrokeMiterLimit == 10f &&
+              path.Stretch == T.Styling.Stretch.None,
+            "StrokeDashArray parses \"4,2 1\"; StrokeJoin defaults to Miter, StrokeMiterLimit to 10, Stretch to None");
+
+        foreach (var stretch in new[] { T.Styling.Stretch.None, T.Styling.Stretch.Uniform, T.Styling.Stretch.Fill })
+        {
+            var shape = new T.Controls.Shapes.Path
+            {
+                Data = T.Media.Geometry.Parse("M 0 0 L 40 20"),
+                Stretch = stretch,
+                HorizontalAlignment = T.Core.HorizontalAlignment.Left,
+                VerticalAlignment = T.Core.VerticalAlignment.Top
+            };
+            Host(new T.Controls.Border { Child = shape }, 200, 200);
+            Vector2 expected = stretch == T.Styling.Stretch.None ? new Vector2(40, 20)
+                : stretch == T.Styling.Stretch.Uniform ? new Vector2(200, 100) : new Vector2(200, 200);
+            Check(shape.Bounds.Size == expected, "a Path with Stretch " + stretch + " sizes to " + expected + " (" + shape.Bounds.Size + ")");
+        }
+    }
+
     static void PointerEventChecks()
     {
         var log = new List<string>();

@@ -67,6 +67,7 @@ static partial class Program
         CustomPlacementChecks();
         AccessKeyChecks();
         ComboBoxItemsPanelChecks();
+        MenuItemsPanelChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1100,6 +1101,31 @@ static partial class Program
         combo.ItemsPanel = null;
         host.Draw(new List<MySprite>());
         Check(second.Bounds.Y > first.Bounds.Y, "without it the options stack again");
+    }
+
+    // Menu, ContextMenu, MenuItem: ItemsPanel.
+    static void MenuItemsPanelChecks()
+    {
+        var menu = new T.Controls.Menu();
+        menu.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        menu.Items.Add(new T.Controls.MenuItem { Header = "Edit" });
+        var host = Host(menu, 300, 200);
+        Check(Math.Abs(menu.Items[0].Bounds.Y - menu.Items[1].Bounds.Y) < .01f, "a menu bar lays its items in a row");
+        menu.ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.StackPanel());
+        host.Draw(new List<MySprite>());
+        Check(menu.Items[1].Bounds.Y > menu.Items[0].Bounds.Y && menu.Items[0].Parent is T.Layout.StackPanel,
+            "Menu.ItemsPanel lays the items out in its panel (" + menu.Items[0].Bounds + ", " + menu.Items[1].Bounds + ")");
+        menu.ItemsPanel = null;
+        host.Draw(new List<MySprite>());
+        Check(menu.Items[0].Parent == menu && Math.Abs(menu.Items[0].Bounds.Y - menu.Items[1].Bounds.Y) < .01f, "cleared, the row is back");
+
+        var context = new T.Controls.ContextMenu { ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.UniformGrid { Columns = 2 }) };
+        context.Items.Add(new T.Controls.MenuItem { Header = "Cut" });
+        Check(context.Items[0].Parent is T.Layout.UniformGrid, "ContextMenu.ItemsPanel holds the items");
+        var parent = new T.Controls.MenuItem { Header = "More" };
+        parent.Items.Add(new T.Controls.MenuItem { Header = "One" });
+        parent.ItemsPanel = new T.Styling.ItemsPanelTemplate(() => new T.Layout.WrapPanel());
+        Check(parent.Items[0].Parent is T.Layout.WrapPanel, "MenuItem.ItemsPanel holds the submenu's items");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

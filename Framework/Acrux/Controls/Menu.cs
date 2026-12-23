@@ -79,6 +79,35 @@ namespace Acrux.Controls
 
         Vector4 Inset => Vector4.Max(Vector4.Zero, Padding) + Vector4.Max(Vector4.Zero, BorderThickness);
 
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<Menu, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the bar's items are laid out in (null: a row, as before).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        // The panel built from ItemsPanel, holding the items; null while they are the menu's own children in a row.
+        Panel _itemsPanel;
+
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? null : template.Build();
+            if (ReferenceEquals(next, _itemsPanel))
+                return;
+            var items = (MenuItemCollection)Items;
+            Panel previous = _itemsPanel;
+            _itemsPanel = next;
+            if (next != null)
+                AddChild(next);
+            items.Rehost(next ?? (VisualElement)this);
+            if (previous != null)
+                RemoveChild(previous);
+        }
+
         public IList<MenuItem> Items { get; }
 
         public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
@@ -119,6 +148,8 @@ namespace Acrux.Controls
         {
             base.OnPropertyChanged(property);
             ItemsSourcePropertyChanged(property);
+            if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
         }
 
         public static readonly RoutedEvent<RoutedEventArgs> OpenedEvent =
@@ -204,6 +235,13 @@ namespace Acrux.Controls
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
+            if (_itemsPanel != null)
+            {
+                Vector4 panelInset = Inset;
+                Vector2 panelSize = _itemsPanel.Measure(new Vector2(Math.Max(0f, availableSize.X - panelInset.X - panelInset.Z),
+                    Math.Max(0f, availableSize.Y - panelInset.Y - panelInset.W)));
+                return panelSize + new Vector2(panelInset.X + panelInset.Z, panelInset.Y + panelInset.W);
+            }
             float width = 0f;
             float height = 0f;
             for (int i = 0; i < Items.Count; i++)
@@ -222,6 +260,12 @@ namespace Acrux.Controls
         protected override void ArrangeChildren(RectangleF bounds)
         {
             Vector4 inset = Inset;
+            if (_itemsPanel != null)
+            {
+                _itemsPanel.ArrangeInSlot(new RectangleF(bounds.X + inset.X, bounds.Y + inset.Y,
+                    Math.Max(0f, bounds.Width - inset.X - inset.Z), Math.Max(0f, bounds.Height - inset.Y - inset.W)));
+                return;
+            }
             float x = bounds.X + inset.X;
             float top = bounds.Y + inset.Y;
             float height = Math.Max(0f, bounds.Height - inset.Y - inset.W);
@@ -255,8 +299,20 @@ namespace Acrux.Controls
         internal sealed class MenuItemCollection : IList<MenuItem>
         {
             readonly List<MenuItem> _items = new List<MenuItem>();
-            readonly VisualElement _host;
+            VisualElement _host;
             readonly MenuItem _parent;
+
+            // Moves the items into another host (the panel ItemsPanel builds), in order.
+            internal void Rehost(VisualElement host)
+            {
+                if (ReferenceEquals(host, _host))
+                    return;
+                for (int i = 0; i < _items.Count; i++)
+                    _host.RemoveChild(_items[i]);
+                _host = host;
+                for (int i = 0; i < _items.Count; i++)
+                    _host.AddChild(_items[i]);
+            }
 
             public MenuItemCollection(VisualElement host, MenuItem parent)
             {
@@ -457,6 +513,27 @@ namespace Acrux.Controls
 
         readonly Border _subMenu;
         readonly StackPanel _subMenuItems;
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<MenuItem, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the submenu's items are laid out in (null: a column).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? null : template.Build();
+            VisualElement host = next ?? (VisualElement)_subMenuItems;
+            if (ReferenceEquals(_subMenu.Child, host))
+                return;
+            ((Menu.MenuItemCollection)Items).Rehost(host);
+            _subMenu.Child = host;
+        }
         readonly Grid _row;
         readonly Border _iconHost;
         readonly TextBlock _headerText;
@@ -756,6 +833,8 @@ namespace Acrux.Controls
         {
             base.OnPropertyChanged(property);
             ItemsSourcePropertyChanged(property);
+            if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
             if (property == IsSubMenuOpenProperty && _overlayCounted != IsSubMenuOpen)
             {
                 _overlayCounted = IsSubMenuOpen;

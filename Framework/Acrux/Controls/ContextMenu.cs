@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
+using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Interactivity;
 using Acrux.Layout;
@@ -18,6 +19,28 @@ namespace Acrux.Controls
     {
         readonly Popup _popup;
         readonly Border _chrome;
+        readonly StackPanel _defaultItemsHost;
+
+        public static readonly StyledProperty<ITemplate<Panel>> ItemsPanelProperty =
+            StyledProperty.Register<ContextMenu, ITemplate<Panel>>(nameof(ItemsPanel), null, UiInvalidation.Measure);
+
+        /// <summary>ItemsControl.ItemsPanel: the panel the menu's items are laid out in (null: a column).</summary>
+        public ITemplate<Panel> ItemsPanel
+        {
+            get { return GetValue(ItemsPanelProperty); }
+            set { SetValue(ItemsPanelProperty, value); }
+        }
+
+        void ApplyItemsPanel()
+        {
+            ITemplate<Panel> template = ItemsPanel;
+            Panel next = template == null ? null : template.Build();
+            VisualElement host = next ?? (VisualElement)_defaultItemsHost;
+            if (ReferenceEquals(_chrome.Child, host))
+                return;
+            ((Menu.MenuItemCollection)Items).Rehost(host);
+            _chrome.Child = host;
+        }
 
         public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
             StyledProperty.Register<ContextMenu, BackgroundBrush>(nameof(Background), null);
@@ -78,7 +101,7 @@ namespace Acrux.Controls
 
         public ContextMenu()
         {
-            var items = new StackPanel();
+            var items = _defaultItemsHost = new StackPanel();
             Items = new Menu.MenuItemCollection(items, null);
             _popup = new Popup
             {
@@ -130,7 +153,9 @@ namespace Acrux.Controls
         {
             base.OnPropertyChanged(property);
             ItemsSourcePropertyChanged(property);
-            if (property == BackgroundProperty)
+            if (property == ItemsPanelProperty)
+                ApplyItemsPanel();
+            else if (property == BackgroundProperty)
                 ForwardChrome(BackgroundProperty, Border.BackgroundProperty);
             else if (property == BorderBrushProperty)
                 ForwardChrome(BorderBrushProperty, Border.BorderBrushProperty);

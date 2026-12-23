@@ -53,6 +53,7 @@ static partial class Program
         LabelContentChecks();
         SelectedValueChecks();
         TextSearchChecks();
+        ContentPresenterTextChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -743,6 +744,19 @@ static partial class Program
         list.GetContainerAt(0).Focus();
         input.Type(listHost, "ch");
         Check(Equals(list.SelectedItem, "Cherry"), "typing in a ListBox with IsTextSearchEnabled selects the matching item (" + list.SelectedItem + ")");
+    }
+
+    // ContentPresenter: TextAlignment, TextWrapping, TextTrimming, LineHeight, MaxLines for text content.
+    static void ContentPresenterTextChecks()
+    {
+        var presenter = new T.Controls.ContentPresenter { Content = "one two three four five six", Width = 8,
+            TextWrapping = T.Controls.TextWrapping.Wrap, MaxLines = 2, TextAlignment = T.Core.HorizontalAlignment.Right, LineHeight = 12 };
+        Frame(presenter);
+        var text = presenter.Child as T.Controls.TextBlock;
+        Check(text != null && text.TextWrapping == T.Controls.TextWrapping.Wrap && text.MaxLines == 2 &&
+              text.TextAlignment == T.Core.HorizontalAlignment.Right && text.LineHeight == 12f,
+            "ContentPresenter's text settings reach the TextBlock shown for text content");
+        Check(Math.Abs(presenter.DesiredSize.Y - 24f) < 1f, "MaxLines=2 with LineHeight=12 keeps text content two lines tall (" + presenter.DesiredSize + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

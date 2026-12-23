@@ -30,6 +30,71 @@ namespace Acrux.Controls
             StyledProperty.Register<ContentPresenter, VerticalAlignment>(
                 nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
 
+        public static readonly StyledProperty<HorizontalAlignment> TextAlignmentProperty =
+            StyledProperty.Register<ContentPresenter, HorizontalAlignment>(nameof(TextAlignment), HorizontalAlignment.Left, UiInvalidation.Measure);
+        public static readonly StyledProperty<TextWrapping> TextWrappingProperty =
+            StyledProperty.Register<ContentPresenter, TextWrapping>(nameof(TextWrapping), TextWrapping.NoWrap, UiInvalidation.Measure);
+        public static readonly StyledProperty<TextTrimming> TextTrimmingProperty =
+            StyledProperty.Register<ContentPresenter, TextTrimming>(nameof(TextTrimming), TextTrimming.None, UiInvalidation.Measure);
+        public static readonly StyledProperty<float> LineHeightProperty =
+            StyledProperty.Register<ContentPresenter, float>(nameof(LineHeight), float.NaN, UiInvalidation.Measure);
+        public static readonly StyledProperty<int> MaxLinesProperty =
+            StyledProperty.Register<ContentPresenter, int>(nameof(MaxLines), 0, UiInvalidation.Measure);
+
+        /// <summary>The text's alignment when the content is shown as text.</summary>
+        public HorizontalAlignment TextAlignment
+        {
+            get { return GetValue(TextAlignmentProperty); }
+            set { SetValue(TextAlignmentProperty, value); }
+        }
+
+        /// <summary>Whether text content wraps.</summary>
+        public TextWrapping TextWrapping
+        {
+            get { return GetValue(TextWrappingProperty); }
+            set { SetValue(TextWrappingProperty, value); }
+        }
+
+        /// <summary>How text content that does not fit is cut.</summary>
+        public TextTrimming TextTrimming
+        {
+            get { return GetValue(TextTrimmingProperty); }
+            set { SetValue(TextTrimmingProperty, value); }
+        }
+
+        /// <summary>The line height of text content (NaN: the font's).</summary>
+        public float LineHeight
+        {
+            get { return GetValue(LineHeightProperty); }
+            set { SetValue(LineHeightProperty, value); }
+        }
+
+        /// <summary>The most lines text content shows (0: no limit).</summary>
+        public int MaxLines
+        {
+            get { return GetValue(MaxLinesProperty); }
+            set { SetValue(MaxLinesProperty, value); }
+        }
+
+        // Gives the TextBlock built for text content the presenter's text settings (those set away from the defaults,
+        // so styles on that TextBlock keep working otherwise).
+        void ApplyTextSettings()
+        {
+            TextBlock text = _slot.TextHost;
+            if (text == null)
+                return;
+            if (TextAlignment != HorizontalAlignment.Left)
+                text.TextAlignment = TextAlignment;
+            if (TextWrapping != TextWrapping.NoWrap)
+                text.TextWrapping = TextWrapping;
+            if (TextTrimming != TextTrimming.None)
+                text.TextTrimming = TextTrimming;
+            if (!float.IsNaN(LineHeight))
+                text.LineHeight = LineHeight;
+            if (MaxLines != 0)
+                text.MaxLines = MaxLines;
+        }
+
         readonly ContentSlot _slot;
 
         public ContentPresenter()
@@ -71,6 +136,7 @@ namespace Acrux.Controls
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             _slot.Ensure(Content, ContentTemplate);
+            ApplyTextSettings();
             Vector2 size = base.MeasureOverride(availableSize);
             var button = TemplatedParent as Button;
             if (button == null || Child != null)

@@ -99,6 +99,9 @@ namespace Acrux.Controls
             _getChild = getChild;
         }
 
+        // The TextBlock built for a value no template applies to (shown as text), else null.
+        public Acrux.Controls.TextBlock TextHost { get; private set; }
+
         public void Changed(object content)
         {
             _dirty = true;
@@ -121,6 +124,7 @@ namespace Acrux.Controls
                 return;
             IDataTemplate used;
             VisualElement built = DataTemplateExtensions.BuildContent(_host, content, applies, out used);
+            TextHost = used == null ? built as Acrux.Controls.TextBlock : null;
             _builtFor = content;
             _builtWith = applies;
             _dirty = false;
@@ -143,6 +147,7 @@ namespace Acrux.Controls
             {
                 _builtFor = null;
                 _builtWith = null;
+                TextHost = null;
             }
             if (ownedPrevious && previous != null)
                 previous.Dispose();

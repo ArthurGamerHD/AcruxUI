@@ -64,6 +64,7 @@ static partial class Program
         InlineElementChecks();
         TextPresenterChecks();
         FocusAdornerChecks();
+        CustomPlacementChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1036,6 +1037,35 @@ static partial class Program
         Host(styledPanel, 100, 100);
         var built = styledButton.FocusAdorner == null ? null : styledButton.FocusAdorner.Build() as T.Controls.Border;
         Check(built != null && built.BorderBrush == new Color(10, 11, 12), "a style setter's <Template> sets FocusAdorner");
+    }
+
+    // Popup, ContextMenu: CustomPopupPlacementCallback (Placement Custom).
+    static void CustomPlacementChecks()
+    {
+        var target = new T.Controls.Border { Width = 20, Height = 10 };
+        var content = new T.Controls.Border { Width = 30, Height = 15 };
+        Vector2 seenSize = Vector2.Zero;
+        object seenTarget = null;
+        var popup = new T.Controls.Primitives.Popup { Child = content, PlacementTarget = target, Placement = T.Controls.Primitives.PlacementMode.Custom,
+            CustomPopupPlacementCallback = p =>
+            {
+                seenSize = p.PopupSize;
+                seenTarget = p.Target;
+                p.AnchorRectangle = new RectangleF(100, 50, 0, 0);
+                p.Anchor = T.Controls.Primitives.PopupAnchor.Top | T.Controls.Primitives.PopupAnchor.Left;
+                p.Gravity = T.Controls.Primitives.PopupGravity.Bottom | T.Controls.Primitives.PopupGravity.Right;
+                p.Offset = new Vector2(3, 4);
+            } };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(target);
+        panel.Add(popup);
+        var host = Host(panel, 300, 200);
+        popup.Open();
+        host.Draw(new List<MySprite>());
+        Check(seenSize == new Vector2(30, 15) && seenTarget == target && Math.Abs(content.Bounds.X - 103f) < .01f && Math.Abs(content.Bounds.Y - 54f) < .01f,
+            "CustomPopupPlacementCallback places a Custom popup (" + content.Bounds + ", size " + seenSize + ")");
+        var menu = new T.Controls.ContextMenu { CustomPopupPlacementCallback = p => { } };
+        Check(menu.CustomPopupPlacementCallback != null, "ContextMenu has CustomPopupPlacementCallback");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

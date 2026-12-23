@@ -192,6 +192,16 @@ namespace Acrux.Controls
             set { SetValue(PlacementConstraintAdjustmentProperty, value); }
         }
 
+        public static readonly StyledProperty<CustomPopupPlacementCallback> CustomPopupPlacementCallbackProperty =
+            StyledProperty.Register<ContextMenu, CustomPopupPlacementCallback>(nameof(CustomPopupPlacementCallback), null);
+
+        /// <summary>ContextMenu.CustomPopupPlacementCallback: with Placement Custom, it decides where the menu goes.</summary>
+        public CustomPopupPlacementCallback CustomPopupPlacementCallback
+        {
+            get { return GetValue(CustomPopupPlacementCallbackProperty); }
+            set { SetValue(CustomPopupPlacementCallbackProperty, value); }
+        }
+
         /// <summary>The area to place the menu against, relative to its control (null: the whole control).</summary>
         public RectangleF? PlacementRect
         {
@@ -258,6 +268,7 @@ namespace Acrux.Controls
             _popup.PlacementAnchor = PlacementAnchor;
             _popup.PlacementGravity = PlacementGravity;
             _popup.PlacementConstraintAdjustment = PlacementConstraintAdjustment;
+            _popup.CustomPopupPlacementCallback = CustomPopupPlacementCallback;
             _popup.HorizontalOffset = HorizontalOffset;
             _popup.VerticalOffset = VerticalOffset;
             _popup.PlacementTarget = element;

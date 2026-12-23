@@ -1,5 +1,6 @@
 using System;
 using Acrux.Core;
+using VRageMath;
 
 namespace Acrux.Controls.Primitives
 {
@@ -123,5 +124,27 @@ namespace Acrux.Controls.Primitives
         ResizeX = 16,
         ResizeY = 32,
         All = FlipX | FlipY | SlideX | SlideY | ResizeX | ResizeY
+    }
+
+    /// <summary>CustomPopupPlacementCallback: places a popup whose Placement is Custom, by changing the parameters.</summary>
+    public delegate void CustomPopupPlacementCallback(CustomPopupPlacement parameters);
+
+    /// <summary>CustomPopupPlacement: what a custom placement callback reads (PopupSize, Target) and sets (the anchor
+    /// rectangle, anchor, gravity, constraint adjustment and offset the popup is then placed with).</summary>
+    public sealed class CustomPopupPlacement
+    {
+        internal CustomPopupPlacement(Vector2 popupSize, VisualElement target)
+        {
+            PopupSize = popupSize;
+            Target = target;
+        }
+
+        public Vector2 PopupSize { get; }
+        public VisualElement Target { get; }
+        public RectangleF AnchorRectangle { get; set; }
+        public PopupAnchor Anchor { get; set; }
+        public PopupGravity Gravity { get; set; }
+        public PopupPositionerConstraintAdjustment ConstraintAdjustment { get; set; }
+        public Vector2 Offset { get; set; }
     }
 }

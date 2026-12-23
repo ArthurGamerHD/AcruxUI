@@ -6,7 +6,7 @@ namespace Acrux.Styling
         internal ItemsPanelTemplate(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public ItemsPanelTemplate(global::System.Func<global::Acrux.Layout.Panel> @factory) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Styling_ItemsPanelTemplate.m0(((global::System.Func<global::System.Func<global::Acrux.Layout.Panel>, global::System.Func<object>>)(__d416 => __d416 == null ? null : new global::System.Func<object>(() => global::Acrux.Toolkit.Ui.Native(__d416()))))(@factory)));
+            __AttachNative(__UiBridge_Acrux_Styling_ItemsPanelTemplate.m0(((global::System.Func<global::System.Func<global::Acrux.Layout.Panel>, global::System.Func<object>>)(__d424 => __d424 == null ? null : new global::System.Func<object>(() => global::Acrux.Toolkit.Ui.Native(__d424()))))(@factory)));
         }
         public global::Acrux.Layout.Panel Build()  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__UiBridge_Acrux_Styling_ItemsPanelTemplate.m2(Native)); }
         internal global::Acrux.Layout.Panel Build(global::Acrux.Core.TemplatedControl @owner)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Layout.Panel>(__UiBridge_Acrux_Styling_ItemsPanelTemplate.m3(Native, global::Acrux.Toolkit.Ui.Native(@owner))); }

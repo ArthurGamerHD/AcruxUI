@@ -10,48 +10,50 @@ namespace Acrux.Controls.Primitives
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupAnchor> PlacementAnchorProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupAnchor>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m3());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupGravity> PlacementGravityProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupGravity>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m4());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment> PlacementConstraintAdjustmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m5());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.RectangleF?> PlacementRectProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.RectangleF?>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m6());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> PlacementTargetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m7());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> HorizontalOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m8());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> VerticalOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m9());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsLightDismissEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m10());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> OverlayDismissEventPassThroughProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m11());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> OverlayInputPassThroughElementProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m12());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> TopmostProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m13());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> TakesFocusFromNativeControlProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m14());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool?> ShouldUseOverlayLayerProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool?>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m15());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> WindowManagerAddShadowHintProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m16());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> InheritsTransformProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m17());
-        public global::Acrux.Core.VisualElement Child { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m18(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m19(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public bool IsOpen { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m20(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m21(Native, value); } }
-        public global::Acrux.Controls.Primitives.PlacementMode Placement { get { return (global::Acrux.Controls.Primitives.PlacementMode)(__UiBridge_Acrux_Controls_Primitives_Popup.m22(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m23(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.PopupAnchor PlacementAnchor { get { return (global::Acrux.Controls.Primitives.PopupAnchor)(__UiBridge_Acrux_Controls_Primitives_Popup.m24(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m25(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.PopupGravity PlacementGravity { get { return (global::Acrux.Controls.Primitives.PopupGravity)(__UiBridge_Acrux_Controls_Primitives_Popup.m26(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m27(Native, (int)(value)); } }
-        public global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment PlacementConstraintAdjustment { get { return (global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment)(__UiBridge_Acrux_Controls_Primitives_Popup.m28(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m29(Native, (int)(value)); } }
-        public global::VRageMath.RectangleF? PlacementRect { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m30(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m31(Native, value); } }
-        public global::Acrux.Core.VisualElement PlacementTarget { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m32(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m33(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public float HorizontalOffset { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m34(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m35(Native, value); } }
-        public float VerticalOffset { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m36(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m37(Native, value); } }
-        public bool IsLightDismissEnabled { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m38(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m39(Native, value); } }
-        public bool OverlayDismissEventPassThrough { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m40(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m41(Native, value); } }
-        public global::Acrux.Core.VisualElement OverlayInputPassThroughElement { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m42(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m43(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        public bool Topmost { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m44(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m45(Native, value); } }
-        public bool TakesFocusFromNativeControl { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m46(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m47(Native, value); } }
-        public bool? ShouldUseOverlayLayer { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m48(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m49(Native, value); } }
-        public bool WindowManagerAddShadowHint { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m50(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m51(Native, value); } }
-        public bool InheritsTransform { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m52(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m53(Native, value); } }
-        public bool IsUsingOverlayLayer { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m54(Native); } }
-        public global::System.Action Opened { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m55(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m56(Native, value); } }
-        public global::System.Action Closed { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m57(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m58(Native, value); } }
-        public void Open()  { __UiBridge_Acrux_Controls_Primitives_Popup.m59(Native); }
-        public void Close()  { __UiBridge_Acrux_Controls_Primitives_Popup.m60(Native); }
-        internal virtual void OnOverlayPass()  { __UiBridge_Acrux_Controls_Primitives_Popup.m62(Native); }
-        internal static global::VRageMath.RectangleF Position(global::VRageMath.RectangleF @anchorRect, global::VRageMath.Vector2 @size, global::Acrux.Controls.Primitives.PopupAnchor @anchor, global::Acrux.Controls.Primitives.PopupGravity @gravity, global::VRageMath.Vector2 @offset, global::VRageMath.RectangleF @area, global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment @adjustment)  { return __UiBridge_Acrux_Controls_Primitives_Popup.m63(@anchorRect, @size, (int)(@anchor), (int)(@gravity), @offset, @area, (int)(@adjustment)); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback> CustomPopupPlacementCallbackProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m6());
+        public global::Acrux.Controls.Primitives.CustomPopupPlacementCallback CustomPopupPlacementCallback { get { return ((global::System.Func<global::System.Action<object>, global::Acrux.Controls.Primitives.CustomPopupPlacementCallback>)(__d171 => __d171 == null ? null : new global::Acrux.Controls.Primitives.CustomPopupPlacementCallback((__p171_0) => __d171(global::Acrux.Toolkit.Ui.Native(__p171_0)))))(__UiBridge_Acrux_Controls_Primitives_Popup.m7(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m8(Native, ((global::System.Func<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback, global::System.Action<object>>)(__d172 => __d172 == null ? null : new global::System.Action<object>((__p172_0) => __d172(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Primitives.CustomPopupPlacement>(__p172_0)))))(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.RectangleF?> PlacementRectProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.RectangleF?>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m9());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> PlacementTargetProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m10());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> HorizontalOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m11());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> VerticalOffsetProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsLightDismissEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m13());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> OverlayDismissEventPassThroughProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m14());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement> OverlayInputPassThroughElementProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VisualElement>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m15());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> TopmostProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m16());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> TakesFocusFromNativeControlProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m17());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool?> ShouldUseOverlayLayerProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool?>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m18());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> WindowManagerAddShadowHintProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m19());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> InheritsTransformProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Primitives_Popup.m20());
+        public global::Acrux.Core.VisualElement Child { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m21(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m22(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public bool IsOpen { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m23(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m24(Native, value); } }
+        public global::Acrux.Controls.Primitives.PlacementMode Placement { get { return (global::Acrux.Controls.Primitives.PlacementMode)(__UiBridge_Acrux_Controls_Primitives_Popup.m25(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m26(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.PopupAnchor PlacementAnchor { get { return (global::Acrux.Controls.Primitives.PopupAnchor)(__UiBridge_Acrux_Controls_Primitives_Popup.m27(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m28(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.PopupGravity PlacementGravity { get { return (global::Acrux.Controls.Primitives.PopupGravity)(__UiBridge_Acrux_Controls_Primitives_Popup.m29(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m30(Native, (int)(value)); } }
+        public global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment PlacementConstraintAdjustment { get { return (global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment)(__UiBridge_Acrux_Controls_Primitives_Popup.m31(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m32(Native, (int)(value)); } }
+        public global::VRageMath.RectangleF? PlacementRect { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m33(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m34(Native, value); } }
+        public global::Acrux.Core.VisualElement PlacementTarget { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m35(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m36(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public float HorizontalOffset { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m37(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m38(Native, value); } }
+        public float VerticalOffset { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m39(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m40(Native, value); } }
+        public bool IsLightDismissEnabled { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m41(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m42(Native, value); } }
+        public bool OverlayDismissEventPassThrough { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m43(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m44(Native, value); } }
+        public global::Acrux.Core.VisualElement OverlayInputPassThroughElement { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__UiBridge_Acrux_Controls_Primitives_Popup.m45(Native)); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m46(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public bool Topmost { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m47(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m48(Native, value); } }
+        public bool TakesFocusFromNativeControl { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m49(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m50(Native, value); } }
+        public bool? ShouldUseOverlayLayer { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m51(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m52(Native, value); } }
+        public bool WindowManagerAddShadowHint { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m53(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m54(Native, value); } }
+        public bool InheritsTransform { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m55(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m56(Native, value); } }
+        public bool IsUsingOverlayLayer { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m57(Native); } }
+        public global::System.Action Opened { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m58(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m59(Native, value); } }
+        public global::System.Action Closed { get { return __UiBridge_Acrux_Controls_Primitives_Popup.m60(Native); } set { __UiBridge_Acrux_Controls_Primitives_Popup.m61(Native, value); } }
+        public void Open()  { __UiBridge_Acrux_Controls_Primitives_Popup.m62(Native); }
+        public void Close()  { __UiBridge_Acrux_Controls_Primitives_Popup.m63(Native); }
+        internal virtual void OnOverlayPass()  { __UiBridge_Acrux_Controls_Primitives_Popup.m65(Native); }
+        internal static global::VRageMath.RectangleF Position(global::VRageMath.RectangleF @anchorRect, global::VRageMath.Vector2 @size, global::Acrux.Controls.Primitives.PopupAnchor @anchor, global::Acrux.Controls.Primitives.PopupGravity @gravity, global::VRageMath.Vector2 @offset, global::VRageMath.RectangleF @area, global::Acrux.Controls.Primitives.PopupPositionerConstraintAdjustment @adjustment)  { return __UiBridge_Acrux_Controls_Primitives_Popup.m66(@anchorRect, @size, (int)(@anchor), (int)(@gravity), @offset, @area, (int)(@adjustment)); }
         public Popup() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.Popup) ? __UiBridge_Acrux_Controls_Primitives_Popup.m64() : __UiBridge_Acrux_Controls_Primitives_Popup.m65(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.Popup) ? __UiBridge_Acrux_Controls_Primitives_Popup.m67() : __UiBridge_Acrux_Controls_Primitives_Popup.m68(this));
         }
-        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOverlayPass_165() { OnOverlayPass(); }
+        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOverlayPass_173() { OnOverlayPass(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Popup
     {
@@ -62,8 +64,8 @@ namespace Acrux.Controls.Primitives
         internal static global::System.Func<object> m4;
         internal static global::System.Func<object> m5;
         internal static global::System.Func<object> m6;
-        internal static global::System.Func<object> m7;
-        internal static global::System.Func<object> m8;
+        internal static global::System.Func<object, global::System.Action<object>> m7;
+        internal static global::System.Action<object, global::System.Action<object>> m8;
         internal static global::System.Func<object> m9;
         internal static global::System.Func<object> m10;
         internal static global::System.Func<object> m11;
@@ -73,53 +75,56 @@ namespace Acrux.Controls.Primitives
         internal static global::System.Func<object> m15;
         internal static global::System.Func<object> m16;
         internal static global::System.Func<object> m17;
-        internal static global::System.Func<object, object> m18;
-        internal static global::System.Action<object, object> m19;
-        internal static global::System.Func<object, bool> m20;
-        internal static global::System.Action<object, bool> m21;
-        internal static global::System.Func<object, int> m22;
-        internal static global::System.Action<object, int> m23;
-        internal static global::System.Func<object, int> m24;
-        internal static global::System.Action<object, int> m25;
-        internal static global::System.Func<object, int> m26;
-        internal static global::System.Action<object, int> m27;
-        internal static global::System.Func<object, int> m28;
-        internal static global::System.Action<object, int> m29;
-        internal static global::System.Func<object, global::VRageMath.RectangleF?> m30;
-        internal static global::System.Action<object, global::VRageMath.RectangleF?> m31;
-        internal static global::System.Func<object, object> m32;
-        internal static global::System.Action<object, object> m33;
-        internal static global::System.Func<object, float> m34;
-        internal static global::System.Action<object, float> m35;
-        internal static global::System.Func<object, float> m36;
-        internal static global::System.Action<object, float> m37;
-        internal static global::System.Func<object, bool> m38;
-        internal static global::System.Action<object, bool> m39;
-        internal static global::System.Func<object, bool> m40;
-        internal static global::System.Action<object, bool> m41;
-        internal static global::System.Func<object, object> m42;
-        internal static global::System.Action<object, object> m43;
-        internal static global::System.Func<object, bool> m44;
-        internal static global::System.Action<object, bool> m45;
-        internal static global::System.Func<object, bool> m46;
-        internal static global::System.Action<object, bool> m47;
-        internal static global::System.Func<object, bool?> m48;
-        internal static global::System.Action<object, bool?> m49;
-        internal static global::System.Func<object, bool> m50;
-        internal static global::System.Action<object, bool> m51;
-        internal static global::System.Func<object, bool> m52;
-        internal static global::System.Action<object, bool> m53;
-        internal static global::System.Func<object, bool> m54;
-        internal static global::System.Func<object, global::System.Action> m55;
-        internal static global::System.Action<object, global::System.Action> m56;
-        internal static global::System.Func<object, global::System.Action> m57;
-        internal static global::System.Action<object, global::System.Action> m58;
-        internal static global::System.Action<object> m59;
-        internal static global::System.Action<object> m60;
+        internal static global::System.Func<object> m18;
+        internal static global::System.Func<object> m19;
+        internal static global::System.Func<object> m20;
+        internal static global::System.Func<object, object> m21;
+        internal static global::System.Action<object, object> m22;
+        internal static global::System.Func<object, bool> m23;
+        internal static global::System.Action<object, bool> m24;
+        internal static global::System.Func<object, int> m25;
+        internal static global::System.Action<object, int> m26;
+        internal static global::System.Func<object, int> m27;
+        internal static global::System.Action<object, int> m28;
+        internal static global::System.Func<object, int> m29;
+        internal static global::System.Action<object, int> m30;
+        internal static global::System.Func<object, int> m31;
+        internal static global::System.Action<object, int> m32;
+        internal static global::System.Func<object, global::VRageMath.RectangleF?> m33;
+        internal static global::System.Action<object, global::VRageMath.RectangleF?> m34;
+        internal static global::System.Func<object, object> m35;
+        internal static global::System.Action<object, object> m36;
+        internal static global::System.Func<object, float> m37;
+        internal static global::System.Action<object, float> m38;
+        internal static global::System.Func<object, float> m39;
+        internal static global::System.Action<object, float> m40;
+        internal static global::System.Func<object, bool> m41;
+        internal static global::System.Action<object, bool> m42;
+        internal static global::System.Func<object, bool> m43;
+        internal static global::System.Action<object, bool> m44;
+        internal static global::System.Func<object, object> m45;
+        internal static global::System.Action<object, object> m46;
+        internal static global::System.Func<object, bool> m47;
+        internal static global::System.Action<object, bool> m48;
+        internal static global::System.Func<object, bool> m49;
+        internal static global::System.Action<object, bool> m50;
+        internal static global::System.Func<object, bool?> m51;
+        internal static global::System.Action<object, bool?> m52;
+        internal static global::System.Func<object, bool> m53;
+        internal static global::System.Action<object, bool> m54;
+        internal static global::System.Func<object, bool> m55;
+        internal static global::System.Action<object, bool> m56;
+        internal static global::System.Func<object, bool> m57;
+        internal static global::System.Func<object, global::System.Action> m58;
+        internal static global::System.Action<object, global::System.Action> m59;
+        internal static global::System.Func<object, global::System.Action> m60;
+        internal static global::System.Action<object, global::System.Action> m61;
         internal static global::System.Action<object> m62;
-        internal static global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m63;
-        internal static global::System.Func<object> m64;
-        internal static global::System.Func<object, object> m65;
+        internal static global::System.Action<object> m63;
+        internal static global::System.Action<object> m65;
+        internal static global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m66;
+        internal static global::System.Func<object> m67;
+        internal static global::System.Func<object, object> m68;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_ChildProperty");
@@ -128,65 +133,68 @@ namespace Acrux.Controls.Primitives
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementAnchorProperty");
             m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementGravityProperty");
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementConstraintAdjustmentProperty");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementRectProperty");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementTargetProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_HorizontalOffsetProperty");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_VerticalOffsetProperty");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_IsLightDismissEnabledProperty");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_OverlayDismissEventPassThroughProperty");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_OverlayInputPassThroughElementProperty");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_TopmostProperty");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_TakesFocusFromNativeControlProperty");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_ShouldUseOverlayLayerProperty");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_WindowManagerAddShadowHintProperty");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_InheritsTransformProperty");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_Child");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_Child");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsOpen");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_IsOpen");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_Placement");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_Placement");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementAnchor");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementAnchor");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementGravity");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementGravity");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementConstraintAdjustment");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementConstraintAdjustment");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF?>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementRect");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF?>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementRect");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementTarget");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementTarget");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.Popup.get_HorizontalOffset");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Primitives.Popup.set_HorizontalOffset");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.Popup.get_VerticalOffset");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Primitives.Popup.set_VerticalOffset");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsLightDismissEnabled");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_IsLightDismissEnabled");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_OverlayDismissEventPassThrough");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_OverlayDismissEventPassThrough");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_OverlayInputPassThroughElement");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_OverlayInputPassThroughElement");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_Topmost");
-            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_Topmost");
-            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_TakesFocusFromNativeControl");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_TakesFocusFromNativeControl");
-            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool?>>(api, "Acrux.Controls.Primitives.Popup.get_ShouldUseOverlayLayer");
-            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool?>>(api, "Acrux.Controls.Primitives.Popup.set_ShouldUseOverlayLayer");
-            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_WindowManagerAddShadowHint");
-            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_WindowManagerAddShadowHint");
-            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_InheritsTransform");
-            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_InheritsTransform");
-            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsUsingOverlayLayer");
-            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.get_Opened");
-            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.set_Opened");
-            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.get_Closed");
-            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.set_Closed");
-            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Open`0()");
-            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Close`0()");
-            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.OnOverlayPass`0()");
-            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Primitives.Popup.Position`0(global::VRageMath.RectangleF,global::VRageMath.Vector2,int,int,global::VRageMath.Vector2,global::VRageMath.RectangleF,int)s");
-            m64 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.ctor()");
-            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.ctor()#remote");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_CustomPopupPlacementCallbackProperty");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.Primitives.Popup.get_CustomPopupPlacementCallback");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.Primitives.Popup.set_CustomPopupPlacementCallback");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementRectProperty");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_PlacementTargetProperty");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_HorizontalOffsetProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_VerticalOffsetProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_IsLightDismissEnabledProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_OverlayDismissEventPassThroughProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_OverlayInputPassThroughElementProperty");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_TopmostProperty");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_TakesFocusFromNativeControlProperty");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_ShouldUseOverlayLayerProperty");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_WindowManagerAddShadowHintProperty");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.field_InheritsTransformProperty");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_Child");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_Child");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsOpen");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_IsOpen");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_Placement");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_Placement");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementAnchor");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementAnchor");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementGravity");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementGravity");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementConstraintAdjustment");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementConstraintAdjustment");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF?>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementRect");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.RectangleF?>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementRect");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_PlacementTarget");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_PlacementTarget");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.Popup.get_HorizontalOffset");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Primitives.Popup.set_HorizontalOffset");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Primitives.Popup.get_VerticalOffset");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Primitives.Popup.set_VerticalOffset");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsLightDismissEnabled");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_IsLightDismissEnabled");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_OverlayDismissEventPassThrough");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_OverlayDismissEventPassThrough");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.get_OverlayInputPassThroughElement");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Primitives.Popup.set_OverlayInputPassThroughElement");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_Topmost");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_Topmost");
+            m49 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_TakesFocusFromNativeControl");
+            m50 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_TakesFocusFromNativeControl");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool?>>(api, "Acrux.Controls.Primitives.Popup.get_ShouldUseOverlayLayer");
+            m52 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool?>>(api, "Acrux.Controls.Primitives.Popup.set_ShouldUseOverlayLayer");
+            m53 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_WindowManagerAddShadowHint");
+            m54 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_WindowManagerAddShadowHint");
+            m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_InheritsTransform");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Primitives.Popup.set_InheritsTransform");
+            m57 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Primitives.Popup.get_IsUsingOverlayLayer");
+            m58 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.get_Opened");
+            m59 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.set_Opened");
+            m60 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.get_Closed");
+            m61 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action>>(api, "Acrux.Controls.Primitives.Popup.set_Closed");
+            m62 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Open`0()");
+            m63 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.Close`0()");
+            m65 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Primitives.Popup.OnOverlayPass`0()");
+            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, global::VRageMath.Vector2, int, int, global::VRageMath.Vector2, global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Primitives.Popup.Position`0(global::VRageMath.RectangleF,global::VRageMath.Vector2,int,int,global::VRageMath.Vector2,global::VRageMath.RectangleF,int)s");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Primitives.Popup.ctor()");
+            m68 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Primitives.Popup.ctor()#remote");
         }
     }
 }

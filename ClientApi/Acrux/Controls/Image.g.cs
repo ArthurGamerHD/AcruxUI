@@ -6,31 +6,39 @@ namespace Acrux.Controls
         internal Image(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<string> SourceProperty = global::Acrux.Core.PropertySystem.StyledProperty<string>.Lazy(() => __UiBridge_Acrux_Controls_Image.m0());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Stretch> StretchProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Stretch>.Lazy(() => __UiBridge_Acrux_Controls_Image.m1());
-        public string Source { get { return __UiBridge_Acrux_Controls_Image.m2(Native); } set { __UiBridge_Acrux_Controls_Image.m3(Native, value); } }
-        public global::Acrux.Styling.Stretch Stretch { get { return (global::Acrux.Styling.Stretch)(__UiBridge_Acrux_Controls_Image.m4(Native)); } set { __UiBridge_Acrux_Controls_Image.m5(Native, (int)(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.StretchDirection> StretchDirectionProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.StretchDirection>.Lazy(() => __UiBridge_Acrux_Controls_Image.m2());
+        public string Source { get { return __UiBridge_Acrux_Controls_Image.m3(Native); } set { __UiBridge_Acrux_Controls_Image.m4(Native, value); } }
+        public global::Acrux.Styling.Stretch Stretch { get { return (global::Acrux.Styling.Stretch)(__UiBridge_Acrux_Controls_Image.m5(Native)); } set { __UiBridge_Acrux_Controls_Image.m6(Native, (int)(value)); } }
+        public global::Acrux.Styling.StretchDirection StretchDirection { get { return (global::Acrux.Styling.StretchDirection)(__UiBridge_Acrux_Controls_Image.m7(Native)); } set { __UiBridge_Acrux_Controls_Image.m8(Native, (int)(value)); } }
         public Image() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Image.m6());
+            __AttachNative(__UiBridge_Acrux_Controls_Image.m9());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Image
     {
         internal static global::System.Func<object> m0;
         internal static global::System.Func<object> m1;
-        internal static global::System.Func<object, string> m2;
-        internal static global::System.Action<object, string> m3;
-        internal static global::System.Func<object, int> m4;
-        internal static global::System.Action<object, int> m5;
-        internal static global::System.Func<object> m6;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object, string> m3;
+        internal static global::System.Action<object, string> m4;
+        internal static global::System.Func<object, int> m5;
+        internal static global::System.Action<object, int> m6;
+        internal static global::System.Func<object, int> m7;
+        internal static global::System.Action<object, int> m8;
+        internal static global::System.Func<object> m9;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Image.field_SourceProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Image.field_StretchProperty");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Image.get_Source");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Image.set_Source");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Image.get_Stretch");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Image.set_Stretch");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Image.ctor()");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Image.field_StretchDirectionProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.Image.get_Source");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Controls.Image.set_Source");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Image.get_Stretch");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Image.set_Stretch");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Image.get_StretchDirection");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Image.set_StretchDirection");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Image.ctor()");
         }
     }
 }

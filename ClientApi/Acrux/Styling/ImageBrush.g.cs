@@ -22,8 +22,9 @@ namespace Acrux.Styling
         internal global::Acrux.Styling.ImageBrush WithOpacity(float @opacity)  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ImageBrush>(__UiBridge_Acrux_Styling_ImageBrush.m16(Native, @opacity)); }
         protected override bool EqualsCore(global::Acrux.Styling.BackgroundBrush @other) { return __UiBridge_Acrux_Styling_ImageBrush.m17(Native, global::Acrux.Toolkit.Ui.Native(@other)); }
         internal void Draw(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Styling_ImageBrush.m18(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
-        internal static global::VRageMath.RectangleF Arrange(global::VRageMath.RectangleF @bounds, global::Acrux.Styling.Stretch @stretch, global::VRageMath.Vector2 @sourceSize)  { return __UiBridge_Acrux_Styling_ImageBrush.m19(@bounds, (int)(@stretch), @sourceSize); }
-        internal static global::VRageMath.RectangleF Arrange(global::VRageMath.RectangleF @bounds, global::Acrux.Styling.Stretch @stretch)  { return __UiBridge_Acrux_Styling_ImageBrush.m20(@bounds, (int)(@stretch)); }
+        internal static global::VRageMath.RectangleF Arrange(global::VRageMath.RectangleF @bounds, global::Acrux.Styling.Stretch @stretch, global::VRageMath.Vector2 @sourceSize, global::Acrux.Styling.StretchDirection @direction)  { return __UiBridge_Acrux_Styling_ImageBrush.m19(@bounds, (int)(@stretch), @sourceSize, (int)(@direction)); }
+        internal static global::VRageMath.RectangleF Arrange(global::VRageMath.RectangleF @bounds, global::Acrux.Styling.Stretch @stretch, global::VRageMath.Vector2 @sourceSize)  { return __UiBridge_Acrux_Styling_ImageBrush.m20(@bounds, (int)(@stretch), @sourceSize); }
+        internal static global::VRageMath.RectangleF Arrange(global::VRageMath.RectangleF @bounds, global::Acrux.Styling.Stretch @stretch)  { return __UiBridge_Acrux_Styling_ImageBrush.m21(@bounds, (int)(@stretch)); }
     }
     internal static class __UiBridge_Acrux_Styling_ImageBrush
     {
@@ -46,8 +47,9 @@ namespace Acrux.Styling
         internal static global::System.Func<object, float, object> m16;
         internal static global::System.Func<object, object, bool> m17;
         internal static global::System.Action<object, object, global::VRageMath.RectangleF> m18;
-        internal static global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, global::VRageMath.RectangleF> m19;
-        internal static global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m20;
+        internal static global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, int, global::VRageMath.RectangleF> m19;
+        internal static global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, global::VRageMath.RectangleF> m20;
+        internal static global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.RectangleF> m21;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Styling.ImageBrush.ctor()");
@@ -69,8 +71,9 @@ namespace Acrux.Styling
             m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, object>>(api, "Acrux.Styling.ImageBrush.WithOpacity`0(float)");
             m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Styling.ImageBrush.EqualsCore`0(object)");
             m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Draw`0(object,global::VRageMath.RectangleF)");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Arrange`0(global::VRageMath.RectangleF,int,global::VRageMath.Vector2)s");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Arrange`0(global::VRageMath.RectangleF,int)s");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, int, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Arrange`0(global::VRageMath.RectangleF,int,global::VRageMath.Vector2,int)s");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.Vector2, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Arrange`0(global::VRageMath.RectangleF,int,global::VRageMath.Vector2)s");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.RectangleF, int, global::VRageMath.RectangleF>>(api, "Acrux.Styling.ImageBrush.Arrange`0(global::VRageMath.RectangleF,int)s");
         }
     }
 }

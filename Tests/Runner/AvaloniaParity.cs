@@ -18,6 +18,7 @@ static partial class Program
         TextBoxParityChecks();
         GridParityChecks();
         BorderParityChecks();
+        ImageParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -341,5 +342,33 @@ static partial class Program
         Check(layers.Count == 4 && layers[0].Size.Value.X > layers[3].Size.Value.X, "a blurred BoxShadow fades out in layers (" + layers.Count + ")");
         var inset = new T.Controls.Border { Width = 10, Height = 10, BoxShadow = T.Media.BoxShadows.Parse("inset 0 0 0 0 #FF0A141E") };
         Check(!Frame(inset, 40, 40).Any(sp => sp.Color == shadowColor), "an inset BoxShadow alone draws nothing");
+    }
+
+    // Image: StretchDirection.
+    static void ImageParityChecks()
+    {
+        var previous = T.Lcd.LcdTextureResolver.TextureSize;
+        var previousDefined = T.Lcd.LcdTextureResolver.IsTextureDefined;
+        T.Lcd.LcdTextureResolver.TextureSize = name => new Vector2(10, 10);
+        T.Lcd.LcdTextureResolver.IsTextureDefined = name => name == "SquareSimple";
+        try
+        {
+            var down = new T.Controls.Image { Source = "SquareSimple", Width = 40, Height = 40, StretchDirection = T.Styling.StretchDirection.DownOnly };
+            var sprite = Frame(down, 60, 60).FirstOrDefault(sp => sp.Data == "SquareSimple");
+            Check(sprite.Size.HasValue && Math.Abs(sprite.Size.Value.X - 10f) < .01f,
+                "StretchDirection DownOnly keeps a small source at its size (" + sprite.Size + ")");
+            var both = new T.Controls.Image { Source = "SquareSimple", Width = 40, Height = 40 };
+            sprite = Frame(both, 60, 60).FirstOrDefault(sp => sp.Data == "SquareSimple");
+            Check(sprite.Size.HasValue && Math.Abs(sprite.Size.Value.X - 40f) < .01f, "StretchDirection Both grows it (" + sprite.Size + ")");
+            var up = new T.Controls.Image { Source = "SquareSimple", Width = 5, Height = 5, StretchDirection = T.Styling.StretchDirection.UpOnly };
+            sprite = Frame(up, 60, 60).FirstOrDefault(sp => sp.Data == "SquareSimple");
+            Check(sprite.Size.HasValue && Math.Abs(sprite.Size.Value.X - 10f) < .01f,
+                "StretchDirection UpOnly keeps a large source at its size, clipped (" + sprite.Size + ")");
+        }
+        finally
+        {
+            T.Lcd.LcdTextureResolver.TextureSize = previous;
+            T.Lcd.LcdTextureResolver.IsTextureDefined = previousDefined;
+        }
     }
 }

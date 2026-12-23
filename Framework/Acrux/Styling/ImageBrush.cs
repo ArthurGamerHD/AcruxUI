@@ -152,6 +152,23 @@ namespace Acrux.Styling
             }
         }
 
+        // With Image.StretchDirection: UpOnly never shrinks the source, DownOnly never grows it.
+        internal static RectangleF Arrange(RectangleF bounds, Stretch stretch, Vector2 sourceSize, StretchDirection direction)
+        {
+            if (direction == StretchDirection.Both || stretch == Stretch.None || sourceSize.X <= 0f || sourceSize.Y <= 0f)
+                return Arrange(bounds, stretch, sourceSize);
+            Vector2 scale;
+            if (stretch == Stretch.Fill)
+                scale = new Vector2(bounds.Width / sourceSize.X, bounds.Height / sourceSize.Y);
+            else
+                scale = new Vector2(stretch == Stretch.Uniform
+                    ? Math.Min(bounds.Width / sourceSize.X, bounds.Height / sourceSize.Y)
+                    : Math.Max(bounds.Width / sourceSize.X, bounds.Height / sourceSize.Y));
+            scale = direction == StretchDirection.UpOnly ? Vector2.Max(scale, Vector2.One) : Vector2.Min(scale, Vector2.One);
+            Vector2 size = sourceSize * scale;
+            return new RectangleF(bounds.Center - size * .5f, size);
+        }
+
         internal static RectangleF Arrange(RectangleF bounds, Stretch stretch, Vector2 sourceSize)
         {
             if (stretch == Stretch.Fill || sourceSize.X <= 0f || sourceSize.Y <= 0f)

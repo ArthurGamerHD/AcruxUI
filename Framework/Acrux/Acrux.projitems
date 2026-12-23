@@ -185,6 +185,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Styling\BackgroundBrush.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplate.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\DataTemplates.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Markup\GeneratedViewLocatorAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\IResourceProvider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\ResourceDictionary.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styling\Style.cs" />

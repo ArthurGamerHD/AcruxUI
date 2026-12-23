@@ -214,6 +214,26 @@ namespace Sample
     }
 
     /// <summary>A client control with its own styled property, measure and render override.</summary>
+    // A dock-like view model hierarchy: ToolA has a view, ToolB falls back to its base's.
+    public class ToolBase : Adk.Mvvm.ObservableObject
+    {
+        public string Name { get; set; } = "tool";
+    }
+
+    public sealed class ToolA : ToolBase { }
+
+    public sealed class ToolB : ToolBase { }
+
+    public partial class ToolBaseView : UserControl { public ToolBaseView() { InitializeComponent(); } }
+
+    public partial class ToolAView : UserControl { public ToolAView() { InitializeComponent(); } }
+
+    /// <summary>The generator writes Build and Match: views of ToolBase and its subclasses.</summary>
+    [Acrux.Markup.GeneratedViewLocator(typeof(ToolBase))]
+    public sealed partial class ToolLocator : Acrux.Styling.IDataTemplate
+    {
+    }
+
     /// <summary>A client-written IDataTemplate (a view locator's shape): shows ints as "#n".</summary>
     public sealed class IntLocator : Acrux.Styling.IDataTemplate
     {

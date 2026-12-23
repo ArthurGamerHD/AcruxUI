@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/ArthurGamerHD/AcruxUI"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Sample"
+             x:Class="Sample.ToolBaseView"
+             x:DataType="local:ToolBase">
+  <TextBlock Text="{Binding Name}" />
+</UserControl>

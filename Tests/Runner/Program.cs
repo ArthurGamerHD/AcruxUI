@@ -126,6 +126,17 @@ static partial class Program
             "a ContentControl's view model content takes the matching x:DataType template of its DataTemplates");
         Check(sprites.Any(sp => sp.Data == "#0"),
             "a client IDataTemplate in the root's DataTemplates matched an int content down the tree (Match crossed the bridge)");
+        var locator = new ToolLocator();
+        Check(locator.Build(new ToolA()) is ToolAView && locator.Build(new ToolB()) is ToolBaseView &&
+              locator.Match(new ToolB()) && !locator.Match(vm) && locator.Build(vm) == null,
+            "a generated view locator picks the exact type's view, else the nearest base's, and only covers its base type");
+        var docked = new Acrux.Controls.ContentControl { Content = new ToolA { Name = "docked" } };
+        docked.DataTemplates.Add(locator);
+        var dockHost = new LcdGuiHost(surface, docked);
+        dockHost.Arrange(new RectangleF(0, 0, 200, 100));
+        var dockSprites = new List<MySprite>();
+        dockHost.Draw(dockSprites);
+        Check(dockSprites.Any(sp => sp.Data == "docked"), "a ContentControl shows a view model through the locator in its DataTemplates");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");

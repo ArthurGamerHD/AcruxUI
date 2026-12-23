@@ -5,24 +5,32 @@ namespace Acrux.Layout
     {
         internal LayoutTransformControl(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Transform> LayoutTransformProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.Transform>.Lazy(() => __UiBridge_Acrux_Layout_LayoutTransformControl.m0());
-        public global::Acrux.Styling.Transform LayoutTransform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Layout_LayoutTransformControl.m1(Native)); } set { __UiBridge_Acrux_Layout_LayoutTransformControl.m2(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> UseRenderTransformProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_LayoutTransformControl.m1());
+        public global::Acrux.Styling.Transform LayoutTransform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Layout_LayoutTransformControl.m2(Native)); } set { __UiBridge_Acrux_Layout_LayoutTransformControl.m3(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public bool UseRenderTransform { get { return __UiBridge_Acrux_Layout_LayoutTransformControl.m4(Native); } set { __UiBridge_Acrux_Layout_LayoutTransformControl.m5(Native, value); } }
         public LayoutTransformControl() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_LayoutTransformControl.m3());
+            __AttachNative(__UiBridge_Acrux_Layout_LayoutTransformControl.m6());
         }
     }
     internal static class __UiBridge_Acrux_Layout_LayoutTransformControl
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<object, object> m1;
-        internal static global::System.Action<object, object> m2;
-        internal static global::System.Func<object> m3;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object, object> m2;
+        internal static global::System.Action<object, object> m3;
+        internal static global::System.Func<object, bool> m4;
+        internal static global::System.Action<object, bool> m5;
+        internal static global::System.Func<object> m6;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.LayoutTransformControl.field_LayoutTransformProperty");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.LayoutTransformControl.get_LayoutTransform");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.LayoutTransformControl.set_LayoutTransform");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.LayoutTransformControl.ctor()");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.LayoutTransformControl.field_UseRenderTransformProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Layout.LayoutTransformControl.get_LayoutTransform");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Layout.LayoutTransformControl.set_LayoutTransform");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.LayoutTransformControl.get_UseRenderTransform");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.LayoutTransformControl.set_UseRenderTransform");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.LayoutTransformControl.ctor()");
         }
     }
 }

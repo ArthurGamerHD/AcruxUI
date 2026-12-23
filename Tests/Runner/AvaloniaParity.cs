@@ -23,6 +23,7 @@ static partial class Program
         GridSplitterParityChecks();
         ExpanderChecks();
         LabelParityChecks();
+        LayoutTransformParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -576,5 +577,21 @@ static partial class Program
         host.SetPrimaryButton(true);
         host.SetPrimaryButton(false);
         Check(box.IsFocused, "clicking a Label focuses its Target (" + host.VisualTree.FocusedElement + ")");
+    }
+
+    // LayoutTransformControl: UseRenderTransform.
+    static void LayoutTransformParityChecks()
+    {
+        var child = new T.Controls.Border { Width = 40, Height = 20, Background = new T.Styling.SolidColorBrush(new Color(1, 2, 3)) };
+        var control = new T.Layout.LayoutTransformControl { LayoutTransform = T.Styling.Transform.Parse("scale(2)"), UseRenderTransform = true,
+            HorizontalAlignment = T.Core.HorizontalAlignment.Left, VerticalAlignment = T.Core.VerticalAlignment.Top };
+        control.Child = child;
+        var sprites = Frame(control, 200, 200);
+        var fill = sprites.FirstOrDefault(sp => sp.Color == new Color(1, 2, 3));
+        Check(Math.Abs(control.DesiredSize.X - 40f) < .01f && fill.Size.HasValue && Math.Abs(fill.Size.Value.X - 80f) < .5f,
+            "UseRenderTransform keeps the layout size and scales the drawing (" + control.DesiredSize + ", drawn " + fill.Size + ")");
+        control.UseRenderTransform = false;
+        Frame(control, 200, 200);
+        Check(Math.Abs(control.DesiredSize.X - 80f) < .01f, "without it the layout is scaled (" + control.DesiredSize + ")");
     }
 }

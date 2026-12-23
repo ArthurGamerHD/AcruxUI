@@ -15,7 +15,10 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <ContentPresenter Name="PART_ContentPresenter" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <ContentPresenter Name="PART_IconPresenter" VerticalAlignment="Center" />
+            <ContentPresenter Name="PART_ContentPresenter" VerticalAlignment="Center" />
+          </StackPanel>
         </Border>
       </ControlTemplate>
     </Setter>
@@ -25,12 +28,42 @@
     <Setter Property="BorderBrush" Value="{DynamicResource borderVariantColor}" />
     <Setter Property="CornerRadius" Value="6 6 0 0" />
   </Style>
+  <Style Selector="TabControl[TabStripPlacement=Bottom]">
+    <Setter Property="BorderThickness" Value="0 0 0 1" />
+    <Setter Property="Padding" Value="0 0 0 8" />
+  </Style>
+  <Style Selector="TabControl[TabStripPlacement=Left]">
+    <Setter Property="BorderThickness" Value="1 0 0 0" />
+    <Setter Property="Padding" Value="8 0 0 0" />
+  </Style>
+  <Style Selector="TabControl[TabStripPlacement=Right]">
+    <Setter Property="BorderThickness" Value="0 0 1 0" />
+    <Setter Property="Padding" Value="0 0 8 0" />
+  </Style>
+  <Style Selector="TabItem[TabStripPlacement=Bottom]">
+    <Setter Property="CornerRadius" Value="0 0 6 6" />
+  </Style>
+  <Style Selector="TabItem[TabStripPlacement=Left]">
+    <Setter Property="CornerRadius" Value="6 0 0 6" />
+  </Style>
+  <Style Selector="TabItem[TabStripPlacement=Right]">
+    <Setter Property="CornerRadius" Value="0 6 6 0" />
+  </Style>
   <Style Selector="TabItem:pointerover">
     <Setter Property="Background" Value="{DynamicResource surfaceContainerHighColor}" />
   </Style>
   <Style Selector="TabItem:selected">
     <Setter Property="Background" Value="{DynamicResource surfaceContainerHighestColor}" />
     <Setter Property="BorderThickness" Value="1 1 1 0" />
+  </Style>
+  <Style Selector="TabItem:selected[TabStripPlacement=Bottom]">
+    <Setter Property="BorderThickness" Value="1 0 1 1" />
+  </Style>
+  <Style Selector="TabItem:selected[TabStripPlacement=Left]">
+    <Setter Property="BorderThickness" Value="1 1 0 1" />
+  </Style>
+  <Style Selector="TabItem:selected[TabStripPlacement=Right]">
+    <Setter Property="BorderThickness" Value="0 1 1 1" />
   </Style>
   <Style Selector="TabItem TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource textFont}" />

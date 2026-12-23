@@ -35,6 +35,7 @@ static partial class Program
         DataTemplatesParityChecks();
         PointerCaptureChecks();
         TranslateAndHitTestChecks();
+        TabControlParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1075,6 +1076,67 @@ static partial class Program
         for (var current = element; current != null; current = current.Parent)
             if (current == ancestor) return true;
         return false;
+    }
+
+    static void TabControlParityChecks()
+    {
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "one", "two" }, TabStripPlacement = T.Controls.Dock.Left };
+        var host = Host(new T.Controls.Border { Child = tabs }, 300, 200);
+        host.Draw(new List<MySprite>());
+        var first = tabs.GetContainerAt(0) as T.Controls.TabItem;
+        var second = tabs.GetContainerAt(1) as T.Controls.TabItem;
+        Check(first != null && second != null && second.Bounds.Y >= first.Bounds.Bottom - 0.5f && Math.Abs(first.Bounds.X - second.Bounds.X) < 0.5f &&
+              first.TabStripPlacement == T.Controls.Dock.Left,
+            "TabStripPlacement Left stacks the tabs vertically and tells each tab (" + first?.Bounds + " " + second?.Bounds + ")");
+        var page = Descendants<T.Controls.TextBlock>(tabs).FirstOrDefault(t => t.Text == "one" && !IsInside(t, first));
+        Check(page != null && page.Bounds.X >= first.Bounds.Right - 0.5f, "the page sits right of a Left strip (" + page?.Bounds + ")");
+        tabs.TabStripPlacement = T.Controls.Dock.Bottom;
+        host.Draw(new List<MySprite>());
+        page = Descendants<T.Controls.TextBlock>(tabs).FirstOrDefault(t => t.Text == "one" && !IsInside(t, first));
+        Check(first.Bounds.Y > page.Bounds.Y && second.Bounds.X >= first.Bounds.Right - 0.5f,
+            "TabStripPlacement Bottom puts a horizontal strip below the page (" + first.Bounds + " / " + page.Bounds + ")");
+
+        tabs.ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "page " + value });
+        Check(tabs.SelectedContentTemplate == tabs.ContentTemplate, "SelectedContentTemplate is the template the page was built with");
+        first.HeaderTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "head " + value });
+        first.Header = "x";
+        first.Icon = new T.Controls.TextBlock { Text = "icon" };
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "head x") && sprites.Any(sp => sp.Data == "icon"),
+            "TabItem.HeaderTemplate builds a value header and Icon shows beside it");
+
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var sliding = new T.Controls.TabControl
+        {
+            ItemsSource = new List<object> { "one", "two" },
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "page " + value }),
+            PageTransition = new T.Animation.PageSlide(TimeSpan.FromSeconds(0.5))
+        };
+        var slideHost = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(300, 200)), sliding, clock);
+        slideHost.Input.KeyboardEnabled = false;
+        slideHost.Arrange(new RectangleF(0, 0, 300, 200));
+        sliding.SelectedIndex = 1;
+        runTo(10);
+        slideHost.Arrange(new RectangleF(0, 0, 300, 200));
+        var both = Descendants<T.Controls.TextBlock>(sliding).Where(t => t.Text == "page one" || t.Text == "page two").ToList();
+        runTo(60);
+        slideHost.Arrange(new RectangleF(0, 0, 300, 200));
+        var after = Descendants<T.Controls.TextBlock>(sliding).Where(t => t.Text == "page one" || t.Text == "page two").ToList();
+        Check(both.Count == 2 && after.Count == 1 && after[0].Text == "page two",
+            "PageTransition slides the old page out and the new one in, then drops the old (" + both.Count + ", " + after.Count + ")");
     }
 
     static void PointerCaptureChecks()

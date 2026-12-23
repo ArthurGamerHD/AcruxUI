@@ -58,6 +58,7 @@ static partial class Program
         TransitionsChecks();
         KnobTransitionsChecks();
         MenuItemsSourceChecks();
+        FloatingPlaceholderChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -878,6 +879,23 @@ static partial class Program
         Check(parent.ItemCount == 2 && parent.HasSubMenu, "MenuItem.ItemsSource fills its submenu");
         var combo = new T.Controls.ComboBox { ItemsSource = new List<object> { 1, 2, 3 } };
         Check(combo.ItemCount == 3, "ComboBox.ItemCount counts its options");
+    }
+
+    // TextBox.UseFloatingPlaceholder (and UseFloatingWatermark, its former name).
+    static void FloatingPlaceholderChecks()
+    {
+        var plain = new T.Controls.TextBox { Width = 150, PlaceholderText = "Name", Text = "Bob" };
+        var floating = new T.Controls.TextBox { Width = 150, PlaceholderText = "Name", Text = "Bob", UseFloatingWatermark = true };
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(floating);
+        var host = Host(panel, 200, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(floating.UseFloatingPlaceholder && floating.Bounds.Height > plain.Bounds.Height,
+            "UseFloatingWatermark is UseFloatingPlaceholder, and it takes a strip above the box (" + floating.Bounds.Height + " vs " + plain.Bounds.Height + ")");
+        Check(sprites.Count(sp => sp.Data == "Name") == 1 && sprites.Any(sp => sp.Data == "Name" && sp.Position.Value.Y < floating.Bounds.Y + 12f),
+            "with text, the floating placeholder shows above it (and the plain one not at all)");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

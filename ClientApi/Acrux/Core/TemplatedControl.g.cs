@@ -33,7 +33,7 @@ namespace Acrux.Core
         bool __event_TemplateApplied_subscribed;
         public event global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs> TemplateApplied
         {
-            add { __event_TemplateApplied += value; if (!__event_TemplateApplied_subscribed && __UiBridge_Acrux_Core_TemplatedControl.m37 != null) { __event_TemplateApplied_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>, global::System.Action<object, object>>)(__d248 => __d248 == null ? null : new global::System.Action<object, object>((__p248_0, __p248_1) => __d248(global::Acrux.Toolkit.Ui.FromWire(__p248_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplateAppliedEventArgs>(__p248_1)))))(new global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>((__a0, __a1) => { var __h = __event_TemplateApplied; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_TemplatedControl.m37(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_TemplateApplied == null) return; __forward(__w0, __w1); })); } }
+            add { __event_TemplateApplied += value; if (!__event_TemplateApplied_subscribed && __UiBridge_Acrux_Core_TemplatedControl.m37 != null) { __event_TemplateApplied_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>, global::System.Action<object, object>>)(__d252 => __d252 == null ? null : new global::System.Action<object, object>((__p252_0, __p252_1) => __d252(global::Acrux.Toolkit.Ui.FromWire(__p252_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.TemplateAppliedEventArgs>(__p252_1)))))(new global::System.Action<object, global::Acrux.Core.TemplateAppliedEventArgs>((__a0, __a1) => { var __h = __event_TemplateApplied; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Core_TemplatedControl.m37(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_TemplateApplied == null) return; __forward(__w0, __w1); })); } }
             remove { __event_TemplateApplied -= value; }
         }
         public void ApplyTemplate()  { __UiBridge_Acrux_Core_TemplatedControl.m38(Native); }
@@ -42,7 +42,7 @@ namespace Acrux.Core
         {
             __AttachNative(__UiBridge_Acrux_Core_TemplatedControl.m43(this));
         }
-        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_248() { OnApplyTemplate(); }
+        internal void __Hook_Acrux_Core_TemplatedControl_OnApplyTemplate_252() { OnApplyTemplate(); }
     }
     internal static class __UiBridge_Acrux_Core_TemplatedControl
     {

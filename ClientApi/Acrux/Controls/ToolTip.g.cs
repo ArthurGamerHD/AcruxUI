@@ -12,37 +12,40 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsOpenProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m5());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowOnDisabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m6());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<int> BetweenShowDelayProperty = global::Acrux.Core.PropertySystem.StyledProperty<int>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m7());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ServiceEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m8());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m9());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m10());
-        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m11());
-        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToolTip.m12(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m13(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_ToolTip.m14(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m15(Native, (int)(value)); } }
-        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_ToolTip.m16(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m17(Native, (int)(value)); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback> CustomPopupPlacementCallbackProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m8());
+        public static global::Acrux.Controls.Primitives.CustomPopupPlacementCallback GetCustomPopupPlacementCallback(global::Acrux.Core.Control @element)  { return ((global::System.Func<global::System.Action<object>, global::Acrux.Controls.Primitives.CustomPopupPlacementCallback>)(__d204 => __d204 == null ? null : new global::Acrux.Controls.Primitives.CustomPopupPlacementCallback((__p204_0) => __d204(global::Acrux.Toolkit.Ui.Native(__p204_0)))))(__UiBridge_Acrux_Controls_ToolTip.m9(global::Acrux.Toolkit.Ui.Native(@element))); }
+        public static void SetCustomPopupPlacementCallback(global::Acrux.Core.Control @element, global::Acrux.Controls.Primitives.CustomPopupPlacementCallback @value)  { __UiBridge_Acrux_Controls_ToolTip.m10(global::Acrux.Toolkit.Ui.Native(@element), ((global::System.Func<global::Acrux.Controls.Primitives.CustomPopupPlacementCallback, global::System.Action<object>>)(__d206 => __d206 == null ? null : new global::System.Action<object>((__p206_0) => __d206(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.Primitives.CustomPopupPlacement>(__p206_0)))))(@value)); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ServiceEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m11());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m13());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_ToolTip.m14());
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_ToolTip.m15(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m16(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_ToolTip.m17(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m18(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_ToolTip.m19(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m20(Native, (int)(value)); } }
         public ToolTip() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.ToolTip) ? __UiBridge_Acrux_Controls_ToolTip.m18() : __UiBridge_Acrux_Controls_ToolTip.m19(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.ToolTip) ? __UiBridge_Acrux_Controls_ToolTip.m21() : __UiBridge_Acrux_Controls_ToolTip.m22(this));
         }
-        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToolTip.m20(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m21(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public static object GetTip(global::Acrux.Core.Control @element)  { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToolTip.m22(global::Acrux.Toolkit.Ui.Native(@element))); }
-        public static void SetTip(global::Acrux.Core.Control @element, object @value)  { __UiBridge_Acrux_Controls_ToolTip.m23(global::Acrux.Toolkit.Ui.Native(@element), global::Acrux.Toolkit.Ui.ToWire(@value)); }
-        public static global::Acrux.Controls.Primitives.PlacementMode GetPlacement(global::Acrux.Core.Control @element)  { return (global::Acrux.Controls.Primitives.PlacementMode)(__UiBridge_Acrux_Controls_ToolTip.m24(global::Acrux.Toolkit.Ui.Native(@element))); }
-        public static void SetPlacement(global::Acrux.Core.Control @element, global::Acrux.Controls.Primitives.PlacementMode @value)  { __UiBridge_Acrux_Controls_ToolTip.m25(global::Acrux.Toolkit.Ui.Native(@element), (int)(@value)); }
-        public static int GetShowDelay(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m26(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetShowDelay(global::Acrux.Core.Control @element, int @value)  { __UiBridge_Acrux_Controls_ToolTip.m27(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static float GetHorizontalOffset(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m28(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetHorizontalOffset(global::Acrux.Core.Control @element, float @value)  { __UiBridge_Acrux_Controls_ToolTip.m29(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static float GetVerticalOffset(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m30(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetVerticalOffset(global::Acrux.Core.Control @element, float @value)  { __UiBridge_Acrux_Controls_ToolTip.m31(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static bool GetIsOpen(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m32(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetIsOpen(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m33(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static bool GetShowOnDisabled(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m34(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetShowOnDisabled(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m35(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static int GetBetweenShowDelay(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m36(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetBetweenShowDelay(global::Acrux.Core.Control @element, int @value)  { __UiBridge_Acrux_Controls_ToolTip.m37(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static bool GetServiceEnabled(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m38(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetServiceEnabled(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m39(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        internal void Place(global::Acrux.Core.Control @target, global::VRageMath.Vector2 @pointer, global::VRageMath.RectangleF @area)  { __UiBridge_Acrux_Controls_ToolTip.m40(Native, global::Acrux.Toolkit.Ui.Native(@target), @pointer, @area); }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToolTip.m23(Native)); } set { __UiBridge_Acrux_Controls_ToolTip.m24(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public static object GetTip(global::Acrux.Core.Control @element)  { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ToolTip.m25(global::Acrux.Toolkit.Ui.Native(@element))); }
+        public static void SetTip(global::Acrux.Core.Control @element, object @value)  { __UiBridge_Acrux_Controls_ToolTip.m26(global::Acrux.Toolkit.Ui.Native(@element), global::Acrux.Toolkit.Ui.ToWire(@value)); }
+        public static global::Acrux.Controls.Primitives.PlacementMode GetPlacement(global::Acrux.Core.Control @element)  { return (global::Acrux.Controls.Primitives.PlacementMode)(__UiBridge_Acrux_Controls_ToolTip.m27(global::Acrux.Toolkit.Ui.Native(@element))); }
+        public static void SetPlacement(global::Acrux.Core.Control @element, global::Acrux.Controls.Primitives.PlacementMode @value)  { __UiBridge_Acrux_Controls_ToolTip.m28(global::Acrux.Toolkit.Ui.Native(@element), (int)(@value)); }
+        public static int GetShowDelay(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m29(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetShowDelay(global::Acrux.Core.Control @element, int @value)  { __UiBridge_Acrux_Controls_ToolTip.m30(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static float GetHorizontalOffset(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m31(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetHorizontalOffset(global::Acrux.Core.Control @element, float @value)  { __UiBridge_Acrux_Controls_ToolTip.m32(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static float GetVerticalOffset(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m33(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetVerticalOffset(global::Acrux.Core.Control @element, float @value)  { __UiBridge_Acrux_Controls_ToolTip.m34(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static bool GetIsOpen(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m35(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetIsOpen(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m36(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static bool GetShowOnDisabled(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m37(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetShowOnDisabled(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m38(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static int GetBetweenShowDelay(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m39(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetBetweenShowDelay(global::Acrux.Core.Control @element, int @value)  { __UiBridge_Acrux_Controls_ToolTip.m40(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static bool GetServiceEnabled(global::Acrux.Core.Control @element)  { return __UiBridge_Acrux_Controls_ToolTip.m41(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetServiceEnabled(global::Acrux.Core.Control @element, bool @value)  { __UiBridge_Acrux_Controls_ToolTip.m42(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        internal void Place(global::Acrux.Core.Control @target, global::VRageMath.Vector2 @pointer, global::VRageMath.RectangleF @area)  { __UiBridge_Acrux_Controls_ToolTip.m43(Native, global::Acrux.Toolkit.Ui.Native(@target), @pointer, @area); }
     }
     internal static class __UiBridge_Acrux_Controls_ToolTip
     {
@@ -55,38 +58,41 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m6;
         internal static global::System.Func<object> m7;
         internal static global::System.Func<object> m8;
-        internal static global::System.Func<object> m9;
-        internal static global::System.Func<object> m10;
+        internal static global::System.Func<object, global::System.Action<object>> m9;
+        internal static global::System.Action<object, global::System.Action<object>> m10;
         internal static global::System.Func<object> m11;
-        internal static global::System.Func<object, object> m12;
-        internal static global::System.Action<object, object> m13;
-        internal static global::System.Func<object, int> m14;
-        internal static global::System.Action<object, int> m15;
-        internal static global::System.Func<object, int> m16;
-        internal static global::System.Action<object, int> m17;
-        internal static global::System.Func<object> m18;
-        internal static global::System.Func<object, object> m19;
-        internal static global::System.Func<object, object> m20;
-        internal static global::System.Action<object, object> m21;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object> m14;
+        internal static global::System.Func<object, object> m15;
+        internal static global::System.Action<object, object> m16;
+        internal static global::System.Func<object, int> m17;
+        internal static global::System.Action<object, int> m18;
+        internal static global::System.Func<object, int> m19;
+        internal static global::System.Action<object, int> m20;
+        internal static global::System.Func<object> m21;
         internal static global::System.Func<object, object> m22;
-        internal static global::System.Action<object, object> m23;
-        internal static global::System.Func<object, int> m24;
-        internal static global::System.Action<object, int> m25;
-        internal static global::System.Func<object, int> m26;
-        internal static global::System.Action<object, int> m27;
-        internal static global::System.Func<object, float> m28;
-        internal static global::System.Action<object, float> m29;
-        internal static global::System.Func<object, float> m30;
-        internal static global::System.Action<object, float> m31;
-        internal static global::System.Func<object, bool> m32;
-        internal static global::System.Action<object, bool> m33;
-        internal static global::System.Func<object, bool> m34;
-        internal static global::System.Action<object, bool> m35;
-        internal static global::System.Func<object, int> m36;
-        internal static global::System.Action<object, int> m37;
-        internal static global::System.Func<object, bool> m38;
-        internal static global::System.Action<object, bool> m39;
-        internal static global::System.Action<object, object, global::VRageMath.Vector2, global::VRageMath.RectangleF> m40;
+        internal static global::System.Func<object, object> m23;
+        internal static global::System.Action<object, object> m24;
+        internal static global::System.Func<object, object> m25;
+        internal static global::System.Action<object, object> m26;
+        internal static global::System.Func<object, int> m27;
+        internal static global::System.Action<object, int> m28;
+        internal static global::System.Func<object, int> m29;
+        internal static global::System.Action<object, int> m30;
+        internal static global::System.Func<object, float> m31;
+        internal static global::System.Action<object, float> m32;
+        internal static global::System.Func<object, float> m33;
+        internal static global::System.Action<object, float> m34;
+        internal static global::System.Func<object, bool> m35;
+        internal static global::System.Action<object, bool> m36;
+        internal static global::System.Func<object, bool> m37;
+        internal static global::System.Action<object, bool> m38;
+        internal static global::System.Func<object, int> m39;
+        internal static global::System.Action<object, int> m40;
+        internal static global::System.Func<object, bool> m41;
+        internal static global::System.Action<object, bool> m42;
+        internal static global::System.Action<object, object, global::VRageMath.Vector2, global::VRageMath.RectangleF> m43;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_TipProperty");
@@ -97,39 +103,42 @@ namespace Acrux.Controls
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_IsOpenProperty");
             m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_ShowOnDisabledProperty");
             m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_BetweenShowDelayProperty");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_ServiceEnabledProperty");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_ContentTemplateProperty");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_HorizontalContentAlignmentProperty");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_VerticalContentAlignmentProperty");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.get_ContentTemplate");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.set_ContentTemplate");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.get_HorizontalContentAlignment");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.set_HorizontalContentAlignment");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.get_VerticalContentAlignment");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.set_VerticalContentAlignment");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.ctor()");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.ctor()#remote");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.get_Content");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.set_Content");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.GetTip`0(object)s");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.SetTip`0(object,object)s");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetPlacement`0(object)s");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetPlacement`0(object,int)s");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetShowDelay`0(object)s");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetShowDelay`0(object,int)s");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToolTip.GetHorizontalOffset`0(object)s");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToolTip.SetHorizontalOffset`0(object,float)s");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToolTip.GetVerticalOffset`0(object)s");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToolTip.SetVerticalOffset`0(object,float)s");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetIsOpen`0(object)s");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetIsOpen`0(object,bool)s");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetShowOnDisabled`0(object)s");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetShowOnDisabled`0(object,bool)s");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetBetweenShowDelay`0(object)s");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetBetweenShowDelay`0(object,int)s");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetServiceEnabled`0(object)s");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetServiceEnabled`0(object,bool)s");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.Vector2, global::VRageMath.RectangleF>>(api, "Acrux.Controls.ToolTip.Place`0(object,global::VRageMath.Vector2,global::VRageMath.RectangleF)");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_CustomPopupPlacementCallbackProperty");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Action<object>>>(api, "Acrux.Controls.ToolTip.GetCustomPopupPlacementCallback`0(object)s");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object>>>(api, "Acrux.Controls.ToolTip.SetCustomPopupPlacementCallback`0(object,global::System.Action<object>)s");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_ServiceEnabledProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_ContentTemplateProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_HorizontalContentAlignmentProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.field_VerticalContentAlignmentProperty");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.get_ContentTemplate");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.set_ContentTemplate");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.get_HorizontalContentAlignment");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.set_HorizontalContentAlignment");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.get_VerticalContentAlignment");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.set_VerticalContentAlignment");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ToolTip.ctor()");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.ctor()#remote");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.get_Content");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.set_Content");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ToolTip.GetTip`0(object)s");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ToolTip.SetTip`0(object,object)s");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetPlacement`0(object)s");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetPlacement`0(object,int)s");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetShowDelay`0(object)s");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetShowDelay`0(object,int)s");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToolTip.GetHorizontalOffset`0(object)s");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToolTip.SetHorizontalOffset`0(object,float)s");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.ToolTip.GetVerticalOffset`0(object)s");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.ToolTip.SetVerticalOffset`0(object,float)s");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetIsOpen`0(object)s");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetIsOpen`0(object,bool)s");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetShowOnDisabled`0(object)s");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetShowOnDisabled`0(object,bool)s");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ToolTip.GetBetweenShowDelay`0(object)s");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ToolTip.SetBetweenShowDelay`0(object,int)s");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ToolTip.GetServiceEnabled`0(object)s");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ToolTip.SetServiceEnabled`0(object,bool)s");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.Vector2, global::VRageMath.RectangleF>>(api, "Acrux.Controls.ToolTip.Place`0(object,global::VRageMath.Vector2,global::VRageMath.RectangleF)");
         }
     }
 }

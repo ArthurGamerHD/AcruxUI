@@ -1446,6 +1446,25 @@ static partial class Program
         T.Controls.ToolTip.SetServiceEnabled(panel, false);
         host.MovePointer(a.Bounds.Center);
         Check(host.VisualTree.OpenToolTipTarget == null, "ServiceEnabled false on a panel turns its controls' tips off");
+
+        var placed = new T.Controls.Border { Width = 50, Height = 50 };
+        T.Controls.ToolTip.SetTip(placed, "placed tip");
+        T.Controls.ToolTip.SetShowDelay(placed, 0);
+        T.Controls.ToolTip.SetPlacement(placed, T.Controls.Primitives.PlacementMode.Custom);
+        T.Controls.ToolTip.SetCustomPopupPlacementCallback(placed, p =>
+        {
+            p.AnchorRectangle = new RectangleF(120, 10, 0, 0);
+            p.Anchor = T.Controls.Primitives.PopupAnchor.Top | T.Controls.Primitives.PopupAnchor.Left;
+            p.Gravity = T.Controls.Primitives.PopupGravity.Bottom | T.Controls.Primitives.PopupGravity.Right;
+            p.Offset = Vector2.Zero;
+        });
+        var placedHost = Host(placed, 300, 200);
+        placedHost.MovePointer(placed.Bounds.Center);
+        var tipSprites = new List<MySprite>();
+        placedHost.Draw(tipSprites);
+        var tipText = tipSprites.Where(sp => sp.Data == "placed tip").ToList();
+        Check(tipText.Count == 1 && tipText[0].Position.Value.X >= 120f && tipText[0].Position.Value.Y >= 10f,
+            "ToolTip.CustomPopupPlacementCallback places a Custom tip (" + (tipText.Count == 1 ? tipText[0].Position.Value.ToString() : "none") + ")");
     }
 
     // InputElement events: KeyDown, KeyUp, TextInput, GotFocus, LostFocus, PointerWheelChanged, Tapped, DoubleTapped, RightTapped.

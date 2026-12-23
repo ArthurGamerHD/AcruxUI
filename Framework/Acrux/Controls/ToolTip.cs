@@ -34,6 +34,14 @@ namespace Acrux.Controls
         /// <summary>ToolTip.BetweenShowDelay: moving from one tip to another within this many milliseconds shows the next at once.</summary>
         public static readonly StyledProperty<int> BetweenShowDelayProperty =
             StyledProperty.RegisterAttached<Control, int>(typeof(ToolTip), "BetweenShowDelay", 100);
+        /// <summary>ToolTip.CustomPopupPlacementCallback: with Placement Custom, it decides where the tip goes (the
+        /// parameters start at the control's bounds, below it, with the tip's offsets).</summary>
+        public static readonly StyledProperty<CustomPopupPlacementCallback> CustomPopupPlacementCallbackProperty =
+            StyledProperty.RegisterAttached<Control, CustomPopupPlacementCallback>(typeof(ToolTip), "CustomPopupPlacementCallback", null);
+        public static CustomPopupPlacementCallback GetCustomPopupPlacementCallback(Control element) =>
+            element.GetValue(CustomPopupPlacementCallbackProperty);
+        public static void SetCustomPopupPlacementCallback(Control element, CustomPopupPlacementCallback value) =>
+            element.SetValue(CustomPopupPlacementCallbackProperty, value);
         /// <summary>ToolTip.ServiceEnabled: false turns tooltips off for the control and everything in it.</summary>
         public static readonly StyledProperty<bool> ServiceEnabledProperty =
             StyledProperty.RegisterAttached<Control, bool>(typeof(ToolTip), "ServiceEnabled", true);
@@ -159,6 +167,22 @@ namespace Acrux.Controls
             size = new Vector2(Math.Min(size.X, area.Width), Math.Min(size.Y, area.Height));
             var offset = new Vector2(GetHorizontalOffset(target), GetVerticalOffset(target));
             RectangleF anchor = target.Bounds;
+            CustomPopupPlacementCallback custom = GetCustomPopupPlacementCallback(target);
+            if (GetPlacement(target) == PlacementMode.Custom && custom != null)
+            {
+                var parameters = new CustomPopupPlacement(size, target as VisualElement)
+                {
+                    AnchorRectangle = anchor,
+                    Anchor = PopupAnchor.Bottom,
+                    Gravity = PopupGravity.Bottom,
+                    ConstraintAdjustment = PopupPositionerConstraintAdjustment.All,
+                    Offset = offset
+                };
+                custom(parameters);
+                Arrange(Popup.Position(parameters.AnchorRectangle, size, parameters.Anchor, parameters.Gravity,
+                    parameters.Offset, area, parameters.ConstraintAdjustment));
+                return;
+            }
             Vector2 position;
             switch (GetPlacement(target))
             {

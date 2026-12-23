@@ -4,17 +4,29 @@ namespace Acrux.Layout
     public sealed partial class VirtualizingCarouselPanel : global::Acrux.Layout.Panel 
     {
         internal VirtualizingCarouselPanel(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
+        internal float PageWidthFor(float @viewportWidth)  { return __UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m0(Native, @viewportWidth); }
+        internal void Drag(float @pages)  { __UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m1(Native, @pages); }
+        internal void EndDrag()  { __UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m2(Native); }
+        internal void SettleDrag()  { __UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m3(Native); }
         public VirtualizingCarouselPanel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m0());
+            __AttachNative(__UiBridge_Acrux_Layout_VirtualizingCarouselPanel.m4());
         }
     }
     internal static class __UiBridge_Acrux_Layout_VirtualizingCarouselPanel
     {
-        internal static global::System.Func<object> m0;
+        internal static global::System.Func<object, float, float> m0;
+        internal static global::System.Action<object, float> m1;
+        internal static global::System.Action<object> m2;
+        internal static global::System.Action<object> m3;
+        internal static global::System.Func<object> m4;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingCarouselPanel.ctor()");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float, float>>(api, "Acrux.Layout.VirtualizingCarouselPanel.PageWidthFor`0(float)");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.VirtualizingCarouselPanel.Drag`0(float)");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.VirtualizingCarouselPanel.EndDrag`0()");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Layout.VirtualizingCarouselPanel.SettleDrag`0()");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.VirtualizingCarouselPanel.ctor()");
         }
     }
 }

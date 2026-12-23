@@ -36,6 +36,7 @@ static partial class Program
         PointerCaptureChecks();
         TranslateAndHitTestChecks();
         TabControlParityChecks();
+        CarouselSwipeChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1137,6 +1138,37 @@ static partial class Program
         var after = Descendants<T.Controls.TextBlock>(sliding).Where(t => t.Text == "page one" || t.Text == "page two").ToList();
         Check(both.Count == 2 && after.Count == 1 && after[0].Text == "page two",
             "PageTransition slides the old page out and the new one in, then drops the old (" + both.Count + ", " + after.Count + ")");
+    }
+
+    static void CarouselSwipeChecks()
+    {
+        var carousel = new T.Controls.Carousel { ItemsSource = new List<object> { "p1", "p2", "p3" }, IsSwipeEnabled = true };
+        var host = Host(carousel, 200, 100);
+        host.Draw(new List<MySprite>());
+        host.MovePointer(new Vector2(150, 50));
+        host.SetPrimaryButton(true);
+        host.MovePointer(new Vector2(120, 50));
+        bool swiping = carousel.IsSwiping;
+        host.MovePointer(new Vector2(60, 50));
+        host.SetPrimaryButton(false);
+        Check(swiping && !carousel.IsSwiping && carousel.SelectedIndex == 1,
+            "a swipe left past a quarter page goes to the next page; IsSwiping while dragging (" + carousel.SelectedIndex + ")");
+        host.MovePointer(new Vector2(100, 50));
+        host.SetPrimaryButton(true);
+        host.MovePointer(new Vector2(120, 50));
+        host.SetPrimaryButton(false);
+        Check(carousel.SelectedIndex == 1, "a short swipe settles back on the page");
+        host.MovePointer(new Vector2(20, 50));
+        host.SetPrimaryButton(true);
+        host.MovePointer(new Vector2(190, 50));
+        host.SetPrimaryButton(false);
+        Check(carousel.SelectedIndex == 0, "a swipe right goes to the previous page (" + carousel.SelectedIndex + ")");
+        carousel.IsSwipeEnabled = false;
+        host.MovePointer(new Vector2(150, 50));
+        host.SetPrimaryButton(true);
+        host.MovePointer(new Vector2(20, 50));
+        host.SetPrimaryButton(false);
+        Check(carousel.SelectedIndex == 0, "without IsSwipeEnabled a drag does nothing");
     }
 
     static void PointerCaptureChecks()

@@ -8,16 +8,19 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> WrapSelectionProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Carousel.m1());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ViewportFractionProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Controls_Carousel.m2());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Animation.PageSlide> PageTransitionProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Animation.PageSlide>.Lazy(() => __UiBridge_Acrux_Controls_Carousel.m3());
-        public int SelectedIndex { get { return __UiBridge_Acrux_Controls_Carousel.m4(Native); } set { __UiBridge_Acrux_Controls_Carousel.m5(Native, value); } }
-        public bool WrapSelection { get { return __UiBridge_Acrux_Controls_Carousel.m6(Native); } set { __UiBridge_Acrux_Controls_Carousel.m7(Native, value); } }
-        public float ViewportFraction { get { return __UiBridge_Acrux_Controls_Carousel.m8(Native); } set { __UiBridge_Acrux_Controls_Carousel.m9(Native, value); } }
-        public global::Acrux.Animation.PageSlide PageTransition { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Animation.PageSlide>(__UiBridge_Acrux_Controls_Carousel.m10(Native)); } set { __UiBridge_Acrux_Controls_Carousel.m11(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal int Position { get { return __UiBridge_Acrux_Controls_Carousel.m12(Native); } }
-        public void Next()  { __UiBridge_Acrux_Controls_Carousel.m13(Native); }
-        public void Previous()  { __UiBridge_Acrux_Controls_Carousel.m14(Native); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsSwipeEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_Carousel.m4());
+        public bool IsSwipeEnabled { get { return __UiBridge_Acrux_Controls_Carousel.m5(Native); } set { __UiBridge_Acrux_Controls_Carousel.m6(Native, value); } }
+        public bool IsSwiping { get { return __UiBridge_Acrux_Controls_Carousel.m7(Native); } }
+        public int SelectedIndex { get { return __UiBridge_Acrux_Controls_Carousel.m8(Native); } set { __UiBridge_Acrux_Controls_Carousel.m9(Native, value); } }
+        public bool WrapSelection { get { return __UiBridge_Acrux_Controls_Carousel.m10(Native); } set { __UiBridge_Acrux_Controls_Carousel.m11(Native, value); } }
+        public float ViewportFraction { get { return __UiBridge_Acrux_Controls_Carousel.m12(Native); } set { __UiBridge_Acrux_Controls_Carousel.m13(Native, value); } }
+        public global::Acrux.Animation.PageSlide PageTransition { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Animation.PageSlide>(__UiBridge_Acrux_Controls_Carousel.m14(Native)); } set { __UiBridge_Acrux_Controls_Carousel.m15(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal int Position { get { return __UiBridge_Acrux_Controls_Carousel.m16(Native); } }
+        public void Next()  { __UiBridge_Acrux_Controls_Carousel.m17(Native); }
+        public void Previous()  { __UiBridge_Acrux_Controls_Carousel.m18(Native); }
         public Carousel() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_Carousel.m15());
+            __AttachNative(__UiBridge_Acrux_Controls_Carousel.m19());
         }
     }
     internal static class __UiBridge_Acrux_Controls_Carousel
@@ -26,36 +29,44 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m1;
         internal static global::System.Func<object> m2;
         internal static global::System.Func<object> m3;
-        internal static global::System.Func<object, int> m4;
-        internal static global::System.Action<object, int> m5;
-        internal static global::System.Func<object, bool> m6;
-        internal static global::System.Action<object, bool> m7;
-        internal static global::System.Func<object, float> m8;
-        internal static global::System.Action<object, float> m9;
-        internal static global::System.Func<object, object> m10;
-        internal static global::System.Action<object, object> m11;
-        internal static global::System.Func<object, int> m12;
-        internal static global::System.Action<object> m13;
-        internal static global::System.Action<object> m14;
-        internal static global::System.Func<object> m15;
+        internal static global::System.Func<object> m4;
+        internal static global::System.Func<object, bool> m5;
+        internal static global::System.Action<object, bool> m6;
+        internal static global::System.Func<object, bool> m7;
+        internal static global::System.Func<object, int> m8;
+        internal static global::System.Action<object, int> m9;
+        internal static global::System.Func<object, bool> m10;
+        internal static global::System.Action<object, bool> m11;
+        internal static global::System.Func<object, float> m12;
+        internal static global::System.Action<object, float> m13;
+        internal static global::System.Func<object, object> m14;
+        internal static global::System.Action<object, object> m15;
+        internal static global::System.Func<object, int> m16;
+        internal static global::System.Action<object> m17;
+        internal static global::System.Action<object> m18;
+        internal static global::System.Func<object> m19;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.field_SelectedIndexProperty");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.field_WrapSelectionProperty");
             m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.field_ViewportFractionProperty");
             m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.field_PageTransitionProperty");
-            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Carousel.get_SelectedIndex");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Carousel.set_SelectedIndex");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Carousel.get_WrapSelection");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Carousel.set_WrapSelection");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Carousel.get_ViewportFraction");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Carousel.set_ViewportFraction");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Carousel.get_PageTransition");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Carousel.set_PageTransition");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Carousel.get_Position");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Carousel.Next`0()");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Carousel.Previous`0()");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.ctor()");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.field_IsSwipeEnabledProperty");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Carousel.get_IsSwipeEnabled");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Carousel.set_IsSwipeEnabled");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Carousel.get_IsSwiping");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Carousel.get_SelectedIndex");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.Carousel.set_SelectedIndex");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Carousel.get_WrapSelection");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.Carousel.set_WrapSelection");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.Carousel.get_ViewportFraction");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.Carousel.set_ViewportFraction");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.Carousel.get_PageTransition");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.Carousel.set_PageTransition");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.Carousel.get_Position");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Carousel.Next`0()");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Carousel.Previous`0()");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Carousel.ctor()");
         }
     }
 }

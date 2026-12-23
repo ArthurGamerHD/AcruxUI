@@ -694,6 +694,11 @@ namespace Acrux.Controls
             foreach (var dialog in _ownedWindows) dialog.OnResourceChanged(key);
         }
 
+        internal override void OnLoadedTreeChanged(bool loaded)
+        {
+            foreach (var dialog in _ownedWindows) dialog.RefreshLoaded();
+        }
+
         /// <summary>Shows the window on its own (Avalonia's Show): the screen it belongs to opens.</summary>
         public void Show()
         {
@@ -723,6 +728,7 @@ namespace Acrux.Controls
             Owner = owner;
             _modal = modal;
             owner._ownedWindows.Add(this);
+            RefreshLoaded();
             if (!modal)
                 owner.RaiseOwned(this);
             owner.Invalidate(UiInvalidation.Measure | UiInvalidation.Render);
@@ -815,6 +821,7 @@ namespace Acrux.Controls
                 var owner = Owner;
                 owner._ownedWindows.Remove(this);
                 Owner = null;
+                RefreshLoaded();
                 _drag = WindowDrag.None;
                 bool wasActive = IsActive;
                 SetActive(false);

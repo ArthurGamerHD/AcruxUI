@@ -57,6 +57,17 @@ namespace Acrux.Core
 
         public static readonly StyledProperty<Acrux.Controls.ContextMenu> ContextMenuProperty =
             StyledProperty.Register<Control, Acrux.Controls.ContextMenu>(nameof(ContextMenu), null, UiInvalidation.None);
+        /// <summary>Control.ContextFlyout: the flyout a secondary click on the control opens (when it has no ContextMenu).</summary>
+        public static readonly StyledProperty<Acrux.Controls.Flyout> ContextFlyoutProperty =
+            StyledProperty.Register<Control, Acrux.Controls.Flyout>(nameof(ContextFlyout), null, UiInvalidation.None);
+        /// <summary>Control.Tag: any value the app wants to keep with the control.</summary>
+        public static readonly StyledProperty<object> TagProperty =
+            StyledProperty.Register<Control, object>(nameof(Tag), null, UiInvalidation.None);
+
+        public static readonly Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> LoadedEvent =
+            Acrux.Interactivity.RoutedEvent.Register<Control, Acrux.Interactivity.RoutedEventArgs>(nameof(Loaded), Acrux.Interactivity.RoutingStrategies.Direct);
+        public static readonly Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> UnloadedEvent =
+            Acrux.Interactivity.RoutedEvent.Register<Control, Acrux.Interactivity.RoutedEventArgs>(nameof(Unloaded), Acrux.Interactivity.RoutingStrategies.Direct);
 
         static Control() { }
 
@@ -249,6 +260,64 @@ namespace Acrux.Core
         {
             get { return GetValue(ContextMenuProperty); }
             set { SetValue(ContextMenuProperty, value); }
+        }
+
+        /// <summary>The flyout a secondary click on the control opens, placed against it (Control.ContextFlyout).</summary>
+        public Acrux.Controls.Flyout ContextFlyout
+        {
+            get { return GetValue(ContextFlyoutProperty); }
+            set { SetValue(ContextFlyoutProperty, value); }
+        }
+
+        /// <summary>Any value the app keeps with the control; the framework never reads it (Control.Tag).</summary>
+        public object Tag
+        {
+            get { return GetValue(TagProperty); }
+            set { SetValue(TagProperty, value); }
+        }
+
+        bool _isLoaded;
+
+        /// <summary>
+        /// Control.IsLoaded: whether the control is in a tree a host draws (attached, through its parents, popup owners
+        /// and window owners, to a root a VisualTree hosts).
+        /// </summary>
+        public bool IsLoaded => _isLoaded;
+
+        /// <summary>
+        /// Control.Loaded: raised when the control joins a tree a host draws. Unlike Avalonia it is raised at once, before
+        /// the next layout pass. Handlers are (sender, e) actions, as SE's script whitelist forbids EventHandler&lt;T&gt;.
+        /// </summary>
+        public event Action<object, Acrux.Interactivity.RoutedEventArgs> Loaded;
+
+        /// <summary>Control.Unloaded: raised when the control leaves the tree a host draws.</summary>
+        public event Action<object, Acrux.Interactivity.RoutedEventArgs> Unloaded;
+
+        /// <summary>Called when the control joins a hosted tree, before <see cref="Loaded"/> is raised.</summary>
+        protected virtual void OnLoaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+        }
+
+        /// <summary>Called when the control leaves the hosted tree, before <see cref="Unloaded"/> is raised.</summary>
+        protected virtual void OnUnloaded(Acrux.Interactivity.RoutedEventArgs e)
+        {
+        }
+
+        internal void SetLoaded(bool loaded)
+        {
+            if (_isLoaded == loaded)
+                return;
+            _isLoaded = loaded;
+            Acrux.Interactivity.RoutedEvent<Acrux.Interactivity.RoutedEventArgs> routed = loaded ? LoadedEvent : UnloadedEvent;
+            var e = new Acrux.Interactivity.RoutedEventArgs(routed, this);
+            if (loaded)
+                OnLoaded(e);
+            else
+                OnUnloaded(e);
+            Action<object, Acrux.Interactivity.RoutedEventArgs> handler = loaded ? Loaded : Unloaded;
+            if (handler != null)
+                handler(this, e);
+            routed.RaiseClassHandlers(this, e);
         }
 
         internal string StyleClass
@@ -756,6 +825,8 @@ namespace Acrux.Core
             _lifetimes.Clear();
             StyledPropertyChanged = null;
             ResourcesChanged = null;
+            Loaded = null;
+            Unloaded = null;
             base.Dispose();
         }
     }

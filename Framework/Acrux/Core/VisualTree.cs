@@ -796,6 +796,12 @@ namespace Acrux.Core
                     contextMenu.Open(current, pointer);
                     return;
                 }
+                Flyout contextFlyout = current.ContextFlyout;
+                if (contextFlyout != null && current.IsEffectivelyEnabled)
+                {
+                    contextFlyout.ShowAt(current);
+                    return;
+                }
             }
         }
 

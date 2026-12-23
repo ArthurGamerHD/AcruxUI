@@ -37,13 +37,67 @@ namespace Acrux.Core
 
         // For overlay roots (popups, dropdowns, dialogs) that have no visual parent: the control that owns them, whose
         // styles and resources they inherit, like popup placement target.
-        internal VisualElement OverlayOwner { get; set; }
+        internal VisualElement OverlayOwner
+        {
+            get { return _overlayOwner; }
+            set
+            {
+                if (ReferenceEquals(_overlayOwner, value))
+                    return;
+                _overlayOwner = value;
+                RefreshLoaded();
+            }
+        }
+        VisualElement _overlayOwner;
 
         // The flyout last shown at this element (Flyout.ShowAt): the tree finds it here while it is open.
         internal Acrux.Controls.Primitives.Popup AttachedFlyout { get; set; }
 
         // The tree this element is the root of, set by VisualTree.
-        internal VisualTree RootTree { get; set; }
+        internal VisualTree RootTree
+        {
+            get { return _rootTree; }
+            set
+            {
+                if (ReferenceEquals(_rootTree, value))
+                    return;
+                _rootTree = value;
+                RefreshLoaded();
+            }
+        }
+        VisualTree _rootTree;
+
+        // Whether a VisualTree hosts this element: through its parents, the owners of the overlays it sits in and the
+        // owners of the windows it sits in.
+        bool ComputeLoaded()
+        {
+            for (VisualElement current = this; current != null;
+                 current = current.Parent ?? current._overlayOwner ?? (current as Acrux.Controls.Window)?.Owner)
+                if (current._rootTree != null)
+                    return true;
+            return false;
+        }
+
+        // Updates IsLoaded here and below, raising Loaded and Unloaded where it changes.
+        internal void RefreshLoaded()
+        {
+            SetLoadedTree(ComputeLoaded());
+        }
+
+        void SetLoadedTree(bool loaded)
+        {
+            if (IsLoaded == loaded && (_logicalChildren.Count == 0 || _logicalChildren[0].IsLoaded == loaded))
+                return;
+            SetLoaded(loaded);
+            for (int i = 0; i < _logicalChildren.Count; i++)
+                _logicalChildren[i].SetLoadedTree(loaded);
+            OnLoadedTreeChanged(loaded);
+        }
+
+        // Elements this one hosts outside its logical children (a window's owned windows).
+        internal virtual void OnLoadedTreeChanged(bool loaded)
+        {
+        }
 
         /// <summary>
         /// InputElement.Focus: gives this element keyboard focus in the tree that hosts it, through popups
@@ -341,6 +395,8 @@ namespace Acrux.Core
             child.AttachAnimationController(_animationController);
             _logicalChildren.Add(child);
             child.OnResourceChanged(null);
+            if (child.IsLoaded != IsLoaded)
+                child.RefreshLoaded();
             Invalidate(UiInvalidation.Measure);
             return child;
         }
@@ -367,6 +423,8 @@ namespace Acrux.Core
                 child.Parent = null;
                 child.SetInheritedDataContext(null);
                 child.OnResourceChanged(null);
+                if (child.IsLoaded)
+                    child.RefreshLoaded();
             }
             Invalidate(UiInvalidation.Measure);
             return true;
@@ -384,6 +442,8 @@ namespace Acrux.Core
                     child.Parent = null;
                     child.SetInheritedDataContext(null);
                     child.OnResourceChanged(null);
+                    if (child.IsLoaded)
+                        child.RefreshLoaded();
                 }
             }
             if (_logicalChildren.Count == 0)

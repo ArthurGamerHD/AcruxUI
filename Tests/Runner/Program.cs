@@ -14,7 +14,7 @@ using IMyTextSurface = Sandbox.ModAPI.Ingame.IMyTextSurface;
 /// Loads the toolkit (Harness.Toolkit.dll) and a client (Harness.Client.dll) as separate assemblies,
 /// connects them only through the published delegate table, then drives a real XAML view.
 /// </summary>
-static class Program
+static partial class Program
 {
     static int _failures;
 
@@ -398,6 +398,7 @@ static class Program
         ComboBoxTemplateChecks();
         GridDefaultPlacementChecks();
         WindowManagerChecks();
+        AvaloniaParityChecks();
 
         Console.WriteLine(_failures == 0 ? "ALL CHECKS PASSED" : _failures + " CHECK(S) FAILED");
         return _failures == 0 ? 0 : 1;

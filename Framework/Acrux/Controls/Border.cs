@@ -164,7 +164,7 @@ namespace Acrux.Controls
 
         protected override bool HitTestSelf(Vector2 point)
         {
-            return Interactive || ContextMenu != null;
+            return Interactive || ContextMenu != null || ContextFlyout != null;
         }
 
         protected override void DrawSelf(RenderContext context)

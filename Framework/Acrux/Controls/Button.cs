@@ -298,7 +298,8 @@ namespace Acrux.Controls
         /// <summary>Click event; SE's script whitelist forbids EventHandler&lt;T&gt;, so handlers are (sender, e) actions.</summary>
         public event Action<object, RoutedEventArgs> Click;
         internal Action SecondaryClicked { get; set; }
-        public object Tag { get; set; }
+        // Declared here before Control.Tag existed: kept, so released clients keep their Button.Tag keys.
+        public new object Tag { get { return base.Tag; } set { base.Tag = value; } }
         internal bool ShowTopSeparator { get; set; }
         public override bool AcceptsKeyboardFocus
         {

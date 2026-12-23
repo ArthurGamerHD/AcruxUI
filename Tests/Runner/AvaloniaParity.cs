@@ -22,6 +22,7 @@ static partial class Program
         ThumbParityChecks();
         GridSplitterParityChecks();
         ExpanderChecks();
+        LabelParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -560,5 +561,20 @@ static partial class Program
         runTo(80);
         slideHost.Arrange(new RectangleF(0, 0, 200, 200));
         Check(!shown(slide) && Math.Abs(slide.Bounds.Height - shut) < .5f, "and hides the content once shut (" + slide.Bounds.Height + ")");
+    }
+
+    // Label: Target.
+    static void LabelParityChecks()
+    {
+        var box = new T.Controls.TextBox { Width = 100 };
+        var label = new T.Controls.Label { Text = "Name", Target = box };
+        var panel = new T.Layout.StackPanel { Width = 200 };
+        panel.AddChild(label);
+        panel.AddChild(box);
+        var host = Host(panel, 200, 100);
+        host.MovePointer(label.Bounds.Center);
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        Check(box.IsFocused, "clicking a Label focuses its Target (" + host.VisualTree.FocusedElement + ")");
     }
 }

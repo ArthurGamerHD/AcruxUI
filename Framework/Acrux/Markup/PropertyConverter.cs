@@ -53,6 +53,8 @@ namespace Acrux.Markup
                 return RelativeScalar.Parse(value);
             if (targetType == typeof(Acrux.Media.BoxShadows))
                 return Acrux.Media.BoxShadows.Parse(value);
+            if (targetType == typeof(Acrux.Core.Input.KeyGesture))
+                return Acrux.Core.Input.KeyGesture.Parse(value);
             if (targetType == typeof(Acrux.Media.DashArray))
                 return Acrux.Media.DashArray.Parse(value);
             if (targetType == typeof(Acrux.Media.BoxShadow))

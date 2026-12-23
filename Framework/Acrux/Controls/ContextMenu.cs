@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using Acrux.Controls.Primitives;
 using Acrux.Core;
+using Acrux.Core.PropertySystem;
+using Acrux.Interactivity;
 using Acrux.Layout;
 using Acrux.Styling;
 using VRageMath;
@@ -40,9 +43,95 @@ namespace Acrux.Controls
 
         public Control PlacementTarget { get; private set; }
 
-        public System.Action Opened { get; set; }
+        public static readonly StyledProperty<PlacementMode> PlacementProperty =
+            StyledProperty.Register<ContextMenu, PlacementMode>(nameof(Placement), PlacementMode.Pointer);
+        public static readonly StyledProperty<PopupAnchor> PlacementAnchorProperty =
+            StyledProperty.Register<ContextMenu, PopupAnchor>(nameof(PlacementAnchor), PopupAnchor.None);
+        public static readonly StyledProperty<PopupGravity> PlacementGravityProperty =
+            StyledProperty.Register<ContextMenu, PopupGravity>(nameof(PlacementGravity), PopupGravity.None);
+        public static readonly StyledProperty<PopupPositionerConstraintAdjustment> PlacementConstraintAdjustmentProperty =
+            StyledProperty.Register<ContextMenu, PopupPositionerConstraintAdjustment>(
+                nameof(PlacementConstraintAdjustment), PopupPositionerConstraintAdjustment.All);
+        public static readonly StyledProperty<RectangleF?> PlacementRectProperty =
+            StyledProperty.Register<ContextMenu, RectangleF?>(nameof(PlacementRect), null);
+        public static readonly StyledProperty<float> HorizontalOffsetProperty =
+            StyledProperty.Register<ContextMenu, float>(nameof(HorizontalOffset), 0f);
+        public static readonly StyledProperty<float> VerticalOffsetProperty =
+            StyledProperty.Register<ContextMenu, float>(nameof(VerticalOffset), 0f);
 
-        public System.Action Closed { get; set; }
+        public static readonly RoutedEvent<RoutedEventArgs> OpenedEvent =
+            RoutedEvent.Register<ContextMenu, RoutedEventArgs>(nameof(Opened), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> ClosedEvent =
+            RoutedEvent.Register<ContextMenu, RoutedEventArgs>(nameof(Closed), RoutingStrategies.Bubble);
+
+        /// <summary>Where the menu opens: at the pointer (the default) or beside its control, as a Popup places.</summary>
+        public PlacementMode Placement
+        {
+            get { return GetValue(PlacementProperty); }
+            set { SetValue(PlacementProperty, value); }
+        }
+
+        public PopupAnchor PlacementAnchor
+        {
+            get { return GetValue(PlacementAnchorProperty); }
+            set { SetValue(PlacementAnchorProperty, value); }
+        }
+
+        public PopupGravity PlacementGravity
+        {
+            get { return GetValue(PlacementGravityProperty); }
+            set { SetValue(PlacementGravityProperty, value); }
+        }
+
+        public PopupPositionerConstraintAdjustment PlacementConstraintAdjustment
+        {
+            get { return GetValue(PlacementConstraintAdjustmentProperty); }
+            set { SetValue(PlacementConstraintAdjustmentProperty, value); }
+        }
+
+        /// <summary>The area to place the menu against, relative to its control (null: the whole control).</summary>
+        public RectangleF? PlacementRect
+        {
+            get { return GetValue(PlacementRectProperty); }
+            set { SetValue(PlacementRectProperty, value); }
+        }
+
+        public float HorizontalOffset
+        {
+            get { return GetValue(HorizontalOffsetProperty); }
+            set { SetValue(HorizontalOffsetProperty, value); }
+        }
+
+        public float VerticalOffset
+        {
+            get { return GetValue(VerticalOffsetProperty); }
+            set { SetValue(VerticalOffsetProperty, value); }
+        }
+
+        public event Action<object, RoutedEventArgs> Opened;
+
+        public event Action<object, RoutedEventArgs> Closed;
+
+        /// <summary>The callback released as Opened.</summary>
+        [LegacyBridge("Opened")]
+        internal Action OpenedCallback { get; set; }
+
+        /// <summary>The callback released as Closed.</summary>
+        [LegacyBridge("Closed")]
+        internal Action ClosedCallback { get; set; }
+
+        void RaiseOpenChanged(bool open)
+        {
+            RoutedEvent<RoutedEventArgs> routed = open ? OpenedEvent : ClosedEvent;
+            var e = new RoutedEventArgs(routed, this);
+            Action<object, RoutedEventArgs> handler = open ? Opened : Closed;
+            if (handler != null)
+                handler(this, e);
+            routed.RaiseClassHandlers(this, e);
+            Action callback = open ? OpenedCallback : ClosedCallback;
+            if (callback != null)
+                callback();
+        }
 
         public void Open(Control control)
         {
@@ -61,10 +150,22 @@ namespace Acrux.Controls
                 OverlayOwner = element;
                 InheritDataContext(element.DataContext);
             }
-            _popup.PlacementRect = new RectangleF(point.X, point.Y, 0f, 0f);
+            PlacementMode placement = Placement;
+            _popup.Placement = placement;
+            _popup.PlacementAnchor = PlacementAnchor;
+            _popup.PlacementGravity = PlacementGravity;
+            _popup.PlacementConstraintAdjustment = PlacementConstraintAdjustment;
+            _popup.HorizontalOffset = HorizontalOffset;
+            _popup.VerticalOffset = VerticalOffset;
+            _popup.PlacementTarget = element;
+            if (placement == PlacementMode.Pointer)
+                _popup.PlacementRect = new RectangleF(point.X, point.Y, 0f, 0f);
+            else if (PlacementRect.HasValue && element != null)
+                _popup.PlacementRect = new RectangleF(element.Bounds.Position + PlacementRect.Value.Position, PlacementRect.Value.Size);
+            else
+                _popup.PlacementRect = null;
             _popup.Open();
-            if (Opened != null)
-                Opened();
+            RaiseOpenChanged(true);
         }
 
         public void Close()
@@ -75,13 +176,13 @@ namespace Acrux.Controls
         internal void Activate(MenuItem item)
         {
             item.Execute();
-            Close();
+            if (!item.StaysOpenOnClick)
+                Close();
         }
 
         void OnPopupClosed()
         {
-            if (Closed != null)
-                Closed();
+            RaiseOpenChanged(false);
         }
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)

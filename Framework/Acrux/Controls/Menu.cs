@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using Acrux.Controls.Shapes;
 using Acrux.Core;
+using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
+using Acrux.Interactivity;
 using Acrux.Core.PropertySystem;
 using Acrux.Layout;
 using Acrux.Rendering;
@@ -10,6 +13,14 @@ using VRageMath;
 
 namespace Acrux.Controls
 {
+    /// <summary>Avalonia's MenuItemToggleType: whether a menu item is a plain command, a check box or a radio button.</summary>
+    public enum MenuItemToggleType
+    {
+        None,
+        CheckBox,
+        Radio
+    }
+
     /// <summary>
     /// Menu: a horizontal bar of top-level <see cref="MenuItem"/>s. Clicking an item with children opens its
     /// submenu; the whole open chain is one light-dismiss overlay, so a click on another top-level item switches menus.
@@ -41,6 +52,28 @@ namespace Acrux.Controls
 
         public IList<MenuItem> Items { get; }
 
+        public static readonly RoutedEvent<RoutedEventArgs> OpenedEvent =
+            RoutedEvent.Register<Menu, RoutedEventArgs>(nameof(Opened), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<RoutedEventArgs> ClosedEvent =
+            RoutedEvent.Register<Menu, RoutedEventArgs>(nameof(Closed), RoutingStrategies.Bubble);
+
+        /// <summary>A submenu opened while none was.</summary>
+        public event Action<object, RoutedEventArgs> Opened;
+        /// <summary>The last open submenu closed.</summary>
+        public event Action<object, RoutedEventArgs> Closed;
+
+        void RaiseOpenChanged(bool wasOpen)
+        {
+            if (wasOpen == IsOpen)
+                return;
+            RoutedEvent<RoutedEventArgs> routed = IsOpen ? OpenedEvent : ClosedEvent;
+            var e = new RoutedEventArgs(routed, this);
+            Action<object, RoutedEventArgs> handler = IsOpen ? Opened : Closed;
+            if (handler != null)
+                handler(this, e);
+            routed.RaiseClassHandlers(this, e);
+        }
+
         internal IReadOnlyList<MenuItem> OpenPath => _openPath;
 
         public bool IsOpen => _openPath.Count > 0;
@@ -53,6 +86,7 @@ namespace Acrux.Controls
                 _openPath[i].IsSubMenuOpen = false;
             _openPath.Clear();
             Invalidate(UiInvalidation.Render);
+            RaiseOpenChanged(true);
         }
 
         internal void Activate(MenuItem item)
@@ -63,10 +97,18 @@ namespace Acrux.Controls
                 return;
             }
             item.Execute();
-            Close();
+            if (!item.StaysOpenOnClick)
+                Close();
         }
 
         void Toggle(MenuItem item)
+        {
+            bool wasOpen = IsOpen;
+            ToggleCore(item);
+            RaiseOpenChanged(wasOpen);
+        }
+
+        void ToggleCore(MenuItem item)
         {
             int level = item.Level;
             bool wasOpen = level < _openPath.Count && ReferenceEquals(_openPath[level], item);
@@ -311,12 +353,41 @@ namespace Acrux.Controls
             StyledProperty.Register<MenuItem, object>(nameof(Icon), null, UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsSubMenuOpenProperty =
             StyledProperty.Register<MenuItem, bool>(nameof(IsSubMenuOpen), false, UiInvalidation.Render);
+        public static readonly StyledProperty<IDataTemplate> HeaderTemplateProperty =
+            StyledProperty.Register<MenuItem, IDataTemplate>(nameof(HeaderTemplate), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<MenuItemToggleType> ToggleTypeProperty =
+            StyledProperty.Register<MenuItem, MenuItemToggleType>(nameof(ToggleType), MenuItemToggleType.None, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> IsCheckedProperty =
+            StyledProperty.Register<MenuItem, bool>(nameof(IsChecked), false, UiInvalidation.Render);
+        public static readonly StyledProperty<string> GroupNameProperty =
+            StyledProperty.Register<MenuItem, string>(nameof(GroupName), null);
+        public static readonly StyledProperty<KeyGesture> InputGestureProperty =
+            StyledProperty.Register<MenuItem, KeyGesture>(nameof(InputGesture), null, UiInvalidation.Measure);
+        public static readonly StyledProperty<bool> StaysOpenOnClickProperty =
+            StyledProperty.Register<MenuItem, bool>(nameof(StaysOpenOnClick), false);
+
+        public static readonly RoutedEvent<RoutedEventArgs> SubmenuOpenedEvent =
+            RoutedEvent.Register<MenuItem, RoutedEventArgs>(nameof(SubmenuOpened), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerEventArgs> PointerEnteredItemEvent =
+            RoutedEvent.Register<MenuItem, PointerEventArgs>(nameof(PointerEnteredItem), RoutingStrategies.Bubble);
+        public static readonly RoutedEvent<PointerEventArgs> PointerExitedItemEvent =
+            RoutedEvent.Register<MenuItem, PointerEventArgs>(nameof(PointerExitedItem), RoutingStrategies.Bubble);
+
+        /// <summary>This item's submenu opened; bubbles through the items above it.</summary>
+        public event Action<object, RoutedEventArgs> SubmenuOpened;
+        /// <summary>The pointer entered this item; bubbles through the items above it.</summary>
+        public event Action<object, PointerEventArgs> PointerEnteredItem;
+        /// <summary>The pointer left this item; bubbles through the items above it.</summary>
+        public event Action<object, PointerEventArgs> PointerExitedItem;
 
         readonly Border _subMenu;
         readonly StackPanel _subMenuItems;
         readonly Grid _row;
         readonly Border _iconHost;
         readonly TextBlock _headerText;
+        readonly TextBlock _gestureText;
+        readonly Path _checkGlyph;
+        readonly Border _radioGlyph;
         readonly Border _arrow;
         VisualElement _headerVisual;
         VisualElement _iconVisual;
@@ -334,6 +405,22 @@ namespace Acrux.Controls
 
             _iconHost = new Border { StyleClass = "menu-icon-host", IsVisible = false };
             _headerText = new TextBlock { StyleClass = "menu-header", VerticalAlignment = VerticalAlignment.Center };
+            _gestureText = new TextBlock { StyleClass = "menu-gesture", VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+            _checkGlyph = new Path
+            {
+                StyleClass = "menu-check",
+                Data = Acrux.Media.Geometry.Parse("M1 6 L5 10 L11 2"),
+                StrokeLineCap = PenLineCap.Round,
+                StrokeJoin = PenLineJoin.Round,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            _radioGlyph = new Border
+            {
+                StyleClass = "menu-radio",
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
             _arrow = new Border
             {
                 StyleClass = "menu-arrow",
@@ -341,10 +428,13 @@ namespace Acrux.Controls
                 OpacityMask = new ImageBrush("RightArrow") { Stretch = Stretch.Uniform }
             };
             _row = new Grid();
-            _row.SetColumnDefinitions(GridLength.Auto, new GridLength(1, GridUnitType.Star), GridLength.Auto);
+            _row.SetColumnDefinitions(GridLength.Auto, new GridLength(1, GridUnitType.Star), GridLength.Auto, GridLength.Auto);
             _row.Set(_iconHost, 0, 0);
             _row.Set(_headerText, 1, 0);
-            _row.Set(_arrow, 2, 0);
+            _row.Set(_gestureText, 2, 0);
+            _row.Set(_arrow, 3, 0);
+            PointerEntered += (sender, e) => BubbleItemEvent(PointerEnteredItemEvent, e, (item, args) => Invoke(item.PointerEnteredItem, item, args));
+            PointerExited += (sender, e) => BubbleItemEvent(PointerExitedItemEvent, e, (item, args) => Invoke(item.PointerExitedItem, item, args));
             Content = _row;
             HorizontalContentAlignment = HorizontalAlignment.Stretch;
         }
@@ -368,6 +458,48 @@ namespace Acrux.Controls
         }
 
         public IList<MenuItem> Items { get; }
+
+        /// <summary>Builds the header from a non-visual Header value (else it shows as text).</summary>
+        public IDataTemplate HeaderTemplate
+        {
+            get { return GetValue(HeaderTemplateProperty); }
+            set { SetValue(HeaderTemplateProperty, value); }
+        }
+
+        /// <summary>A plain command, a check box (a click toggles IsChecked) or a radio button (a click checks it and
+        /// unchecks the others of its group).</summary>
+        public MenuItemToggleType ToggleType
+        {
+            get { return GetValue(ToggleTypeProperty); }
+            set { SetValue(ToggleTypeProperty, value); }
+        }
+
+        public bool IsChecked
+        {
+            get { return GetValue(IsCheckedProperty); }
+            set { SetValue(IsCheckedProperty, value); }
+        }
+
+        /// <summary>The radio group: items of the same menu with this name; without one, the item's siblings.</summary>
+        public string GroupName
+        {
+            get { return GetValue(GroupNameProperty); }
+            set { SetValue(GroupNameProperty, value); }
+        }
+
+        /// <summary>The shortcut shown beside the header (shown only: it does not run the command).</summary>
+        public KeyGesture InputGesture
+        {
+            get { return GetValue(InputGestureProperty); }
+            set { SetValue(InputGestureProperty, value); }
+        }
+
+        /// <summary>Whether a click leaves the menu open (for check boxes toggled in a row, say).</summary>
+        public bool StaysOpenOnClick
+        {
+            get { return GetValue(StaysOpenOnClickProperty); }
+            set { SetValue(StaysOpenOnClickProperty, value); }
+        }
 
         public bool HasSubMenu => Items.Count > 0;
 
@@ -404,7 +536,82 @@ namespace Acrux.Controls
 
         internal void Execute()
         {
+            ApplyToggle();
             base.OnClick();
+        }
+
+        // A check box flips; a radio button checks itself and unchecks the rest of its group.
+        void ApplyToggle()
+        {
+            if (ToggleType == MenuItemToggleType.CheckBox)
+                IsChecked = !IsChecked;
+            else if (ToggleType == MenuItemToggleType.Radio)
+            {
+                foreach (MenuItem other in RadioGroup())
+                {
+                    if (!ReferenceEquals(other, this) && other.ToggleType == MenuItemToggleType.Radio)
+                        other.IsChecked = false;
+                }
+                IsChecked = true;
+            }
+        }
+
+        IEnumerable<MenuItem> RadioGroup()
+        {
+            string group = GroupName;
+            if (string.IsNullOrEmpty(group))
+            {
+                IList<MenuItem> siblings = Siblings();
+                if (siblings != null)
+                    foreach (MenuItem sibling in siblings)
+                        if (string.IsNullOrEmpty(sibling.GroupName))
+                            yield return sibling;
+                yield break;
+            }
+            IList<MenuItem> roots = RootItems();
+            if (roots == null)
+                yield break;
+            var pending = new Stack<MenuItem>(roots);
+            while (pending.Count > 0)
+            {
+                MenuItem item = pending.Pop();
+                if (item.GroupName == group)
+                    yield return item;
+                foreach (MenuItem child in item.Items)
+                    pending.Push(child);
+            }
+        }
+
+        IList<MenuItem> Siblings()
+        {
+            if (ParentItem != null)
+                return ParentItem.Items;
+            return RootItems();
+        }
+
+        IList<MenuItem> RootItems()
+        {
+            Menu menu = OwnerMenu;
+            if (menu != null)
+                return menu.Items;
+            ContextMenu contextMenu = OwnerContextMenu;
+            return contextMenu != null ? contextMenu.Items : null;
+        }
+
+        void BubbleItemEvent(RoutedEvent<PointerEventArgs> routed, PointerEventArgs source, Action<MenuItem, PointerEventArgs> raise)
+        {
+            var e = new PointerEventArgs(routed, this);
+            for (MenuItem item = this; item != null && !e.Handled; item = item.ParentItem)
+            {
+                raise(item, e);
+                routed.RaiseClassHandlers(item, e);
+            }
+        }
+
+        static void Invoke<TArgs>(Action<object, TArgs> handler, object sender, TArgs e) where TArgs : RoutedEventArgs
+        {
+            if (handler != null && !e.Handled)
+                handler(sender, e);
         }
 
         internal ContextMenu OwnerContextMenu
@@ -442,17 +649,37 @@ namespace Acrux.Controls
             {
                 _overlayCounted = IsSubMenuOpen;
                 VisualTree.OverlayOpenChanged(_overlayCounted);
+                if (IsSubMenuOpen)
+                {
+                    var e = new RoutedEventArgs(SubmenuOpenedEvent, this);
+                    for (MenuItem item = this; item != null && !e.Handled; item = item.ParentItem)
+                    {
+                        Invoke(item.SubmenuOpened, item, e);
+                        SubmenuOpenedEvent.RaiseClassHandlers(item, e);
+                    }
+                }
             }
-            if (property == HeaderProperty)
+            if (property == HeaderProperty || property == HeaderTemplateProperty)
                 UpdateHeader();
-            else if (property == IconProperty)
+            else if (property == IconProperty || property == ToggleTypeProperty || property == IsCheckedProperty)
                 UpdateIcon();
+            else if (property == InputGestureProperty)
+            {
+                KeyGesture gesture = InputGesture;
+                _gestureText.Text = gesture == null ? string.Empty : gesture.ToString();
+                _gestureText.IsVisible = gesture != null;
+            }
+            if (property == IsCheckedProperty || property == ToggleTypeProperty)
+                UpdatePseudoClasses();
         }
 
         protected override void UpdatePseudoClasses()
         {
             base.UpdatePseudoClasses();
             PseudoClasses.Set(PseudoClassNames.Open, IsSubMenuOpen);
+            PseudoClasses.Set(PseudoClassNames.Checked, IsChecked);
+            PseudoClasses.Set(":toggle", ToggleType == MenuItemToggleType.CheckBox);
+            PseudoClasses.Set(":radio", ToggleType == MenuItemToggleType.Radio);
             UpdateArrow();
         }
 
@@ -460,6 +687,9 @@ namespace Acrux.Controls
         {
             object header = Header;
             var visual = header as VisualElement;
+            IDataTemplate template = HeaderTemplate;
+            if (visual == null && header != null && template != null)
+                visual = template.Build(header);
             if (_headerVisual != null && !ReferenceEquals(_headerVisual, visual))
                 _row.RemoveChild(_headerVisual);
             _headerVisual = visual;
@@ -485,6 +715,13 @@ namespace Acrux.Controls
                     StyleClass = "menu-icon",
                     OpacityMask = new ImageBrush(texture) { Stretch = Stretch.Uniform }
                 };
+            // Without an icon, a check box or radio item shows its mark there (the space stays when unchecked).
+            if (visual == null && ToggleType != MenuItemToggleType.None)
+            {
+                visual = ToggleType == MenuItemToggleType.CheckBox ? (VisualElement)_checkGlyph : _radioGlyph;
+                _checkGlyph.IsVisible = IsChecked;
+                _radioGlyph.IsVisible = IsChecked;
+            }
             _iconVisual = visual;
             _iconHost.Child = visual;
             _iconHost.IsVisible = visual != null;

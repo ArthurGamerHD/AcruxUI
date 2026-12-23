@@ -142,6 +142,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core\LegacyBridgeAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\DashArray.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\SelectionChangedEventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Input\KeyGesture.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rendering\StrokeRasterizer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Invalidation\UiInvalidation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\PropertySystem\PropertyStore.cs" />

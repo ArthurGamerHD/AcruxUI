@@ -48,6 +48,24 @@
   <Style Selector="MenuItem Border.menu-icon">
     <Setter Property="Background" Value="{DynamicResource fontColor}" />
   </Style>
+  <Style Selector="MenuItem Path.menu-check">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="Stroke" Value="{DynamicResource fontColor}" />
+  </Style>
+  <Style Selector="MenuItem Border.menu-radio">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Height" Value="8" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource fontColor}" />
+  </Style>
+  <Style Selector="MenuItem TextBlock.menu-gesture">
+    <Setter Property="FontFamily" Value="{DynamicResource textFont}" />
+    <Setter Property="Foreground" Value="{DynamicResource disabledColor}" />
+    <Setter Property="FontSize" Value="0.58" />
+    <Setter Property="Margin" Value="16 0 0 0" />
+  </Style>
   <Style Selector="MenuItem Border.menu-arrow">
     <Setter Property="Width" Value="10" />
     <Setter Property="Height" Value="10" />

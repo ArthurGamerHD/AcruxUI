@@ -29,6 +29,7 @@ static partial class Program
         PointerEventChecks();
         ShapeParityChecks();
         ListBoxParityChecks();
+        MenuParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -803,6 +804,91 @@ static partial class Program
         combo.SelectedIndex = -1;
         Check(comboLog == (initial == null ? "+y- +-y " : "+y-" + initial + " +-y "),
             "ComboBox raises SelectionChanged for each change (" + comboLog + ", started at " + (initial ?? "none") + ")");
+    }
+
+    static void Click(T.Lcd.LcdGuiHost host, T.Core.VisualElement element)
+    {
+        host.Draw(new List<MySprite>());
+        host.MovePointer(element.Bounds.Center);
+        host.SetPrimaryButton(true);
+        host.SetPrimaryButton(false);
+        host.Draw(new List<MySprite>());
+    }
+
+    static void MenuParityChecks()
+    {
+        var log = new List<string>();
+        var menu = new T.Controls.Menu();
+        var file = new T.Controls.MenuItem { Header = "File" };
+        var wrap = new T.Controls.MenuItem { Header = "Wrap", ToggleType = T.Controls.MenuItemToggleType.CheckBox, StaysOpenOnClick = true };
+        var small = new T.Controls.MenuItem { Header = "Small", ToggleType = T.Controls.MenuItemToggleType.Radio, IsChecked = true };
+        var large = new T.Controls.MenuItem { Header = "Large", ToggleType = T.Controls.MenuItemToggleType.Radio };
+        var save = new T.Controls.MenuItem { Header = "Save", InputGesture = T.Core.Input.KeyGesture.Parse("ctrl+shift+s") };
+        var templated = new T.Controls.MenuItem
+        {
+            Header = 42,
+            HeaderTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "#" + value })
+        };
+        foreach (var item in new[] { wrap, small, large, save, templated })
+            file.Items.Add(item);
+        menu.Items.Add(file);
+        menu.Opened += (sender, e) => log.Add("opened");
+        menu.Closed += (sender, e) => log.Add("closed");
+        file.SubmenuOpened += (sender, e) => log.Add("submenu " + ((T.Controls.MenuItem)e.Source).Header);
+        wrap.PointerEnteredItem += (sender, e) => log.Add("entered wrap");
+        file.PointerEnteredItem += (sender, e) => log.Add("entered under file");
+        var menuPanel = new T.Layout.StackPanel();
+        menuPanel.AddChild(menu);
+        var host = Host(menuPanel, 300, 300);
+
+        Click(host, file);
+        Check(file.IsSubMenuOpen && log.Where(l => !l.StartsWith("entered")).SequenceEqual(new[] { "submenu File", "opened" }),
+            "opening a submenu raises SubmenuOpened and the menu's Opened (" + string.Join(" | ", log) + ")");
+        log.Clear();
+        Click(host, wrap);
+        Check(wrap.IsChecked && menu.IsOpen && log.Contains("entered wrap") && log.Contains("entered under file") && !log.Contains("closed"),
+            "a check box item toggles; StaysOpenOnClick keeps the menu open; PointerEnteredItem bubbles (" + string.Join(" | ", log) + ")");
+        Click(host, large);
+        Check(large.IsChecked && !small.IsChecked && !menu.IsOpen && log.Contains("closed"),
+            "a radio item checks itself, unchecks its sibling and closes the menu (" + string.Join(" | ", log) + ")");
+        Check(save.InputGesture.ToString() == "Ctrl+Shift+S" && save.InputGesture.Matches(T.Core.Input.Key.S,
+                  T.Core.Input.KeyModifiers.Control | T.Core.Input.KeyModifiers.Shift),
+            "KeyGesture parses and prints \"Ctrl+Shift+S\" (" + save.InputGesture + ")");
+        bool templatedText = false, gestureText = false;
+        Action<T.Core.VisualElement> scan = null;
+        scan = element =>
+        {
+            var text = element as T.Controls.TextBlock;
+            if (text != null && text.Text == "#42") templatedText = true;
+            if (text != null && text.Text == "Ctrl+Shift+S" && text.IsVisible) gestureText = true;
+            foreach (var child in element.VisualChildren) scan(child);
+        };
+        scan(templated);
+        scan(save);
+        Check(templatedText && gestureText, "HeaderTemplate builds the header; the gesture shows beside it");
+
+        var target = new T.Controls.Button { Content = "target", Height = 30, Width = 100 };
+        var context = new T.Controls.ContextMenu { Placement = T.Controls.Primitives.PlacementMode.Bottom };
+        var stay = new T.Controls.MenuItem { Header = "Stay", StaysOpenOnClick = true };
+        context.Items.Add(stay);
+        context.Items.Add(new T.Controls.MenuItem { Header = "Go" });
+        target.ContextMenu = context;
+        string contextLog = "";
+        context.Opened += (sender, e) => contextLog += "opened ";
+        context.Closed += (sender, e) => contextLog += "closed ";
+        var targetPanel = new T.Layout.StackPanel();
+        targetPanel.AddChild(target);
+        var contextHost = Host(targetPanel, 300, 300);
+        contextHost.MovePointer(target.Bounds.Position + new Vector2(80, 5));
+        contextHost.ClickSecondary();
+        contextHost.Draw(new List<MySprite>());
+        Check(context.IsOpen && contextLog == "opened " && stay.Bounds.Y >= target.Bounds.Bottom - 1f &&
+              Math.Abs(stay.Bounds.Center.X - target.Bounds.Center.X) < 15f,
+            "ContextMenu Placement Bottom centers it under its control, not at the pointer; Opened is an event (" + stay.Bounds + " / " + target.Bounds + ")");
+        Click(contextHost, stay);
+        Check(context.IsOpen, "StaysOpenOnClick keeps a context menu open");
+        context.Close();
+        Check(contextLog == "opened closed ", "ContextMenu raises Closed (" + contextLog + ")");
     }
 
     static void PointerEventChecks()

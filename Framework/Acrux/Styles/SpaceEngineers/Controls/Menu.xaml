@@ -50,6 +50,24 @@
   <Style Selector="MenuItem Border.menu-icon">
     <Setter Property="Background" Value="#dcf4fc" />
   </Style>
+  <Style Selector="MenuItem Path.menu-check">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="Stroke" Value="#dcf4fc" />
+  </Style>
+  <Style Selector="MenuItem Border.menu-radio">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Height" Value="8" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="#dcf4fc" />
+  </Style>
+  <Style Selector="MenuItem TextBlock.menu-gesture">
+    <Setter Property="FontFamily" Value="Blue" />
+    <Setter Property="Foreground" Value="#9ba8b4" />
+    <Setter Property="FontSize" Value="0.7" />
+    <Setter Property="Margin" Value="16 0 0 0" />
+  </Style>
   <Style Selector="MenuItem Border.menu-arrow">
     <Setter Property="Width" Value="10" />
     <Setter Property="Height" Value="10" />

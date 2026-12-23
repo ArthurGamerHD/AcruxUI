@@ -270,6 +270,13 @@ namespace Acrux.Controls
             Invalidate(UiInvalidation.Measure);
         }
 
+        // A tab's Content or ContentTemplate changed: the shown page follows if it is the selected tab's.
+        internal void TabContentChanged(TabItem tab)
+        {
+            if (tab.IsSelected)
+                SynchronizeSelection();
+        }
+
         internal void Select(TabItem tab)
         {
             for (int i = 0; i < ItemCount; i++)
@@ -335,8 +342,11 @@ namespace Acrux.Controls
                     tab.IsSelected = i == selected;
             }
 
-            object content = selected >= 0 && selected < ItemCount ? GetItemAt(selected) : null;
-            IDataTemplate template = ContentTemplate;
+            TabItem selectedTab = selected >= 0 && selected < ItemCount ? GetContainerAt(selected) as TabItem : null;
+            object content = selectedTab != null ? selectedTab.Content
+                : selected >= 0 && selected < ItemCount ? GetItemAt(selected) : null;
+            // The tab's own ContentTemplate comes first, as Avalonia's SelectedContentTemplate.
+            IDataTemplate template = (selectedTab != null ? selectedTab.ContentTemplate : null) ?? ContentTemplate;
             if (ReferenceEquals(content, _selectedContent) && ReferenceEquals(template, _appliedContentTemplate) &&
                 (content == null) == (_contentHost.Content == null))
                 return;
@@ -611,6 +621,33 @@ namespace Acrux.Controls
             StyledProperty.Register<TabItem, object>(nameof(Icon), null, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> IconTemplateProperty =
             StyledProperty.Register<TabItem, IDataTemplate>(nameof(IconTemplate), null, UiInvalidation.Measure);
+        /// <summary>ContentControl.ContentTemplate: builds this tab's page, before the TabControl's ContentTemplate.</summary>
+        public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
+            StyledProperty.Register<TabItem, IDataTemplate>(nameof(ContentTemplate), null, UiInvalidation.None);
+        /// <summary>Where the header sits across the tab (Stretch: the theme's layout).</summary>
+        public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
+            StyledProperty.Register<TabItem, HorizontalAlignment>(nameof(HorizontalContentAlignment), HorizontalAlignment.Stretch, UiInvalidation.Arrange);
+        /// <summary>Where the header sits down the tab (Stretch: the theme's layout).</summary>
+        public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
+            StyledProperty.Register<TabItem, VerticalAlignment>(nameof(VerticalContentAlignment), VerticalAlignment.Stretch, UiInvalidation.Arrange);
+
+        public IDataTemplate ContentTemplate
+        {
+            get { return GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public HorizontalAlignment HorizontalContentAlignment
+        {
+            get { return GetValue(HorizontalContentAlignmentProperty); }
+            set { SetValue(HorizontalContentAlignmentProperty, value); }
+        }
+
+        public VerticalAlignment VerticalContentAlignment
+        {
+            get { return GetValue(VerticalContentAlignmentProperty); }
+            set { SetValue(VerticalContentAlignmentProperty, value); }
+        }
 
         object _header;
         VisualElement _headerVisual;
@@ -702,7 +739,21 @@ namespace Acrux.Controls
             _iconPresenter.Visible = Icon != null;
         }
 
-        public object Content { get; set; }
+        object _content;
+
+        /// <summary>The tab's page: its item by default; shown (through ContentTemplate) while the tab is selected.</summary>
+        public object Content
+        {
+            get { return _content; }
+            set
+            {
+                if (ReferenceEquals(_content, value))
+                    return;
+                _content = value;
+                if (Owner != null)
+                    Owner.TabContentChanged(this);
+            }
+        }
 
         public bool IsSelected
         {
@@ -786,6 +837,8 @@ namespace Acrux.Controls
                 ApplyHeader();
             else if (property == IconProperty || property == IconTemplateProperty)
                 ApplyIcon();
+            else if (property == ContentTemplateProperty && Owner != null)
+                Owner.TabContentChanged(this);
         }
 
         void ApplyFontSize()
@@ -801,9 +854,12 @@ namespace Acrux.Controls
             if (_headerVisual != null && ReferenceEquals(_headerVisual.Parent, this))
             {
                 Vector4 padding = Padding;
-                _headerVisual.ArrangeInSlot(new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
-                    Math.Max(0f, bounds.Width - padding.X - padding.Z),
-                    Math.Max(0f, bounds.Height - padding.Y - padding.W)));
+                if (HorizontalContentAlignment != HorizontalAlignment.Stretch || VerticalContentAlignment != VerticalAlignment.Stretch)
+                    ContentSlot.ArrangeAligned(_headerVisual, bounds, padding, HorizontalContentAlignment, VerticalContentAlignment);
+                else
+                    _headerVisual.ArrangeInSlot(new RectangleF(bounds.X + padding.X, bounds.Y + padding.Y,
+                        Math.Max(0f, bounds.Width - padding.X - padding.Z),
+                        Math.Max(0f, bounds.Height - padding.Y - padding.W)));
             }
         }
 

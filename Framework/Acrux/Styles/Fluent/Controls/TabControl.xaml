@@ -15,7 +15,9 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}">
-          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="6"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
             <ContentPresenter Name="PART_IconPresenter" VerticalAlignment="Center" />
             <ContentPresenter Name="PART_ContentPresenter" VerticalAlignment="Center" />
           </StackPanel>

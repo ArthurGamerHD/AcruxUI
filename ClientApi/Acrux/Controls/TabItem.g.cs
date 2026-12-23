@@ -15,18 +15,24 @@ namespace Acrux.Controls
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> HeaderTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m8());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> IconProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m9());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> IconTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m10());
-        public global::Acrux.Controls.Dock TabStripPlacement { get { return (global::Acrux.Controls.Dock)(__UiBridge_Acrux_Controls_TabItem.m11(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m12(Native, (int)(value)); } }
-        public global::Acrux.Styling.IDataTemplate HeaderTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabItem.m13(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m14(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public object Icon { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m15(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m16(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public global::Acrux.Styling.IDataTemplate IconTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabItem.m17(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m18(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        public object Header { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m19(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m20(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m21(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m22(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public bool IsSelected { get { return __UiBridge_Acrux_Controls_TabItem.m23(Native); } set { __UiBridge_Acrux_Controls_TabItem.m24(Native, value); } }
-        internal global::Acrux.Controls.TabControl Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.TabControl>(__UiBridge_Acrux_Controls_TabItem.m25(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m26(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
-        internal void SetGeneratedHeader(global::Acrux.Core.VisualElement @visual, bool @isText)  { __UiBridge_Acrux_Controls_TabItem.m27(Native, global::Acrux.Toolkit.Ui.Native(@visual), @isText); }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate> ContentTemplateProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Styling.IDataTemplate>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m11());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment> HorizontalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.HorizontalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m12());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment> VerticalContentAlignmentProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::Acrux.Core.VerticalAlignment>.Lazy(() => __UiBridge_Acrux_Controls_TabItem.m13());
+        public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabItem.m14(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m15(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public global::Acrux.Core.HorizontalAlignment HorizontalContentAlignment { get { return (global::Acrux.Core.HorizontalAlignment)(__UiBridge_Acrux_Controls_TabItem.m16(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m17(Native, (int)(value)); } }
+        public global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_TabItem.m18(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m19(Native, (int)(value)); } }
+        public global::Acrux.Controls.Dock TabStripPlacement { get { return (global::Acrux.Controls.Dock)(__UiBridge_Acrux_Controls_TabItem.m20(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m21(Native, (int)(value)); } }
+        public global::Acrux.Styling.IDataTemplate HeaderTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabItem.m22(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m23(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public object Icon { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m24(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m25(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public global::Acrux.Styling.IDataTemplate IconTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabItem.m26(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m27(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
+        public object Header { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m28(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m29(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object Content { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabItem.m30(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m31(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public bool IsSelected { get { return __UiBridge_Acrux_Controls_TabItem.m32(Native); } set { __UiBridge_Acrux_Controls_TabItem.m33(Native, value); } }
+        internal global::Acrux.Controls.TabControl Owner { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.TabControl>(__UiBridge_Acrux_Controls_TabItem.m34(Native)); } set { __UiBridge_Acrux_Controls_TabItem.m35(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        internal void SetGeneratedHeader(global::Acrux.Core.VisualElement @visual, bool @isText)  { __UiBridge_Acrux_Controls_TabItem.m36(Native, global::Acrux.Toolkit.Ui.Native(@visual), @isText); }
         public TabItem() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(GetType() == typeof(global::Acrux.Controls.TabItem) ? __UiBridge_Acrux_Controls_TabItem.m28() : __UiBridge_Acrux_Controls_TabItem.m29(this));
+            __AttachNative(GetType() == typeof(global::Acrux.Controls.TabItem) ? __UiBridge_Acrux_Controls_TabItem.m37() : __UiBridge_Acrux_Controls_TabItem.m38(this));
         }
     }
     internal static class __UiBridge_Acrux_Controls_TabItem
@@ -42,25 +48,34 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m8;
         internal static global::System.Func<object> m9;
         internal static global::System.Func<object> m10;
-        internal static global::System.Func<object, int> m11;
-        internal static global::System.Action<object, int> m12;
-        internal static global::System.Func<object, object> m13;
-        internal static global::System.Action<object, object> m14;
-        internal static global::System.Func<object, object> m15;
-        internal static global::System.Action<object, object> m16;
-        internal static global::System.Func<object, object> m17;
-        internal static global::System.Action<object, object> m18;
-        internal static global::System.Func<object, object> m19;
-        internal static global::System.Action<object, object> m20;
-        internal static global::System.Func<object, object> m21;
-        internal static global::System.Action<object, object> m22;
-        internal static global::System.Func<object, bool> m23;
-        internal static global::System.Action<object, bool> m24;
-        internal static global::System.Func<object, object> m25;
-        internal static global::System.Action<object, object> m26;
-        internal static global::System.Action<object, object, bool> m27;
-        internal static global::System.Func<object> m28;
-        internal static global::System.Func<object, object> m29;
+        internal static global::System.Func<object> m11;
+        internal static global::System.Func<object> m12;
+        internal static global::System.Func<object> m13;
+        internal static global::System.Func<object, object> m14;
+        internal static global::System.Action<object, object> m15;
+        internal static global::System.Func<object, int> m16;
+        internal static global::System.Action<object, int> m17;
+        internal static global::System.Func<object, int> m18;
+        internal static global::System.Action<object, int> m19;
+        internal static global::System.Func<object, int> m20;
+        internal static global::System.Action<object, int> m21;
+        internal static global::System.Func<object, object> m22;
+        internal static global::System.Action<object, object> m23;
+        internal static global::System.Func<object, object> m24;
+        internal static global::System.Action<object, object> m25;
+        internal static global::System.Func<object, object> m26;
+        internal static global::System.Action<object, object> m27;
+        internal static global::System.Func<object, object> m28;
+        internal static global::System.Action<object, object> m29;
+        internal static global::System.Func<object, object> m30;
+        internal static global::System.Action<object, object> m31;
+        internal static global::System.Func<object, bool> m32;
+        internal static global::System.Action<object, bool> m33;
+        internal static global::System.Func<object, object> m34;
+        internal static global::System.Action<object, object> m35;
+        internal static global::System.Action<object, object, bool> m36;
+        internal static global::System.Func<object> m37;
+        internal static global::System.Func<object, object> m38;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_IsSelectedProperty");
@@ -74,25 +89,34 @@ namespace Acrux.Controls
             m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_HeaderTemplateProperty");
             m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_IconProperty");
             m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_IconTemplateProperty");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TabItem.get_TabStripPlacement");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabItem.set_TabStripPlacement");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_HeaderTemplate");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_HeaderTemplate");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Icon");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Icon");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_IconTemplate");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_IconTemplate");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Header");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Header");
-            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Content");
-            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Content");
-            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TabItem.get_IsSelected");
-            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TabItem.set_IsSelected");
-            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Owner");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Owner");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.TabItem.SetGeneratedHeader`0(object,bool)");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.ctor()");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.ctor()#remote");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_ContentTemplateProperty");
+            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_HorizontalContentAlignmentProperty");
+            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.field_VerticalContentAlignmentProperty");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_ContentTemplate");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_ContentTemplate");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TabItem.get_HorizontalContentAlignment");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabItem.set_HorizontalContentAlignment");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TabItem.get_VerticalContentAlignment");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabItem.set_VerticalContentAlignment");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TabItem.get_TabStripPlacement");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabItem.set_TabStripPlacement");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_HeaderTemplate");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_HeaderTemplate");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Icon");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Icon");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_IconTemplate");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_IconTemplate");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Header");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Header");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Content");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Content");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TabItem.get_IsSelected");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TabItem.set_IsSelected");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.get_Owner");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabItem.set_Owner");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.TabItem.SetGeneratedHeader`0(object,bool)");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabItem.ctor()");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabItem.ctor()#remote");
         }
     }
 }

@@ -49,6 +49,7 @@ static partial class Program
         UserControlContentChecks();
         ToolTipContentChecks();
         ItemAndScrollContentChecks();
+        TabItemContentChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -633,6 +634,29 @@ static partial class Program
             "ScrollViewer.Content is its child, centered by the content alignments (" + inner.Bounds + ")");
         var text = new T.Layout.ScrollViewer { Content = "words" };
         Check(Frame(text).Any(sp => sp.Data == "words"), "a ScrollViewer shows a text Content");
+    }
+
+    // TabItem: ContentTemplate (before the TabControl's), Content, header alignment.
+    static void TabItemContentChecks()
+    {
+        var tabs = new T.Controls.TabControl { ItemsSource = new List<object> { "a", "b" },
+            ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "page " + value }) };
+        var host = Host(tabs, 200, 100);
+        var first = (T.Controls.TabItem)tabs.GetContainerAt(0);
+        first.ContentTemplate = new T.Styling.DataTemplate(value => new T.Controls.TextBlock { Text = "own " + value });
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "own a") && !sprites.Any(sp => sp.Data == "page a"),
+            "a TabItem's ContentTemplate builds its page before the TabControl's");
+        first.Content = "changed";
+        sprites.Clear();
+        host.Draw(sprites);
+        Check(sprites.Any(sp => sp.Data == "own changed"), "setting the selected TabItem's Content shows it");
+
+        var tab = new T.Controls.TabItem { Header = "hd", Width = 100, Height = 30, HorizontalContentAlignment = T.Core.HorizontalAlignment.Right };
+        sprites = Frame(tab);
+        MySprite header = sprites.FirstOrDefault(sp => sp.Data == "hd");
+        Check(header.Data != null && header.Position.Value.X > 60f, "TabItem.HorizontalContentAlignment=Right puts the header at the right (" + header.Position + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

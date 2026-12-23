@@ -28,8 +28,9 @@ namespace Acrux.Controls
         public object SelectedItem { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabControl.m24(Native)); } set { __UiBridge_Acrux_Controls_TabControl.m25(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
         public object SelectedContent { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_TabControl.m26(Native)); } }
         public global::Acrux.Styling.IDataTemplate ContentTemplate { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.IDataTemplate>(__UiBridge_Acrux_Controls_TabControl.m27(Native)); } set { __UiBridge_Acrux_Controls_TabControl.m28(Native, global::Acrux.Styling.__UiBridge_Acrux_Styling_IDataTemplate.Export(value)); } }
-        internal void Select(global::Acrux.Controls.TabItem @tab)  { __UiBridge_Acrux_Controls_TabControl.m29(Native, global::Acrux.Toolkit.Ui.Native(@tab)); }
-        internal void MoveSelection(int @direction)  { __UiBridge_Acrux_Controls_TabControl.m30(Native, @direction); }
+        internal void TabContentChanged(global::Acrux.Controls.TabItem @tab)  { __UiBridge_Acrux_Controls_TabControl.m29(Native, global::Acrux.Toolkit.Ui.Native(@tab)); }
+        internal void Select(global::Acrux.Controls.TabItem @tab)  { __UiBridge_Acrux_Controls_TabControl.m30(Native, global::Acrux.Toolkit.Ui.Native(@tab)); }
+        internal void MoveSelection(int @direction)  { __UiBridge_Acrux_Controls_TabControl.m31(Native, @direction); }
     }
     internal static class __UiBridge_Acrux_Controls_TabControl
     {
@@ -63,7 +64,8 @@ namespace Acrux.Controls
         internal static global::System.Func<object, object> m27;
         internal static global::System.Action<object, object> m28;
         internal static global::System.Action<object, object> m29;
-        internal static global::System.Action<object, int> m30;
+        internal static global::System.Action<object, object> m30;
+        internal static global::System.Action<object, int> m31;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TabControl.field_SelectedIndexProperty");
@@ -95,8 +97,9 @@ namespace Acrux.Controls
             m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabControl.get_SelectedContent");
             m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TabControl.get_ContentTemplate");
             m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabControl.set_ContentTemplate");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabControl.Select`0(object)");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabControl.MoveSelection`0(int)");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabControl.TabContentChanged`0(object)");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TabControl.Select`0(object)");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TabControl.MoveSelection`0(int)");
         }
     }
 }

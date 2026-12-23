@@ -35,6 +35,33 @@ namespace Acrux.Core
         IResourceProvider _resourceProvider;
         public VisualElement Parent { get; private set; }
 
+        /// <summary>Visual.VisualParent: the element this one is drawn in; for Acrux elements, its <see cref="Parent"/>.</summary>
+        public VisualElement VisualParent => Parent;
+
+        // The visual children in drawing order: by ZIndex, then in their own order. The list itself while no child sets a
+        // ZIndex, so the common case allocates nothing.
+        internal IReadOnlyList<VisualElement> ChildrenInZOrder()
+        {
+            IReadOnlyList<VisualElement> children = VisualChildren;
+            bool ordered = true;
+            for (int i = 0; i < children.Count && ordered; i++)
+                ordered = children[i].ZIndex == 0;
+            if (ordered)
+                return children;
+            var sorted = new List<KeyValuePair<int, VisualElement>>(children.Count);
+            for (int i = 0; i < children.Count; i++)
+                sorted.Add(new KeyValuePair<int, VisualElement>(i, children[i]));
+            sorted.Sort((a, b) =>
+            {
+                int z = a.Value.ZIndex.CompareTo(b.Value.ZIndex);
+                return z != 0 ? z : a.Key.CompareTo(b.Key);
+            });
+            var result = new List<VisualElement>(sorted.Count);
+            for (int i = 0; i < sorted.Count; i++)
+                result.Add(sorted[i].Value);
+            return result;
+        }
+
         // For overlay roots (popups, dropdowns, dialogs) that have no visual parent: the control that owns them, whose
         // styles and resources they inherit, like popup placement target.
         internal VisualElement OverlayOwner
@@ -556,7 +583,7 @@ namespace Acrux.Core
             if (!Visible || !Enabled || !Bounds.Contains(point))
                 return null;
 
-            IReadOnlyList<VisualElement> children = VisualChildren;
+            IReadOnlyList<VisualElement> children = ChildrenInZOrder();
             Vector2 childPoint = MapPointToChildren(point);
             for (int i = children.Count - 1; i >= 0; i--)
             {
@@ -603,8 +630,8 @@ namespace Acrux.Core
             }
         }
 
-        // Translates the element and its subtree, or scales them around its center, default RenderTransformOrigin. LCD
-        // sprites cannot be stretched unevenly, so a non-uniform scale uses its smaller factor.
+        // Translates the element and its subtree, or scales them around RenderTransformOrigin. LCD sprites cannot be
+        // stretched unevenly, so a non-uniform scale uses its smaller factor.
         IDisposable PushRenderTransform(RenderContext context)
         {
             Transform transform = RenderTransform;
@@ -615,14 +642,14 @@ namespace Acrux.Core
                 return context.PushTranslate(offset);
             Vector2 factor = transform.ScaleFactor;
             float scale = Math.Min(factor.X, factor.Y);
-            return Math.Abs(scale - 1f) < 0.0001f ? null : context.PushScale(Bounds.Center, Math.Max(0f, scale));
+            return Math.Abs(scale - 1f) < 0.0001f ? null : context.PushScale(RenderTransformOrigin.ToPixels(Bounds), Math.Max(0f, scale));
         }
 
         void DrawSelfAndChildren(RenderContext context)
         {
             DrawSelf(context);
             ClearInvalidation(UiInvalidation.Render | UiInvalidation.Style);
-            IReadOnlyList<VisualElement> children = VisualChildren;
+            IReadOnlyList<VisualElement> children = ChildrenInZOrder();
             for (int i = 0; i < children.Count; i++)
             {
                 VisualElement child = children[i];
@@ -634,7 +661,7 @@ namespace Acrux.Core
                     if (child.RenderTransform == null && context.IsOutsideClip(child.Bounds))
                         child.ClearInvalidation(UiInvalidation.Render);
                     else
-                        children[i].DrawTree(context);
+                        child.DrawTree(context);
                 }
                 finally
                 {

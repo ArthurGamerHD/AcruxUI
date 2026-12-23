@@ -28,7 +28,7 @@ namespace Acrux.Lcd
         public bool IsKeyPressed(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Lcd_LcdInputSource.m23(Native, (byte)(@key)); }
         public bool IsNewKeyPressed(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_Lcd_LcdInputSource.m24(Native, (byte)(@key)); }
         public void SuppressUntilReleased(global::Acrux.Core.Input.Key @key)  { __UiBridge_Acrux_Lcd_LcdInputSource.m25(Native, (byte)(@key)); }
-        public void GetPressedKeys(global::System.Collections.Generic.List<global::Acrux.Core.Input.Key> @keys)  { __UiBridge_Acrux_Lcd_LcdInputSource.m26(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.Input.Key>(@keys, __x126 => (object)(byte)(__x126))); }
+        public void GetPressedKeys(global::System.Collections.Generic.List<global::Acrux.Core.Input.Key> @keys)  { __UiBridge_Acrux_Lcd_LcdInputSource.m26(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.Input.Key>(@keys, __x128 => (object)(byte)(__x128))); }
         public LcdInputSource() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Lcd_LcdInputSource.m27());

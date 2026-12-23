@@ -51,6 +51,14 @@ namespace Acrux.Core
         public static readonly StyledProperty<Transform> RenderTransformProperty =
             StyledProperty.Register<Control, Transform>(
                 nameof(RenderTransform), null, UiInvalidation.Render);
+        /// <summary>Visual.RenderTransformOrigin: the point a RenderTransform scales around (the center by default).</summary>
+        public static readonly StyledProperty<RelativePoint> RenderTransformOriginProperty =
+            StyledProperty.Register<Control, RelativePoint>(
+                nameof(RenderTransformOrigin), RelativePoint.Center, UiInvalidation.Render);
+        /// <summary>Visual.ZIndex: siblings with a higher ZIndex are drawn above (and hit before) the others.</summary>
+        public static readonly StyledProperty<int> ZIndexProperty =
+            StyledProperty.Register<Control, int>(
+                nameof(ZIndex), 0, UiInvalidation.Render);
         public static readonly StyledProperty<PointerCursor> CursorProperty =
             StyledProperty.Register<Control, PointerCursor>(
                 nameof(Cursor), PointerCursor.Inherit, UiInvalidation.Render);
@@ -224,6 +232,26 @@ namespace Acrux.Core
         {
             get { return GetValue(RenderTransformProperty); }
             set { SetValue(RenderTransformProperty, value); }
+        }
+
+        /// <summary>
+        /// The point <see cref="RenderTransform"/> scales around, relative to the control's bounds ("50%,50%", the
+        /// default) or in layout units from its top-left corner ("8,8").
+        /// </summary>
+        public RelativePoint RenderTransformOrigin
+        {
+            get { return GetValue(RenderTransformOriginProperty); }
+            set { SetValue(RenderTransformOriginProperty, value); }
+        }
+
+        /// <summary>
+        /// The control's order among its siblings: a higher ZIndex is drawn above and takes the pointer first; equal ones
+        /// keep the order they were added in.
+        /// </summary>
+        public int ZIndex
+        {
+            get { return GetValue(ZIndexProperty); }
+            set { SetValue(ZIndexProperty, value); }
         }
 
         public bool ClipToBounds

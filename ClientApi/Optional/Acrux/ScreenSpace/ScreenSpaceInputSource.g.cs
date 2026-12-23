@@ -24,7 +24,7 @@ namespace Acrux.ScreenSpace
         public bool IsNewSecondaryButtonReleased()  { return __UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.m14(Native); }
         public bool IsKeyPressed(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.m15(Native, (byte)(@key)); }
         public bool IsNewKeyPressed(global::Acrux.Core.Input.Key @key)  { return __UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.m16(Native, (byte)(@key)); }
-        public void GetPressedKeys(global::System.Collections.Generic.List<global::Acrux.Core.Input.Key> @keys)  { __UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.m17(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.Input.Key>(@keys, __x133 => (object)(byte)(__x133))); }
+        public void GetPressedKeys(global::System.Collections.Generic.List<global::Acrux.Core.Input.Key> @keys)  { __UiBridge_Acrux_ScreenSpace_ScreenSpaceInputSource.m17(Native, global::Acrux.Toolkit.Ui.ListToWire<global::Acrux.Core.Input.Key>(@keys, __x135 => (object)(byte)(__x135))); }
         global::System.Collections.Generic.IEnumerable<char> global::Acrux.Core.IInputSource.TextInput { get { return new global::Acrux.Core.__Proxy_Acrux_Core_IInputSource(Native, true).TextInput; } }
         int global::Acrux.Core.IInputSource.DeltaMouseScrollWheelValue() { return new global::Acrux.Core.__Proxy_Acrux_Core_IInputSource(Native, true).DeltaMouseScrollWheelValue(); }
         bool global::Acrux.Core.IInputSource.IsPrimaryButtonPressed() { return new global::Acrux.Core.__Proxy_Acrux_Core_IInputSource(Native, true).IsPrimaryButtonPressed(); }

@@ -5,9 +5,9 @@ namespace Acrux.Dialogs
     {
         internal FilePickerContext(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public global::System.Func<string, string> Localizer { get { return __UiBridge_Acrux_Dialogs_FilePickerContext.m0(Native); } set { __UiBridge_Acrux_Dialogs_FilePickerContext.m1(Native, value); } }
-        public global::System.Collections.Generic.IList<global::Acrux.Dialogs.ModStorage> Storages { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<global::Acrux.Dialogs.ModStorage>(__UiBridge_Acrux_Dialogs_FilePickerContext.m2(Native), __x71 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Dialogs.ModStorage>(((object)__x71)), __x72 => (object)global::Acrux.Toolkit.Ui.Native(__x72)); } }
+        public global::System.Collections.Generic.IList<global::Acrux.Dialogs.ModStorage> Storages { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<global::Acrux.Dialogs.ModStorage>(__UiBridge_Acrux_Dialogs_FilePickerContext.m2(Native), __x73 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Dialogs.ModStorage>(((object)__x73)), __x74 => (object)global::Acrux.Toolkit.Ui.Native(__x74)); } }
         public void AddStorage(global::Acrux.Dialogs.ModStorage @storage)  { __UiBridge_Acrux_Dialogs_FilePickerContext.m3(Native, global::Acrux.Toolkit.Ui.Native(@storage)); }
-        public global::System.Collections.Generic.List<global::Acrux.Dialogs.FolderModel> StorageRoots()  { return global::Acrux.Toolkit.Ui.ListFromWire<global::Acrux.Dialogs.FolderModel>(__UiBridge_Acrux_Dialogs_FilePickerContext.m4(Native), __x74 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Dialogs.FolderModel>(((object)__x74))); }
+        public global::System.Collections.Generic.List<global::Acrux.Dialogs.FolderModel> StorageRoots()  { return global::Acrux.Toolkit.Ui.ListFromWire<global::Acrux.Dialogs.FolderModel>(__UiBridge_Acrux_Dialogs_FilePickerContext.m4(Native), __x76 => global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Dialogs.FolderModel>(((object)__x76))); }
         public FilePickerContext() : base(global::Acrux.Toolkit.Deferred.Value)
         {
             __AttachNative(__UiBridge_Acrux_Dialogs_FilePickerContext.m5());

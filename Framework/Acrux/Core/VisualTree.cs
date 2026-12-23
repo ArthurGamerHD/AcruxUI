@@ -321,7 +321,7 @@ namespace Acrux.Core
         {
             if (element == null || !element.Visible || !element.Bounds.Contains(point))
                 return null;
-            IReadOnlyList<VisualElement> children = element.VisualChildren;
+            IReadOnlyList<VisualElement> children = element.ChildrenInZOrder();
             Vector2 childPoint = element.MapPointToChildren(point);
             for (int i = children.Count - 1; i >= 0; i--)
             {

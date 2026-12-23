@@ -17,6 +17,59 @@ namespace Acrux.Controls
     public class ContextMenu : VisualElement, IOverlayProvider, ILightDismissOverlayProvider
     {
         readonly Popup _popup;
+        readonly Border _chrome;
+
+        public static readonly StyledProperty<BackgroundBrush> BackgroundProperty =
+            StyledProperty.Register<ContextMenu, BackgroundBrush>(nameof(Background), null);
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Register<ContextMenu, Color>(nameof(BorderBrush), Color.Transparent);
+        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
+            StyledProperty.Register<ContextMenu, Vector4>(nameof(BorderThickness), Vector4.Zero);
+        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
+            StyledProperty.Register<ContextMenu, Vector4>(nameof(CornerRadius), Vector4.Zero);
+        public static readonly StyledProperty<Vector4> PaddingProperty =
+            StyledProperty.Register<ContextMenu, Vector4>(nameof(Padding), Vector4.Zero);
+
+        /// <summary>The dropdown's background; unset, the theme's.</summary>
+        public BackgroundBrush Background
+        {
+            get { return GetValue(BackgroundProperty); }
+            set { SetValue(BackgroundProperty, value); }
+        }
+
+        /// <summary>The dropdown's border color; unset, the theme's.</summary>
+        public Color BorderBrush
+        {
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        public Vector4 BorderThickness
+        {
+            get { return GetValue(BorderThicknessProperty); }
+            set { SetValue(BorderThicknessProperty, value); }
+        }
+
+        public Vector4 CornerRadius
+        {
+            get { return GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
+        public Vector4 Padding
+        {
+            get { return GetValue(PaddingProperty); }
+            set { SetValue(PaddingProperty, value); }
+        }
+
+        // A chrome property set on the menu (locally or by a style) goes to the dropdown's border; unset, the theme's.
+        void ForwardChrome<T>(StyledProperty<T> mine, StyledProperty<T> chromes)
+        {
+            if (IsSet(mine))
+                _chrome.SetValue(chromes, GetValue(mine));
+            else
+                _chrome.ClearValue(chromes);
+        }
 
         static ContextMenu()
         {
@@ -29,7 +82,7 @@ namespace Acrux.Controls
             Items = new Menu.MenuItemCollection(items, null);
             _popup = new Popup
             {
-                Child = new Border { Child = items, StyleClass = "menu-dropdown" },
+                Child = _chrome = new Border { Child = items, StyleClass = "menu-dropdown" },
                 Placement = PlacementMode.Pointer,
                 IsLightDismissEnabled = true
             };
@@ -77,6 +130,16 @@ namespace Acrux.Controls
         {
             base.OnPropertyChanged(property);
             ItemsSourcePropertyChanged(property);
+            if (property == BackgroundProperty)
+                ForwardChrome(BackgroundProperty, Border.BackgroundProperty);
+            else if (property == BorderBrushProperty)
+                ForwardChrome(BorderBrushProperty, Border.BorderBrushProperty);
+            else if (property == BorderThicknessProperty)
+                ForwardChrome(BorderThicknessProperty, Border.BorderThicknessProperty);
+            else if (property == CornerRadiusProperty)
+                ForwardChrome(CornerRadiusProperty, Border.CornerRadiusProperty);
+            else if (property == PaddingProperty)
+                ForwardChrome(PaddingProperty, Border.PaddingProperty);
         }
 
         public bool IsOpen => _popup.IsOpen;

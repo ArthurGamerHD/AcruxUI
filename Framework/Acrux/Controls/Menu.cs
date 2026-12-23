@@ -50,6 +50,35 @@ namespace Acrux.Controls
             set { SetValue(BackgroundProperty, value); }
         }
 
+        public static readonly StyledProperty<Color> BorderBrushProperty =
+            StyledProperty.Register<Menu, Color>(nameof(BorderBrush), Color.Transparent, UiInvalidation.Render);
+        public static readonly StyledProperty<Vector4> BorderThicknessProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> PaddingProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+
+        /// <summary>The menu bar's border color.</summary>
+        public Color BorderBrush
+        {
+            get { return GetValue(BorderBrushProperty); }
+            set { SetValue(BorderBrushProperty, value); }
+        }
+
+        public Vector4 BorderThickness
+        {
+            get { return GetValue(BorderThicknessProperty); }
+            set { SetValue(BorderThicknessProperty, value); }
+        }
+
+        /// <summary>The room between the bar's border and its items.</summary>
+        public Vector4 Padding
+        {
+            get { return GetValue(PaddingProperty); }
+            set { SetValue(PaddingProperty, value); }
+        }
+
+        Vector4 Inset => Vector4.Max(Vector4.Zero, Padding) + Vector4.Max(Vector4.Zero, BorderThickness);
+
         public IList<MenuItem> Items { get; }
 
         public static readonly StyledProperty<System.Collections.IEnumerable> ItemsSourceProperty =
@@ -182,23 +211,27 @@ namespace Acrux.Controls
                 MenuItem item = Items[i];
                 if (!item.Visible)
                     continue;
-                Vector2 desired = item.Measure(new Vector2(float.PositiveInfinity, availableSize.Y));
+                Vector2 desired = item.Measure(new Vector2(float.PositiveInfinity, Math.Max(0f, availableSize.Y - Inset.Y - Inset.W)));
                 width += desired.X;
                 height = Math.Max(height, desired.Y);
             }
-            return new Vector2(width, height);
+            Vector4 inset = Inset;
+            return new Vector2(width + inset.X + inset.Z, height + inset.Y + inset.W);
         }
 
         protected override void ArrangeChildren(RectangleF bounds)
         {
-            float x = bounds.X;
+            Vector4 inset = Inset;
+            float x = bounds.X + inset.X;
+            float top = bounds.Y + inset.Y;
+            float height = Math.Max(0f, bounds.Height - inset.Y - inset.W);
             for (int i = 0; i < Items.Count; i++)
             {
                 MenuItem item = Items[i];
                 if (!item.Visible)
                     continue;
                 float width = item.DesiredSize.X;
-                item.ArrangeInSlot(new RectangleF(x, bounds.Y, width, bounds.Height));
+                item.ArrangeInSlot(new RectangleF(x, top, width, height));
                 x += width;
             }
         }
@@ -208,6 +241,8 @@ namespace Acrux.Controls
             BackgroundBrush background = Background;
             if (background != null)
                 context.Fill(Bounds, background);
+            if (BorderBrush.A > 0 && BorderThickness != Vector4.Zero)
+                context.Border(Bounds, BorderBrush, BorderThickness);
         }
 
         bool IOverlayProvider.IsOverlayOpen => IsOpen && Visible;

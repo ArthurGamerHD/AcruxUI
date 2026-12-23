@@ -60,6 +60,7 @@ static partial class Program
         MenuItemsSourceChecks();
         FloatingPlaceholderChecks();
         TextDecorationStrokeChecks();
+        MenuChromeChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -917,6 +918,30 @@ static partial class Program
                 StrokeDashArray = new List<double> { 2, 2 } } } };
         var dashes = Frame(dashed).Where(sp => sp.Type == SpriteType.TEXTURE && sp.Color == red).ToList();
         Check(dashes.Count > 3, "StrokeDashArray draws the line as dashes (" + dashes.Count + ")");
+    }
+
+    // Menu: BorderBrush, BorderThickness, Padding; ContextMenu: Background, BorderBrush, BorderThickness, CornerRadius, Padding.
+    static void MenuChromeChecks()
+    {
+        var plain = new T.Controls.Menu();
+        plain.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        var padded = new T.Controls.Menu { Padding = new Vector4(5, 3, 5, 3), BorderThickness = new Vector4(1), BorderBrush = new Color(0, 255, 0) };
+        padded.Items.Add(new T.Controls.MenuItem { Header = "File" });
+        var panel = new T.Layout.StackPanel();
+        panel.Add(plain);
+        panel.Add(padded);
+        var host = Host(panel, 300, 200);
+        var sprites = new List<MySprite>();
+        host.Draw(sprites);
+        Check(Math.Abs(padded.Bounds.Height - plain.Bounds.Height - 8f) < .01f && Math.Abs(padded.Items[0].Bounds.X - padded.Bounds.X - 6f) < .01f,
+            "Menu.Padding and BorderThickness inset the items (" + (padded.Bounds.Height - plain.Bounds.Height) + ")");
+        Check(sprites.Any(sp => sp.Color == new Color(0, 255, 0)), "Menu.BorderBrush draws the border");
+
+        var context = new T.Controls.ContextMenu { Padding = new Vector4(7), BorderBrush = new Color(1, 2, 3) };
+        var chrome = (T.Controls.Border)typeof(T.Controls.ContextMenu).GetField("_chrome", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(context);
+        Check(chrome.Padding == new Vector4(7) && chrome.BorderBrush == new Color(1, 2, 3), "ContextMenu's chrome properties go to its dropdown");
+        context.ClearValue(T.Controls.ContextMenu.PaddingProperty);
+        Check(chrome.Padding != new Vector4(7), "a cleared ContextMenu chrome property gives the dropdown back the theme's");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

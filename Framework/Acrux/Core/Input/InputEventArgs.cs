@@ -80,11 +80,20 @@ namespace Acrux.Core.Input
     public class TappedEventArgs : RoutedEventArgs
     {
         readonly Vector2 _position;
+        // Maps a tree point into an element's layout space (through scroll offsets and transforms).
+        readonly System.Func<VisualElement, Vector2, Vector2> _toElement;
 
         public TappedEventArgs(RoutedEvent routedEvent, object source, Vector2 position, KeyModifiers modifiers)
+            : this(routedEvent, source, position, modifiers, null)
+        {
+        }
+
+        internal TappedEventArgs(RoutedEvent routedEvent, object source, Vector2 position, KeyModifiers modifiers,
+            System.Func<VisualElement, Vector2, Vector2> toElement)
             : base(routedEvent, source)
         {
             _position = position;
+            _toElement = toElement;
             KeyModifiers = modifiers;
         }
 
@@ -93,7 +102,10 @@ namespace Acrux.Core.Input
         /// <summary>Where the pointer was, relative to relativeTo's top-left (in the tree's units when null).</summary>
         public Vector2 GetPosition(VisualElement relativeTo)
         {
-            return relativeTo == null ? _position : _position - relativeTo.Bounds.Position;
+            if (relativeTo == null)
+                return _position;
+            Vector2 point = _toElement == null ? _position : _toElement(relativeTo, _position);
+            return point - relativeTo.Bounds.Position;
         }
     }
 

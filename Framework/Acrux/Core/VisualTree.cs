@@ -635,7 +635,7 @@ namespace Acrux.Core
                 {
                     _lastTapTarget = null;
                     VisualElement.Bubble(hit, VisualElement.DoubleTappedEvent,
-                        new TappedEventArgs(VisualElement.DoubleTappedEvent, hit, pointer, Modifiers(input)), VisualElement.RaiseDoubleTappedOn);
+                        new TappedEventArgs(VisualElement.DoubleTappedEvent, hit, pointer, Modifiers(input), _toElementPoint), VisualElement.RaiseDoubleTappedOn);
                 }
                 else
                 {
@@ -658,7 +658,7 @@ namespace Acrux.Core
                 // The release that ends a double click raises no Tapped, as in Avalonia.
                 if (pressed != null && ReferenceEquals(pressed, hit) && !_doubleTapped)
                     VisualElement.Bubble(pressed, VisualElement.TappedEvent,
-                        new TappedEventArgs(VisualElement.TappedEvent, pressed, pointer, Modifiers(input)), VisualElement.RaiseTappedOn);
+                        new TappedEventArgs(VisualElement.TappedEvent, pressed, pointer, Modifiers(input), _toElementPoint), VisualElement.RaiseTappedOn);
                 _doubleTapped = false;
                 if (pressed != null)
                     pressed.RaisePointerCaptureLost();
@@ -709,7 +709,7 @@ namespace Acrux.Core
                     secondaryPressed.RaisePointerCaptureLost();
                 bool rightTapHandled = clicked && secondaryPressed != null && VisualElement.Bubble(secondaryPressed,
                     VisualElement.RightTappedEvent,
-                    new TappedEventArgs(VisualElement.RightTappedEvent, secondaryPressed, pointer, Modifiers(input)),
+                    new TappedEventArgs(VisualElement.RightTappedEvent, secondaryPressed, pointer, Modifiers(input), _toElementPoint),
                     VisualElement.RaiseRightTappedOn);
                 if (clicked && !rightTapHandled)
                     OpenContextMenu(secondaryPressed, pointer);

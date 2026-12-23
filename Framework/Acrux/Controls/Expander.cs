@@ -39,6 +39,8 @@ namespace Acrux.Controls
                 UiInvalidation.Style | UiInvalidation.Measure);
         public static readonly StyledProperty<bool> IsExpandedProperty =
             StyledProperty.Register<Expander, bool>(nameof(IsExpanded), false, UiInvalidation.Style | UiInvalidation.Measure);
+        public static readonly StyledProperty<object> HeaderProperty =
+            StyledProperty.Register<Expander, object>(nameof(Header), null, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> HeaderTemplateProperty =
             StyledProperty.Register<Expander, IDataTemplate>(nameof(HeaderTemplate), null, UiInvalidation.Measure);
         public static readonly StyledProperty<IDataTemplate> ContentTemplateProperty =
@@ -71,7 +73,6 @@ namespace Acrux.Controls
         public static readonly RoutedEvent<CancelRoutedEventArgs> ExpandingEvent =
             RoutedEvent.Register<Expander, CancelRoutedEventArgs>(nameof(Expanding), RoutingStrategies.Bubble);
 
-        object _header;
         object _content;
         // The visuals shown for Header and Content: the value itself when it is a visual, else built by the template
         // (or a TextBlock, for content; a text header is drawn by the toggle button).
@@ -97,14 +98,8 @@ namespace Acrux.Controls
         /// <summary>The header: a visual, or any value shown as text (through HeaderTemplate when set).</summary>
         public object Header
         {
-            get { return _header; }
-            set
-            {
-                if (ReferenceEquals(_header, value))
-                    return;
-                _header = value;
-                UpdateHeader();
-            }
+            get { return GetValue(HeaderProperty); }
+            set { SetValue(HeaderProperty, value); }
         }
 
         /// <summary>Builds the header's visual from Header when Header is not a visual.</summary>
@@ -293,7 +288,7 @@ namespace Acrux.Controls
                 IsExpandedChanged();
             else if (ReferenceEquals(property, ExpandDirectionProperty))
                 UpdateDirectionClasses();
-            else if (ReferenceEquals(property, HeaderTemplateProperty))
+            else if (ReferenceEquals(property, HeaderProperty) || ReferenceEquals(property, HeaderTemplateProperty))
                 UpdateHeader();
             else if (ReferenceEquals(property, ContentTemplateProperty))
                 UpdateContent();
@@ -471,12 +466,13 @@ namespace Acrux.Controls
 
         void UpdateHeader()
         {
-            VisualElement visual = _header as VisualElement;
+            object header = Header;
+            VisualElement visual = header as VisualElement;
             bool owns = false;
             IDataTemplate template = HeaderTemplate;
-            if (visual == null && _header != null && template != null)
+            if (visual == null && header != null && template != null)
             {
-                visual = template.Build(_header);
+                visual = template.Build(header);
                 owns = true;
             }
             if (_ownsHeaderVisual && _headerVisual != null && !ReferenceEquals(_headerVisual, visual))
@@ -495,7 +491,8 @@ namespace Acrux.Controls
             if (_toggle == null)
                 return;
             // A text header is the toggle button's own text, drawn in its foreground.
-            _toggle.Content = _headerVisual ?? (_header == null ? null : (object)_header.ToString());
+            object header = Header;
+            _toggle.Content = _headerVisual ?? (header == null ? null : (object)header.ToString());
         }
 
         void UpdateContent()

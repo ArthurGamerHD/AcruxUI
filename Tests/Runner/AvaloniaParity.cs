@@ -527,6 +527,23 @@ static partial class Program
         Check(Frame(textPanel, 200, 200).Any(sp => sp.Data == "plain text") && Frame(textPanel, 200, 200).Any(sp => sp.Data == "Text"),
             "text Header and Content are drawn as text");
 
+        // Header is a styled property, as Avalonia's: a template binds it, and a later change reaches the binding.
+        var bound = new T.Controls.Expander
+        {
+            Header = "Bound",
+            IsExpanded = true,
+            Styles = T.Styling.StyleSheet.Load(
+                "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\"><Style Selector=\"Expander\"><Setter Property=\"Template\"><ControlTemplate>" +
+                "<StackPanel><ToggleButton Name=\"PART_ToggleButton\" /><TextBlock Text=\"{TemplateBinding Header}\" />" +
+                "<ContentPresenter Name=\"PART_ContentPresenter\" /></StackPanel></ControlTemplate></Setter></Style></Styles>")
+        };
+        var boundPanel = new T.Layout.StackPanel { Width = 200 };
+        boundPanel.AddChild(bound);
+        bool boundFirst = Frame(boundPanel, 200, 200).Count(sp => sp.Data == "Bound") == 2;
+        bound.Header = "Renamed";
+        Check(boundFirst && Frame(boundPanel, 200, 200).Count(sp => sp.Data == "Renamed") == 2,
+            "{TemplateBinding Header} shows the header and follows it");
+
         long frame = 0;
         var queued = new List<Action>();
         var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
@@ -684,6 +701,18 @@ static partial class Program
         log.Clear();
         host.MovePointer(new Vector2(5, 5));
         Check(log.Count == 0, "a move over another element does not reach the button (" + string.Join(" | ", log) + ")");
+        // Scaled content: a tap and a press at the same spot report the same position, mapped through the scale.
+        var scaled = new T.Controls.Button { Content = "s", Width = 50, Height = 50 };
+        var viewbox = new T.Layout.Viewbox { Width = 200, Height = 200, Child = scaled };
+        var scaledHost = Host(viewbox, 200, 200);
+        Vector2 pressedAt = Vector2.Zero, tappedAt = Vector2.One * -1;
+        scaled.PointerPressed += (sender, e) => pressedAt = e.GetPosition(scaled);
+        scaled.Tapped += (sender, e) => tappedAt = e.GetPosition(scaled);
+        scaledHost.MovePointer(new Vector2(30, 20));
+        scaledHost.SetPrimaryButton(true);
+        scaledHost.SetPrimaryButton(false);
+        Check(pressedAt == tappedAt && Math.Abs(pressedAt.X - 7.5f) < .01f && Math.Abs(pressedAt.Y - 5f) < .01f,
+            "positions map through a scale, the same for Tapped and PointerPressed (" + pressedAt + " / " + tappedAt + ")");
     }
 
     static void InputEventChecks()

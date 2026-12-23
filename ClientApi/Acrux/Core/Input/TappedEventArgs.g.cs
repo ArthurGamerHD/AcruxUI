@@ -8,21 +8,29 @@ namespace Acrux.Core.Input
         {
             __AttachNative(GetType() == typeof(global::Acrux.Core.Input.TappedEventArgs) ? __UiBridge_Acrux_Core_Input_TappedEventArgs.m0(global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, (int)(@modifiers)) : __UiBridge_Acrux_Core_Input_TappedEventArgs.m1(this, global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, (int)(@modifiers)));
         }
-        public global::Acrux.Core.Input.KeyModifiers KeyModifiers { get { return (global::Acrux.Core.Input.KeyModifiers)(__UiBridge_Acrux_Core_Input_TappedEventArgs.m2(Native)); } }
-        public global::VRageMath.Vector2 GetPosition(global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_Input_TappedEventArgs.m3(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
+        internal TappedEventArgs(global::Acrux.Interactivity.RoutedEvent @routedEvent, object @source, global::VRageMath.Vector2 @position, global::Acrux.Core.Input.KeyModifiers @modifiers, global::System.Func<global::Acrux.Core.VisualElement, global::VRageMath.Vector2, global::VRageMath.Vector2> @toElement) : base(global::Acrux.Toolkit.Deferred.Value)
+        {
+            __AttachNative(GetType() == typeof(global::Acrux.Core.Input.TappedEventArgs) ? __UiBridge_Acrux_Core_Input_TappedEventArgs.m2(global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, (int)(@modifiers), ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, global::VRageMath.Vector2, global::VRageMath.Vector2>, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>)(__d193 => __d193 == null ? null : new global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>((__p193_0, __p193_1) => __d193(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p193_0), __p193_1))))(@toElement)) : __UiBridge_Acrux_Core_Input_TappedEventArgs.m3(this, global::Acrux.Toolkit.Ui.Native(@routedEvent), global::Acrux.Toolkit.Ui.ToWire(@source), @position, (int)(@modifiers), ((global::System.Func<global::System.Func<global::Acrux.Core.VisualElement, global::VRageMath.Vector2, global::VRageMath.Vector2>, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>>)(__d193 => __d193 == null ? null : new global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>((__p193_0, __p193_1) => __d193(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(__p193_0), __p193_1))))(@toElement)));
+        }
+        public global::Acrux.Core.Input.KeyModifiers KeyModifiers { get { return (global::Acrux.Core.Input.KeyModifiers)(__UiBridge_Acrux_Core_Input_TappedEventArgs.m4(Native)); } }
+        public global::VRageMath.Vector2 GetPosition(global::Acrux.Core.VisualElement @relativeTo)  { return __UiBridge_Acrux_Core_Input_TappedEventArgs.m5(Native, global::Acrux.Toolkit.Ui.Native(@relativeTo)); }
     }
     internal static class __UiBridge_Acrux_Core_Input_TappedEventArgs
     {
         internal static global::System.Func<object, object, global::VRageMath.Vector2, int, object> m0;
         internal static global::System.Func<object, object, object, global::VRageMath.Vector2, int, object> m1;
-        internal static global::System.Func<object, int> m2;
-        internal static global::System.Func<object, object, global::VRageMath.Vector2> m3;
+        internal static global::System.Func<object, object, global::VRageMath.Vector2, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object> m2;
+        internal static global::System.Func<object, object, object, global::VRageMath.Vector2, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object> m3;
+        internal static global::System.Func<object, int> m4;
+        internal static global::System.Func<object, object, global::VRageMath.Vector2> m5;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2, int, object>>(api, "Acrux.Core.Input.TappedEventArgs.ctor(object,object,global::VRageMath.Vector2,int)");
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::VRageMath.Vector2, int, object>>(api, "Acrux.Core.Input.TappedEventArgs.ctor(object,object,global::VRageMath.Vector2,int)#remote");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.Input.TappedEventArgs.get_KeyModifiers");
-            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2>>(api, "Acrux.Core.Input.TappedEventArgs.GetPosition`0(object)");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object>>(api, "Acrux.Core.Input.TappedEventArgs.ctor(object,object,global::VRageMath.Vector2,int,global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>)");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, object, global::VRageMath.Vector2, int, global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>, object>>(api, "Acrux.Core.Input.TappedEventArgs.ctor(object,object,global::VRageMath.Vector2,int,global::System.Func<object, global::VRageMath.Vector2, global::VRageMath.Vector2>)#remote");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Core.Input.TappedEventArgs.get_KeyModifiers");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, global::VRageMath.Vector2>>(api, "Acrux.Core.Input.TappedEventArgs.GetPosition`0(object)");
         }
     }
 }

@@ -91,7 +91,69 @@ namespace Acrux.Markup
             string argument = value.Substring(separator + 1, value.Length - separator - 2).Trim();
             if (argument.Length == 0)
                 throw new FormatException("Markup extension requires an argument: " + value);
+            List<KeyValuePair<string, string>> named;
+            if (TryParseNamedArguments(argument, out named))
+            {
+                // Handed to the view's provider (generated code) as name\u0001value pairs joined by \u0002.
+                var encoded = new System.Text.StringBuilder();
+                for (int i = 0; i < named.Count; i++)
+                {
+                    if (i > 0) encoded.Append(NamedArgumentSeparator);
+                    encoded.Append(named[i].Key).Append(NamedArgumentValue).Append(named[i].Value);
+                }
+                argument = encoded.ToString();
+            }
             result = provideValue(argument);
+            return true;
+        }
+
+        const char NamedArgumentValue = '\u0001';
+        const char NamedArgumentSeparator = '\u0002';
+
+        // Named markup extension arguments, as SE2's {loc:loc key='some_key'}: "name=value, name=value", a value
+        // optionally in ' or " quotes. False for a positional argument (the whole text goes to the string constructor).
+        internal static bool TryParseNamedArguments(string argument, out List<KeyValuePair<string, string>> named)
+        {
+            named = null;
+            var result = new List<KeyValuePair<string, string>>();
+            int index = 0;
+            while (index < argument.Length)
+            {
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                int nameStart = index;
+                while (index < argument.Length && (char.IsLetterOrDigit(argument[index]) || argument[index] == '_')) index++;
+                if (index == nameStart || char.IsDigit(argument[nameStart])) return false;
+                string name = argument.Substring(nameStart, index - nameStart);
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                if (index >= argument.Length || argument[index] != '=') return false;
+                index++;
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                string value;
+                if (index < argument.Length && (argument[index] == '\'' || argument[index] == '"'))
+                {
+                    char quote = argument[index];
+                    int close = argument.IndexOf(quote, index + 1);
+                    if (close < 0) return false;
+                    value = argument.Substring(index + 1, close - index - 1);
+                    index = close + 1;
+                    while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                }
+                else
+                {
+                    int end = argument.IndexOf(',', index);
+                    if (end < 0) end = argument.Length;
+                    value = argument.Substring(index, end - index).Trim();
+                    index = end;
+                }
+                result.Add(new KeyValuePair<string, string>(name, value));
+                if (index < argument.Length)
+                {
+                    if (argument[index] != ',') return false;
+                    index++;
+                }
+            }
+            if (result.Count == 0) return false;
+            named = result;
             return true;
         }
 

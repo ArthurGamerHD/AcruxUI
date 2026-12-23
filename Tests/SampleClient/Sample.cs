@@ -127,6 +127,8 @@ namespace Sample
 
         public Button IncrementButton => Increment;
         public TextBlock TitleBlock => Title;
+        public TextBlock LocNamedBlock => LocNamed;
+        public TextBlock LocPositionalBlock => LocPositional;
         public Gauge MeterControl => Meter;
         public Acrux.Controls.Border InlineBoxBorder => InlineBox;
         public Acrux.Controls.Border ShadowedBorder => Shadowed;
@@ -322,5 +324,18 @@ namespace Sample
             if (ReferenceEquals(property, ValueProperty))
                 PropertyChanges++;
         }
+    }
+}
+
+namespace Sample.Localization
+{
+    /// <summary>A mod's loc extension, as SE2 writes it ({loc:loc key='some_key'}) or positionally ({loc:loc some_key}).</summary>
+    public sealed class locExtension
+    {
+        public locExtension() { }
+        public locExtension(string key) { Key = key; }
+        public string Key { get; set; }
+        public string Fallback { get; set; }
+        public string ProvideValue() { return "loc:" + Key + (Fallback == null ? "" : "|" + Fallback); }
     }
 }

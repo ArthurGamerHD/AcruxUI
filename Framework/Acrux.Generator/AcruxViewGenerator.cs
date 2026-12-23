@@ -525,11 +525,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
         }
         foreach (KeyValuePair<string, INamedTypeSymbol> extension in emitter.MarkupExtensions)
         {
-            builder.Append("            context.Types.RegisterMarkupExtension(")
-                .Append(SymbolDisplay.FormatLiteral(extension.Key, true))
-                .Append(", key => new ")
-                .Append(extension.Value.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                .AppendLine("(key).ProvideValue());");
+            ViewEmitter.EmitMarkupExtensionRegistration(builder, extension.Key, extension.Value);
         }
         builder.AppendLine("        }");
         builder.AppendLine();
@@ -1266,6 +1262,10 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             string typeName = namespaceName.Trim() + "." + qualifiedName.Substring(prefixEnd + 1);
             INamedTypeSymbol type = _compilation.GetTypeByMetadataName(typeName + "Extension") ??
                                     _compilation.GetTypeByMetadataName(typeName);
+            List<KeyValuePair<string, string>> named;
+            if (type != null && TryParseNamedArguments(argument, out named))
+                return EmitNamedMarkupExtension(type, qualifiedName, namespaceName.Trim() + "." + qualifiedName.Substring(prefixEnd + 1),
+                    named, targetType, out expression);
             IMethodSymbol constructor = type == null ? null : type.InstanceConstructors.FirstOrDefault(method =>
                 method.DeclaredAccessibility == Accessibility.Public && method.Parameters.Length == 1 &&
                 method.Parameters[0].Type.SpecialType == SpecialType.System_String);
@@ -1284,6 +1284,147 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             _markupExtensions[key] = type;
             expression = "new " + type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "(" +
                          SymbolDisplay.FormatLiteral(argument, true) + ").ProvideValue()";
+            return true;
+        }
+
+        // {prefix:Name prop=value, ...}: the extension made with its parameterless constructor, each named string
+        // property set (matched exactly, else ignoring case: SE2 writes key= for a Key property).
+        bool EmitNamedMarkupExtension(INamedTypeSymbol type, string qualifiedName, string key,
+            List<KeyValuePair<string, string>> named, ITypeSymbol targetType, out string expression)
+        {
+            expression = null;
+            bool parameterless = type.InstanceConstructors.Any(method =>
+                method.DeclaredAccessibility == Accessibility.Public && method.Parameters.Length == 0);
+            IMethodSymbol provideValue = type.GetMembers("ProvideValue").OfType<IMethodSymbol>()
+                .FirstOrDefault(method => method.DeclaredAccessibility == Accessibility.Public &&
+                                          !method.IsStatic && method.Parameters.Length == 0);
+            if (!parameterless || provideValue == null ||
+                !_compilation.ClassifyConversion(provideValue.ReturnType, targetType).IsImplicit)
+            {
+                Error(UnsupportedMarkup, "Markup extension '" + qualifiedName +
+                    "' with named arguments needs a public parameterless constructor and parameterless ProvideValue() compatible with '" +
+                    targetType.ToDisplayString() + "'.");
+                return true;
+            }
+            var assignments = new List<string>();
+            foreach (KeyValuePair<string, string> argument in named)
+            {
+                IPropertySymbol property = MarkupArgumentProperty(type, argument.Key);
+                if (property == null)
+                {
+                    Error(UnsupportedMarkup, "Markup extension '" + qualifiedName + "' has no settable string property '" +
+                        argument.Key + "'.");
+                    return true;
+                }
+                assignments.Add(property.Name + " = " + SymbolDisplay.FormatLiteral(argument.Value, true));
+            }
+            _markupExtensions[key] = type;
+            expression = "new " + type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " { " +
+                         string.Join(", ", assignments) + " }.ProvideValue()";
+            return true;
+        }
+
+        // Hot reload: the loader hands named arguments over as name\u0001value pairs joined by \u0002.
+        internal static void EmitMarkupExtensionRegistration(StringBuilder builder, string key, INamedTypeSymbol type)
+        {
+            string typeName = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            bool positional = type.InstanceConstructors.Any(method => method.DeclaredAccessibility == Accessibility.Public &&
+                method.Parameters.Length == 1 && method.Parameters[0].Type.SpecialType == SpecialType.System_String);
+            bool parameterless = type.InstanceConstructors.Any(method =>
+                method.DeclaredAccessibility == Accessibility.Public && method.Parameters.Length == 0);
+            string unsupported = "throw new global::System.FormatException(\"Markup extension '" + key + "' does not take \" + argument + \".\")";
+            builder.Append("            context.Types.RegisterMarkupExtension(").Append(SymbolDisplay.FormatLiteral(key, true))
+                .AppendLine(", argument =>");
+            builder.AppendLine("            {");
+            builder.AppendLine("                if (argument.IndexOf('\\u0001') < 0)");
+            builder.Append("                    ").Append(positional ? "return new " + typeName + "(argument).ProvideValue()" : unsupported).AppendLine(";");
+            if (!parameterless)
+                builder.Append("                ").Append(unsupported).AppendLine(";");
+            else
+            {
+                builder.Append("                var extension = new ").Append(typeName).AppendLine("();");
+                builder.AppendLine("                foreach (string pair in argument.Split('\\u0002'))");
+                builder.AppendLine("                {");
+                builder.AppendLine("                    int split = pair.IndexOf('\\u0001');");
+                builder.AppendLine("                    string name = pair.Substring(0, split), value = pair.Substring(split + 1);");
+                string keyword = "if";
+                foreach (IPropertySymbol property in MarkupArgumentProperties(type).GroupBy(p => p.Name).Select(g => g.First()))
+                {
+                    builder.Append("                    ").Append(keyword).Append(" (string.Equals(name, ")
+                        .Append(SymbolDisplay.FormatLiteral(property.Name, true))
+                        .Append(", global::System.StringComparison.OrdinalIgnoreCase)) extension.").Append(property.Name).AppendLine(" = value;");
+                    keyword = "else if";
+                }
+                builder.Append("                    ").Append(keyword == "if" ? "" : "else ")
+                    .Append("throw new global::System.FormatException(\"Markup extension '").Append(key)
+                    .AppendLine("' has no settable string property '\" + name + \"'.\");");
+                builder.AppendLine("                }");
+                builder.AppendLine("                return extension.ProvideValue();");
+            }
+            builder.AppendLine("            });");
+        }
+
+        internal static IPropertySymbol MarkupArgumentProperty(INamedTypeSymbol type, string name)
+        {
+            IPropertySymbol[] properties = MarkupArgumentProperties(type).ToArray();
+            return properties.FirstOrDefault(p => p.Name == name) ??
+                   properties.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        internal static IEnumerable<IPropertySymbol> MarkupArgumentProperties(INamedTypeSymbol type)
+        {
+            for (INamedTypeSymbol current = type; current != null; current = current.BaseType)
+                foreach (IPropertySymbol property in current.GetMembers().OfType<IPropertySymbol>())
+                    if (!property.IsStatic && property.DeclaredAccessibility == Accessibility.Public &&
+                        property.SetMethod != null && property.SetMethod.DeclaredAccessibility == Accessibility.Public &&
+                        property.Type.SpecialType == SpecialType.System_String)
+                        yield return property;
+        }
+
+        // Named markup extension arguments, as SE2's {loc:loc key='some_key'}: "name=value, name=value", a value
+        // optionally in ' or " quotes. False for a positional argument (the whole text goes to the string constructor).
+        static bool TryParseNamedArguments(string argument, out List<KeyValuePair<string, string>> named)
+        {
+            named = null;
+            var result = new List<KeyValuePair<string, string>>();
+            int index = 0;
+            while (index < argument.Length)
+            {
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                int nameStart = index;
+                while (index < argument.Length && (char.IsLetterOrDigit(argument[index]) || argument[index] == '_')) index++;
+                if (index == nameStart || char.IsDigit(argument[nameStart])) return false;
+                string name = argument.Substring(nameStart, index - nameStart);
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                if (index >= argument.Length || argument[index] != '=') return false;
+                index++;
+                while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                string value;
+                if (index < argument.Length && (argument[index] == '\'' || argument[index] == '"'))
+                {
+                    char quote = argument[index];
+                    int close = argument.IndexOf(quote, index + 1);
+                    if (close < 0) return false;
+                    value = argument.Substring(index + 1, close - index - 1);
+                    index = close + 1;
+                    while (index < argument.Length && char.IsWhiteSpace(argument[index])) index++;
+                }
+                else
+                {
+                    int end = argument.IndexOf(',', index);
+                    if (end < 0) end = argument.Length;
+                    value = argument.Substring(index, end - index).Trim();
+                    index = end;
+                }
+                result.Add(new KeyValuePair<string, string>(name, value));
+                if (index < argument.Length)
+                {
+                    if (argument[index] != ',') return false;
+                    index++;
+                }
+            }
+            if (result.Count == 0) return false;
+            named = result;
             return true;
         }
 

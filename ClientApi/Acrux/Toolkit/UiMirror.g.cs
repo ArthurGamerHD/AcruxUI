@@ -165,6 +165,8 @@ namespace Acrux.Toolkit
             global::Acrux.Layout.__UiBridge_Acrux_Layout_VirtualizingStackPanel.Load(api);
             global::Acrux.Layout.__UiBridge_Acrux_Layout_WrapPanel.Load(api);
             global::Acrux.Markup.__UiBridge_Acrux_Markup_PropertyConverter.Load(api);
+            global::Acrux.Media.__UiBridge_Acrux_Media_BoxShadow.Load(api);
+            global::Acrux.Media.__UiBridge_Acrux_Media_BoxShadows.Load(api);
             global::Acrux.Media.__UiBridge_Acrux_Media_Geometry.Load(api);
             global::Acrux.Media.__UiBridge_Acrux_Media_StreamGeometry.Load(api);
             global::Acrux.Rendering.__UiBridge_Acrux_Rendering_BorderTextureCache.Load(api);
@@ -310,6 +312,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Layout.VirtualizingStackPanel", native => { var w = new global::Acrux.Layout.VirtualizingStackPanel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Layout.WrapPanel", native => { var w = new global::Acrux.Layout.WrapPanel(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Markup.PropertyConverter", native => { var w = new global::Acrux.Markup.PropertyConverter(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Media.BoxShadow", native => { var w = new global::Acrux.Media.BoxShadow(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Media.BoxShadows", native => { var w = new global::Acrux.Media.BoxShadows(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Media.StreamGeometry", native => { var w = new global::Acrux.Media.StreamGeometry(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.BorderTextureCache", native => { var w = new global::Acrux.Rendering.BorderTextureCache(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Rendering.IDynamicTexture", native => new global::Acrux.Rendering.__Proxy_Acrux_Rendering_IDynamicTexture(native));
@@ -397,6 +401,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Core.VerticalAlignment", typeof(global::Acrux.Core.VerticalAlignment), __v => (object)((int)(((global::Acrux.Core.VerticalAlignment)__v))), __w => (object)((global::Acrux.Core.VerticalAlignment)(((int)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Core.VisualElement", typeof(global::Acrux.Core.VisualElement), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Core.VisualElement)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.VisualElement>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Layout.WrapPanelItemsAlignment", typeof(global::Acrux.Layout.WrapPanelItemsAlignment), __v => (object)((int)(((global::Acrux.Layout.WrapPanelItemsAlignment)__v))), __w => (object)((global::Acrux.Layout.WrapPanelItemsAlignment)(((int)__w))));
+            global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Media.BoxShadows", typeof(global::Acrux.Media.BoxShadows), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Media.BoxShadows)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Media.BoxShadows>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Media.Geometry", typeof(global::Acrux.Media.Geometry), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Media.Geometry)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Media.Geometry>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.BackgroundBrush", typeof(global::Acrux.Styling.BackgroundBrush), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Styling.BackgroundBrush)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(((object)__w))));
             global::Acrux.Toolkit.Ui.RegisterPropertyCodec("global::Acrux.Styling.ControlTemplate", typeof(global::Acrux.Styling.ControlTemplate), __v => (object)(global::Acrux.Toolkit.Ui.Native(((global::Acrux.Styling.ControlTemplate)__v))), __w => (object)(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.ControlTemplate>(((object)__w))));
@@ -624,6 +629,8 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Layout.WrapPanel", typeof(global::Acrux.Layout.WrapPanel));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Layout.WrapPanelItemsAlignment", typeof(global::Acrux.Layout.WrapPanelItemsAlignment));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Markup.PropertyConverter", typeof(global::Acrux.Markup.PropertyConverter));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.BoxShadow", typeof(global::Acrux.Media.BoxShadow));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.BoxShadows", typeof(global::Acrux.Media.BoxShadows));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.Geometry", typeof(global::Acrux.Media.Geometry));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Media.StreamGeometry", typeof(global::Acrux.Media.StreamGeometry));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Rendering.BorderTextureCache", typeof(global::Acrux.Rendering.BorderTextureCache));
@@ -891,6 +898,8 @@ namespace Acrux.Toolkit
                 case "Acrux.Layout.WrapPanel": { global::Acrux.Layout.WrapPanel v; return p.TryGetResource<global::Acrux.Layout.WrapPanel>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Layout.WrapPanelItemsAlignment": { global::Acrux.Layout.WrapPanelItemsAlignment v; return p.TryGetResource<global::Acrux.Layout.WrapPanelItemsAlignment>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Markup.PropertyConverter": { global::Acrux.Markup.PropertyConverter v; return p.TryGetResource<global::Acrux.Markup.PropertyConverter>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Media.BoxShadow": { global::Acrux.Media.BoxShadow v; return p.TryGetResource<global::Acrux.Media.BoxShadow>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Media.BoxShadows": { global::Acrux.Media.BoxShadows v; return p.TryGetResource<global::Acrux.Media.BoxShadows>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Media.Geometry": { global::Acrux.Media.Geometry v; return p.TryGetResource<global::Acrux.Media.Geometry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Media.StreamGeometry": { global::Acrux.Media.StreamGeometry v; return p.TryGetResource<global::Acrux.Media.StreamGeometry>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Rendering.BorderTextureCache": { global::Acrux.Rendering.BorderTextureCache v; return p.TryGetResource<global::Acrux.Rendering.BorderTextureCache>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

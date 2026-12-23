@@ -84,6 +84,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Shape.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Arc.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Shapes\Path.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Media\BoxShadow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\Geometry.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\CheckBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ComboBox.cs" />

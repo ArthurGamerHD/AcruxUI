@@ -17,6 +17,7 @@ static partial class Program
         TextBlockParityChecks();
         TextBoxParityChecks();
         GridParityChecks();
+        BorderParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -320,5 +321,25 @@ static partial class Program
         var lined = new T.Layout.Grid { ShowGridLines = true, Width = 40, Height = 40 };
         lined.ColumnDefinitions = new[] { T.Layout.GridLength.Star, T.Layout.GridLength.Star };
         Check(Frame(lined).Any(sp => sp.Color == new Color(255, 255, 0, 200)), "ShowGridLines draws the boundaries");
+    }
+
+    // Border: BoxShadow (offset, spread, blur, several shadows, inset ones skipped).
+    static void BorderParityChecks()
+    {
+        var parsed = T.Media.BoxShadows.Parse("inset 1 1 2 3 Red, 4 5 6 7 #80102030");
+        Check(parsed.Count == 2 && parsed[0].IsInset && parsed[1].OffsetX == 4f && parsed[1].OffsetY == 5f && parsed[1].Blur == 6f &&
+              parsed[1].Spread == 7f && parsed[1].Color == new Color(0x10, 0x20, 0x30, 0x80), "BoxShadows parses Avalonia's syntax (" + parsed + ")");
+        var shadowColor = new Color(10, 20, 30);
+        var sharp = new T.Controls.Border { Width = 10, Height = 10, Background = new T.Styling.SolidColorBrush(Color.White),
+            BoxShadow = T.Media.BoxShadows.Parse("3 4 0 1 #FF0A141E") };
+        var shadow = Frame(sharp, 40, 40).Where(sp => sp.Color == shadowColor).ToList();
+        Check(shadow.Count == 1 && Math.Abs(shadow[0].Size.Value.X - 12f) < .01f,
+            "a BoxShadow is drawn offset and grown by its spread (" + string.Join(", ", shadow.Select(sp => sp.Position + " " + sp.Size)) + ")");
+        var soft = new T.Controls.Border { Width = 10, Height = 10, Background = new T.Styling.SolidColorBrush(Color.White),
+            BoxShadow = T.Media.BoxShadows.Parse("0 0 8 0 #FF0A141E") };
+        var layers = Frame(soft, 40, 40).Where(sp => sp.Color.HasValue && sp.Color.Value.R == 10 && sp.Color.Value.G == 20 && sp.Color.Value.B == 30).ToList();
+        Check(layers.Count == 4 && layers[0].Size.Value.X > layers[3].Size.Value.X, "a blurred BoxShadow fades out in layers (" + layers.Count + ")");
+        var inset = new T.Controls.Border { Width = 10, Height = 10, BoxShadow = T.Media.BoxShadows.Parse("inset 0 0 0 0 #FF0A141E") };
+        Check(!Frame(inset, 40, 40).Any(sp => sp.Color == shadowColor), "an inset BoxShadow alone draws nothing");
     }
 }

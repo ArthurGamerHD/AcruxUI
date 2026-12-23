@@ -2171,6 +2171,13 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             // Path data ("M0,0 L10,0 Z"), parsed by the toolkit when the view is built.
             if (fullTypeName == "Acrux.Media.Geometry")
                 return "global::Acrux.Media.Geometry.Parse(" + SymbolDisplay.FormatLiteral(value, true) + ")";
+            // Any other Acrux type with Avalonia's static Parse(string) (BoxShadows, ...): parsed when the view is built.
+            if (fullTypeName.StartsWith("Acrux.", StringComparison.Ordinal) && targetType.GetMembers("Parse").OfType<IMethodSymbol>().Any(m =>
+                    m.IsStatic && m.DeclaredAccessibility == Accessibility.Public && m.Parameters.Length == 1 &&
+                    m.Parameters[0].Type.SpecialType == SpecialType.System_String &&
+                    SymbolEqualityComparer.Default.Equals(m.ReturnType, targetType)))
+                return targetType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ".Parse(" +
+                       SymbolDisplay.FormatLiteral(value, true) + ")";
 
             Error(UnsupportedMarkup,
                 "Literal '" + value + "' cannot be compiled for property type '" +

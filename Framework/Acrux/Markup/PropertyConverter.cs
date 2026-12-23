@@ -51,6 +51,10 @@ namespace Acrux.Markup
                 return RelativePoint.Parse(value);
             if (targetType == typeof(RelativeScalar))
                 return RelativeScalar.Parse(value);
+            if (targetType == typeof(Acrux.Media.BoxShadows))
+                return Acrux.Media.BoxShadows.Parse(value);
+            if (targetType == typeof(Acrux.Media.BoxShadow))
+                return Acrux.Media.BoxShadow.Parse(value);
             if (targetType == typeof(Acrux.Styling.Transform))
                 return Acrux.Styling.Transform.Parse(value);
             try
@@ -92,7 +96,7 @@ namespace Acrux.Markup
             return new Vector4(values[0], values[1], values[2], values[3]);
         }
 
-        static Color ParseColor(string value)
+        internal static Color ParseColor(string value)
         {
             uint argb;
             if (KnownColors.TryGetArgb(value, out argb))

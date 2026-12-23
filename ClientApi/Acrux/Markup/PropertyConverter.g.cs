@@ -5,19 +5,22 @@ namespace Acrux.Markup
     {
         internal PropertyConverter(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
         public object Convert(string @value, global::System.Type @targetType)  { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Markup_PropertyConverter.m0(Native, @value, @targetType)); }
+        internal static global::VRageMath.Color ParseColor(string @value)  { return __UiBridge_Acrux_Markup_PropertyConverter.m1(@value); }
         public PropertyConverter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Markup_PropertyConverter.m1());
+            __AttachNative(__UiBridge_Acrux_Markup_PropertyConverter.m2());
         }
     }
     internal static class __UiBridge_Acrux_Markup_PropertyConverter
     {
         internal static global::System.Func<object, string, global::System.Type, object> m0;
-        internal static global::System.Func<object> m1;
+        internal static global::System.Func<string, global::VRageMath.Color> m1;
+        internal static global::System.Func<object> m2;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string, global::System.Type, object>>(api, "Acrux.Markup.PropertyConverter.Convert`0(string,global::System.Type)");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Markup.PropertyConverter.ctor()");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<string, global::VRageMath.Color>>(api, "Acrux.Markup.PropertyConverter.ParseColor`0(string)s");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Markup.PropertyConverter.ctor()");
         }
     }
 }

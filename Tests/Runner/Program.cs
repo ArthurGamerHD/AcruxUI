@@ -110,6 +110,8 @@ static partial class Program
         Check(sprites.Any(sp => sp.Data == "x2=0"), "client converter from a StaticResource ran inside a toolkit binding");
         Check(Math.Abs(view.InlineBoxBorder.Bounds.Width - 33f) < .5f,
             "an inline UserControl.Styles style reached a descendant (" + view.InlineBoxBorder.Bounds.Width + ")");
+        Check(view.ShadowedBorder.BoxShadow != null && view.ShadowedBorder.BoxShadow.Count == 1 &&
+              sprites.Any(sp => sp.Color == new Color(0x10, 0x20, 0x30)), "a XAML BoxShadow literal is parsed and its shadow drawn");
         CheckGradients(view);
         CheckGradientSharing();
         Check(view.MeterControl.Mode == GaugeMode.Low, "client enum crossed a binding (" + view.MeterControl.Mode + ")");

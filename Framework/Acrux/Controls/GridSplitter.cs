@@ -1,5 +1,6 @@
 using System;
 using Acrux.Core;
+using Acrux.Core.Input;
 using Acrux.Core.Invalidation;
 using Acrux.Core.PropertySystem;
 using Acrux.Layout;
@@ -18,6 +19,17 @@ namespace Acrux.Controls
         Rows
     }
 
+    /// <summary>Which definitions, around its own, a <see cref="GridSplitter"/> resizes.</summary>
+    public enum GridResizeBehavior
+    {
+        /// <summary>By the splitter's alignment: Left/Top the previous and its own, Right/Bottom its own and the next,
+        /// otherwise the previous and the next.</summary>
+        BasedOnAlignment,
+        CurrentAndNext,
+        PreviousAndCurrent,
+        PreviousAndNext
+    }
+
     /// <summary>
     /// GridSplitter: placed in its own column (or row) of a <see cref="Grid"/>, dragging it resizes the definitions
     /// on either side. A fixed or Auto neighbour becomes a pixel size; a star neighbour takes up the difference, and two
@@ -34,6 +46,17 @@ namespace Acrux.Controls
         public static readonly StyledProperty<GridResizeDirection> ResizeDirectionProperty =
             StyledProperty.Register<GridSplitter, GridResizeDirection>(
                 nameof(ResizeDirection), GridResizeDirection.Auto, UiInvalidation.None);
+        public static readonly StyledProperty<GridResizeBehavior> ResizeBehaviorProperty =
+            StyledProperty.Register<GridSplitter, GridResizeBehavior>(
+                nameof(ResizeBehavior), GridResizeBehavior.BasedOnAlignment, UiInvalidation.None);
+        public static readonly StyledProperty<float> DragIncrementProperty =
+            StyledProperty.Register<GridSplitter, float>(nameof(DragIncrement), 1f, UiInvalidation.None);
+        public static readonly StyledProperty<float> KeyboardIncrementProperty =
+            StyledProperty.Register<GridSplitter, float>(nameof(KeyboardIncrement), 10f, UiInvalidation.None);
+        public static readonly StyledProperty<bool> ShowsPreviewProperty =
+            StyledProperty.Register<GridSplitter, bool>(nameof(ShowsPreview), false, UiInvalidation.None);
+
+        static readonly Color PreviewColor = new Color(128, 128, 128, 160);
 
         Grid _grid;
         bool _columns;
@@ -43,6 +66,8 @@ namespace Acrux.Controls
         float _startAfter;
         Vector2 _pressedAt;
         GridLength[] _startDefinitions;
+        float _moved;
+        bool _previewing;
 
         public BackgroundBrush Background
         {
@@ -56,6 +81,36 @@ namespace Acrux.Controls
             set { SetValue(ResizeDirectionProperty, value); }
         }
 
+        /// <summary>Which definitions are resized; BasedOnAlignment (the default) goes by the splitter's alignment.</summary>
+        public GridResizeBehavior ResizeBehavior
+        {
+            get { return GetValue(ResizeBehaviorProperty); }
+            set { SetValue(ResizeBehaviorProperty, value); }
+        }
+
+        /// <summary>A drag moves the split by multiples of this, in layout units (1 by default).</summary>
+        public float DragIncrement
+        {
+            get { return GetValue(DragIncrementProperty); }
+            set { SetValue(DragIncrementProperty, Math.Max(0f, value)); }
+        }
+
+        /// <summary>The arrow keys move the split by this while the splitter has focus (10 by default).</summary>
+        public float KeyboardIncrement
+        {
+            get { return GetValue(KeyboardIncrementProperty); }
+            set { SetValue(KeyboardIncrementProperty, Math.Max(0f, value)); }
+        }
+
+        /// <summary>When true, a drag moves a preview of the splitter and resizes only when released.</summary>
+        public bool ShowsPreview
+        {
+            get { return GetValue(ShowsPreviewProperty); }
+            set { SetValue(ShowsPreviewProperty, value); }
+        }
+
+        public override bool AcceptsKeyboardFocus => true;
+
         protected override bool HitTestSelf(Vector2 point)
         {
             return true;
@@ -64,11 +119,23 @@ namespace Acrux.Controls
         protected override void DrawSelf(RenderContext context)
         {
             if (TemplateRoot != null)
+            {
+                DrawPreview(context);
                 return;
+            }
             // Styles set Background per state (:pointerover, :pressed), as Avalonia's.
             BackgroundBrush brush = Background;
             if (brush != null)
                 context.Fill(Bounds, brush);
+            DrawPreview(context);
+        }
+
+        void DrawPreview(RenderContext context)
+        {
+            if (!_previewing || _grid == null)
+                return;
+            Vector2 offset = _columns ? new Vector2(_moved, 0f) : new Vector2(0f, _moved);
+            context.Fill(new RectangleF(Bounds.Position + offset, Bounds.Size), PreviewColor);
         }
 
         protected override void UpdatePseudoClasses()
@@ -79,26 +146,66 @@ namespace Acrux.Controls
 
         internal override void PointerPressed(Vector2 point)
         {
+            if (BeginResize())
+                _pressedAt = point;
+        }
+
+        // Finds the grid and the two definitions to resize, and records their sizes; false when the splitter is not
+        // between two definitions of a grid's.
+        bool BeginResize()
+        {
             _grid = null;
+            _previewing = false;
+            _moved = 0f;
             var grid = Parent as Grid;
             if (grid == null)
-                return;
+                return false;
             _columns = ResizeDirection == GridResizeDirection.Columns ||
                        ResizeDirection == GridResizeDirection.Auto && Bounds.Height >= Bounds.Width;
             GridLength[] definitions = _columns ? grid.ColumnDefinitionsLayout : grid.RowDefinitionsLayout;
             float[] sizes = _columns ? grid.ArrangedColumns : grid.ArrangedRows;
             int index = _columns ? GridColumn : GridRow;
-            if (definitions == null || sizes == null || sizes.Length != definitions.Length || index < 1 ||
-                index + 1 >= definitions.Length)
-                return;
+            int before, after;
+            switch (EffectiveBehavior())
+            {
+                case GridResizeBehavior.CurrentAndNext:
+                    before = index;
+                    after = index + 1;
+                    break;
+                case GridResizeBehavior.PreviousAndCurrent:
+                    before = index - 1;
+                    after = index;
+                    break;
+                default:
+                    before = index - 1;
+                    after = index + 1;
+                    break;
+            }
+            if (definitions == null || sizes == null || sizes.Length != definitions.Length || before < 0 ||
+                after >= definitions.Length)
+                return false;
 
             _grid = grid;
-            _before = index - 1;
-            _after = index + 1;
+            _before = before;
+            _after = after;
             _startBefore = sizes[_before];
             _startAfter = sizes[_after];
             _startDefinitions = (GridLength[])definitions.Clone();
-            _pressedAt = point;
+            return true;
+        }
+
+        GridResizeBehavior EffectiveBehavior()
+        {
+            GridResizeBehavior behavior = ResizeBehavior;
+            if (behavior != GridResizeBehavior.BasedOnAlignment)
+                return behavior;
+            if (_columns)
+                return HorizontalAlignment == HorizontalAlignment.Left ? GridResizeBehavior.PreviousAndCurrent
+                    : HorizontalAlignment == HorizontalAlignment.Right ? GridResizeBehavior.CurrentAndNext
+                    : GridResizeBehavior.PreviousAndNext;
+            return VerticalAlignment == VerticalAlignment.Top ? GridResizeBehavior.PreviousAndCurrent
+                : VerticalAlignment == VerticalAlignment.Bottom ? GridResizeBehavior.CurrentAndNext
+                : GridResizeBehavior.PreviousAndNext;
         }
 
         internal override void PointerMoved(Vector2 point, Vector2 delta)
@@ -106,10 +213,30 @@ namespace Acrux.Controls
             if (_grid == null)
                 return;
             float moved = _columns ? point.X - _pressedAt.X : point.Y - _pressedAt.Y;
-            // A side already under its minimum may not shrink further, but need not grow at once.
+            float increment = DragIncrement;
+            if (increment > 0f)
+                moved = (float)Math.Round(moved / increment) * increment;
+            moved = Clamp(moved);
+            _moved = moved;
+            if (ShowsPreview)
+            {
+                _previewing = true;
+                Invalidate(UiInvalidation.Render);
+                return;
+            }
+            Resize(moved);
+        }
+
+        // A side already under its minimum may not shrink further, but need not grow at once.
+        float Clamp(float moved)
+        {
             float lowest = Math.Min(0f, Minimum(_before) - _startBefore);
             float highest = Math.Max(0f, _startAfter - Minimum(_after));
-            moved = Math.Max(lowest, Math.Min(highest, moved));
+            return Math.Max(lowest, Math.Min(highest, moved));
+        }
+
+        void Resize(float moved)
+        {
             float before = _startBefore + moved;
             float after = _startAfter - moved;
 
@@ -160,14 +287,42 @@ namespace Acrux.Controls
 
         internal override void PointerReleased(Vector2 point, bool clicked)
         {
-            _grid = null;
-            _startDefinitions = null;
+            if (_grid != null && _previewing)
+                Resize(_moved);
+            EndResize();
         }
 
         internal override void PointerCaptureLost()
         {
+            // A preview dropped mid-drag resizes nothing, as Avalonia cancels it.
+            EndResize();
+        }
+
+        void EndResize()
+        {
+            if (_previewing)
+                Invalidate(UiInvalidation.Render);
             _grid = null;
             _startDefinitions = null;
+            _previewing = false;
+        }
+
+        // The arrow keys along the splitter's direction move the split by KeyboardIncrement.
+        internal override void KeyboardInput(IInputSource input)
+        {
+            if (input == null)
+                return;
+            bool columns = ResizeDirection == GridResizeDirection.Columns ||
+                           ResizeDirection == GridResizeDirection.Auto && Bounds.Height >= Bounds.Width;
+            float step = 0f;
+            if (columns && input.IsNewKeyPressed(Key.Left) || !columns && input.IsNewKeyPressed(Key.Up))
+                step = -KeyboardIncrement;
+            else if (columns && input.IsNewKeyPressed(Key.Right) || !columns && input.IsNewKeyPressed(Key.Down))
+                step = KeyboardIncrement;
+            if (step == 0f || !BeginResize())
+                return;
+            Resize(Clamp(step));
+            EndResize();
         }
     }
 }

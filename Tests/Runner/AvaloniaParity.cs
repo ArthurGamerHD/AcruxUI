@@ -20,6 +20,7 @@ static partial class Program
         BorderParityChecks();
         ImageParityChecks();
         ThumbParityChecks();
+        GridSplitterParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -393,5 +394,71 @@ static partial class Program
         string log = string.Join(" | ", events);
         Check(log == "start " + at.X + "," + at.Y + " | delta 5,2 | delta 10,8 | done 15,10",
             "Thumb raises DragStarted, DragDelta per move and DragCompleted with the whole movement (" + log + ")");
+    }
+
+    // GridSplitter: DragIncrement, KeyboardIncrement, ResizeBehavior, ShowsPreview.
+    static T.Layout.GridLength[] SplitterGrid(out T.Layout.Grid grid, out T.Controls.GridSplitter splitter, out T.Lcd.LcdGuiHost host,
+        Action<T.Controls.GridSplitter> configure)
+    {
+        grid = new T.Layout.Grid();
+        grid.ColumnDefinitions = new[] { new T.Layout.GridLength(100), new T.Layout.GridLength(10), new T.Layout.GridLength(100) };
+        splitter = new T.Controls.GridSplitter();
+        T.Layout.Grid.SetColumn(splitter, 1);
+        configure(splitter);
+        grid.AddChild(splitter);
+        host = Host(grid, 210, 50);
+        return grid.ColumnDefinitions;
+    }
+
+    static string Widths(T.Layout.Grid grid) => string.Join(",", grid.ColumnDefinitions.Select(d => d.Value));
+
+    static void Drag(T.Lcd.LcdGuiHost host, Vector2 from, float dx, Action midway = null)
+    {
+        host.MovePointer(from);
+        host.SetPrimaryButton(true);
+        host.MovePointer(from + new Vector2(dx, 0));
+        if (midway != null)
+            midway();
+        host.SetPrimaryButton(false);
+    }
+
+    static void GridSplitterParityChecks()
+    {
+        T.Layout.Grid grid;
+        T.Controls.GridSplitter splitter;
+        T.Lcd.LcdGuiHost host;
+        SplitterGrid(out grid, out splitter, out host, sp => sp.DragIncrement = 5);
+        Drag(host, new Vector2(105, 25), 13);
+        Check(Widths(grid) == "115,10,85", "DragIncrement rounds a drag to its multiples (" + Widths(grid) + ")");
+
+        SplitterGrid(out grid, out splitter, out host, sp => sp.ResizeBehavior = T.Controls.GridResizeBehavior.CurrentAndNext);
+        Drag(host, new Vector2(105, 25), 20);
+        Check(Widths(grid) == "100,30,80", "ResizeBehavior CurrentAndNext resizes the splitter's own column and the next (" + Widths(grid) + ")");
+
+        SplitterGrid(out grid, out splitter, out host, sp => { sp.HorizontalAlignment = T.Core.HorizontalAlignment.Left; sp.Width = 4; });
+        Drag(host, new Vector2(102, 25), -20);
+        Check(Widths(grid) == "80,30,100", "BasedOnAlignment with Left alignment resizes the previous column and its own (" + Widths(grid) + ")");
+
+        SplitterGrid(out grid, out splitter, out host, sp => sp.ShowsPreview = true);
+        string during = null;
+        bool previewDrawn = false;
+        T.Lcd.LcdGuiHost previewHost = host;
+        T.Layout.Grid previewGrid = grid;
+        Drag(host, new Vector2(105, 25), 20, () =>
+        {
+            during = Widths(previewGrid);
+            var sprites = new List<MySprite>();
+            previewHost.InvalidateFrame();
+            previewHost.Draw(sprites);
+            previewDrawn = sprites.Any(sp => sp.Color == new Color(128, 128, 128, 160) && sp.Position.HasValue && sp.Position.Value.X > 115);
+        });
+        Check(during == "100,10,100" && previewDrawn && Widths(grid) == "120,10,80",
+            "ShowsPreview draws a preview while dragging and resizes on release (" + during + " -> " + Widths(grid) + ", preview " + previewDrawn + ")");
+
+        SplitterGrid(out grid, out splitter, out host, sp => sp.KeyboardIncrement = 7);
+        var input = new ScriptedInput();
+        splitter.Focus();
+        input.Press(host, T.Core.Input.Key.Left);
+        Check(splitter.IsFocused && Widths(grid) == "93,10,107", "the arrow keys move the split by KeyboardIncrement (" + Widths(grid) + ")");
     }
 }

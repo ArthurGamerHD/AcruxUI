@@ -972,6 +972,13 @@ static partial class Program
         Check(Math.Abs(padded.Bounds.Height - plain.Bounds.Height - 8f) < .01f && Math.Abs(padded.Items[0].Bounds.X - padded.Bounds.X - 6f) < .01f,
             "Menu.Padding and BorderThickness inset the items (" + (padded.Bounds.Height - plain.Bounds.Height) + ")");
         Check(sprites.Any(sp => sp.Color == new Color(0, 255, 0)), "Menu.BorderBrush draws the border");
+        padded.CornerRadius = new Vector4(4);
+        padded.Background = new T.Styling.SolidColorBrush(new Color(70, 71, 72));
+        var rounded = new List<MySprite>();
+        host.InvalidateFrame();
+        host.Draw(rounded);
+        Check(rounded.Any(sp => sp.Color == new Color(70, 71, 72)) && rounded.Any(sp => sp.Color == new Color(0, 255, 0)),
+            "a Menu with CornerRadius still draws its background and border (rounded)");
 
         var context = new T.Controls.ContextMenu { Padding = new Vector4(7), BorderBrush = new Color(1, 2, 3) };
         var chrome = (T.Controls.Border)typeof(T.Controls.ContextMenu).GetField("_chrome", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(context);

@@ -56,6 +56,18 @@ namespace Acrux.Controls
             StyledProperty.Register<Menu, Vector4>(nameof(BorderThickness), Vector4.Zero, UiInvalidation.Measure);
         public static readonly StyledProperty<Vector4> PaddingProperty =
             StyledProperty.Register<Menu, Vector4>(nameof(Padding), Vector4.Zero, UiInvalidation.Measure);
+        public static readonly StyledProperty<Vector4> CornerRadiusProperty =
+            StyledProperty.Register<Menu, Vector4>(nameof(CornerRadius), Vector4.Zero, UiInvalidation.Render);
+
+        /// <summary>Rounds the bar's background and border.</summary>
+        public Vector4 CornerRadius
+        {
+            get { return GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
+        // Draws a rounded bar's background and border.
+        Border _chrome;
 
         /// <summary>The menu bar's border color.</summary>
         public Color BorderBrush
@@ -282,6 +294,21 @@ namespace Acrux.Controls
 
         protected override void DrawSelf(RenderContext context)
         {
+            if (CornerRadius != Vector4.Zero)
+            {
+                if (_chrome == null)
+                    _chrome = new Border();
+                _chrome.Background = Background;
+                _chrome.BorderBrush = BorderBrush;
+                _chrome.BorderThickness = BorderThickness;
+                _chrome.CornerRadius = CornerRadius;
+                if (!ReferenceEquals(_chrome.AttachedTextMetrics, AttachedTextMetrics))
+                    _chrome.AttachTextMetrics(AttachedTextMetrics);
+                _chrome.Measure(Bounds.Size);
+                _chrome.Arrange(Bounds);
+                _chrome.DrawTree(context);
+                return;
+            }
             BackgroundBrush background = Background;
             if (background != null)
                 context.Fill(Bounds, background);

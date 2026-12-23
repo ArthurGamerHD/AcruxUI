@@ -38,6 +38,7 @@ static partial class Program
         TabControlParityChecks();
         CarouselSwipeChecks();
         RotateCenterChecks();
+        SolidBrushOpacityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -1187,6 +1188,15 @@ static partial class Program
         Vector2 centered = spriteAt(new T.Styling.RotateTransform(180f, 10f, 0f));
         Check(Math.Abs(centered.X - plain.X - 20f) < 0.5f && Math.Abs(centered.Y - plain.Y) < 0.5f,
             "RotateTransform.CenterX turns the image about a point beside its center (" + plain + " -> " + centered + ")");
+    }
+
+    static void SolidBrushOpacityChecks()
+    {
+        var border = new T.Controls.Border { Width = 20, Height = 20, Background = new T.Styling.SolidColorBrush(new Color(255, 0, 0, 200), 0.5f) };
+        Check(Frame(border).Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == new Color(255, 0, 0, 100)),
+            "SolidColorBrush.Opacity multiplies the color's alpha");
+        Check(!new T.Styling.SolidColorBrush(Color.Red, 0.5f).Equals(new T.Styling.SolidColorBrush(Color.Red)),
+            "brushes of different opacity are not equal");
     }
 
     static void PointerCaptureChecks()

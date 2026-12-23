@@ -1244,8 +1244,11 @@ namespace Acrux.Styling
                 {
                     var attributes = new Dictionary<string, string>(StringComparer.Ordinal);
                     ParseStartTag("SolidColorBrush", attributes, true);
-                    return new SolidColorBrush(ParseColor(
-                        GetRequired(attributes, "Color")));
+                    string solidOpacity;
+                    return new SolidColorBrush(ParseColor(GetRequired(attributes, "Color")),
+                        attributes.TryGetValue("Opacity", out solidOpacity)
+                            ? float.Parse(solidOpacity, System.Globalization.CultureInfo.InvariantCulture)
+                            : 1f);
                 }
                 if (PeekElement("PageSlide"))
                 {

@@ -1876,7 +1876,29 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                     Error(UnsupportedMarkup, "SolidColorBrush requires a literal Color.");
                     return;
                 }
-                expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ")";
+                XAttribute opacityAttribute = brush.Attribute("Opacity");
+                foreach (XAttribute attribute in brush.Attributes())
+                {
+                    if (attribute.IsNamespaceDeclaration || IsXamlNamespace(attribute.Name.NamespaceName) ||
+                        attribute.Name.LocalName == "Color" || attribute.Name.LocalName == "Opacity")
+                        continue;
+                    Error(UnknownProperty, "Unknown property 'SolidColorBrush." + attribute.Name.LocalName + "'.");
+                    return;
+                }
+                if (opacityAttribute == null)
+                    expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ")";
+                else
+                {
+                    float opacity;
+                    if (!float.TryParse(opacityAttribute.Value.Trim(), System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out opacity))
+                    {
+                        Error(UnsupportedMarkup, "SolidColorBrush.Opacity must be a number.");
+                        return;
+                    }
+                    expression = "new global::Acrux.Styling.SolidColorBrush(" + literal + ", " +
+                                 opacity.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + "f)";
+                }
             }
 
             AppendIndent(builder, indent);

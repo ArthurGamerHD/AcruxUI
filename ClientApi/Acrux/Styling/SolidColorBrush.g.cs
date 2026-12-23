@@ -8,19 +8,40 @@ namespace Acrux.Styling
         {
             __AttachNative(__UiBridge_Acrux_Styling_SolidColorBrush.m0(@color));
         }
-        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Styling_SolidColorBrush.m1(Native); } }
-        protected override bool EqualsCore(global::Acrux.Styling.BackgroundBrush @other) { return __UiBridge_Acrux_Styling_SolidColorBrush.m2(Native, global::Acrux.Toolkit.Ui.Native(@other)); }
+        public SolidColorBrush(global::VRageMath.Color @color, float @opacity) : base(global::Acrux.Toolkit.Deferred.Value)
+        {
+            __AttachNative(__UiBridge_Acrux_Styling_SolidColorBrush.m1(@color, @opacity));
+        }
+        public global::VRageMath.Color Color { get { return __UiBridge_Acrux_Styling_SolidColorBrush.m2(Native); } }
+        public float Opacity { get { return __UiBridge_Acrux_Styling_SolidColorBrush.m3(Native); } set { __UiBridge_Acrux_Styling_SolidColorBrush.m4(Native, value); } }
+        public global::Acrux.Styling.Transform Transform { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.Transform>(__UiBridge_Acrux_Styling_SolidColorBrush.m5(Native)); } set { __UiBridge_Acrux_Styling_SolidColorBrush.m6(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::Acrux.Styling.RelativePoint TransformOrigin { get { return new global::Acrux.Styling.RelativePoint((__UiBridge_Acrux_Styling_SolidColorBrush.m7(Native)).X, (__UiBridge_Acrux_Styling_SolidColorBrush.m7(Native)).Y, (global::Acrux.Styling.RelativeUnit)(int)(__UiBridge_Acrux_Styling_SolidColorBrush.m7(Native)).Z); } set { __UiBridge_Acrux_Styling_SolidColorBrush.m8(Native, new global::VRageMath.Vector3((value).Point, (float)(int)(value).Unit)); } }
+        protected override bool EqualsCore(global::Acrux.Styling.BackgroundBrush @other) { return __UiBridge_Acrux_Styling_SolidColorBrush.m9(Native, global::Acrux.Toolkit.Ui.Native(@other)); }
     }
     internal static class __UiBridge_Acrux_Styling_SolidColorBrush
     {
         internal static global::System.Func<global::VRageMath.Color, object> m0;
-        internal static global::System.Func<object, global::VRageMath.Color> m1;
-        internal static global::System.Func<object, object, bool> m2;
+        internal static global::System.Func<global::VRageMath.Color, float, object> m1;
+        internal static global::System.Func<object, global::VRageMath.Color> m2;
+        internal static global::System.Func<object, float> m3;
+        internal static global::System.Action<object, float> m4;
+        internal static global::System.Func<object, object> m5;
+        internal static global::System.Action<object, object> m6;
+        internal static global::System.Func<object, global::VRageMath.Vector3> m7;
+        internal static global::System.Action<object, global::VRageMath.Vector3> m8;
+        internal static global::System.Func<object, object, bool> m9;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.Color, object>>(api, "Acrux.Styling.SolidColorBrush.ctor(global::VRageMath.Color)");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Styling.SolidColorBrush.get_Color");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Styling.SolidColorBrush.EqualsCore`0(object)");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::VRageMath.Color, float, object>>(api, "Acrux.Styling.SolidColorBrush.ctor(global::VRageMath.Color,float)");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Styling.SolidColorBrush.get_Color");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Styling.SolidColorBrush.get_Opacity");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Styling.SolidColorBrush.set_Opacity");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Styling.SolidColorBrush.get_Transform");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Styling.SolidColorBrush.set_Transform");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector3>>(api, "Acrux.Styling.SolidColorBrush.get_TransformOrigin");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector3>>(api, "Acrux.Styling.SolidColorBrush.set_TransformOrigin");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object, bool>>(api, "Acrux.Styling.SolidColorBrush.EqualsCore`0(object)");
         }
     }
 }

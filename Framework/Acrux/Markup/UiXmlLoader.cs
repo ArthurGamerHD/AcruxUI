@@ -103,10 +103,23 @@ namespace Acrux.Markup
                     }
                     return image;
                 case "SolidColorBrush":
+                {
+                    Acrux.Styling.SolidColorBrush solid = null;
+                    float solidOpacity = 1f;
                     foreach (Attribute attribute in node.Attributes)
+                    {
                         if (attribute.Name == "Color")
-                            return new Acrux.Styling.SolidColorBrush((VRageMath.Color)converter.Convert(attribute.Value, typeof(VRageMath.Color)));
-                    throw new FormatException("SolidColorBrush requires Color.");
+                            solid = new Acrux.Styling.SolidColorBrush((VRageMath.Color)converter.Convert(attribute.Value, typeof(VRageMath.Color)));
+                        else if (attribute.Name == "Opacity")
+                            solidOpacity = float.Parse(attribute.Value, System.Globalization.CultureInfo.InvariantCulture);
+                        else
+                            throw new FormatException("Unknown property 'SolidColorBrush." + attribute.Name + "'.");
+                    }
+                    if (solid == null)
+                        throw new FormatException("SolidColorBrush requires Color.");
+                    solid.Opacity = solidOpacity;
+                    return solid;
+                }
                 case "LinearGradientBrush":
                 case "RadialGradientBrush":
                 case "ConicGradientBrush":

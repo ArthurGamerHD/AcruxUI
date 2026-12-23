@@ -661,7 +661,7 @@ namespace Acrux.Markup
             // Any template property (ItemTemplate, ContentTemplate, ...), as DataTemplate content.
             else if (value.Name == "DataTemplate")
                 built = BuildDataTemplate(value, dataType);
-            else if (value.Name == "ImageBrush" || value.Name == "SolidColorBrush" ||
+            else if (value.Name == "ImageBrush" || value.Name == "SolidColorBrush" || value.Name == "Transitions" ||
                      GradientBrushMarkup.IsGradientBrush(value.Name))
                 built = UiXmlLoader.BuildValue(value);
             else

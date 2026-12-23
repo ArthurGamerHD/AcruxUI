@@ -51,7 +51,7 @@ namespace Acrux.Controls.Primitives
         {
             __AttachNative(GetType() == typeof(global::Acrux.Controls.Primitives.Popup) ? __UiBridge_Acrux_Controls_Primitives_Popup.m64() : __UiBridge_Acrux_Controls_Primitives_Popup.m65(this));
         }
-        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOverlayPass_164() { OnOverlayPass(); }
+        internal void __Hook_Acrux_Controls_Primitives_Popup_OnOverlayPass_165() { OnOverlayPass(); }
     }
     internal static class __UiBridge_Acrux_Controls_Primitives_Popup
     {

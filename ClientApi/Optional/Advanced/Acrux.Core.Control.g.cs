@@ -4,33 +4,33 @@ namespace Acrux.Core
 {
     public abstract partial class Control 
     {
-        protected global::Acrux.Styling.StyleSheet ResolveStyleSheet()  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.StyleSheet>(__UiBridge_Acrux_Core_Control__Advanced.m66(Native)); }
-        protected virtual void UpdatePseudoClasses()  { __UiBridge_Acrux_Core_Control__Advanced.m70(Native); }
-        public void WatchDynamicResource(string @key, global::Acrux.Core.Invalidation.UiInvalidation @invalidation)  { __UiBridge_Acrux_Core_Control__Advanced.m79(Native, @key, (int)(@invalidation)); }
-        protected global::Acrux.Core.Control ResourceParent { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_Control__Advanced.m80(Native)); } }
-        protected virtual void OnResourceChanged(string @key)  { __UiBridge_Acrux_Core_Control__Advanced.m82(Native, @key); }
-        public static global::System.Action<global::Acrux.Core.Control, string> ChangeTrace { get { return ((global::System.Func<global::System.Action<object, string>, global::System.Action<global::Acrux.Core.Control, string>>)(__d212 => __d212 == null ? null : new global::System.Action<global::Acrux.Core.Control, string>((__p212_0, __p212_1) => __d212(global::Acrux.Toolkit.Ui.Native(__p212_0), __p212_1))))(__UiBridge_Acrux_Core_Control__Advanced.m84()); } set { __UiBridge_Acrux_Core_Control__Advanced.m85(((global::System.Func<global::System.Action<global::Acrux.Core.Control, string>, global::System.Action<object, string>>)(__d213 => __d213 == null ? null : new global::System.Action<object, string>((__p213_0, __p213_1) => __d213(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__p213_0), __p213_1))))(value)); } }
-        internal void __Hook_Acrux_Core_Control_UpdatePseudoClasses_205() { UpdatePseudoClasses(); }
-        internal void __Hook_Acrux_Core_Control_OnResourceChanged_208(string __w_key) { OnResourceChanged(__w_key); }
+        protected global::Acrux.Styling.StyleSheet ResolveStyleSheet()  { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.StyleSheet>(__UiBridge_Acrux_Core_Control__Advanced.m67(Native)); }
+        protected virtual void UpdatePseudoClasses()  { __UiBridge_Acrux_Core_Control__Advanced.m71(Native); }
+        public void WatchDynamicResource(string @key, global::Acrux.Core.Invalidation.UiInvalidation @invalidation)  { __UiBridge_Acrux_Core_Control__Advanced.m80(Native, @key, (int)(@invalidation)); }
+        protected global::Acrux.Core.Control ResourceParent { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__UiBridge_Acrux_Core_Control__Advanced.m81(Native)); } }
+        protected virtual void OnResourceChanged(string @key)  { __UiBridge_Acrux_Core_Control__Advanced.m83(Native, @key); }
+        public static global::System.Action<global::Acrux.Core.Control, string> ChangeTrace { get { return ((global::System.Func<global::System.Action<object, string>, global::System.Action<global::Acrux.Core.Control, string>>)(__d213 => __d213 == null ? null : new global::System.Action<global::Acrux.Core.Control, string>((__p213_0, __p213_1) => __d213(global::Acrux.Toolkit.Ui.Native(__p213_0), __p213_1))))(__UiBridge_Acrux_Core_Control__Advanced.m85()); } set { __UiBridge_Acrux_Core_Control__Advanced.m86(((global::System.Func<global::System.Action<global::Acrux.Core.Control, string>, global::System.Action<object, string>>)(__d214 => __d214 == null ? null : new global::System.Action<object, string>((__p214_0, __p214_1) => __d214(global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Core.Control>(__p214_0), __p214_1))))(value)); } }
+        internal void __Hook_Acrux_Core_Control_UpdatePseudoClasses_206() { UpdatePseudoClasses(); }
+        internal void __Hook_Acrux_Core_Control_OnResourceChanged_209(string __w_key) { OnResourceChanged(__w_key); }
     }
     internal static class __UiBridge_Acrux_Core_Control__Advanced
     {
-        internal static global::System.Func<object, object> m66;
-        internal static global::System.Action<object> m70;
-        internal static global::System.Action<object, string, int> m79;
-        internal static global::System.Func<object, object> m80;
-        internal static global::System.Action<object, string> m82;
-        internal static global::System.Func<global::System.Action<object, string>> m84;
-        internal static global::System.Action<global::System.Action<object, string>> m85;
+        internal static global::System.Func<object, object> m67;
+        internal static global::System.Action<object> m71;
+        internal static global::System.Action<object, string, int> m80;
+        internal static global::System.Func<object, object> m81;
+        internal static global::System.Action<object, string> m83;
+        internal static global::System.Func<global::System.Action<object, string>> m85;
+        internal static global::System.Action<global::System.Action<object, string>> m86;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m66 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Control.ResolveStyleSheet`0()");
-            m70 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.Control.UpdatePseudoClasses`0()");
-            m79 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string, int>>(api, "Acrux.Core.Control.WatchDynamicResource`0(string,int)");
-            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Control.get_ResourceParent");
-            m82 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Core.Control.OnResourceChanged`0(string)");
-            m84 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, string>>>(api, "Acrux.Core.Control.field_ChangeTrace");
-            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Action<object, string>>>(api, "Acrux.Core.Control.setfield_ChangeTrace");
+            m67 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Control.ResolveStyleSheet`0()");
+            m71 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Core.Control.UpdatePseudoClasses`0()");
+            m80 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string, int>>(api, "Acrux.Core.Control.WatchDynamicResource`0(string,int)");
+            m81 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Core.Control.get_ResourceParent");
+            m83 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, string>>(api, "Acrux.Core.Control.OnResourceChanged`0(string)");
+            m85 = global::Acrux.Toolkit.Ui.Get<global::System.Func<global::System.Action<object, string>>>(api, "Acrux.Core.Control.field_ChangeTrace");
+            m86 = global::Acrux.Toolkit.Ui.Get<global::System.Action<global::System.Action<object, string>>>(api, "Acrux.Core.Control.setfield_ChangeTrace");
         }
     }
 }

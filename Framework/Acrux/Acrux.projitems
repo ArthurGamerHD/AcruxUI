@@ -59,6 +59,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Animation\ActionKeyframe.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationConflict.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Animation\Transitions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\StyleAnimation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationHandle.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Animation\AnimationInterpolator.cs" />

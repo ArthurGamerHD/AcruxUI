@@ -1250,6 +1250,9 @@ namespace Acrux.Styling
                             ? float.Parse(solidOpacity, System.Globalization.CultureInfo.InvariantCulture)
                             : 1f);
                 }
+                if (PeekElement("Transitions"))
+                    return Acrux.Animation.Transitions.FromNode(
+                        Acrux.Markup.UiXmlLoader.ParseNode(ReadElementXml("Transitions"), _namespaces));
                 if (PeekElement("PageSlide"))
                 {
                     var attributes = new Dictionary<string, string>(StringComparer.Ordinal);

@@ -120,6 +120,8 @@ namespace Acrux.Markup
                 case "RadialGradientBrush":
                 case "ConicGradientBrush":
                     return GradientBrushMarkup.Build(node);
+                case "Transitions":
+                    return Acrux.Animation.Transitions.FromNode(node);
                 default:
                     throw new FormatException("Unsupported property value element '" + node.Name + "'.");
             }

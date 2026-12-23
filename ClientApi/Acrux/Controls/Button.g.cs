@@ -39,7 +39,7 @@ namespace Acrux.Controls
         bool __event_Click_subscribed;
         public event global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs> Click
         {
-            add { __event_Click += value; if (!__event_Click_subscribed && __UiBridge_Acrux_Controls_Button.m79 != null) { __event_Click_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d67 => __d67 == null ? null : new global::System.Action<object, object>((__p67_0, __p67_1) => __d67(global::Acrux.Toolkit.Ui.FromWire(__p67_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p67_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_Click; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Button.m79(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Click == null) return; __forward(__w0, __w1); })); } }
+            add { __event_Click += value; if (!__event_Click_subscribed && __UiBridge_Acrux_Controls_Button.m79 != null) { __event_Click_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>, global::System.Action<object, object>>)(__d68 => __d68 == null ? null : new global::System.Action<object, object>((__p68_0, __p68_1) => __d68(global::Acrux.Toolkit.Ui.FromWire(__p68_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Interactivity.RoutedEventArgs>(__p68_1)))))(new global::System.Action<object, global::Acrux.Interactivity.RoutedEventArgs>((__a0, __a1) => { var __h = __event_Click; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_Button.m79(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_Click == null) return; __forward(__w0, __w1); })); } }
             remove { __event_Click -= value; }
         }
         public new object Tag { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_Button.m82(Native)); } set { __UiBridge_Acrux_Controls_Button.m83(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
@@ -51,8 +51,8 @@ namespace Acrux.Controls
         protected virtual void OnFlyoutClosed()  { __UiBridge_Acrux_Controls_Button.m94(Native); }
         internal global::VRageMath.Vector2 MeasureDrawnContent()  { return __UiBridge_Acrux_Controls_Button.m95(Native); }
         internal void DrawPresenterContent(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Controls_Button.m96(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
-        internal void __Hook_Acrux_Controls_Button_OnClick_67() { OnClick(); }
-        internal void __Hook_Acrux_Controls_Button_OnFlyoutClosed_69() { OnFlyoutClosed(); }
+        internal void __Hook_Acrux_Controls_Button_OnClick_68() { OnClick(); }
+        internal void __Hook_Acrux_Controls_Button_OnFlyoutClosed_70() { OnFlyoutClosed(); }
     }
     internal static class __UiBridge_Acrux_Controls_Button
     {

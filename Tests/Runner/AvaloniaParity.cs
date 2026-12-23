@@ -55,6 +55,7 @@ static partial class Program
         TextSearchChecks();
         ContentPresenterTextChecks();
         VirtualizingStackPanelChecks();
+        TransitionsChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -781,6 +782,63 @@ static partial class Program
         var cached = make(2);
         Host(new T.Layout.ScrollViewer { Content = cached, HorizontalScrollBarVisibility = T.Controls.Primitives.ScrollBarVisibility.Auto }, 100, 40);
         Check(realized(cached) > realized(plain) + 8, "CacheLength keeps more items realized past the viewport (" + realized(cached) + " vs " + realized(plain) + ")");
+    }
+
+    // Animatable.Transitions: from code, from a style setter, retargeted mid-run.
+    static void TransitionsChecks()
+    {
+        long frame = 0;
+        var queued = new List<Action>();
+        var clock = new T.Animation.AnimationController(() => frame, queued.Add, () => { });
+        Action<long> runTo = target =>
+        {
+            for (; frame <= target; frame++)
+            {
+                Action[] callbacks = queued.ToArray();
+                queued.Clear();
+                foreach (Action callback in callbacks)
+                    callback();
+            }
+        };
+        var sheet = T.Styling.StyleSheet.Load(
+            "<Styles xmlns=\"https://github.com/ArthurGamerHD/AcruxUI\">" +
+            "<Style Selector=\"Border.fade\"><Setter Property=\"Transitions\"><Transitions>" +
+            "<BrushTransition Property=\"Background\" Duration=\"0:0:1\" />" +
+            "</Transitions></Setter><Setter Property=\"Background\" Value=\"#000000\" /></Style>" +
+            "<Style Selector=\"Border.fade.lit\"><Setter Property=\"Background\" Value=\"#FF0000\" /></Style></Styles>");
+        var faded = new T.Controls.Border { Width = 10, Height = 10 };
+        faded.Classes.Add("fade");
+        var opaque = new T.Controls.Border { Width = 10, Height = 10, Opacity = 1f,
+            Transitions = new T.Animation.Transitions { new T.Animation.DoubleTransition { Property = T.Core.Control.OpacityProperty,
+                Duration = TimeSpan.FromSeconds(1), Easing = T.Animation.EasingMode.Linear } } };
+        var panel = new T.Layout.StackPanel { Styles = sheet };
+        panel.AddChild(faded);
+        panel.AddChild(opaque);
+        var host = new T.Lcd.LcdGuiHost(SurfaceMock.Create(new Vector2(100, 100)), panel, clock);
+        host.Input.KeyboardEnabled = false;
+        host.Arrange(new RectangleF(0, 0, 100, 100));
+        host.Draw(new List<MySprite>());
+
+        opaque.Opacity = 0f;
+        runTo(30);
+        float half = opaque.Opacity;
+        runTo(70);
+        Check(half > 0.4f && half < 0.6f && opaque.Opacity == 0f,
+            "a DoubleTransition on Opacity runs from 1 to 0 over its Duration (" + half + " midway, " + opaque.Opacity + " after)");
+
+        faded.Classes.Add("lit");
+        host.Draw(new List<MySprite>());
+        long start = frame;
+        runTo(start + 30);
+        Color mid = faded.Background.FallbackColor;
+        Check(mid.R > 90 && mid.R < 165, "a BrushTransition from a style setter blends the Background when a class changes (" + mid + ")");
+        faded.Classes.Remove("lit");
+        host.Draw(new List<MySprite>());
+        runTo(frame + 5);
+        Color back = faded.Background.FallbackColor;
+        Check(back.R < mid.R + 1, "changing back mid-run turns the transition around from the shown value (" + back + ")");
+        runTo(frame + 70);
+        Check(faded.Background.FallbackColor.R == 0, "the transition ends on the new value");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

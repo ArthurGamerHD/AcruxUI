@@ -6,8 +6,8 @@ namespace Acrux.Controls
     {
         protected virtual void OnDropDownOpenChanged(bool @isOpen)  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m91(Native, @isOpen); }
         protected virtual void OnItemTemplateChanged()  { __UiBridge_Acrux_Controls_ComboBox__Advanced.m92(Native); }
-        internal void __Hook_Acrux_Controls_ComboBox_OnDropDownOpenChanged_90(bool __w_isOpen) { OnDropDownOpenChanged(__w_isOpen); }
-        internal void __Hook_Acrux_Controls_ComboBox_OnItemTemplateChanged_91() { OnItemTemplateChanged(); }
+        internal void __Hook_Acrux_Controls_ComboBox_OnDropDownOpenChanged_91(bool __w_isOpen) { OnDropDownOpenChanged(__w_isOpen); }
+        internal void __Hook_Acrux_Controls_ComboBox_OnItemTemplateChanged_92() { OnItemTemplateChanged(); }
     }
     internal static class __UiBridge_Acrux_Controls_ComboBox__Advanced
     {

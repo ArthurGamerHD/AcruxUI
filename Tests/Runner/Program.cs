@@ -113,6 +113,11 @@ static partial class Program
         Check(sprites.Any(s => s.Data == "key_item A") && sprites.Any(s => s.Data == "key_item B"),
             "a converter resource in an ItemTemplate is found once the item is attached (Text refreshed)");
         Check(view.BlinkingBox.CaretBlinkInterval == TimeSpan.FromMilliseconds(250), "a compiled view sets a TimeSpan from \"0:0:0.25\"");
+        var fadeTransitions = view.FadingBorder.Transitions;
+        var fadeBrush = fadeTransitions == null || fadeTransitions.Count < 2 ? null : fadeTransitions[1] as Acrux.Animation.BrushTransition;
+        Check(fadeTransitions != null && fadeTransitions.Count == 2 && fadeBrush != null &&
+              fadeBrush.Delay == TimeSpan.FromMilliseconds(100) && fadeBrush.Property != null && fadeBrush.Property.Name == "Background",
+            "a compiled view builds <Border.Transitions> with each transition's property, duration and delay");
         view.PickerBox.IsDropDownOpen = true;
         var dropDown = new List<MySprite>();
         host.Draw(dropDown);

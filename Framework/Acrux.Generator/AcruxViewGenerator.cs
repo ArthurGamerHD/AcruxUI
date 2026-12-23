@@ -1710,6 +1710,11 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 EmitBrush(builder, target, property, values[0], indent);
                 return;
             }
+            if (values.Length == 1 && values[0].Name.LocalName == "Transitions")
+            {
+                EmitTransitions(builder, target, targetType, property, values[0], indent);
+                return;
+            }
             if (values.Length == 1 && IsGradientBrush(values[0].Name.LocalName))
             {
                 EmitGradientBrush(builder, target, property, values[0], indent);
@@ -1961,6 +1966,106 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                 scalar /= 100f;
             return "new global::Acrux.Styling.RelativeScalar(" + scalar.ToString("R", CultureInfo.InvariantCulture) +
                    "f, global::Acrux.Styling.RelativeUnit." + (relative ? "Relative" : "Absolute") + ")";
+        }
+
+        static readonly string[] TransitionNames =
+        {
+            "DoubleTransition", "FloatTransition", "IntegerTransition", "BrushTransition", "ColorTransition",
+            "ThicknessTransition", "CornerRadiusTransition", "VectorTransition", "PointTransition", "SizeTransition"
+        };
+
+        // <Transitions> in a property element: each transition built with its property's static field, found on the
+        // element's type or its bases.
+        void EmitTransitions(StringBuilder builder, string target, INamedTypeSymbol targetType, IPropertySymbol property,
+            XElement transitions, int indent)
+        {
+            var items = new List<string>();
+            foreach (XElement transition in transitions.Elements())
+            {
+                string name = transition.Name.LocalName;
+                if (Array.IndexOf(TransitionNames, name) < 0)
+                {
+                    Error(UnsupportedMarkup, "Unknown transition '" + name + "'.");
+                    return;
+                }
+                var setters = new List<string>();
+                foreach (XAttribute attribute in transition.Attributes())
+                {
+                    if (attribute.IsNamespaceDeclaration || IsXamlNamespace(attribute.Name.NamespaceName))
+                        continue;
+                    string value = attribute.Value.Trim();
+                    switch (attribute.Name.LocalName)
+                    {
+                        case "Property":
+                        {
+                            int dot = value.LastIndexOf('.');
+                            string propertyName = dot >= 0 ? value.Substring(dot + 1) : value;
+                            IFieldSymbol field = null;
+                            for (INamedTypeSymbol type = targetType; type != null && field == null; type = type.BaseType)
+                                field = type.GetMembers(propertyName + "Property").OfType<IFieldSymbol>().FirstOrDefault(f => f.IsStatic);
+                            if (field == null)
+                            {
+                                Error(UnknownProperty, "Transition property '" + propertyName + "' is not a styled property of '" + targetType.Name + "'.");
+                                return;
+                            }
+                            setters.Add("Property = " + field.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "." + field.Name);
+                            break;
+                        }
+                        case "Duration":
+                        case "Delay":
+                        {
+                            TimeSpan span;
+                            if (!TimeSpan.TryParse(value, CultureInfo.InvariantCulture, out span))
+                            {
+                                Error(UnsupportedMarkup, "Transition " + attribute.Name.LocalName + " '" + value + "' is not a time span.");
+                                return;
+                            }
+                            setters.Add(attribute.Name.LocalName + " = new global::System.TimeSpan(" + span.Ticks.ToString(CultureInfo.InvariantCulture) + "L)");
+                            break;
+                        }
+                        case "Easing":
+                        {
+                            string mode = TransitionEasing(value);
+                            if (mode == null)
+                            {
+                                Error(UnsupportedMarkup, "Unsupported transition Easing '" + value + "'.");
+                                return;
+                            }
+                            setters.Add("Easing = global::Acrux.Animation.EasingMode." + mode);
+                            break;
+                        }
+                        default:
+                            Error(UnknownProperty, "Unknown property '" + name + "." + attribute.Name.LocalName + "'.");
+                            return;
+                    }
+                }
+                items.Add("new global::Acrux.Animation." + name + " { " + string.Join(", ", setters) + " }");
+            }
+            AppendIndent(builder, indent);
+            builder.Append(target);
+            builder.Append('.');
+            builder.Append(property.Name);
+            builder.Append(" = new global::Acrux.Animation.Transitions { ");
+            builder.Append(string.Join(", ", items));
+            builder.AppendLine(" };");
+        }
+
+        static string TransitionEasing(string value)
+        {
+            switch (value)
+            {
+                case "LinearEasing": return "Linear";
+                case "QuadraticEaseIn": return "EaseInQuadratic";
+                case "QuadraticEaseOut": return "EaseOutQuadratic";
+                case "QuadraticEaseInOut": return "EaseInOutQuadratic";
+                case "CubicEaseIn": return "EaseInCubic";
+                case "CubicEaseOut": return "EaseOutCubic";
+                case "CubicEaseInOut": return "EaseInOutCubic";
+                case "Linear": case "EaseInQuadratic": case "EaseOutQuadratic": case "EaseInOutQuadratic":
+                case "EaseInCubic": case "EaseOutCubic": case "EaseInOutCubic":
+                    return value;
+                default: return null;
+            }
         }
 
         void EmitBrush(

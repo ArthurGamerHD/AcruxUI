@@ -98,7 +98,36 @@ namespace Acrux.Controls
 
         public static readonly StyledProperty<object> SelectedValueProperty =
             StyledProperty.Register<ListBox, object>(nameof(SelectedValue), null);
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<ListBox, bool>(nameof(IsTextSearchEnabled), false);
         bool _syncingValue;
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>Typing selects the first item whose text starts with what was typed (false by default, as Avalonia).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        // From a focused item: the typed characters, for text search. True when they selected an item.
+        internal bool SearchText(IEnumerable<char> typed)
+        {
+            if (!IsTextSearchEnabled || ItemCount == 0)
+                return false;
+            int found = _textSearch.Find(typed, ItemCount, i =>
+            {
+                object item = GetItemAt(i);
+                return item == null ? null : item.ToString();
+            });
+            if (found < 0)
+                return false;
+            SelectIndex(found, true);
+            VisualElement container = GetContainerAt(found);
+            if (container != null)
+                container.Focus();
+            return true;
+        }
 
         /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
         /// setting it selects the item equal to it.</summary>
@@ -636,6 +665,15 @@ namespace Acrux.Controls
         {
             if (input == null)
                 return;
+            for (VisualElement owner = Parent; owner != null; owner = owner.Parent)
+            {
+                var list = owner as ListBox;
+                if (list == null)
+                    continue;
+                if (list.SearchText(input.TextInput))
+                    return;
+                break;
+            }
             if (input.IsNewKeyPressed(Key.Enter) || input.IsNewKeyPressed(Key.Space))
                 RaiseClicked(KeyModifiers.None);
             else if (input.IsNewKeyPressed(Key.Up) && MoveSelection != null)

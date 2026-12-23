@@ -13,23 +13,26 @@ namespace Acrux.Controls
         public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color> BorderBrushProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Color>.Lazy(() => __UiBridge_Acrux_Controls_ListBox.m5());
         public new static readonly global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4> BorderThicknessProperty = global::Acrux.Core.PropertySystem.StyledProperty<global::VRageMath.Vector4>.Lazy(() => __UiBridge_Acrux_Controls_ListBox.m7());
         public static readonly global::Acrux.Core.PropertySystem.StyledProperty<object> SelectedValueProperty = global::Acrux.Core.PropertySystem.StyledProperty<object>.Lazy(() => __UiBridge_Acrux_Controls_ListBox.m25());
-        public object SelectedValue { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBox.m26(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m27(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public object SelectedItem { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBox.m28(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m29(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
-        public int SelectedIndex { get { return __UiBridge_Acrux_Controls_ListBox.m30(Native); } set { __UiBridge_Acrux_Controls_ListBox.m31(Native, value); } }
-        public global::System.Collections.Generic.IList<object> SelectedItems { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<object>(__UiBridge_Acrux_Controls_ListBox.m32(Native), __x49 => global::Acrux.Toolkit.Ui.FromWire(((object)__x49)), __x50 => (object)global::Acrux.Toolkit.Ui.ToWire(__x50)); } }
-        public global::Acrux.Controls.SelectionMode SelectionMode { get { return (global::Acrux.Controls.SelectionMode)(__UiBridge_Acrux_Controls_ListBox.m33(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m34(Native, (int)(value)); } }
-        public bool WrapSelection { get { return __UiBridge_Acrux_Controls_ListBox.m35(Native); } set { __UiBridge_Acrux_Controls_ListBox.m36(Native, value); } }
-        public bool AutoScrollToSelectedItem { get { return __UiBridge_Acrux_Controls_ListBox.m37(Native); } set { __UiBridge_Acrux_Controls_ListBox.m38(Native, value); } }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> IsTextSearchEnabledProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Controls_ListBox.m26());
+        public bool IsTextSearchEnabled { get { return __UiBridge_Acrux_Controls_ListBox.m27(Native); } set { __UiBridge_Acrux_Controls_ListBox.m28(Native, value); } }
+        internal bool SearchText(global::System.Collections.Generic.IEnumerable<char> @typed)  { return __UiBridge_Acrux_Controls_ListBox.m29(Native, @typed); }
+        public object SelectedValue { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBox.m30(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m31(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public object SelectedItem { get { return global::Acrux.Toolkit.Ui.FromWire(__UiBridge_Acrux_Controls_ListBox.m32(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m33(Native, global::Acrux.Toolkit.Ui.ToWire(value)); } }
+        public int SelectedIndex { get { return __UiBridge_Acrux_Controls_ListBox.m34(Native); } set { __UiBridge_Acrux_Controls_ListBox.m35(Native, value); } }
+        public global::System.Collections.Generic.IList<object> SelectedItems { get { return global::Acrux.Toolkit.Ui.LiveListFromWire<object>(__UiBridge_Acrux_Controls_ListBox.m36(Native), __x49 => global::Acrux.Toolkit.Ui.FromWire(((object)__x49)), __x50 => (object)global::Acrux.Toolkit.Ui.ToWire(__x50)); } }
+        public global::Acrux.Controls.SelectionMode SelectionMode { get { return (global::Acrux.Controls.SelectionMode)(__UiBridge_Acrux_Controls_ListBox.m37(Native)); } set { __UiBridge_Acrux_Controls_ListBox.m38(Native, (int)(value)); } }
+        public bool WrapSelection { get { return __UiBridge_Acrux_Controls_ListBox.m39(Native); } set { __UiBridge_Acrux_Controls_ListBox.m40(Native, value); } }
+        public bool AutoScrollToSelectedItem { get { return __UiBridge_Acrux_Controls_ListBox.m41(Native); } set { __UiBridge_Acrux_Controls_ListBox.m42(Native, value); } }
         global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> __event_SelectionChanged;
         bool __event_SelectionChanged_subscribed;
         public event global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs> SelectionChanged
         {
-            add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ListBox.m39 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d127 => __d127 == null ? null : new global::System.Action<object, object>((__p127_0, __p127_1) => __d127(global::Acrux.Toolkit.Ui.FromWire(__p127_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p127_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ListBox.m39(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
+            add { __event_SelectionChanged += value; if (!__event_SelectionChanged_subscribed && __UiBridge_Acrux_Controls_ListBox.m43 != null) { __event_SelectionChanged_subscribed = true; var __forward = ((global::System.Func<global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>, global::System.Action<object, object>>)(__d127 => __d127 == null ? null : new global::System.Action<object, object>((__p127_0, __p127_1) => __d127(global::Acrux.Toolkit.Ui.FromWire(__p127_0), global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.SelectionChangedEventArgs>(__p127_1)))))(new global::System.Action<object, global::Acrux.Controls.SelectionChangedEventArgs>((__a0, __a1) => { var __h = __event_SelectionChanged; if (__h != null) __h(__a0, __a1); })); __UiBridge_Acrux_Controls_ListBox.m43(Native, new global::System.Action<object, object>((__w0, __w1) => { if (!global::Acrux.Toolkit.Ui.IsLoaded || __event_SelectionChanged == null) return; __forward(__w0, __w1); })); } }
             remove { __event_SelectionChanged -= value; }
         }
         public ListBox() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_ListBox.m44());
+            __AttachNative(__UiBridge_Acrux_Controls_ListBox.m48());
         }
     }
     internal static class __UiBridge_Acrux_Controls_ListBox
@@ -42,21 +45,25 @@ namespace Acrux.Controls
         internal static global::System.Func<object> m5;
         internal static global::System.Func<object> m7;
         internal static global::System.Func<object> m25;
-        internal static global::System.Func<object, object> m26;
-        internal static global::System.Action<object, object> m27;
-        internal static global::System.Func<object, object> m28;
-        internal static global::System.Action<object, object> m29;
-        internal static global::System.Func<object, int> m30;
-        internal static global::System.Action<object, int> m31;
+        internal static global::System.Func<object> m26;
+        internal static global::System.Func<object, bool> m27;
+        internal static global::System.Action<object, bool> m28;
+        internal static global::System.Func<object, global::System.Collections.Generic.IEnumerable<char>, bool> m29;
+        internal static global::System.Func<object, object> m30;
+        internal static global::System.Action<object, object> m31;
         internal static global::System.Func<object, object> m32;
-        internal static global::System.Func<object, int> m33;
-        internal static global::System.Action<object, int> m34;
-        internal static global::System.Func<object, bool> m35;
-        internal static global::System.Action<object, bool> m36;
-        internal static global::System.Func<object, bool> m37;
-        internal static global::System.Action<object, bool> m38;
-        internal static global::System.Action<object, global::System.Action<object, object>> m39;
-        internal static global::System.Func<object> m44;
+        internal static global::System.Action<object, object> m33;
+        internal static global::System.Func<object, int> m34;
+        internal static global::System.Action<object, int> m35;
+        internal static global::System.Func<object, object> m36;
+        internal static global::System.Func<object, int> m37;
+        internal static global::System.Action<object, int> m38;
+        internal static global::System.Func<object, bool> m39;
+        internal static global::System.Action<object, bool> m40;
+        internal static global::System.Func<object, bool> m41;
+        internal static global::System.Action<object, bool> m42;
+        internal static global::System.Action<object, global::System.Action<object, object>> m43;
+        internal static global::System.Func<object> m48;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_SelectionModeProperty");
@@ -67,21 +74,25 @@ namespace Acrux.Controls
             m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_BorderBrushProperty");
             m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_BorderThicknessProperty");
             m25 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_SelectedValueProperty");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedValue");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedValue");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItem");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedItem");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ListBox.get_SelectedIndex");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ListBox.set_SelectedIndex");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItems");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ListBox.get_SelectionMode");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ListBox.set_SelectionMode");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_WrapSelection");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_WrapSelection");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_AutoScrollToSelectedItem");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_AutoScrollToSelectedItem");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ListBox.add_SelectionChanged");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.ctor()");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_IsTextSearchEnabledProperty");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_IsTextSearchEnabled");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_IsTextSearchEnabled");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.Collections.Generic.IEnumerable<char>, bool>>(api, "Acrux.Controls.ListBox.SearchText`0(global::System.Collections.Generic.IEnumerable<char>)");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedValue");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedValue");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItem");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.ListBox.set_SelectedItem");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ListBox.get_SelectedIndex");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ListBox.set_SelectedIndex");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.ListBox.get_SelectedItems");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.ListBox.get_SelectionMode");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.ListBox.set_SelectionMode");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_WrapSelection");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_WrapSelection");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.ListBox.get_AutoScrollToSelectedItem");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.ListBox.set_AutoScrollToSelectedItem");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.Action<object, object>>>(api, "Acrux.Controls.ListBox.add_SelectionChanged");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.ctor()");
         }
     }
 }

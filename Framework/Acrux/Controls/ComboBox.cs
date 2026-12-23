@@ -288,6 +288,26 @@ namespace Acrux.Controls
 
         public static readonly StyledProperty<object> SelectedValueProperty =
             StyledProperty.Register<ComboBox, object>(nameof(SelectedValue), null);
+        public static readonly StyledProperty<bool> IsTextSearchEnabledProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(IsTextSearchEnabled), true);
+        public static readonly StyledProperty<bool> WrapSelectionProperty =
+            StyledProperty.Register<ComboBox, bool>(nameof(WrapSelection), false);
+
+        readonly TextSearchState _textSearch = new TextSearchState();
+
+        /// <summary>Typing selects the first option whose text starts with what was typed (true, as Avalonia's ComboBox).</summary>
+        public bool IsTextSearchEnabled
+        {
+            get { return GetValue(IsTextSearchEnabledProperty); }
+            set { SetValue(IsTextSearchEnabledProperty, value); }
+        }
+
+        /// <summary>Whether the arrow keys go round from the last option to the first, and back.</summary>
+        public bool WrapSelection
+        {
+            get { return GetValue(WrapSelectionProperty); }
+            set { SetValue(WrapSelectionProperty, value); }
+        }
 
         /// <summary>SelectingItemsControl.SelectedValue: the selected item (Acrux has no SelectedValueBinding yet);
         /// setting it selects the item equal to it.</summary>
@@ -584,13 +604,23 @@ namespace Acrux.Controls
                 Toggle();
                 return;
             }
+            if (IsTextSearchEnabled && _options.Count > 0)
+            {
+                int found = _textSearch.Find(input.TextInput, _options.Count, i => LabelOf(_options[i]));
+                if (found >= 0)
+                {
+                    SelectOption(found, false);
+                    return;
+                }
+            }
             if (!IsOpen || _options.Count == 0)
                 return;
             int index = SelectedIndex;
+            int count = _options.Count;
             if (input.IsNewKeyPressed(Key.Down))
-                SelectOption(Math.Min(_options.Count - 1, Math.Max(0, index + 1)), false);
+                SelectOption(WrapSelection && index >= count - 1 ? 0 : Math.Min(count - 1, Math.Max(0, index + 1)), false);
             else if (input.IsNewKeyPressed(Key.Up))
-                SelectOption(Math.Max(0, index - 1), false);
+                SelectOption(WrapSelection && index <= 0 ? count - 1 : Math.Max(0, index - 1), false);
         }
 
         // Shows the selected option through the item template; false to use the header text.

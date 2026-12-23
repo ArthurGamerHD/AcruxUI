@@ -52,6 +52,7 @@ static partial class Program
         TabItemContentChecks();
         LabelContentChecks();
         SelectedValueChecks();
+        TextSearchChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -713,6 +714,35 @@ static partial class Program
         carousel.SelectedItem = "b";
         Check(carousel.SelectedIndex == 1 && Equals(carousel.SelectedValue, "b") && carouselChanges >= 1,
             "Carousel.SelectedItem shows that item's page, with SelectedValue and SelectionChanged");
+    }
+
+    // IsTextSearchEnabled on ComboBox and ListBox; ComboBox.WrapSelection.
+    static void TextSearchChecks()
+    {
+        var items = new List<object> { "Apple", "Banana", "Blueberry", "Cherry" };
+        var combo = new T.Controls.ComboBox { ItemsSource = items };
+        var comboHost = Host(combo, 100, 100);
+        combo.Focus();
+        var input = new ScriptedInput();
+        input.Type(comboHost, "bl");
+        Check(Equals(combo.SelectedItem, "Blueberry"), "typing in a ComboBox selects the first option starting with the typed text (" + combo.SelectedItem + ")");
+        combo.IsTextSearchEnabled = false;
+        input.Type(comboHost, "c");
+        Check(Equals(combo.SelectedItem, "Blueberry"), "IsTextSearchEnabled=false turns the search off");
+
+        combo.SelectedIndex = 3;
+        combo.WrapSelection = true;
+        combo.IsDropDownOpen = true;
+        combo.Focus();
+        input.Press(comboHost, T.Core.Input.Key.Down);
+        Check(combo.SelectedIndex == 0, "ComboBox.WrapSelection: Down on the last option selects the first (" + combo.SelectedIndex + ")");
+
+        var list = new T.Controls.ListBox { ItemsSource = items, IsTextSearchEnabled = true };
+        var listHost = Host(list, 100, 200);
+        list.SelectedIndex = 0;
+        list.GetContainerAt(0).Focus();
+        input.Type(listHost, "ch");
+        Check(Equals(list.SelectedItem, "Cherry"), "typing in a ListBox with IsTextSearchEnabled selects the matching item (" + list.SelectedItem + ")");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

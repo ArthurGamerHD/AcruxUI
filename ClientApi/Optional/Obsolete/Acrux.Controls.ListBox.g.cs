@@ -29,9 +29,9 @@ namespace Acrux.Controls
         [global::System.Obsolete("Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")]
         internal global::VRageMath.Vector4 ItemPadding { get { return global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m23, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native); } set { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m24, "Acrux.Controls.ListBox.ItemPadding", "Use Acrux.Extensions.SpaceEngineers.SpaceEngineersListBox.GetItemPadding.")(Native, value); } }
         [global::System.Obsolete("Set SelectedIndex.")]
-        internal void SelectIndex(int @index, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m42, "Acrux.Controls.ListBox.SelectIndex", "Set SelectedIndex.")(Native, @index, @notify); }
+        internal void SelectIndex(int @index, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m46, "Acrux.Controls.ListBox.SelectIndex", "Set SelectedIndex.")(Native, @index, @notify); }
         [global::System.Obsolete("Set SelectedItem.")]
-        internal void Select(object @item, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m43, "Acrux.Controls.ListBox.Select", "Set SelectedItem.")(Native, global::Acrux.Toolkit.Ui.ToWire(@item), @notify); }
+        internal void Select(object @item, bool @notify = false)  { global::Acrux.Toolkit.Ui.Obsolete(__UiBridge_Acrux_Controls_ListBox__Obsolete.m47, "Acrux.Controls.ListBox.Select", "Set SelectedItem.")(Native, global::Acrux.Toolkit.Ui.ToWire(@item), @notify); }
     }
     internal static class __UiBridge_Acrux_Controls_ListBox__Obsolete
     {
@@ -53,8 +53,8 @@ namespace Acrux.Controls
         internal static global::System.Action<object, global::VRageMath.Vector4> m22;
         internal static global::System.Func<object, global::VRageMath.Vector4> m23;
         internal static global::System.Action<object, global::VRageMath.Vector4> m24;
-        internal static global::System.Action<object, int, bool> m42;
-        internal static global::System.Action<object, object, bool> m43;
+        internal static global::System.Action<object, int, bool> m46;
+        internal static global::System.Action<object, object, bool> m47;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.ListBox.field_BorderProperty");
@@ -75,8 +75,8 @@ namespace Acrux.Controls
             m22 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemBorderThickness");
             m23 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.get_ItemPadding");
             m24 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Vector4>>(api, "Acrux.Controls.ListBox.set_ItemPadding");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int, bool>>(api, "Acrux.Controls.ListBox.SelectIndex`0(int,bool)");
-            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.ListBox.Select`0(object,bool)");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int, bool>>(api, "Acrux.Controls.ListBox.SelectIndex`0(int,bool)");
+            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, bool>>(api, "Acrux.Controls.ListBox.Select`0(object,bool)");
         }
     }
 }

@@ -13,21 +13,23 @@ namespace Acrux.Controls
         public global::VRageMath.Color SelectionBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m20(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m21(Native, value); } }
         public global::VRageMath.Color SelectionForegroundBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m22(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m23(Native, value); } }
         public global::VRageMath.Color CaretBrush { get { return __UiBridge_Acrux_Controls_TextPresenter.m24(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m25(Native, value); } }
-        public bool ShowSelectionHighlight { get { return __UiBridge_Acrux_Controls_TextPresenter.m26(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m27(Native, value); } }
-        public global::Acrux.Controls.TextWrapping TextWrapping { get { return (global::Acrux.Controls.TextWrapping)(__UiBridge_Acrux_Controls_TextPresenter.m28(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m29(Native, (int)(value)); } }
-        public float LineHeight { get { return __UiBridge_Acrux_Controls_TextPresenter.m30(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m31(Native, value); } }
-        internal bool IsMultiline { get { return __UiBridge_Acrux_Controls_TextPresenter.m32(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m33(Native, value); } }
-        internal global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_TextPresenter.m34(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m35(Native, (int)(value)); } }
-        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m36(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m37(Native, value); } }
-        internal float ActualLineHeight { get { return __UiBridge_Acrux_Controls_TextPresenter.m38(Native); } }
-        internal int LineCount { get { return __UiBridge_Acrux_Controls_TextPresenter.m39(Native); } }
-        internal int LineOf(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m40(Native, @index); }
-        internal int GetLineStart(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m41(Native, @index); }
-        internal int GetLineEnd(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m42(Native, @index); }
-        internal global::VRageMath.RectangleF GetCaretBounds()  { return __UiBridge_Acrux_Controls_TextPresenter.m44(Native); }
+        public global::Acrux.Styling.BackgroundBrush Background { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Styling.BackgroundBrush>(__UiBridge_Acrux_Controls_TextPresenter.m26(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m27(Native, global::Acrux.Toolkit.Ui.Native(value)); } }
+        public global::System.TimeSpan CaretBlinkInterval { get { return __UiBridge_Acrux_Controls_TextPresenter.m28(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m29(Native, value); } }
+        public bool ShowSelectionHighlight { get { return __UiBridge_Acrux_Controls_TextPresenter.m30(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m31(Native, value); } }
+        public global::Acrux.Controls.TextWrapping TextWrapping { get { return (global::Acrux.Controls.TextWrapping)(__UiBridge_Acrux_Controls_TextPresenter.m32(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m33(Native, (int)(value)); } }
+        public float LineHeight { get { return __UiBridge_Acrux_Controls_TextPresenter.m34(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m35(Native, value); } }
+        internal bool IsMultiline { get { return __UiBridge_Acrux_Controls_TextPresenter.m36(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m37(Native, value); } }
+        internal global::Acrux.Core.VerticalAlignment VerticalContentAlignment { get { return (global::Acrux.Core.VerticalAlignment)(__UiBridge_Acrux_Controls_TextPresenter.m38(Native)); } set { __UiBridge_Acrux_Controls_TextPresenter.m39(Native, (int)(value)); } }
+        internal bool ShowCapsLock { get { return __UiBridge_Acrux_Controls_TextPresenter.m40(Native); } set { __UiBridge_Acrux_Controls_TextPresenter.m41(Native, value); } }
+        internal float ActualLineHeight { get { return __UiBridge_Acrux_Controls_TextPresenter.m42(Native); } }
+        internal int LineCount { get { return __UiBridge_Acrux_Controls_TextPresenter.m43(Native); } }
+        internal int LineOf(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m44(Native, @index); }
+        internal int GetLineStart(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m45(Native, @index); }
+        internal int GetLineEnd(int @index)  { return __UiBridge_Acrux_Controls_TextPresenter.m46(Native, @index); }
+        internal global::VRageMath.RectangleF GetCaretBounds()  { return __UiBridge_Acrux_Controls_TextPresenter.m48(Native); }
         public TextPresenter() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m47());
+            __AttachNative(__UiBridge_Acrux_Controls_TextPresenter.m51());
         }
     }
     internal static class __UiBridge_Acrux_Controls_TextPresenter
@@ -50,25 +52,29 @@ namespace Acrux.Controls
         internal static global::System.Action<object, global::VRageMath.Color> m23;
         internal static global::System.Func<object, global::VRageMath.Color> m24;
         internal static global::System.Action<object, global::VRageMath.Color> m25;
-        internal static global::System.Func<object, bool> m26;
-        internal static global::System.Action<object, bool> m27;
-        internal static global::System.Func<object, int> m28;
-        internal static global::System.Action<object, int> m29;
-        internal static global::System.Func<object, float> m30;
-        internal static global::System.Action<object, float> m31;
-        internal static global::System.Func<object, bool> m32;
-        internal static global::System.Action<object, bool> m33;
-        internal static global::System.Func<object, int> m34;
-        internal static global::System.Action<object, int> m35;
+        internal static global::System.Func<object, object> m26;
+        internal static global::System.Action<object, object> m27;
+        internal static global::System.Func<object, global::System.TimeSpan> m28;
+        internal static global::System.Action<object, global::System.TimeSpan> m29;
+        internal static global::System.Func<object, bool> m30;
+        internal static global::System.Action<object, bool> m31;
+        internal static global::System.Func<object, int> m32;
+        internal static global::System.Action<object, int> m33;
+        internal static global::System.Func<object, float> m34;
+        internal static global::System.Action<object, float> m35;
         internal static global::System.Func<object, bool> m36;
         internal static global::System.Action<object, bool> m37;
-        internal static global::System.Func<object, float> m38;
-        internal static global::System.Func<object, int> m39;
-        internal static global::System.Func<object, int, int> m40;
-        internal static global::System.Func<object, int, int> m41;
-        internal static global::System.Func<object, int, int> m42;
-        internal static global::System.Func<object, global::VRageMath.RectangleF> m44;
-        internal static global::System.Func<object> m47;
+        internal static global::System.Func<object, int> m38;
+        internal static global::System.Action<object, int> m39;
+        internal static global::System.Func<object, bool> m40;
+        internal static global::System.Action<object, bool> m41;
+        internal static global::System.Func<object, float> m42;
+        internal static global::System.Func<object, int> m43;
+        internal static global::System.Func<object, int, int> m44;
+        internal static global::System.Func<object, int, int> m45;
+        internal static global::System.Func<object, int, int> m46;
+        internal static global::System.Func<object, global::VRageMath.RectangleF> m48;
+        internal static global::System.Func<object> m51;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, string>>(api, "Acrux.Controls.TextPresenter.get_Text");
@@ -89,25 +95,29 @@ namespace Acrux.Controls
             m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.set_SelectionForegroundBrush");
             m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.get_CaretBrush");
             m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::VRageMath.Color>>(api, "Acrux.Controls.TextPresenter.set_CaretBrush");
-            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowSelectionHighlight");
-            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowSelectionHighlight");
-            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_TextWrapping");
-            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_TextWrapping");
-            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_LineHeight");
-            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_LineHeight");
-            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_IsMultiline");
-            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_IsMultiline");
-            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_VerticalContentAlignment");
-            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_VerticalContentAlignment");
-            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
-            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
-            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_ActualLineHeight");
-            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_LineCount");
-            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.LineOf`0(int)");
-            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.GetLineStart`0(int)");
-            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.GetLineEnd`0(int)");
-            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.TextPresenter.GetCaretBounds`0()");
-            m47 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.TextPresenter.get_Background");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object>>(api, "Acrux.Controls.TextPresenter.set_Background");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::System.TimeSpan>>(api, "Acrux.Controls.TextPresenter.get_CaretBlinkInterval");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, global::System.TimeSpan>>(api, "Acrux.Controls.TextPresenter.set_CaretBlinkInterval");
+            m30 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowSelectionHighlight");
+            m31 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowSelectionHighlight");
+            m32 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_TextWrapping");
+            m33 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_TextWrapping");
+            m34 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_LineHeight");
+            m35 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Controls.TextPresenter.set_LineHeight");
+            m36 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_IsMultiline");
+            m37 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_IsMultiline");
+            m38 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_VerticalContentAlignment");
+            m39 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Controls.TextPresenter.set_VerticalContentAlignment");
+            m40 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.TextPresenter.get_ShowCapsLock");
+            m41 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Controls.TextPresenter.set_ShowCapsLock");
+            m42 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Controls.TextPresenter.get_ActualLineHeight");
+            m43 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Controls.TextPresenter.get_LineCount");
+            m44 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.LineOf`0(int)");
+            m45 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.GetLineStart`0(int)");
+            m46 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int>>(api, "Acrux.Controls.TextPresenter.GetLineEnd`0(int)");
+            m48 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.TextPresenter.GetCaretBounds`0()");
+            m51 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.TextPresenter.ctor()");
         }
     }
 }

@@ -849,6 +849,7 @@ namespace Acrux.Controls
             _presenter.SelectionBrush = SelectionBrush;
             _presenter.SelectionForegroundBrush = SelectionForegroundBrush;
             _presenter.CaretBrush = CaretBrush;
+            _presenter.CaretBlinkInterval = CaretBlinkInterval;
 
             _scroller.RefreshContentLayout();
             if (IsFocused)

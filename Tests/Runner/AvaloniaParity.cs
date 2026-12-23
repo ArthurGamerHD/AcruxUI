@@ -62,6 +62,7 @@ static partial class Program
         TextDecorationStrokeChecks();
         MenuChromeChecks();
         InlineElementChecks();
+        TextPresenterChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -966,6 +967,17 @@ static partial class Program
         Check(sprites.Any(sp => sp.Type == SpriteType.TEXTURE && sp.Color == new Color(9, 8, 7)), "an inline's Background is filled behind it");
         Check(top.Parent == span && span.Parent == text && Equals(top.DataContext, "spanData") && Equals(big.DataContext, "blockData")
             && top.Name == "topRun" && top.TemplatedParent == null, "inlines know their Parent and take its DataContext");
+    }
+
+    // TextPresenter: Background, CaretBlinkInterval.
+    static void TextPresenterChecks()
+    {
+        var presenter = new T.Controls.TextPresenter { Text = "abc", Width = 50, Height = 12, Background = new T.Styling.SolidColorBrush(new Color(4, 5, 6)) };
+        Check(Frame(presenter).Any(sp => sp.Color == new Color(4, 5, 6)), "TextPresenter.Background is filled behind the text");
+        var box = new T.Controls.TextBox { Width = 100, CaretBlinkInterval = TimeSpan.FromMilliseconds(300) };
+        Frame(box);
+        var inner = Descendants<T.Controls.TextPresenter>(box).FirstOrDefault();
+        Check(inner != null && inner.CaretBlinkInterval == TimeSpan.FromMilliseconds(300), "a TextBox keeps its CaretBlinkInterval on its presenter");
     }
 
     // Grid: ColumnSpacing, RowSpacing, ShowGridLines.

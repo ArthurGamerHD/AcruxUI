@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Acrux.Controls.Chrome;
 using Acrux.Core;
 using Acrux.Rendering;
+using Acrux.Styling;
 using VRageMath;
 
 namespace Acrux.Controls
@@ -32,6 +33,11 @@ namespace Acrux.Controls
         public Color SelectionForegroundBrush { get; set; } = Color.Transparent;
         /// <summary>The caret's color; transparent (the default) uses the text's color.</summary>
         public Color CaretBrush { get; set; } = Color.Transparent;
+        /// <summary>TextPresenter.Background: filled behind the text; null (the default) draws nothing.</summary>
+        public BackgroundBrush Background { get; set; }
+        /// <summary>TextPresenter.CaretBlinkInterval: the owning TextBox's, which it keeps here (the TextBox blinks the
+        /// caret).</summary>
+        public TimeSpan CaretBlinkInterval { get; set; } = TimeSpan.FromMilliseconds(500);
         /// <summary>TextPresenter.ShowSelectionHighlight: whether the selection is drawn.</summary>
         public bool ShowSelectionHighlight { get; set; } = true;
 
@@ -180,6 +186,8 @@ namespace Acrux.Controls
 
         protected override void DrawSelf(RenderContext context)
         {
+            if (Background != null)
+                context.Fill(Bounds, Background);
             string text = Text ?? string.Empty;
             List<Line> lines = Lines();
             int selectionStart = Math.Max(0, Math.Min(Math.Min(SelectionStart, SelectionEnd), text.Length));

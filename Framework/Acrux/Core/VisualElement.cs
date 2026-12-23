@@ -73,6 +73,10 @@ namespace Acrux.Core
                 if (ReferenceEquals(_overlayOwner, value))
                     return;
                 _overlayOwner = value;
+                // An overlay (a ComboBox's dropdown, a context menu) built before it had an owner: its bindings whose
+                // converter resource was out of reach resolve now, as AddChild does for an attached child.
+                if (value != null && Acrux.Extensions.ValueConverters.ContextualConversions != 0)
+                    RefreshContextBindings();
                 RefreshLoaded();
             }
         }

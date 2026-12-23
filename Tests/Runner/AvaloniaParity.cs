@@ -16,6 +16,7 @@ static partial class Program
         InputElementParityChecks();
         TextBlockParityChecks();
         TextBoxParityChecks();
+        GridParityChecks();
     }
 
     // Lays out one element alone (top-left, its own size) and returns the frame's sprites.
@@ -290,5 +291,34 @@ static partial class Program
         host.InvalidateFrame();
         host.Draw(frame);
         Check(frame.Any(sp => sp.Color == box.SelectionBrush), "the selection is highlighted with SelectionBrush");
+    }
+
+    // Grid: ColumnSpacing, RowSpacing, ShowGridLines.
+    static void GridParityChecks()
+    {
+        var grid = new T.Layout.Grid { ColumnSpacing = 10, RowSpacing = 4 };
+        grid.ColumnDefinitions = new[] { T.Layout.GridLength.Star, T.Layout.GridLength.Star };
+        grid.RowDefinitions = new[] { new T.Layout.GridLength(20), new T.Layout.GridLength(20) };
+        var a = new T.Controls.Border();
+        var b = new T.Controls.Border();
+        var wide = new T.Controls.Border();
+        T.Layout.Grid.SetColumn(b, 1);
+        T.Layout.Grid.SetRow(wide, 1);
+        T.Layout.Grid.SetColumnSpan(wide, 2);
+        grid.AddChild(a);
+        grid.AddChild(b);
+        grid.AddChild(wide);
+        Host(grid, 110, 60);
+        Check(Math.Abs(a.Bounds.Width - 50f) < .01f && Math.Abs(b.Bounds.X - 60f) < .01f && Math.Abs(b.Bounds.Width - 50f) < .01f,
+            "ColumnSpacing leaves a gap between columns (" + a.Bounds + ", " + b.Bounds + ")");
+        Check(Math.Abs(wide.Bounds.Y - 24f) < .01f && Math.Abs(wide.Bounds.Width - 110f) < .01f,
+            "RowSpacing leaves a gap between rows and a span covers the column gap (" + wide.Bounds + ")");
+        var sized = new T.Layout.Grid { ColumnSpacing = 6 };
+        sized.ColumnDefinitions = new[] { new T.Layout.GridLength(10), new T.Layout.GridLength(10), new T.Layout.GridLength(10) };
+        Frame(sized);
+        Check(Math.Abs(sized.DesiredSize.X - 42f) < .01f, "the gaps add to the desired size (" + sized.DesiredSize + ")");
+        var lined = new T.Layout.Grid { ShowGridLines = true, Width = 40, Height = 40 };
+        lined.ColumnDefinitions = new[] { T.Layout.GridLength.Star, T.Layout.GridLength.Star };
+        Check(Frame(lined).Any(sp => sp.Color == new Color(255, 255, 0, 200)), "ShowGridLines draws the boundaries");
     }
 }

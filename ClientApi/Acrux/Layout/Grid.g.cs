@@ -4,75 +4,99 @@ namespace Acrux.Layout
     public sealed partial class Grid : global::Acrux.Layout.Panel 
     {
         internal Grid(global::Acrux.Toolkit.Deferred deferred) : base(deferred) { }
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> ColumnSpacingProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_Grid.m0());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<float> RowSpacingProperty = global::Acrux.Core.PropertySystem.StyledProperty<float>.Lazy(() => __UiBridge_Acrux_Layout_Grid.m1());
+        public static readonly global::Acrux.Core.PropertySystem.StyledProperty<bool> ShowGridLinesProperty = global::Acrux.Core.PropertySystem.StyledProperty<bool>.Lazy(() => __UiBridge_Acrux_Layout_Grid.m2());
+        public float ColumnSpacing { get { return __UiBridge_Acrux_Layout_Grid.m3(Native); } set { __UiBridge_Acrux_Layout_Grid.m4(Native, value); } }
+        public float RowSpacing { get { return __UiBridge_Acrux_Layout_Grid.m5(Native); } set { __UiBridge_Acrux_Layout_Grid.m6(Native, value); } }
+        public bool ShowGridLines { get { return __UiBridge_Acrux_Layout_Grid.m7(Native); } set { __UiBridge_Acrux_Layout_Grid.m8(Native, value); } }
         public Grid() : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_Grid.m0());
+            __AttachNative(__UiBridge_Acrux_Layout_Grid.m9());
         }
         public Grid(int @columns, int @rows) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_Grid.m1(@columns, @rows));
+            __AttachNative(__UiBridge_Acrux_Layout_Grid.m10(@columns, @rows));
         }
         public Grid(global::Acrux.Core.VisualElement @parent, int @columns, int @rows) : base(global::Acrux.Toolkit.Deferred.Value)
         {
-            __AttachNative(__UiBridge_Acrux_Layout_Grid.m2(global::Acrux.Toolkit.Ui.Native(@parent), @columns, @rows));
+            __AttachNative(__UiBridge_Acrux_Layout_Grid.m11(global::Acrux.Toolkit.Ui.Native(@parent), @columns, @rows));
         }
-        internal global::Acrux.Layout.GridLength[] ColumnDefinitionsLayout { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m5(Native), __x110 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x110)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x110)).Y)); } }
-        internal global::Acrux.Layout.GridLength[] RowDefinitionsLayout { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m6(Native), __x112 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x112)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x112)).Y)); } }
-        internal float[] ArrangedColumns { get { return __UiBridge_Acrux_Layout_Grid.m7(Native); } }
-        internal float[] ArrangedRows { get { return __UiBridge_Acrux_Layout_Grid.m8(Native); } }
-        public static int GetColumn(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m9(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetColumn(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m10(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static int GetRow(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m11(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetRow(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m12(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static int GetColumnSpan(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m13(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetColumnSpan(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m14(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public static int GetRowSpan(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m15(global::Acrux.Toolkit.Ui.Native(@element)); }
-        public static void SetRowSpan(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m16(global::Acrux.Toolkit.Ui.Native(@element), @value); }
-        public global::Acrux.Layout.GridLength[] ColumnDefinitions { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m17(Native), __x115 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x115)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x115)).Y)); } set { __UiBridge_Acrux_Layout_Grid.m18(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(value, __x116 => (object)new global::VRageMath.Vector2((__x116).Value, (float)(int)(__x116).GridUnitType))); } }
-        public global::Acrux.Layout.GridLength[] RowDefinitions { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m19(Native), __x119 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x119)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x119)).Y)); } set { __UiBridge_Acrux_Layout_Grid.m20(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(value, __x120 => (object)new global::VRageMath.Vector2((__x120).Value, (float)(int)(__x120).GridUnitType))); } }
+        internal global::Acrux.Layout.GridLength[] ColumnDefinitionsLayout { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m14(Native), __x110 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x110)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x110)).Y)); } }
+        internal global::Acrux.Layout.GridLength[] RowDefinitionsLayout { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m15(Native), __x112 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x112)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x112)).Y)); } }
+        internal float[] ArrangedColumns { get { return __UiBridge_Acrux_Layout_Grid.m16(Native); } }
+        internal float[] ArrangedRows { get { return __UiBridge_Acrux_Layout_Grid.m17(Native); } }
+        public static int GetColumn(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m18(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetColumn(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m19(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static int GetRow(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m20(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetRow(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m21(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static int GetColumnSpan(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m22(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetColumnSpan(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m23(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public static int GetRowSpan(global::Acrux.Core.VisualElement @element)  { return __UiBridge_Acrux_Layout_Grid.m24(global::Acrux.Toolkit.Ui.Native(@element)); }
+        public static void SetRowSpan(global::Acrux.Core.VisualElement @element, int @value)  { __UiBridge_Acrux_Layout_Grid.m25(global::Acrux.Toolkit.Ui.Native(@element), @value); }
+        public global::Acrux.Layout.GridLength[] ColumnDefinitions { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m26(Native), __x115 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x115)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x115)).Y)); } set { __UiBridge_Acrux_Layout_Grid.m27(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(value, __x116 => (object)new global::VRageMath.Vector2((__x116).Value, (float)(int)(__x116).GridUnitType))); } }
+        public global::Acrux.Layout.GridLength[] RowDefinitions { get { return global::Acrux.Toolkit.Ui.ArrayFromWire<global::Acrux.Layout.GridLength>(__UiBridge_Acrux_Layout_Grid.m28(Native), __x119 => new global::Acrux.Layout.GridLength((((global::VRageMath.Vector2)__x119)).X, (global::Acrux.Layout.GridUnitType)(int)(((global::VRageMath.Vector2)__x119)).Y)); } set { __UiBridge_Acrux_Layout_Grid.m29(Native, global::Acrux.Toolkit.Ui.ArrayToWire<global::Acrux.Layout.GridLength>(value, __x120 => (object)new global::VRageMath.Vector2((__x120).Value, (float)(int)(__x120).GridUnitType))); } }
     }
     internal static class __UiBridge_Acrux_Layout_Grid
     {
         internal static global::System.Func<object> m0;
-        internal static global::System.Func<int, int, object> m1;
-        internal static global::System.Func<object, int, int, object> m2;
-        internal static global::System.Func<object, object[]> m5;
-        internal static global::System.Func<object, object[]> m6;
-        internal static global::System.Func<object, float[]> m7;
-        internal static global::System.Func<object, float[]> m8;
-        internal static global::System.Func<object, int> m9;
-        internal static global::System.Action<object, int> m10;
-        internal static global::System.Func<object, int> m11;
-        internal static global::System.Action<object, int> m12;
-        internal static global::System.Func<object, int> m13;
-        internal static global::System.Action<object, int> m14;
-        internal static global::System.Func<object, int> m15;
-        internal static global::System.Action<object, int> m16;
-        internal static global::System.Func<object, object[]> m17;
-        internal static global::System.Action<object, object[]> m18;
-        internal static global::System.Func<object, object[]> m19;
-        internal static global::System.Action<object, object[]> m20;
+        internal static global::System.Func<object> m1;
+        internal static global::System.Func<object> m2;
+        internal static global::System.Func<object, float> m3;
+        internal static global::System.Action<object, float> m4;
+        internal static global::System.Func<object, float> m5;
+        internal static global::System.Action<object, float> m6;
+        internal static global::System.Func<object, bool> m7;
+        internal static global::System.Action<object, bool> m8;
+        internal static global::System.Func<object> m9;
+        internal static global::System.Func<int, int, object> m10;
+        internal static global::System.Func<object, int, int, object> m11;
+        internal static global::System.Func<object, object[]> m14;
+        internal static global::System.Func<object, object[]> m15;
+        internal static global::System.Func<object, float[]> m16;
+        internal static global::System.Func<object, float[]> m17;
+        internal static global::System.Func<object, int> m18;
+        internal static global::System.Action<object, int> m19;
+        internal static global::System.Func<object, int> m20;
+        internal static global::System.Action<object, int> m21;
+        internal static global::System.Func<object, int> m22;
+        internal static global::System.Action<object, int> m23;
+        internal static global::System.Func<object, int> m24;
+        internal static global::System.Action<object, int> m25;
+        internal static global::System.Func<object, object[]> m26;
+        internal static global::System.Action<object, object[]> m27;
+        internal static global::System.Func<object, object[]> m28;
+        internal static global::System.Action<object, object[]> m29;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
-            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Grid.ctor()");
-            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<int, int, object>>(api, "Acrux.Layout.Grid.ctor(int,int)");
-            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int, object>>(api, "Acrux.Layout.Grid.ctor(object,int,int)");
-            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_ColumnDefinitionsLayout");
-            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_RowDefinitionsLayout");
-            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_ArrangedColumns");
-            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_ArrangedRows");
-            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetColumn`0(object)s");
-            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetColumn`0(object,int)s");
-            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetRow`0(object)s");
-            m12 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetRow`0(object,int)s");
-            m13 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetColumnSpan`0(object)s");
-            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetColumnSpan`0(object,int)s");
-            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetRowSpan`0(object)s");
-            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetRowSpan`0(object,int)s");
-            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_ColumnDefinitions");
-            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.set_ColumnDefinitions");
-            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_RowDefinitions");
-            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.set_RowDefinitions");
+            m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Grid.field_ColumnSpacingProperty");
+            m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Grid.field_RowSpacingProperty");
+            m2 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Grid.field_ShowGridLinesProperty");
+            m3 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.Grid.get_ColumnSpacing");
+            m4 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.Grid.set_ColumnSpacing");
+            m5 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float>>(api, "Acrux.Layout.Grid.get_RowSpacing");
+            m6 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, float>>(api, "Acrux.Layout.Grid.set_RowSpacing");
+            m7 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Layout.Grid.get_ShowGridLines");
+            m8 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, bool>>(api, "Acrux.Layout.Grid.set_ShowGridLines");
+            m9 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Layout.Grid.ctor()");
+            m10 = global::Acrux.Toolkit.Ui.Get<global::System.Func<int, int, object>>(api, "Acrux.Layout.Grid.ctor(int,int)");
+            m11 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int, int, object>>(api, "Acrux.Layout.Grid.ctor(object,int,int)");
+            m14 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_ColumnDefinitionsLayout");
+            m15 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_RowDefinitionsLayout");
+            m16 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_ArrangedColumns");
+            m17 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, float[]>>(api, "Acrux.Layout.Grid.get_ArrangedRows");
+            m18 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetColumn`0(object)s");
+            m19 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetColumn`0(object,int)s");
+            m20 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetRow`0(object)s");
+            m21 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetRow`0(object,int)s");
+            m22 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetColumnSpan`0(object)s");
+            m23 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetColumnSpan`0(object,int)s");
+            m24 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, int>>(api, "Acrux.Layout.Grid.GetRowSpan`0(object)s");
+            m25 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, int>>(api, "Acrux.Layout.Grid.SetRowSpan`0(object,int)s");
+            m26 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_ColumnDefinitions");
+            m27 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.set_ColumnDefinitions");
+            m28 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object[]>>(api, "Acrux.Layout.Grid.get_RowDefinitions");
+            m29 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object[]>>(api, "Acrux.Layout.Grid.set_RowDefinitions");
         }
     }
 }

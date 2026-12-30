@@ -75,6 +75,10 @@
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Background" Value="#dcf4fc" />
   </Style>
+  <Style Selector="MenuItem:separator">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Padding" Value="8 4 8 4" />
+  </Style>
   <Style Selector="Border.menu-dropdown">
     <Setter Property="Background"><ImageBrush Source="Acrux_SE_ComboBox_Dropdown_Center" /></Setter>
     <Setter Property="BorderThickness" Value="0" />

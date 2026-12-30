@@ -15,6 +15,7 @@
   <StyleInclude Source="./Controls/TabControl.xaml" />
   <StyleInclude Source="./Controls/Window.xaml" />
   <StyleInclude Source="./Controls/Menu.xaml" />
+  <StyleInclude Source="./Controls/Separator.xaml" />
   <StyleInclude Source="./Controls/ToolTip.xaml" />
   <StyleInclude Source="./Controls/Expander.xaml" />
 </Styles>

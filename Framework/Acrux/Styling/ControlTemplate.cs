@@ -226,6 +226,8 @@ namespace Acrux.Styling
             registry.RegisterProperty<MenuItem, string>("MenuItem", "Header",
                 (item, value) => item.Header = value);
 
+            registry.Register<Separator>("Separator", () => new Separator());
+
             registry.Register<DropDownButton>("DropDownButton", () => new DropDownButton());
             registry.Register<RepeatButton>("RepeatButton", () => new RepeatButton());
             registry.RegisterProperty<RepeatButton, int>("RepeatButton", "Delay",

@@ -436,8 +436,14 @@
 // legacy member Acrux.Extensions.TextBoxExtensions.SetTextScale`0(object,float)s : System.Action<object, float> -> (served directly) Set FontSize.
 // legacy member Acrux.Extensions.TextBoxExtensions.SetValueChanged`0(object,global::System.Action<string>)s : System.Action<object, System.Action<string>> -> (served directly) Set TextChanged.
 // legacy member Acrux.Extensions.TextBoxExtensions.SetValue`0(object,string)s : System.Action<object, string> -> (served directly) Set Text.
+// legacy member Acrux.Extensions.ThumbExtensions.GetDragCompleted`0(object)s : System.Func<object, System.Action> -> (served directly) Handle the DragCompleted event.
+// legacy member Acrux.Extensions.ThumbExtensions.GetDragDelta`0(object)s : System.Func<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> (served directly) Handle the DragDelta event.
+// legacy member Acrux.Extensions.ThumbExtensions.GetDragStarted`0(object)s : System.Func<object, System.Action<VRageMath.Vector2>> -> (served directly) Handle the DragStarted event.
 // legacy member Acrux.Extensions.ThumbExtensions.GetPointerOverBackground`0(object)s : System.Func<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Extensions.ThumbExtensions.GetPressedBackground`0(object)s : System.Func<object, object> -> (served directly) Set Background in a :pressed style.
+// legacy member Acrux.Extensions.ThumbExtensions.SetDragCompleted`0(object,global::System.Action)s : System.Action<object, System.Action> -> (served directly) Handle the DragCompleted event.
+// legacy member Acrux.Extensions.ThumbExtensions.SetDragDelta`0(object,global::System.Action<global::VRageMath.Vector2, global::VRageMath.Vector2>)s : System.Action<object, System.Action<VRageMath.Vector2, VRageMath.Vector2>> -> (served directly) Handle the DragDelta event.
+// legacy member Acrux.Extensions.ThumbExtensions.SetDragStarted`0(object,global::System.Action<global::VRageMath.Vector2>)s : System.Action<object, System.Action<VRageMath.Vector2>> -> (served directly) Handle the DragStarted event.
 // legacy member Acrux.Extensions.ThumbExtensions.SetPointerOverBackground`0(object,object)s : System.Action<object, object> -> (served directly) Set Background in a :pointerover style.
 // legacy member Acrux.Extensions.ThumbExtensions.SetPressedBackground`0(object,object)s : System.Action<object, object> -> (served directly) Set Background in a :pressed style.
 // legacy member Acrux.Extensions.ToggleButtonExtensions.GetCheckedChanged`0(object)s : System.Func<object, System.Action<bool?>> -> (served directly) Handle IsCheckedChanged.

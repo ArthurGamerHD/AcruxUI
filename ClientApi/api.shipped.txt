@@ -1329,6 +1329,7 @@ member Acrux.Controls.Button.InvokeClick`0() : System.Action<object>
 member Acrux.Controls.Button.MeasureDrawnContent`0() : System.Func<object, VRageMath.Vector2>
 member Acrux.Controls.Button.OnClick`0() : System.Action<object>
 member Acrux.Controls.Button.OnFlyoutClosed`0() : System.Action<object>
+member Acrux.Controls.Button.PressAccessKey`0() : System.Action<object>
 member Acrux.Controls.Button.add_Click : System.Action<object, System.Action<object, object>>
 member Acrux.Controls.Button.ctor() : System.Func<object>
 member Acrux.Controls.Button.ctor()#remote : System.Func<object, object>
@@ -1618,6 +1619,7 @@ member Acrux.Controls.ContentPresenter.field_TextTrimmingProperty : System.Func<
 member Acrux.Controls.ContentPresenter.field_TextWrappingProperty : System.Func<object>
 member Acrux.Controls.ContentPresenter.field_VerticalContentAlignmentProperty : System.Func<object>
 member Acrux.Controls.ContentPresenter.get_Content : System.Func<object, object>
+member Acrux.Controls.ContentPresenter.get_ContentAccessKey : System.Func<object, char>
 member Acrux.Controls.ContentPresenter.get_ContentTemplate : System.Func<object, object>
 member Acrux.Controls.ContentPresenter.get_HorizontalContentAlignment : System.Func<object, int>
 member Acrux.Controls.ContentPresenter.get_HostsTemplatedContent : System.Func<object, bool>
@@ -2121,6 +2123,7 @@ member Acrux.Controls.MenuItem.field_ToggleTypeProperty : System.Func<object>
 member Acrux.Controls.MenuItem.get_GroupName : System.Func<object, string>
 member Acrux.Controls.MenuItem.get_HasSubMenu : System.Func<object, bool>
 member Acrux.Controls.MenuItem.get_Header : System.Func<object, object>
+member Acrux.Controls.MenuItem.get_HeaderAccessKey : System.Func<object, char>
 member Acrux.Controls.MenuItem.get_HeaderTemplate : System.Func<object, object>
 member Acrux.Controls.MenuItem.get_Icon : System.Func<object, object>
 member Acrux.Controls.MenuItem.get_InputGesture : System.Func<object, object>
@@ -2573,6 +2576,8 @@ member Acrux.Controls.SelectionChangedEventArgs.ctor(object,object,object) : Sys
 member Acrux.Controls.SelectionChangedEventArgs.ctor(object,object,object)#remote : System.Func<object, object, object, object, object>
 member Acrux.Controls.SelectionChangedEventArgs.get_AddedItems : System.Func<object, object>
 member Acrux.Controls.SelectionChangedEventArgs.get_RemovedItems : System.Func<object, object>
+member Acrux.Controls.Separator.ctor() : System.Func<object>
+member Acrux.Controls.Separator.ctor()#remote : System.Func<object, object>
 member Acrux.Controls.Shapes.Arc.ctor() : System.Func<object>
 member Acrux.Controls.Shapes.Arc.field_StartAngleProperty : System.Func<object>
 member Acrux.Controls.Shapes.Arc.field_SweepAngleProperty : System.Func<object>
@@ -5088,9 +5093,11 @@ member Acrux.Rendering.RenderContext.get_IsRotated : System.Func<object, bool>
 member Acrux.Rendering.RenderContext.get_IsVolatile : System.Func<object, bool>
 member Acrux.Rendering.RenderContext.get_Opacity : System.Func<object, float>
 member Acrux.Rendering.RenderContext.get_RenderScaling : System.Func<object, float>
+member Acrux.Rendering.RenderContext.get_ShowAccessKeys : System.Func<object, bool>
 member Acrux.Rendering.RenderContext.get_TextMetrics : System.Func<object, object>
 member Acrux.Rendering.RenderContext.get_Textures : System.Func<object, object>
 member Acrux.Rendering.RenderContext.get_VolatileSource : System.Func<object, string>
+member Acrux.Rendering.RenderContext.set_ShowAccessKeys : System.Action<object, bool>
 member Acrux.ScreenSpace.DynamicMapTexture.Dispose`0() : System.Action<object>
 member Acrux.ScreenSpace.DynamicMapTexture.FitToRenderer`0(global::VRageMath.Vector2I)s : System.Func<VRageMath.Vector2I, VRageMath.Vector2I>
 member Acrux.ScreenSpace.DynamicMapTexture.Update`0(global::System.Action<object>) : System.Func<object, System.Action<object>, bool>

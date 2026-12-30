@@ -84,6 +84,7 @@ namespace Acrux.Toolkit
             global::Acrux.Controls.__UiBridge_Acrux_Controls_ProgressBar.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_RepeatButton.Load(api);
             global::Acrux.Controls.__UiBridge_Acrux_Controls_SelectionChangedEventArgs.Load(api);
+            global::Acrux.Controls.__UiBridge_Acrux_Controls_Separator.Load(api);
             global::Acrux.Controls.Shapes.__UiBridge_Acrux_Controls_Shapes_Arc.Load(api);
             global::Acrux.Controls.Shapes.__UiBridge_Acrux_Controls_Shapes_Path.Load(api);
             global::Acrux.Controls.Shapes.__UiBridge_Acrux_Controls_Shapes_Shape.Load(api);
@@ -323,6 +324,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.ProgressBar", native => { var w = new global::Acrux.Controls.ProgressBar(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.RepeatButton", native => { var w = new global::Acrux.Controls.RepeatButton(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.SelectionChangedEventArgs", native => { var w = new global::Acrux.Controls.SelectionChangedEventArgs(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
+            global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Separator", native => { var w = new global::Acrux.Controls.Separator(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Shapes.Arc", native => { var w = new global::Acrux.Controls.Shapes.Arc(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.Shapes.Path", native => { var w = new global::Acrux.Controls.Shapes.Path(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
             global::Acrux.Toolkit.Ui.RegisterFactory("Acrux.Controls.SizeChangedEventArgs", native => { var w = new global::Acrux.Controls.SizeChangedEventArgs(global::Acrux.Toolkit.Deferred.Value); w.__AttachNative(native); return w; });
@@ -694,6 +696,7 @@ namespace Acrux.Toolkit
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.RepeatButton", typeof(global::Acrux.Controls.RepeatButton));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.SelectionChangedEventArgs", typeof(global::Acrux.Controls.SelectionChangedEventArgs));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.SelectionMode", typeof(global::Acrux.Controls.SelectionMode));
+            global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Separator", typeof(global::Acrux.Controls.Separator));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Shapes.Arc", typeof(global::Acrux.Controls.Shapes.Arc));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Shapes.Path", typeof(global::Acrux.Controls.Shapes.Path));
             global::Acrux.Toolkit.Ui.RegisterClientType("Acrux.Controls.Shapes.PenLineCap", typeof(global::Acrux.Controls.Shapes.PenLineCap));
@@ -1024,6 +1027,7 @@ namespace Acrux.Toolkit
                 case "Acrux.Controls.RepeatButton": { global::Acrux.Controls.RepeatButton v; return p.TryGetResource<global::Acrux.Controls.RepeatButton>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.SelectionChangedEventArgs": { global::Acrux.Controls.SelectionChangedEventArgs v; return p.TryGetResource<global::Acrux.Controls.SelectionChangedEventArgs>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.SelectionMode": { global::Acrux.Controls.SelectionMode v; return p.TryGetResource<global::Acrux.Controls.SelectionMode>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
+                case "Acrux.Controls.Separator": { global::Acrux.Controls.Separator v; return p.TryGetResource<global::Acrux.Controls.Separator>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Shapes.Arc": { global::Acrux.Controls.Shapes.Arc v; return p.TryGetResource<global::Acrux.Controls.Shapes.Arc>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Shapes.Path": { global::Acrux.Controls.Shapes.Path v; return p.TryGetResource<global::Acrux.Controls.Shapes.Path>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }
                 case "Acrux.Controls.Shapes.PenLineCap": { global::Acrux.Controls.Shapes.PenLineCap v; return p.TryGetResource<global::Acrux.Controls.Shapes.PenLineCap>(key, out v) ? new object[] { global::Acrux.Toolkit.Ui.ToWire(v) } : null; }

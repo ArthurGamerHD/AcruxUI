@@ -73,6 +73,10 @@
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Background" Value="{DynamicResource fontColor}" />
   </Style>
+  <Style Selector="MenuItem:separator">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Padding" Value="8 4 8 4" />
+  </Style>
   <Style Selector="Border.menu-dropdown">
     <Setter Property="Background" Value="{DynamicResource surfaceContainerHighColor}" />
     <Setter Property="BorderBrush" Value="{DynamicResource borderVariantColor}" />

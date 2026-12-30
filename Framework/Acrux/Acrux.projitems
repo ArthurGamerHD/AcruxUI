@@ -106,6 +106,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Controls\NumericUpDown.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\ProgressBar.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\RepeatButton.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\Separator.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\AccessKey.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Slider.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\GridSplitter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Controls\Expander.cs" />

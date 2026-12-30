@@ -731,7 +731,7 @@ namespace Acrux.Controls
                 float width = TextMetrics == null ? rect.Width : TextMetrics.Measure(piece.Style.Family, piece.Text.TrimEnd(), piece.Style.Size).X;
                 if (piece.Style.Decorations != null)
                     foreach (TextDecoration decoration in piece.Style.Decorations)
-                        if (decoration != null)
+                        if (decoration != null && (context.ShowAccessKeys || !ReferenceEquals(decoration, AccessKey.Line)))
                             decoration.Draw(context, rect.X, width, rect.Y, rect.Height, thickness, color);
             }
         }

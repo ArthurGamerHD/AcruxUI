@@ -497,7 +497,10 @@ namespace Acrux.Controls
 
     /// <summary>
     /// MenuItem: a header, optional icon, and child items that open as a submenu. Leaf items run their
-    /// command and close the menu.
+    /// command and close the menu. As in Avalonia, one whose header is "-" or a <see cref="Separator"/> is a separator
+    /// (:separator): a line that cannot be picked. A '_' in a text header marks its access key: "_File" opens on Alt+F,
+    /// and in an open menu the letter alone picks the item ("__" shows one '_'). The key is underlined while Alt is held,
+    /// and until the menu closes when it was opened so.
     /// </summary>
     public class MenuItem : Button
     {
@@ -568,6 +571,7 @@ namespace Acrux.Controls
         readonly Path _checkGlyph;
         readonly Border _radioGlyph;
         readonly Border _arrow;
+        readonly Separator _separator = new Separator();
         VisualElement _headerVisual;
         VisualElement _iconVisual;
 
@@ -842,9 +846,18 @@ namespace Acrux.Controls
             }
         }
 
+        bool IsSeparator => Header as string == "-" || Header is Separator;
+
+        internal char HeaderAccessKey { get; private set; }
+
+        protected override bool HitTestSelf(Vector2 point)
+        {
+            return !IsSeparator && base.HitTestSelf(point);
+        }
+
         protected override void OnClick()
         {
-            if (!IsEffectivelyEnabled)
+            if (!IsEffectivelyEnabled || IsSeparator)
                 return;
             Menu menu = OwnerMenu;
             ContextMenu contextMenu = menu == null ? OwnerContextMenu : null;
@@ -886,7 +899,7 @@ namespace Acrux.Controls
                 _gestureText.Text = gesture == null ? string.Empty : gesture.ToString();
                 _gestureText.IsVisible = gesture != null;
             }
-            if (property == IsCheckedProperty || property == ToggleTypeProperty)
+            if (property == IsCheckedProperty || property == ToggleTypeProperty || property == HeaderProperty)
                 UpdatePseudoClasses();
         }
 
@@ -895,6 +908,7 @@ namespace Acrux.Controls
             base.UpdatePseudoClasses();
             PseudoClasses.Set(PseudoClassNames.Open, IsSubMenuOpen);
             PseudoClasses.Set(PseudoClassNames.Checked, IsChecked);
+            PseudoClasses.Set(":separator", IsSeparator);
             PseudoClasses.Set(":toggle", ToggleType == MenuItemToggleType.CheckBox);
             PseudoClasses.Set(":radio", ToggleType == MenuItemToggleType.Radio);
             UpdateArrow();
@@ -902,7 +916,12 @@ namespace Acrux.Controls
 
         void UpdateHeader()
         {
-            object header = Header;
+            bool separator = IsSeparator;
+            VisualElement content = separator ? Header as Separator ?? _separator : (VisualElement)_row;
+            if (!ReferenceEquals(Content, content))
+                Content = content;
+            object header = separator ? null : Header;
+            HeaderAccessKey = '\0';
             var visual = header as VisualElement;
             IDataTemplate template = HeaderTemplate;
             if (visual == null && header != null && template != null)
@@ -917,7 +936,11 @@ namespace Acrux.Controls
                 _headerText.IsVisible = false;
                 return;
             }
-            _headerText.Text = header == null ? string.Empty : header.ToString();
+            char key;
+            Acrux.Controls.Documents.InlineCollection inlines;
+            _headerText.Text = AccessKey.Parse(header == null ? string.Empty : header.ToString(), out key, out inlines);
+            _headerText.Inlines = inlines;
+            HeaderAccessKey = key;
             _headerText.IsVisible = true;
         }
 

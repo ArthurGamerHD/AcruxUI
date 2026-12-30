@@ -493,6 +493,9 @@ namespace Acrux.Markup
         static bool AddMenuItem(VisualElement parent, VisualElement child)
         {
             var item = child as Acrux.Controls.MenuItem;
+            if (child is Acrux.Controls.Separator && (parent is Acrux.Controls.Menu || parent is Acrux.Controls.ContextMenu ||
+                                                      parent is Acrux.Controls.MenuItem))
+                item = new Acrux.Controls.MenuItem { Header = child };
             if (item == null)
                 return false;
             var menu = parent as Acrux.Controls.Menu;

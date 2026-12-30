@@ -1102,6 +1102,98 @@ static partial class Program
         Check(menu.CustomPopupPlacementCallback != null, "ContextMenu has CustomPopupPlacementCallback");
     }
 
+    // "_File": Alt+F opens the menu, then the letter alone picks an item; keys held with Ctrl or without a menu do not.
+    static void MenuAccessKeyChecks()
+    {
+        int opened = 0, saved = 0, clicked = 0;
+        var open = new T.Controls.MenuItem { Header = "_Open" };
+        open.Click += (s, e) => opened++;
+        var save = new T.Controls.MenuItem { Header = "Save _as" };
+        save.Click += (s, e) => saved++;
+        var recent = new T.Controls.MenuItem { Header = "_Recent" };
+        recent.Items.Add(save);
+        var file = new T.Controls.MenuItem { Header = "_File" };
+        file.Items.Add(open);
+        file.Items.Add(recent);
+        var bar = new T.Controls.Menu();
+        bar.Items.Add(file);
+        bar.Items.Add(new T.Controls.MenuItem { Header = "my__name" });
+        var box = new T.Controls.TextBox();
+        var button = new T.Controls.Button
+        {
+            Content = new T.Controls.ContentPresenter { Content = "_Go", RecognizesAccessKey = true }
+        };
+        button.Click += (s, e) => clicked++;
+        var panel = new T.Layout.StackPanel();
+        panel.AddChild(bar);
+        panel.AddChild(box);
+        panel.AddChild(button);
+        var host = Host(panel, 400, 400);
+        var frame = new List<MySprite>();
+        host.InvalidateFrame();
+        host.Draw(frame);
+        var texts = frame.Where(sp => sp.Type == SpriteType.TEXT).Select(sp => sp.Data).ToList();
+        Check(texts.Contains("F") && texts.Contains("my_name") && !texts.Any(t => t.Contains("_File")),
+            "a menu header hides its access key marker and '__' shows one '_' (" + string.Join("|", texts) + ")");
+
+        // The sprites Alt adds are the lines under the keys.
+        var input = new ScriptedInput();
+        Func<int> sprites = () =>
+        {
+            frame.Clear();
+            host.InvalidateFrame();
+            host.Draw(frame);
+            return frame.Count;
+        };
+        int plain = sprites();
+        input.Press(host, T.Core.Input.Key.Alt);
+        bool redraws = host.NeedsRender;
+        int underlined = sprites();
+        input.Press(host);
+        Check(redraws && host.NeedsRender && underlined == plain + 2 && sprites() == plain,
+            "access keys are underlined only while Alt is held (" + plain + ", " + underlined + ")");
+        input.Press(host, T.Core.Input.Key.Alt);
+        host.VisualTree.ReleasePointer();
+        Check(sprites() == plain, "and not once the pointer has left the surface");
+        Click(host, file);
+        int clickedOpen = sprites();
+        bar.Close();
+        input.Press(host);
+        input.Press(host, T.Core.Input.Key.Alt, T.Core.Input.Key.F);
+        input.Press(host);
+        int keyOpen = sprites();
+        bar.Close();
+        input.Press(host);
+        Check(keyOpen > clickedOpen && sprites() == plain,
+            "a menu opened with Alt keeps them until it closes; one opened with the mouse shows none (" + clickedOpen + ", " + keyOpen + ")");
+
+        input.Press(host, T.Core.Input.Key.F);
+        input.Press(host, T.Core.Input.Key.Control, T.Core.Input.Key.Alt, T.Core.Input.Key.F);
+        input.Press(host);
+        Check(!bar.IsOpen, "an access key needs Alt, and Alt alone");
+        host.VisualTree.Focus(box);
+        input.Text = "f";
+        input.Press(host, T.Core.Input.Key.Alt, T.Core.Input.Key.F);
+        input.Text = "";
+        input.Press(host);
+        Check(bar.IsOpen && file.IsSubMenuOpen && string.IsNullOrEmpty(box.Text), "Alt+F opens _File from a text box, typing nothing");
+        input.Press(host, T.Core.Input.Key.R);
+        input.Press(host);
+        Check(recent.IsSubMenuOpen, "in an open menu the letter alone opens a submenu");
+        input.Press(host, T.Core.Input.Key.A);
+        input.Press(host);
+        Check(saved == 1 && opened == 0 && !bar.IsOpen, "and picks an item, closing the menu");
+        open.IsEnabled = false;
+        input.Press(host, T.Core.Input.Key.Alt, T.Core.Input.Key.F);
+        input.Press(host);
+        input.Press(host, T.Core.Input.Key.O);
+        input.Press(host);
+        Check(opened == 0 && bar.IsOpen, "a disabled item's key does nothing");
+        bar.Close();
+        input.Press(host, T.Core.Input.Key.Alt, T.Core.Input.Key.G);
+        Check(clicked == 1, "Alt and the key click a button whose content recognizes access keys");
+    }
+
     // ContentPresenter.RecognizesAccessKey.
     static void AccessKeyChecks()
     {
@@ -1109,7 +1201,7 @@ static partial class Program
         var sprites = Frame(presenter);
         var texts = sprites.Where(sp => sp.Type == SpriteType.TEXT).Select(sp => sp.Data).ToList();
         Check(string.Concat(texts).Replace(" ", "") == "Saveas_copy" && texts.Contains("S"),
-            "RecognizesAccessKey drops the marker and underlines the key (" + string.Join("|", texts) + ")");
+            "RecognizesAccessKey drops the marker and sets the key apart (" + string.Join("|", texts) + ")");
         var plain = new T.Controls.ContentPresenter { Content = "_Save" };
         Check(Frame(plain).Any(sp => sp.Data == "_Save"), "without it the text shows as is");
     }
@@ -1920,6 +2012,49 @@ static partial class Program
         scan(templated);
         scan(save);
         Check(templatedText && gestureText, "HeaderTemplate builds the header; the gesture shows beside it");
+
+        var bar = new T.Controls.Menu();
+        var edit = new T.Controls.MenuItem { Header = "Edit" };
+        var undo = new T.Controls.MenuItem { Header = "Undo" };
+        var line = new T.Controls.MenuItem { Header = "-" };
+        int linePicked = 0;
+        line.Command = new T.Core.Input.DelegateCommand(_ => linePicked++);
+        foreach (var item in new[] { undo, line, new T.Controls.MenuItem { Header = "Cut" } })
+            edit.Items.Add(item);
+        bar.Items.Add(edit);
+        var barPanel = new T.Layout.StackPanel();
+        barPanel.AddChild(bar);
+        var barHost = Host(barPanel, 300, 300);
+        Click(barHost, edit);
+        Click(barHost, line);
+        Check(bar.IsOpen && linePicked == 0 && line.Bounds.Height > 0f && line.Bounds.Height < undo.Bounds.Height &&
+              Math.Abs(line.Bounds.Width - undo.Bounds.Width) < 0.5f,
+            "a MenuItem with the header \"-\" is a separator: a thin line across the menu that cannot be picked (" + line.Bounds + " / " + undo.Bounds + ")");
+        bool dash = false;
+        scan = element =>
+        {
+            var text = element as T.Controls.TextBlock;
+            if (text != null && text.Text == "-") dash = true;
+            foreach (var child in element.VisualChildren) scan(child);
+        };
+        scan(line);
+        line.Header = "Redo";
+        Click(barHost, line);
+        Check(!dash && linePicked == 1 && !bar.IsOpen, "a separator shows no text; with another header it is an item again");
+        var ruled = new T.Controls.MenuItem { Header = new T.Controls.Separator() };
+        edit.Items.Insert(1, ruled);
+        Click(barHost, edit);
+        Click(barHost, ruled);
+        Check(bar.IsOpen && !ruled.Focusable && ruled.Bounds.Height > 0f && ruled.Bounds.Height < undo.Bounds.Height,
+            "a menu takes a Separator, which cannot be picked or focused (" + ruled.Bounds + ")");
+        bar.Close();
+        var loose = new T.Controls.Separator();
+        var loosePanel = new T.Layout.StackPanel();
+        loosePanel.AddChild(loose);
+        Host(loosePanel, 300, 300);
+        Check(loose.Bounds.Width > 290f && loose.Bounds.Height == 1f,
+            "a Separator in a panel is a line across it (" + loose.Bounds + ")");
+        MenuAccessKeyChecks();
 
         var target = new T.Controls.Button { Content = "target", Height = 30, Width = 100 };
         var context = new T.Controls.ContextMenu { Placement = T.Controls.Primitives.PlacementMode.Bottom };

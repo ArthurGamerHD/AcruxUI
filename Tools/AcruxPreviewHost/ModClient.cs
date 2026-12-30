@@ -369,7 +369,7 @@ namespace AcruxPreview
             var invariant = System.Globalization.CultureInfo.InvariantCulture;
             try
             {
-                if (type == typeof(string)) value = text;
+                if (type == typeof(string) || type == typeof(object)) value = text;
                 else if (type == typeof(float)) value = float.Parse(text, invariant);
                 else if (type == typeof(double)) value = double.Parse(text, invariant);
                 else if (type == typeof(int)) value = int.Parse(text, invariant);

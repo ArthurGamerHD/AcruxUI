@@ -25,7 +25,7 @@ namespace Acrux.Markup
                     return null;
                 return (RectangleF?)ParseRectangle(value);
             }
-            if (targetType == typeof(string))
+            if (targetType == typeof(string) || targetType == typeof(object))
                 return value;
             if (targetType == typeof(bool))
                 return bool.Parse(value);

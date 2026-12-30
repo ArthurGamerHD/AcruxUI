@@ -48,9 +48,10 @@ namespace Acrux.Controls
         internal bool IsSelected { get { return __UiBridge_Acrux_Controls_Button.m90(Native); } }
         internal global::VRageMath.RectangleF DrawBounds { get { return __UiBridge_Acrux_Controls_Button.m91(Native); } }
         protected virtual void OnClick()  { __UiBridge_Acrux_Controls_Button.m92(Native); }
-        protected virtual void OnFlyoutClosed()  { __UiBridge_Acrux_Controls_Button.m94(Native); }
-        internal global::VRageMath.Vector2 MeasureDrawnContent()  { return __UiBridge_Acrux_Controls_Button.m95(Native); }
-        internal void DrawPresenterContent(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Controls_Button.m96(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
+        internal void PressAccessKey()  { __UiBridge_Acrux_Controls_Button.m94(Native); }
+        protected virtual void OnFlyoutClosed()  { __UiBridge_Acrux_Controls_Button.m95(Native); }
+        internal global::VRageMath.Vector2 MeasureDrawnContent()  { return __UiBridge_Acrux_Controls_Button.m96(Native); }
+        internal void DrawPresenterContent(global::Acrux.Rendering.RenderContext @context, global::VRageMath.RectangleF @bounds)  { __UiBridge_Acrux_Controls_Button.m97(Native, global::Acrux.Toolkit.Ui.Native(@context), @bounds); }
         internal void __Hook_Acrux_Controls_Button_OnClick_68() { OnClick(); }
         internal void __Hook_Acrux_Controls_Button_OnFlyoutClosed_70() { OnFlyoutClosed(); }
     }
@@ -104,8 +105,9 @@ namespace Acrux.Controls
         internal static global::System.Func<object, global::VRageMath.RectangleF> m91;
         internal static global::System.Action<object> m92;
         internal static global::System.Action<object> m94;
-        internal static global::System.Func<object, global::VRageMath.Vector2> m95;
-        internal static global::System.Action<object, object, global::VRageMath.RectangleF> m96;
+        internal static global::System.Action<object> m95;
+        internal static global::System.Func<object, global::VRageMath.Vector2> m96;
+        internal static global::System.Action<object, object, global::VRageMath.RectangleF> m97;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m1 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.Button.field_ClickEvent");
@@ -155,9 +157,10 @@ namespace Acrux.Controls
             m90 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, bool>>(api, "Acrux.Controls.Button.get_IsSelected");
             m91 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.get_DrawBounds");
             m92 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnClick`0()");
-            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnFlyoutClosed`0()");
-            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.MeasureDrawnContent`0()");
-            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.DrawPresenterContent`0(object,global::VRageMath.RectangleF)");
+            m94 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.PressAccessKey`0()");
+            m95 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.Button.OnFlyoutClosed`0()");
+            m96 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, global::VRageMath.Vector2>>(api, "Acrux.Controls.Button.MeasureDrawnContent`0()");
+            m97 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object, object, global::VRageMath.RectangleF>>(api, "Acrux.Controls.Button.DrawPresenterContent`0(object,global::VRageMath.RectangleF)");
         }
     }
 }

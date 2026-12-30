@@ -109,6 +109,14 @@ static partial class Program
                   (string)run("{Sample.Localization.loc Sample_Bye}") == "Sample_Bye",
                 "the runtime loader parses named markup extension arguments");
         }
+        {
+            var sampleRow = (Acrux.Layout.StackPanel)grid.VisualChildren[0];
+            var sampleBar = sampleRow.VisualChildren.OfType<Acrux.Controls.Menu>().Single();
+            var sampleRule = sampleRow.VisualChildren.OfType<Acrux.Controls.Separator>().Single();
+            var sampleFile = sampleBar.Items[0];
+            Check(sampleFile.Items.Count == 3 && sampleFile.Items[1].Header is Acrux.Controls.Separator && sampleRule.Bounds.Width == 12f && sampleRule.Bounds.Height > 0f,
+                "<Separator /> works in a client's markup, in a menu and in a panel (" + sampleRule.Bounds + ")");
+        }
         Check(sprites.Any(s => s.Data == "item A") && sprites.Any(s => s.Data == "item B"), "ItemsControl built client DataTemplate<T> items");
         Check(sprites.Any(s => s.Data == "key_item A") && sprites.Any(s => s.Data == "key_item B"),
             "a converter resource in an ItemTemplate is found once the item is attached (Text refreshed)");

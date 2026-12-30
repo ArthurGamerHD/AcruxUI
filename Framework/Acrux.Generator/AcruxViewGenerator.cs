@@ -74,6 +74,7 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
             ["ContextMenu"] = "Acrux.Controls.ContextMenu",
             ["Flyout"] = "Acrux.Controls.Flyout",
             ["MenuItem"] = "Acrux.Controls.MenuItem",
+            ["Separator"] = "Acrux.Controls.Separator",
             ["Border"] = "Acrux.Controls.Border",
             ["Button"] = "Acrux.Controls.Button",
             ["CheckBox"] = "Acrux.Controls.CheckBox",
@@ -2415,9 +2416,11 @@ public sealed class AcruxViewGenerator : IIncrementalGenerator
                      IsType(parentType, "Acrux.Controls.MenuItem"))
             {
                 builder.Append(parent);
-                builder.Append(".Items.Add(");
+                // Items takes MenuItems only: a Separator goes in as one's header.
+                bool separator = IsType(child.Type, "Acrux.Controls.Separator");
+                builder.Append(separator ? ".Items.Add(new global::Acrux.Controls.MenuItem { Header = " : ".Items.Add(");
                 builder.Append(child.Variable);
-                builder.AppendLine(");");
+                builder.AppendLine(separator ? " });" : ");");
             }
             else
             {

@@ -70,6 +70,14 @@
           </Template>
         </GridSplitter.PreviewContent>
       </GridSplitter>
+      <Menu x:Name="Bar">
+        <MenuItem Header="_File">
+          <MenuItem Header="_Open" />
+          <Separator />
+          <MenuItem Header="_Close" />
+        </MenuItem>
+      </Menu>
+      <Separator x:Name="Rule" Width="12" />
       <TextBlock x:Name="LocNamed" Text="{loc:loc key='Sample_Hello', fallback=&quot;Hi there&quot;}" />
       <TextBlock x:Name="LocPositional" Text="{loc:loc Sample_Bye}" />
       <TextBlock x:Name="Doubled" Text="{Binding Count, Converter={StaticResource Doubler}}" />

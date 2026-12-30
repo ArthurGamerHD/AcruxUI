@@ -53,6 +53,8 @@ namespace Acrux.Core
         bool _toolTipOpen;
         bool _toolTipSuppressed;
         bool _toolTipChanged;
+        bool _showAccessKeys;
+        bool _accessKeysChanged;
         Vector2 _toolTipPointer;
         VisualElement _pressed;
         // The element the pointer is captured to (Avalonia's IPointer.Captured): pressed implicitly, or by Capture.
@@ -197,12 +199,13 @@ namespace Acrux.Core
 
         public void Draw(float transitionAlpha)
         {
-            var context = new RenderContext(_renderer, transitionAlpha, _renderScaling, _renderOrigin);
+            var context = new RenderContext(_renderer, transitionAlpha, _renderScaling, _renderOrigin) { ShowAccessKeys = _showAccessKeys };
             ArrangeOwnedWindows(_root as Window);
             _drawnOverlays.Clear();
             DrawWindow(_root, context);
             DrawToolTip(context);
             _toolTipChanged = false;
+            _accessKeysChanged = false;
             _lastFrameVolatile = context.IsVolatile;
             _lastVolatileSource = context.VolatileSource;
         }
@@ -217,6 +220,8 @@ namespace Acrux.Core
                 return "volatile frame (" + (_lastVolatileSource ?? "unknown source") + ")";
             if (_toolTipChanged)
                 return "tooltip changed";
+            if (_accessKeysChanged)
+                return "access keys shown or hidden";
             VisualElement invalidated = FindDeepestInvalidated(_root);
             if (invalidated != null)
                 return DescribeElement(invalidated) + " " + invalidated.PendingInvalidation;
@@ -428,7 +433,7 @@ namespace Acrux.Core
         {
             get
             {
-                if (_lastFrameVolatile || _toolTipChanged || _root.PendingInvalidation != UiInvalidation.None)
+                if (_lastFrameVolatile || _toolTipChanged || _accessKeysChanged || _root.PendingInvalidation != UiInvalidation.None)
                     return true;
                 for (int i = 0; i < _drawnOverlays.Count; i++)
                     if (_drawnOverlays[i].PendingInvalidation != UiInvalidation.None)
@@ -943,6 +948,11 @@ namespace Acrux.Core
 
         void HandleKeyboardInput(IInputSource input, IOverlayProvider overlay)
         {
+            // As in Avalonia: shown while Alt is held, and kept in a menu it opened, where the letters work alone.
+            ShowAccessKeys(Modifiers(input) == KeyModifiers.Alt ||
+                           _showAccessKeys && (overlay is Menu || overlay is ContextMenu));
+            if (HandleAccessKeys(input, overlay))
+                return;
             bool keyHandled = RaiseKeyboardEvents(input);
             if (overlay != null && input.IsNewKeyPressed(Key.Escape))
             {
@@ -1229,6 +1239,32 @@ namespace Acrux.Core
             return modifiers;
         }
 
+        void ShowAccessKeys(bool show)
+        {
+            if (_showAccessKeys == show)
+                return;
+            _showAccessKeys = show;
+            _accessKeysChanged = true;
+        }
+
+        // Before the focused control, so that Alt+F opens a menu from a text box, and the letter is not typed too.
+        bool HandleAccessKeys(IInputSource input, IOverlayProvider overlay)
+        {
+            _pressedKeys.Clear();
+            input.GetPressedKeys(_pressedKeys);
+            for (int i = 0; i < _pressedKeys.Count; i++)
+            {
+                if (_heldKeys.Contains(_pressedKeys[i]) || !input.IsNewKeyPressed(_pressedKeys[i]) ||
+                    !AccessKey.Handle(_inputRoot, overlay, _pressedKeys[i], Modifiers(input)))
+                    continue;
+                _heldKeys.Clear();
+                for (int j = 0; j < _pressedKeys.Count; j++)
+                    _heldKeys.Add(_pressedKeys[j]);
+                return true;
+            }
+            return false;
+        }
+
         // Raises KeyUp for the keys released since the last pass and KeyDown for the ones newly pressed, then TextInput,
         // on the focused element; true when a handler handled one (the control then skips this pass's keys).
         bool RaiseKeyboardEvents(IInputSource input)
@@ -1336,6 +1372,8 @@ namespace Acrux.Core
         {
             CloseToolTip();
             _toolTipTarget = null;
+            // No more passes may come to see Alt released.
+            ShowAccessKeys(false);
             NotifyPointerCaptureLost();
             ClearPointerOverPath();
             ClearPressedPath();

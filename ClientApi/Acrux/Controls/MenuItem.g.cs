@@ -70,6 +70,7 @@ namespace Acrux.Controls
         internal void ItemsChanged()  { __UiBridge_Acrux_Controls_MenuItem.m53(Native); }
         internal void Execute()  { __UiBridge_Acrux_Controls_MenuItem.m54(Native); }
         internal global::Acrux.Controls.ContextMenu OwnerContextMenu { get { return global::Acrux.Toolkit.Ui.Wrap<global::Acrux.Controls.ContextMenu>(__UiBridge_Acrux_Controls_MenuItem.m55(Native)); } }
+        internal char HeaderAccessKey { get { return __UiBridge_Acrux_Controls_MenuItem.m56(Native); } }
     }
     internal static class __UiBridge_Acrux_Controls_MenuItem
     {
@@ -129,6 +130,7 @@ namespace Acrux.Controls
         internal static global::System.Action<object> m53;
         internal static global::System.Action<object> m54;
         internal static global::System.Func<object, object> m55;
+        internal static global::System.Func<object, char> m56;
         internal static void Load(global::System.Collections.Generic.IDictionary<string, global::System.Delegate> api)
         {
             m0 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object>>(api, "Acrux.Controls.MenuItem.field_HeaderProperty");
@@ -187,6 +189,7 @@ namespace Acrux.Controls
             m53 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.ItemsChanged`0()");
             m54 = global::Acrux.Toolkit.Ui.Get<global::System.Action<object>>(api, "Acrux.Controls.MenuItem.Execute`0()");
             m55 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, object>>(api, "Acrux.Controls.MenuItem.get_OwnerContextMenu");
+            m56 = global::Acrux.Toolkit.Ui.Get<global::System.Func<object, char>>(api, "Acrux.Controls.MenuItem.get_HeaderAccessKey");
         }
     }
 }

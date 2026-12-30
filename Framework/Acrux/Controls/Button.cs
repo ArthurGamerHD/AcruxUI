@@ -606,6 +606,11 @@ namespace Acrux.Controls
             OnClick();
         }
 
+        internal void PressAccessKey()
+        {
+            InvokeClick();
+        }
+
         bool IOverlayProvider.IsOverlayOpen
         {
             get { return Flyout != null && Flyout.IsOpen; }

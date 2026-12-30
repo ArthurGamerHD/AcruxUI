@@ -16,6 +16,8 @@ namespace Acrux.Rendering
 
         readonly IUiRenderer _renderer;
         internal float RenderScaling { get; private set; } = 1f;
+        // Whether access keys ("_File") are underlined: the tree sets it while Alt is held.
+        internal bool ShowAccessKeys { get; set; }
         Vector2 _renderOffset;
 
         internal RenderContext(IUiRenderer renderer, float opacity, float scaling, Vector2 origin)
